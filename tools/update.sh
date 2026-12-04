@@ -37,6 +37,9 @@ h=h[:i]+s+h[i:] if i>=0 else h+s
 open(out,"w",encoding="utf-8").write(h)
 PY
 touch .nojekyll
+# 만만장학금 현황 페이지(있으면 함께 갱신)
+MM="$(dirname "$SRC")/2026-manman/index.html"
+[ -f "$MM" ] && mkdir -p manman && cp "$MM" manman/index.html
 
 [ "${NO_PUSH:-}" = 1 ] && { echo "NO_PUSH: 복사만 했습니다"; exit 0; }
 git add -A
