@@ -11,7 +11,7 @@ html="$SRC/index.html"
 
 rm -rf img vid; mkdir -p img vid
 # 페이지가 실제로 쓰는 사진·영상만 복사
-for f in $(grep -oE 'img/[A-Za-z0-9_-]+\.jpg' "$html"; grep -oE 'img:"[A-Za-z0-9_-]+"' "$html" | sed -E 's/img:"(.*)"/img\/\1.jpg/'); do
+for f in $(grep -oE 'img/[A-Za-z0-9_-]+\.jpg' "$html"; grep -oE 'img:"[A-Za-z0-9_-]+"' "$html" | sed -E 's/img:"(.*)"/img\/\1.jpg/'; grep -oE 'g:\[(\["[A-Za-z0-9_-]+","[^"]*"\],?)+\]' "$html" | grep -oE '\["[A-Za-z0-9_-]+"' | sed -E 's/\["(.*)"/img\/\1.jpg/'); do
   [ -f "$SRC/$f" ] && cp "$SRC/$f" "$f" || echo "경고: 없음 $f"
 done
 # 영상(f:"..." 및 data-f="..."). 유튜브로 연결된 항목은 페이지가 mp4를 안 쓰므로 제외
