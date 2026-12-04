@@ -266,10 +266,10 @@ const E=[
 {s:"class",m:11,d:"11. 30.",t:"34회 임시총회",p:"34회 동창회가 임시총회를 열었습니다.",v:[]},
 {s:"people",m:3,d:"3. 3.",t:"강봉조(31회), 국무총리상 수상",p:"제주특별자치도 해양수산연구원 강봉조(31회) 원장이 국무총리상을 받았습니다.",img:"mar3k",v:[]},
 {s:"people",m:3,d:"3. 23.",t:"곽경부(23회), 성금 500만 원 기탁",p:"내내로전자출판 곽경부(23회) 대표가 대한적십자사 제주도지사에 성금 500만 원을 기탁했습니다. 발달장애인 지원 200만 원, 제주제일고 장학생 지원금 150만 원, 희망나눔 특별성금 150만 원입니다. \"지역사회로부터 받은 사랑을 조금이나마 환원하고자 한다\"고 전했습니다.",img:"mar23",v:[]},
+{s:"people",m:4,d:"4. 21.",t:"양덕순(27회), 제주대학교 제12대 총장 취임",img:"apr21",p:"양덕순(27회) 동문이 제주대학교 제12대 총장으로 취임했습니다. 취임식 무대에는 \"다함께, 제대로, 새롭게!\"라는 다짐이 걸렸습니다.",v:[]},
 {s:"people",m:10,d:"10. 14.",t:"현승탁(7회), 전국체전 성화 첫 주자",p:"현승탁 전 총동문회장이 제107회 제주 전국체전 성화봉송 첫 주자로 달렸습니다.",img:"oct14",f:"oct14",v:[["1Hcf2BmqSLRB_ez_Mg156JzsCvTUVAeei","성화봉송 24초"]]}
 ];
 const P=[
-["4. 21.","양덕순(27회), 제주대학교 총장 취임"],
 ["2월","강기훈(28회) 한국외대 총장 취임, 현우식(37회) 해병대 준장 진급"],
 ["4. 24.","문기철(33회), 제주경찰청 총경 승진 내정"],
 ["5. 22.","재부산동문회 회장 이취임 (김영은 24회 → 진성검 24회)"],
@@ -284,7 +284,7 @@ const card=(e,i)=>{if(e.f&&/youtu/.test(e.v[0][0]))e={...e,f:""};return `<articl
 for(const g of document.querySelectorAll(".grid[data-sec]")){g.innerHTML=E.map((e,i)=>e.s===g.dataset.sec?card(e,i):"").join("")}
 document.getElementById("plist").innerHTML=P.map(p=>`<li><span class="date">${esc(p[0])}</span><span>${esc(p[1])}</span></li>`).join("");
 const fest=[[3,"fest"],[3,"fest"],[5,"fest"],[6,"fest"]];
-const all=E.map((e,i)=>({m:e.m,s:e.s,i,t:e.t})).concat(fest.map(f=>({m:f[0],s:f[1],i:-1,t:"축제의 날"}))).concat([[4,"people"],[4,"people"],[5,"people"],[6,"people"],[7,"people"],[11,"people"],[11,"people"]].map(f=>({m:f[0],s:f[1],i:-2,t:"동문 동정"})));
+const all=E.map((e,i)=>({m:e.m,s:e.s,i,t:e.t})).concat(fest.map(f=>({m:f[0],s:f[1],i:-1,t:"축제의 날"}))).concat([[4,"people"],[5,"people"],[6,"people"],[7,"people"],[11,"people"],[11,"people"]].map(f=>({m:f[0],s:f[1],i:-2,t:"동문 동정"})));
 const mo=document.getElementById("months");let h="";
 for(let m=1;m<=12;m++){const L=all.filter(x=>x.m===m);h+=`<div class="mo${L.length>=6?" hot":""}"><h4>${m}월</h4><div class="dots">${L.map(x=>`<button class="dot c-${x.s}" title="${esc(x.t)}" aria-label="${m}월 ${esc(x.t)}" data-i="${x.i}"></button>`).join("")}</div><small>${L.length}건</small></div>`}
 mo.innerHTML=h;
