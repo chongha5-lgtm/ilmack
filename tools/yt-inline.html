@@ -1,0 +1,29 @@
+<!-- GitHub Pages 전용: 유튜브 영상을 페이지 안에서 바로 재생 (tools/update.sh 가 자동으로 넣음) -->
+<style>.ytplay{display:block;margin-top:10px}.ytplay[hidden]{display:none}.ytplay .ytbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}.ytplay iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ytplay a{display:inline-block;margin-top:6px;font-size:.85em}</style>
+<script>
+(function(){
+  var n=0;
+  document.querySelectorAll('a[href*="youtu.be/"],a[href*="youtube.com/watch"]').forEach(function(a){
+    var m=a.href.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/);if(!m)return;
+    var id=m[1],pid="yt-"+id+"-"+(n++);
+    var b=document.createElement("button");b.type="button";
+    b.className=a.classList.contains("vbtn")?a.className+" vtog ytog":"vlink ytog";
+    b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls",pid);b.dataset.yt=id;
+    b.textContent=a.textContent;
+    var p=document.createElement(a.closest(".vids")?"div":"span");p.className="ytplay";p.id=pid;p.hidden=true;
+    p.innerHTML='<span class="ytbox" style="display:block"></span><a href="https://youtu.be/'+id+'" target="_blank" rel="noopener">유튜브에서 보기</a>';
+    a.replaceWith(b);
+    var host=b.closest(".vids");(host||b).after(p);
+  });
+  document.addEventListener("click",function(ev){
+    var b=ev.target.closest(".ytog");if(!b)return;ev.stopImmediatePropagation();
+    var p=document.getElementById(b.getAttribute("aria-controls")),box=p.querySelector(".ytbox");
+    var open=b.getAttribute("aria-expanded")!=="true";
+    b.setAttribute("aria-expanded",open);p.hidden=!open;
+    if(open){
+      document.querySelectorAll(".vplay video").forEach(function(v){v.pause()});
+      box.innerHTML='<iframe src="https://www.youtube.com/embed/'+b.dataset.yt+'?autoplay=1&playsinline=1&rel=0" title="유튜브 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    }else box.innerHTML="";
+  },true);
+})();
+</script>
