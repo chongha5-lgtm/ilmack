@@ -173,12 +173,12 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 <h3>一脈의 기상, 노형벌을 흔들다</h3>
 <p>제45회 일고인 축제의 날이 모교 운동장과 교정 일원에서 열렸습니다. 한라일보는 동문 등 약 2천 명이 모였다고 전했습니다. 오전 10시 공식행사에 이어 2부에서는 기수별 줄다리기, 행운의 황금열쇠 찾기 등 미션게임과 가족사진 콘테스트가 펼쳐졌고, 어린 자녀들을 위한 선물과 먹거리도 마련됐습니다.</p>
 <p>이날 고동완(31회) 장학부회장이 동문회관 건립기금 1천만 원을 기탁했고, 모교사랑 만만장학금 참여 소식도 함께 전해졌습니다. 경품과 먹거리를 후원해 주신 동문 여러분, 이른 아침부터 행사장 곳곳에서 땀 흘린 50대 기수 후배들께 감사드립니다.</p>
-<div class="vids"><a class="vbtn" href="https://youtu.be/mZXcGC9zkYU" target="_blank" rel="noopener">영상보기 · 축제의 날 본편 3분 4초</a></div>
+<div class="vids"><a class="vbtn" href="https://youtu.be/mZXcGC9zkYU" target="_blank" rel="noopener">영상보기 (3분 4초)</a></div>
 <ul class="steps" aria-label="축제가 만들어진 과정">
-<li><span class="date">3. 3.</span><span>주관기수 33회와 첫 만남 <a href="https://youtu.be/carpwMc1eI0" target="_blank" rel="noopener">영상보기 · 16초</a></span></li>
-<li><span class="date">3. 19.</span><span>천둥소리에서 축제 준비회의 <a href="https://youtu.be/16d7Qp6kbeY" target="_blank" rel="noopener">영상보기 · 20초</a></span></li>
+<li><span class="date">3. 3.</span><span>주관기수 33회와 첫 만남 <a href="https://youtu.be/carpwMc1eI0" target="_blank" rel="noopener">영상보기 (16초)</a></span></li>
+<li><span class="date">3. 19.</span><span>천둥소리에서 축제 준비회의 <a href="https://youtu.be/16d7Qp6kbeY" target="_blank" rel="noopener">영상보기 (20초)</a></span></li>
 <li><span class="date">4. 23.~</span><span>전광판·인터넷 배너·도내 일간지로 축제 홍보</span></li>
-<li><span class="date">6. 30.</span><span>제2차 봉사부 간담회, 축제를 도운 후배 기수에 감사 <button type="button" class="vtog vlink" aria-expanded="false" data-f="jun30" aria-controls="vp-jun30">영상보기 · 15초</button><span class="vplay" id="vp-jun30" hidden><video controls playsinline preload="none" poster="vid/jun30.jpg"></video><a href="https://drive.google.com/file/d/1-xq4u8z1Di4mvqkKztgSyyB8XDPNYEg7/view" target="_blank" rel="noopener">영상이 안 나오면 새 창에서 보기</a></span></span></li>
+<li><span class="date">6. 30.</span><span>제2차 봉사부 간담회, 축제를 도운 후배 기수에 감사 <button type="button" class="vtog vlink" aria-expanded="false" data-f="jun30" aria-controls="vp-jun30">영상보기 (15초)</button><span class="vplay" id="vp-jun30" hidden><video controls playsinline preload="none" poster="vid/jun30.jpg"></video><a href="https://drive.google.com/file/d/1-xq4u8z1Di4mvqkKztgSyyB8XDPNYEg7/view" target="_blank" rel="noopener">영상이 안 나오면 새 창에서 보기</a></span></span></li>
 </ul>
 </div>
 </div>
@@ -277,8 +277,9 @@ const P=[
 ["11. 9.","문성종(23회) 전 총동문회장, 제주관광공사 사장 취임"],
 ["11. 10.","강희석(27회) 총동문회장, 제주일보 '사람과 사람들'에 제주대 관련 미담 소개"]
 ];
+const VL=s=>{const m=String(s).match(/(\d+분\s*)?\d+초|\d+분/);return m?" ("+m[0]+")":""};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const card=(e,i)=>{if(e.f&&/youtu/.test(e.v[0][0]))e={...e,f:""};return `<article class="card" id="e${i}">${e.img?`<div class="ph"${e.ar?` style="aspect-ratio:${e.ar}"`:""}><img loading="lazy" src="img/${e.img}.jpg" alt="${esc(e.t)}"></div>`:`<div class="noph">${esc(e.t)}</div>`}<div class="bd"><span class="date">${esc(e.d)}</span>${e.img?`<h3>${esc(e.t)}</h3>`:""}<p>${esc(e.p)}</p>${e.v.length?`<div class="vids">${e.v.map((v,k)=>e.f?`<button type="button" class="vbtn vtog" aria-expanded="false" data-f="${esc(e.f)}" aria-controls="vp-${esc(e.f)}">영상보기 · ${esc(v[1])}</button>`:`<a class="vbtn${k?" ghost":""}" href="${V(v[0])}" target="_blank" rel="noopener">영상보기 · ${esc(v[1])}</a>`).join("")}</div>${e.f?`<div class="vplay" id="vp-${esc(e.f)}" hidden><video controls playsinline preload="none" poster="vid/${esc(e.f)}.jpg"></video><a href="${V(e.v[0][0])}" target="_blank" rel="noopener">영상이 안 나오면 새 창에서 보기</a></div>`:""}`:""}</div></article>`};
+const card=(e,i)=>{if(e.f&&/youtu/.test(e.v[0][0]))e={...e,f:""};return `<article class="card" id="e${i}">${e.img?`<div class="ph"${e.ar?` style="aspect-ratio:${e.ar}"`:""}><img loading="lazy" src="img/${e.img}.jpg" alt="${esc(e.t)}"></div>`:`<div class="noph">${esc(e.t)}</div>`}<div class="bd"><span class="date">${esc(e.d)}</span>${e.img?`<h3>${esc(e.t)}</h3>`:""}<p>${esc(e.p)}</p>${e.v.length?`<div class="vids">${e.v.map((v,k)=>e.f?`<button type="button" class="vbtn vtog" aria-expanded="false" data-f="${esc(e.f)}" aria-controls="vp-${esc(e.f)}">영상보기${VL(v[1])}</button>`:`<a class="vbtn${k?" ghost":""}" href="${V(v[0])}" target="_blank" rel="noopener">영상보기${VL(v[1])}</a>`).join("")}</div>${e.f?`<div class="vplay" id="vp-${esc(e.f)}" hidden><video controls playsinline preload="none" poster="vid/${esc(e.f)}.jpg"></video><a href="${V(e.v[0][0])}" target="_blank" rel="noopener">영상이 안 나오면 새 창에서 보기</a></div>`:""}`:""}</div></article>`};
 for(const g of document.querySelectorAll(".grid[data-sec]")){g.innerHTML=E.map((e,i)=>e.s===g.dataset.sec?card(e,i):"").join("")}
 document.getElementById("plist").innerHTML=P.map(p=>`<li><span class="date">${esc(p[0])}</span><span>${esc(p[1])}</span></li>`).join("");
 const fest=[[3,"fest"],[3,"fest"],[5,"fest"],[6,"fest"]];
