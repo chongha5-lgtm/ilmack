@@ -273,6 +273,7 @@ const E=[
 {s:"people",m:3,d:"3. 3.",t:"강봉조(31회), 국무총리상 수상",p:"제주특별자치도 해양수산연구원 강봉조(31회) 원장이 국무총리상을 받았습니다.",img:"mar3k",v:[]},
 {s:"people",m:3,d:"3. 23.",t:"곽경부(23회), 성금 500만 원 기탁",p:"내내로전자출판 곽경부(23회) 대표가 대한적십자사 제주도지사에 성금 500만 원을 기탁했습니다. 발달장애인 지원 200만 원, 제주제일고 장학생 지원금 150만 원, 희망나눔 특별성금 150만 원입니다. \"지역사회로부터 받은 사랑을 조금이나마 환원하고자 한다\"고 전했습니다.",img:"mar23",v:[]},
 {s:"people",m:4,d:"4. 21.",t:"양덕순(27회), 제주대학교 제12대 총장 취임",img:"apr21",p:"양덕순(27회) 동문이 제주대학교 제12대 총장으로 취임했습니다. 취임식 무대에는 \"다함께, 제대로, 새롭게!\"라는 다짐이 걸렸습니다.",v:[]},
+{s:"people",m:7,d:"7. 2.",t:"고동완(31회), 제주노블로타리클럽 회장 취임",img:"jul2",ar:"4/5",p:"총동문회 장학부회장인 고동완(31회) 동문이 아젠토피오레 컨벤션에서 열린 이·취임식에서 제주노블로타리클럽 2026-2027년 회장을 맡았습니다. 이임 회장은 김기한(37회) 뉴미디어부 회장입니다. 클럽은 축하 화환 대신 쌀이나 쌀 화환을 받아 좋은 곳에 기부하기로 했고, 참석하는 총동문회 동문들을 위한 자리도 따로 마련했습니다.",v:[]},
 {s:"people",m:10,d:"10. 14.",t:"현승탁(7회), 전국체전 성화 첫 주자",p:"현승탁 전 총동문회장이 제107회 제주 전국체전 성화봉송 첫 주자로 달렸습니다.",img:"oct14",f:"oct14",v:[["1Hcf2BmqSLRB_ez_Mg156JzsCvTUVAeei","성화봉송 24초"]]}
 ];
 const P=[
@@ -281,7 +282,6 @@ const P=[
 ["4. 24.","문기철(33회), 제주경찰청 총경 승진 내정","1997년 순경으로 출발해 제주경찰청 여성보호계장으로 일하다 총경 승진 대상에 올랐습니다. 이번 승진에서 제주경찰청 소속으로는 유일합니다.","https://jnuri.net/news/article.html?no=68000","제이누리"],
 ["5. 22.","재부산동문회 회장 이취임 (김영은 24회 → 진성검 24회)"],
 ["6. 30.","고태민(38회), 제주소방 구조구급과장","소방안전본부 소방행정팀장으로 일하다 소방정으로 승진하며 7월 1일자로 구조구급과장을 맡았습니다.","https://www.headlinejeju.co.kr/news/articleView.html?idxno=595254","헤드라인제주"],
-["7. 2.","고동완(31회) 장학부회장, 제주 노블로타리클럽 회장 취임"],
 ["11. 9.","문성종(23회) 전 총동문회장, 제주관광공사 제7대 사장 취임","제주한라대 관광학 교수로 30년 가까이 일했습니다. 관광객 수보다 머무는 시간과 지역 소비를 늘리는 쪽으로 관광 정책을 옮기겠다고 밝혔습니다.","https://www.fnnews.com/news/202611091108582110","파이낸셜뉴스"],
 ["11. 10.","강희석(27회) 총동문회장, 제주일보 '사람과 사람들'에 제주대 관련 미담 소개"]
 ];
@@ -291,7 +291,7 @@ const card=(e,i)=>{if(e.f&&/youtu/.test(e.v[0][0]))e={...e,f:""};return `<articl
 for(const g of document.querySelectorAll(".grid[data-sec]")){g.innerHTML=E.map((e,i)=>e.s===g.dataset.sec?card(e,i):"").join("")}
 document.getElementById("plist").innerHTML=P.map(p=>`<li><span class="date">${esc(p[0])}</span><span>${esc(p[1])}${p[2]?`<small class="pd">${esc(p[2])}${p[3]?` <a href="${esc(p[3])}" target="_blank" rel="noopener">${esc(p[4]||"기사")} 기사 보기</a>`:""}</small>`:""}</span></li>`).join("");
 const fest=[[3,"fest"],[3,"fest"],[5,"fest"],[6,"fest"]];
-const all=E.map((e,i)=>({m:e.m,s:e.s,i,t:e.t})).concat(fest.map(f=>({m:f[0],s:f[1],i:-1,t:"축제의 날"}))).concat([[1,"people"],[3,"people"],[4,"people"],[5,"people"],[6,"people"],[7,"people"],[11,"people"],[11,"people"]].map(f=>({m:f[0],s:f[1],i:-2,t:"동문 동정"})));
+const all=E.map((e,i)=>({m:e.m,s:e.s,i,t:e.t})).concat(fest.map(f=>({m:f[0],s:f[1],i:-1,t:"축제의 날"}))).concat([[1,"people"],[3,"people"],[4,"people"],[5,"people"],[6,"people"],[11,"people"],[11,"people"]].map(f=>({m:f[0],s:f[1],i:-2,t:"동문 동정"})));
 const mo=document.getElementById("months");let h="";
 for(let m=1;m<=12;m++){const L=all.filter(x=>x.m===m);h+=`<div class="mo${L.length>=6?" hot":""}"><h4>${m}월</h4><div class="dots">${L.map(x=>`<button class="dot c-${x.s}" title="${esc(x.t)}" aria-label="${m}월 ${esc(x.t)}" data-i="${x.i}"></button>`).join("")}</div><small>${L.length}건</small></div>`}
 mo.innerHTML=h;
