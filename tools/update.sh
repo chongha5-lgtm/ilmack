@@ -16,7 +16,7 @@ for f in $(grep -oE 'img/[A-Za-z0-9_-]+\.jpg' "$html"; grep -oE 'img:"[A-Za-z0-9
 done
 # 영상(f:"..." 및 data-f="..."). 유튜브로 연결된 항목은 페이지가 mp4를 안 쓰므로 제외
 yt_f=$(grep -oE 'f:"[A-Za-z0-9_-]+",v:\[\["https://youtu' "$html" | sed -E 's/f:"([^"]+)".*/\1/' || true)
-for k in $( (grep -oE '[^a-z]f:"[A-Za-z0-9_-]+"' "$html" | sed -E 's/.*f:"(.*)"/\1/'; grep -oE 'data-f="[A-Za-z0-9_-]+"' "$html" | sed -E 's/data-f="(.*)"/\1/') | sort -u); do
+for k in $( (grep -oE '[^a-z]f:"[A-Za-z0-9_-]+"' "$html" | sed -E 's/.*f:"(.*)"/\1/'; grep -oE 'data-f="[A-Za-z0-9_-]+"' "$html" | sed -E 's/data-f="(.*)"/\1/'; grep -oE '\["[^"]+","[^"]*","[A-Za-z0-9_-]+"\]' "$html" | sed -E 's/.*","([A-Za-z0-9_-]+)"\]/\1/') | sort -u); do
   echo "$yt_f" | grep -qx "$k" && continue
   for ext in mp4 jpg; do
     if [ -f "$SRC/vid/$k.$ext" ]; then
