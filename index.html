@@ -28,7 +28,7 @@ h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.15;let
 .mast .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;padding-top:14px;padding-bottom:12px}
 .mast b{font-family:"Nanum Myeongjo",serif;font-size:26px;letter-spacing:-.01em}
 .mast span{font-size:14px;opacity:.85}
-.mast a.mm{align-self:center;display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;background:var(--gold);color:var(--deep);font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;white-space:nowrap}
+.mast .mmg{display:flex;flex-wrap:wrap;gap:8px;align-self:center}.mast a.mm{align-self:center;display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;background:var(--gold);color:var(--deep);font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;white-space:nowrap}
 .hero{position:relative;background:#0d1a33;color:#fff}
 .hero img{width:100%;height:min(72vh,640px);object-fit:cover;object-position:center 40%}
 .hero .cap{position:absolute;left:0;right:0;bottom:0;padding:120px 0 30px;background:linear-gradient(transparent,rgba(6,14,32,.88))}
@@ -115,7 +115,7 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 </style>
 </head>
 <body>
-<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제32대 · 2026년 송년호</span><a class="mm" href="https://chongha5-lgtm.github.io/ilmack/manman/" target="_blank" rel="noopener">만만장학금 현황 보기 ›</a></div></header>
+<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제32대 · 2026년 송년호</span><div class="mmg"><a class="mm" href="https://chongha5-lgtm.github.io/ilmack/manman/" target="_blank" rel="noopener">만만장학금 현황 보기 ›</a><a class="mm" href="https://chongha5-lgtm.github.io/ilmack/pride/" target="_blank" rel="noopener">자랑스런 일고인 ›</a></div></div></header>
 
 <section class="hero">
 <img src="img/fest1.jpg" alt="제45회 일고인 축제의 날, 개척·단결·승리·청룡·일맥 깃발 아래 모인 동문들">
@@ -252,6 +252,7 @@ const E=[
 {s:"org",m:3,d:"3. 27.",t:"회관건립부·봉사부 첫 합동간담회",img:"mar27",f:"mar27",p:"회관건립부(회장 고흥범, 30회)와 봉사부(회장 변동진, 38회)가 강희석(27회) 총동문회장과 함께 첫 합동간담회를 열고 축제 준비와 회관 건립에 힘을 모으기로 했습니다.",v:[["1vSTxzQWFmLzQ9K3KU-PBhbM3Y749opyH","간담회 24초"]]},
 {s:"org",m:5,d:"5. 14.",t:"대외협력부·직능부·뉴미디어부 합동모임",img:"may14",p:"세 부서 임원들이 제주돈품에서 한자리에 모여 부서 간 협력과 하반기 활동을 이야기했습니다.",f:"may14",v:[["1WJUmHpjp20ZkvztiRC1qg1jBfX69HWJo","합동모임 25초"]]},
 {s:"org",m:6,d:"6. 5.",t:"양덕순(27회) 제주대 총장과 상견례",img:"jun5",p:"양덕순 총장의 초대로 4월 21일 취임 축하를 겸해 돈풍년에서 역대 총동문회장과 현직 회장단이 상견례와 소통의 시간을 가졌습니다. 역대 회장 아홉 분(이상윤15, 강관보17, 이연봉18, 현용행19, 이기창22, 문성종23, 양경필24, 김양근25, 강지윤26), 현직 강희석27 회장·최명동29 총무부회장·김재식29 총무이사, 제주대 양덕순27 총장·강동호45 교수 등 14명이 함께했습니다.",f:"jun5",v:[["182LnX-cNwntH90VVMw8EAVw9uHF6zFMt","상견례 32초"]]},
+{s:"org",m:7,d:"7. 20.~26.",t:"2026 상반기 자랑스런 일고인",img:"jul20",ar:"1363/640",p:"상반기에 취임·수상·승진 등으로 이름을 빛낸 4회부터 59회까지 동문 30명과 백호기 우승 축구부를 삼다일보(7.20), 한라일보(7.22), 제민일보(7.24)에 양면 광고로 알렸고, 제주의소리에도 한 주 동안 배너로 소개했습니다.",u:"https://chongha5-lgtm.github.io/ilmack/pride/",ut:"자랑스런 일고인 명단 보기 ›",v:[]},
 {s:"org",m:7,d:"7. 29.",t:"제5차 회장단 회의",img:"jul29",p:"강지윤(26회) 직전 회장이 함께한 가운데 하반기 격려 방문과 유공동문 축하 계획을 논의했습니다.",f:"jul29",v:[["1OviN626jD85fZmhKguTVznyi_Ri9pTrv","회의 32초"]]},
 {s:"org",m:8,d:"8. 24.",t:"역대·현직 총동문회장단 간담회",p:"역대 회장님들을 모시고 현직 회장단이 총동문회 운영과 회관 건립에 관한 지혜를 구했습니다.",img:"aug24",f:"aug24",v:[["12oqpk_9TwjSN7dx3Eqml6qis2bvMVWZm","간담회 32초"]]},
 {s:"org",m:11,d:"11. 25.",t:"용맥회·청맥회 합동 송년회",img:"nov25",p:"20회대 기수 동문 모임 용맥회(龍脈會)와 30회대 기수 모임 청맥회(靑脈會)가 \"우리는 일맥, 일맥은 하나다\"를 외치며 한자리에서 한 해를 마무리했습니다.",v:[]},
@@ -286,7 +287,7 @@ const P=[
 ];
 const VL=s=>{const m=String(s).match(/(\d+분\s*)?\d+초|\d+분/);return m?" ("+m[0]+")":(s?" ("+s+")":"")};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const card=(e,i)=>{if(e.f&&/youtu/.test(e.v[0][0]))e={...e,f:""};return `<article class="card" id="e${i}">${e.img?`<div class="ph"${e.ar?` style="aspect-ratio:${e.ar}"`:""}><img loading="lazy" src="img/${e.img}.jpg" alt="${esc(e.t)}"></div>`:`<div class="noph">${esc(e.t)}</div>`}<div class="bd"><span class="date">${esc(e.d)}</span>${e.img?`<h3>${esc(e.t)}</h3>`:""}<p>${esc(e.p)}${e.u?` <a class="src" href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.un||"")} 기사 보기</a>`:""}</p>${e.g?e.g.map(x=>`<figure class="gph"><img loading="lazy" src="img/${x[0]}.jpg" alt="${esc(x[1])}"><figcaption>${esc(x[1])}</figcaption></figure>`).join(""):""}${e.v.length?`<div class="vids">${e.v.map((v,k)=>e.f&&!k?`<button type="button" class="vbtn vtog" aria-expanded="false" data-f="${esc(e.f)}" aria-controls="vp-${esc(e.f)}">영상보기${VL(v[1])}</button>`:`<a class="vbtn${k?" ghost":""}" href="${V(v[0])}" target="_blank" rel="noopener">영상보기${VL(v[1])}</a>`).join("")}</div>${e.f?`<div class="vplay" id="vp-${esc(e.f)}" hidden><video controls playsinline preload="none" poster="vid/${esc(e.f)}.jpg"></video><a href="${V(e.v[0][0])}" target="_blank" rel="noopener">영상이 안 나오면 새 창에서 보기</a></div>`:""}`:""}</div></article>`};
+const card=(e,i)=>{if(e.f&&/youtu/.test(e.v[0][0]))e={...e,f:""};return `<article class="card" id="e${i}">${e.img?`<div class="ph"${e.ar?` style="aspect-ratio:${e.ar}"`:""}><img loading="lazy" src="img/${e.img}.jpg" alt="${esc(e.t)}"></div>`:`<div class="noph">${esc(e.t)}</div>`}<div class="bd"><span class="date">${esc(e.d)}</span>${e.img?`<h3>${esc(e.t)}</h3>`:""}<p>${esc(e.p)}${e.u?` <a class="src" href="${esc(e.u)}" target="_blank" rel="noopener">${e.ut?esc(e.ut):esc(e.un||"")+" 기사 보기"}</a>`:""}</p>${e.g?e.g.map(x=>`<figure class="gph"><img loading="lazy" src="img/${x[0]}.jpg" alt="${esc(x[1])}"><figcaption>${esc(x[1])}</figcaption></figure>`).join(""):""}${e.v.length?`<div class="vids">${e.v.map((v,k)=>e.f&&!k?`<button type="button" class="vbtn vtog" aria-expanded="false" data-f="${esc(e.f)}" aria-controls="vp-${esc(e.f)}">영상보기${VL(v[1])}</button>`:`<a class="vbtn${k?" ghost":""}" href="${V(v[0])}" target="_blank" rel="noopener">영상보기${VL(v[1])}</a>`).join("")}</div>${e.f?`<div class="vplay" id="vp-${esc(e.f)}" hidden><video controls playsinline preload="none" poster="vid/${esc(e.f)}.jpg"></video><a href="${V(e.v[0][0])}" target="_blank" rel="noopener">영상이 안 나오면 새 창에서 보기</a></div>`:""}`:""}</div></article>`};
 for(const g of document.querySelectorAll(".grid[data-sec]")){g.innerHTML=E.map((e,i)=>e.s===g.dataset.sec?card(e,i):"").join("")}
 document.getElementById("plist").innerHTML=P.map(p=>`<li><span class="date">${esc(p[0])}</span><span>${esc(p[1])}${p[2]?`<small class="pd">${esc(p[2])}${p[3]?` <a href="${esc(p[3])}" target="_blank" rel="noopener">${esc(p[4]||"기사")} 기사 보기</a>`:""}</small>`:""}</span></li>`).join("");
 const fest=[[3,"fest"],[3,"fest"],[5,"fest"],[6,"fest"]];

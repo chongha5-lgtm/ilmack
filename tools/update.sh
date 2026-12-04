@@ -40,6 +40,9 @@ touch .nojekyll
 # 만만장학금 현황 페이지(있으면 함께 갱신)
 MM="$(dirname "$SRC")/2026-manman/index.html"
 [ -f "$MM" ] && mkdir -p manman && cp "$MM" manman/index.html
+# 자랑스런 일고인 페이지(있으면 함께 갱신)
+PR="$(dirname "$SRC")/2026-pride"
+[ -f "$PR/index.html" ] && rm -rf pride && mkdir -p pride && cp -r "$PR"/. pride/
 
 [ "${NO_PUSH:-}" = 1 ] && { echo "NO_PUSH: 복사만 했습니다"; exit 0; }
 git add -A
