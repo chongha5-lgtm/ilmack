@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><!--BETA--><meta name="robots" content="noindex,nofollow"><!--/BETA-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一脈 동문 맛집 지도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>/* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: url(images/layers.png);
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: url(images/layers-2x.png);
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: url(images/marker-icon.png);
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+</style>
+<style>
+/* VOICE: 동문회 소식지처럼 단정하고 따뜻하게. 광고판이 아니라 '우리 동문 가게 안내'
+   IDEA: 一脈 소식지 한 면에 접혀 들어간 제주 동문 가게 안내도
+   PICTURE: 제주 지도 위 업종별 색 핀, 아래로 같은 크기의 가게 카드
+   COLOUR and TYPE: 소식지와 같은 남색 띠 + 금색 선, 나눔명조 제목 + 본고딕 본문
+   LAYOUT: 폰 우선. 제목 → 업종 버튼 → 지도 → 가게 카드(1단), 넓은 화면은 지도 왼쪽 고정 + 카드 오른쪽 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1120);--ink:light-dark(#141a26,#e9eef8);--soft:light-dark(#5a6475,#a7b2c6);--line:light-dark(#dfe4ee,#222c42);--card:light-dark(#f4f6fb,#121a2d);--blue:light-dark(#1747a6,#6f9bff);--deep:light-dark(#0f2f73,#0e1d40);--gold:#b8902f;--sea:light-dark(#dbe7f5,#0f1b33);--land:light-dark(#f3efe4,#1b2438)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.mast{background:var(--deep);color:#fff;border-bottom:4px solid var(--gold)}
+.mast .wrap{padding-top:18px;padding-bottom:16px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px}
+.mast small{display:block;font-size:13px;opacity:.8}
+.mast h1{font-size:clamp(28px,6vw,40px);margin-top:2px}
+.mast p{margin:6px 0 0;font-size:15px;opacity:.9;max-width:34em}
+.mast a.reg{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--gold);color:var(--deep);font-weight:700;font-size:15px;text-decoration:none;border-radius:999px;white-space:nowrap}
+.sample{background:light-dark(#fff4d6,#3a2f12);color:light-dark(#5b4300,#ffe3a1);font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.bar{position:relative;z-index:1000;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0 8px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip b{font-weight:500;color:var(--soft);font-size:13px}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.chip[aria-pressed=true] b{color:#cfd9ef}
+.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.row2 input{flex:1 1 180px;min-height:44px;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.row2 select{min-height:44px;font:inherit;font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:42px;padding:6px 14px;border:0;background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-top:14px;padding-bottom:20px}
+#map{height:52vh;min-height:300px;border-radius:14px;border:1px solid var(--line);background:var(--sea);z-index:0}
+.count{font-size:14px;color:var(--soft);margin:0 0 8px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.shop{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:2px solid transparent;transition:border-color .2s}
+.shop.on{border-color:var(--gold)}
+.ph{height:84px;background:var(--c);display:flex;align-items:flex-end;justify-content:space-between;padding:10px 12px;color:#fff}
+.ph span{font-family:"Nanum Myeongjo",serif;font-size:30px;font-weight:800;opacity:.9;line-height:1}
+.ph em{font-style:normal;font-size:12px;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:999px}
+.bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tg{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tg span{padding:1px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.tg .k{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
+.tg .ok{background:#1f7a6d;border-color:#1f7a6d;color:#fff;font-weight:700}
+.tg .f{background:var(--gold);border-color:var(--gold);color:#1b1404;font-weight:700}
+.shop h3{font-size:21px}
+.shop p{margin:0;font-size:15px}
+.ad{color:var(--soft);font-size:14px!important}
+.bn{border-left:3px solid var(--gold);background:var(--bg);padding:6px 10px;border-radius:0 8px 8px 0;font-size:14.5px!important}
+.bn b{color:var(--gold)}
+.act{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.act a,.act button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14.5px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.act .pri{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
+.tel{font-size:13px;color:var(--soft)}
+.empty{padding:30px;text-align:center;color:var(--soft);background:var(--card);border-radius:14px}
+.pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.pin b{transform:rotate(45deg);color:#fff;font:700 13px "Noto Sans KR",sans-serif}
+.pin.on{outline:3px solid var(--gold);outline-offset:1px}
+.leaflet-popup-content{font:14px/1.5 "Noto Sans KR",sans-serif;margin:10px 12px}
+.leaflet-popup-content b{font-size:15px}
+.kpop{background:#fff;color:#141a26;font:14px/1.5 "Noto Sans KR",sans-serif;padding:8px 12px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.3);white-space:nowrap}
+.pin{cursor:pointer}
+.isl{font:700 12px "Noto Sans KR",sans-serif;color:var(--soft);background:none;border:0;white-space:nowrap}
+.how{background:var(--deep);color:#fff;border-radius:14px;padding:18px 20px;margin-top:8px}
+.how h2{font-size:22px;color:#fff}
+.how ol{margin:10px 0 0;padding-left:20px}
+.how li{margin:4px 0}
+.how p{margin:10px 0 0;font-size:14px;opacity:.85}
+footer{color:var(--soft);font-size:13px;padding:18px 0 40px;border-top:1px solid var(--line);margin-top:20px}
+.view-list #map{display:none}
+.view-map .listwrap{display:none}
+@media(min-width:960px){
+ .main{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+ #map{position:sticky;top:150px;height:calc(100vh - 170px)}
+ .list{grid-template-columns:minmax(0,1fr)}
+ .segw{display:none}
+ .bar{position:sticky;top:0}
+ .view-list #map,.view-map .listwrap{display:block}
+}
+@media(prefers-reduced-motion:reduce){.shop{transition:none}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+ <div>
+  <small>제주제일고등학교 총동문회 · 一脈</small>
+  <h1>동문 맛집 지도</h1>
+  <p>선후배가 운영하는 식당·카페를 한곳에. 같은 종류는 나란히, 순서는 매일 새로 섞습니다.</p>
+ </div>
+ <a class="reg" id="reg" href="#">우리 가게 올리기</a>
+</div></header>
+<div class="sample"><div class="wrap"><b>미리보기</b> · <b>확인된 동문 가게</b>는 "확인" 표시가 붙은 곳뿐이고, 이름 앞에 "예시)"가 붙은 가게는 화면을 보여 드리기 위한 가상의 가게입니다.</div></div>
+
+<div class="bar"><div class="wrap">
+ <div class="chips" id="chips" role="group" aria-label="음식 종류"></div>
+ <div class="row2">
+  <input id="q" type="search" placeholder="가게 이름, 동네, 메뉴, 기수로 찾기" aria-label="검색">
+  <select id="sort" aria-label="순서">
+   <option value="day">오늘의 순서</option>
+   <option value="gisu">기수 순</option>
+   <option value="name">이름 순</option>
+  </select>
+  <div class="seg segw" role="group" aria-label="보기">
+   <button id="vMap" aria-pressed="true">지도</button><button id="vList" aria-pressed="false">목록</button>
+  </div>
+ </div>
+</div></div>
+
+<main class="wrap main view-both" id="main">
+ <div id="map" role="region" aria-label="가게 지도"></div>
+ <div class="listwrap">
+  <p class="count" id="count"></p>
+  <div class="list" id="list"></div>
+  <div class="how">
+   <h2>우리 가게도 올리려면</h2>
+   <ol>
+    <li>소속 기수회장에게 가게 정보를 알려 주세요.</li>
+    <li>기수회장이 총동문회 등록 양식에 올립니다.</li>
+    <li>사무국이 확인한 뒤 지도에 나옵니다.</li>
+   </ol>
+   <p>공개에 동의한 정보만 싣습니다. 내리거나 고치고 싶으면 언제든 사무국에 말씀해 주세요.</p>
+  </div>
+ </div>
+</main>
+
+<footer><div class="wrap">발행 제주제일고등학교 총동문회 (제32대) · 一脈 소식지와 함께 운영합니다.<br> 가게 정보는 각 동문이 제공했고, 혜택은 가게 사정에 따라 바뀔 수 있습니다.</div></footer>
+
+<script>
+{
+/* ── 설정: 사무국이 정리한 구글 시트를 '웹에 게시(CSV)'한 주소를 넣으면 실제 가게로 바뀝니다 ── */
+const SHEET_CSV = '';
+const FORM_URL = '';   // 등록 설문지 주소
+const KAKAO_KEY = '7b1bd95d9b76cf017a2edec073122262';  // 카카오 JavaScript 키 (비어 있으면 오픈스트리트맵으로 보임)
+
+const CATS = [
+ {k:'한식',c:'#c42a2f',s:'한'},
+ {k:'고기',c:'#8a2b1f',s:'고'},
+ {k:'해산물·횟집',c:'#1f6fa8',s:'해'},
+ {k:'국수·면',c:'#c47a1a',s:'면'},
+ {k:'중식·일식·양식',c:'#5b3fa0',s:'외'},
+ {k:'카페·빵',c:'#9a5b2e',s:'카'},
+ {k:'술집',c:'#1f7a6d',s:'술'},
+ {k:'기타',c:'#5a6475',s:'기'}
+];
+/* 예시 가게 (가상의 이름·번호) */
+const SAMPLE = [
+ {name:'삼달리 꽃밭에서',real:true,geo:true,cat:'카페·빵',addr:'서귀포시 성산읍 삼달리 17-19',lat:33.383,lng:126.84,tel:'064-784-4187',gisu:19,intro:'사계절 꽃 정원과 카페. 애기동백 숲, 올리브 숲길',benefit:'',link:'',feat:true},
+ {name:'예시) 한라 흑돼지집',cat:'고기',addr:'제주시 연동 (예시 주소)',lat:33.489,lng:126.489,tel:'064-000-0001',gisu:38,intro:'근고기와 멜젓, 단체석 40석',benefit:'동문 음료 1병 서비스',link:'',feat:true},
+ {name:'예시) 탑동 고기국수',cat:'국수·면',addr:'제주시 삼도동 (예시 주소)',lat:33.514,lng:126.522,tel:'064-000-0002',gisu:45,intro:'새벽 6시부터 여는 국숫집',benefit:'동문 곱빼기 무료',link:''},
+ {name:'예시) 서귀포 갈치명가',cat:'해산물·횟집',addr:'서귀포시 서귀동 (예시 주소)',lat:33.248,lng:126.563,tel:'064-000-0003',gisu:29,intro:'통갈치구이와 조림',benefit:'4인 이상 10% 할인',link:'https://example.com'},
+ {name:'예시) 애월 바다카페',cat:'카페·빵',addr:'제주시 애월읍 (예시 주소)',lat:33.463,lng:126.31,tel:'064-000-0004',gisu:52,intro:'노을 보이는 창가, 직접 굽는 빵',benefit:'아메리카노 500원 할인',link:''},
+ {name:'예시) 성산 해녀횟집',cat:'해산물·횟집',addr:'서귀포시 성산읍 (예시 주소)',lat:33.459,lng:126.931,tel:'064-000-0005',gisu:33,intro:'그날 잡은 자리돔·한치 물회',benefit:'동문 물회 곱빼기',link:''},
+ {name:'예시) 중문 몸국집',cat:'한식',addr:'서귀포시 중문동 (예시 주소)',lat:33.252,lng:126.415,tel:'064-000-0006',gisu:41,intro:'몸국·접짝뼈국 아침 식사',benefit:'',link:''},
+ {name:'예시) 노형 일식당',cat:'중식·일식·양식',addr:'제주시 노형동 (예시 주소)',lat:33.484,lng:126.478,tel:'064-000-0007',gisu:53,intro:'제주 생선 초밥, 점심 정식',benefit:'동문 디저트 서비스',link:'https://example.com'},
+ {name:'예시) 한림 보리빵집',cat:'카페·빵',addr:'제주시 한림읍 (예시 주소)',lat:33.4,lng:126.27,tel:'064-000-0008',gisu:47,intro:'보리빵·쑥빵 택배 가능',benefit:'동문 10개 사면 1개 더',link:'https://example.com',feat:true},
+ {name:'예시) 조천 동네술집',cat:'술집',addr:'제주시 조천읍 (예시 주소)',lat:33.536,lng:126.635,tel:'064-000-0009',gisu:36,intro:'제주 막걸리와 해산물 안주',benefit:'동문 모임 안주 1개',link:''}
+];
+const REF = '일맥동문맛집';   // 주문 링크 뒤에 붙는 표시 (나중에 수익 나눔 정산용)
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catOf = k => CATS.find(c => c.k === k) || CATS[CATS.length-1];
+const today = (() => {const d = new Date(); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();})();
+const rnd = seed => () => {seed = (seed*1103515245 + 12345) % 2147483648; return seed/2147483648;};
+
+let shops = [], cat = '전체', M = null, picked = -1;
+try{ cat = localStorage.getItem('matjip-cat') || '전체'; }catch(e){}
+
+/* 매일 같은 순서(하루 동안은 고정), 날짜가 바뀌면 새로 섞음 → 어느 가게도 늘 맨 위에 있지 않음 */
+function dayOrder(arr){
+ const r = rnd(today), a = arr.map(s => [r(), s]);
+ a.sort((x,y) => x[0]-y[0]); return a.map(x => x[1]);
+}
+function view(){
+ const q = $('q').value.trim().toLowerCase(), so = $('sort').value;
+ let v = shops.filter(s => (cat === '전체' || s.cat === cat) &&
+   (!q || [s.name,s.addr,s.cat,s.intro,s.gisu+'회'].join(' ').toLowerCase().includes(q)));
+ if(so === 'day') v = dayOrder(v);
+ if(so === 'gisu') v = [...v].sort((a,b) => a.gisu-b.gisu || a.name.localeCompare(b.name,'ko'));
+ if(so === 'name') v = [...v].sort((a,b) => a.name.localeCompare(b.name,'ko'));
+ return v;
+}
+function chips(){
+ const n = k => k === '전체' ? shops.length : shops.filter(s => s.cat === k).length;
+ const list = [{k:'전체',c:'var(--deep)'}, ...CATS.filter(c => n(c.k))];
+ $('chips').innerHTML = list.map(c => `<button class="chip" style="--c:${c.c}" data-k="${esc(c.k)}" aria-pressed="${c.k===cat}"><i></i>${esc(c.k)} <b>${n(c.k)}</b></button>`).join('');
+}
+function card(s){
+ const c = catOf(s.cat), i = shops.indexOf(s);
+ const go = `https://map.kakao.com/link/to/${encodeURIComponent(s.name)},${s.lat},${s.lng}`;
+ const order = s.link ? s.link + (s.link.includes('?') ? '&' : '?') + 'ref=' + encodeURIComponent(REF) : '';
+ return `<article class="shop${i===picked?' on':''}" id="s${i}" style="--c:${c.c}">
+  <div class="ph" aria-hidden="true"><span>${esc(c.s)}</span><em>대표 사진 자리</em></div>
+  <div class="bd">
+   <div class="tg"><span class="k">${esc(s.gisu)}회</span><span>${esc(s.cat)}</span>${s.real?'<span class="ok">확인</span>':''}${s.feat?'<span class="f">소식지 소개</span>':''}</div>
+   <h3>${esc(s.name)}</h3>
+   <p>${esc(s.intro)}</p>
+   <p class="ad">${esc(s.addr)}</p>
+   ${s.benefit?`<p class="bn"><b>동문 혜택</b> ${esc(s.benefit)}</p>`:''}
+   <div class="act">
+    <button data-i="${i}" class="pin-go">지도에서 보기</button>
+    <a href="tel:${esc(s.tel.replace(/[^0-9+]/g,''))}">전화</a>
+    <a href="${esc(go)}" target="_blank" rel="noopener">길찾기</a>
+    ${order?`<a class="pri" href="${esc(order)}" target="_blank" rel="noopener">주문·예약</a>`:''}
+   </div>
+   <span class="tel">${esc(s.tel)} · 방문하시면 "일맥 동문 맛집 보고 왔어요" 한마디!</span>
+  </div></article>`;
+}
+function draw(){
+ const v = view();
+ $('count').textContent = `${cat === '전체' ? '모든 맛집' : cat} · ${v.length}곳${$('sort').value==='day' ? ' (오늘의 순서, 내일은 다시 섞여요)' : ''}`;
+ $('list').innerHTML = v.length ? v.map(card).join('') : '<div class="empty">찾는 가게가 없습니다. 종류나 검색어를 바꿔 보세요.</div>';
+ if(!M) return;
+ shops.forEach((s,i) => M.show(i, v.includes(s)));
+ if(v.length) M.fit(v);
+}
+function pick(i, fly){
+ picked = i;
+ document.querySelectorAll('.shop.on').forEach(e => e.classList.remove('on'));
+ const el = $('s'+i); if(el) el.classList.add('on');
+ if(M){
+  M.mark(i);
+  if(fly){ setView('map'); M.focus(i); $('map').scrollIntoView({block:'center'}); }
+ }
+}
+/* 제주 해안선 간략 윤곽: 지도 그림(타일)을 못 불러올 때만 보입니다 */
+const ISLAND = [[33.52,126.53],[33.54,126.63],[33.56,126.75],[33.55,126.82],[33.53,126.86],[33.51,126.90],[33.47,126.93],[33.44,126.94],[33.39,126.88],[33.32,126.84],[33.28,126.73],[33.27,126.68],[33.24,126.58],[33.24,126.50],[33.24,126.42],[33.23,126.32],[33.21,126.27],[33.22,126.24],[33.28,126.17],[33.31,126.16],[33.36,126.19],[33.41,126.25],[33.45,126.30],[33.47,126.33],[33.49,126.40],[33.50,126.45],[33.51,126.49]];
+const pinHtml = (s,i) => { const c = catOf(s.cat); return `<div class="pin" data-i="${i}" style="--c:${c.c}" title="${esc(s.name)}"><b>${esc(c.s)}</b></div>`; };
+const popHtml = s => `<b>${esc(s.name)}</b><br>${esc(s.gisu)}회 · ${esc(s.cat)}${s.benefit?`<br>혜택: ${esc(s.benefit)}`:''}`;
+const onPin = i => { pick(i); const el = $('s'+i); if(el && innerWidth >= 960) el.scrollIntoView({block:'nearest', behavior:'smooth'}); };
+const loadJS = src => new Promise((ok, no) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); });
+
+/* 카카오맵 */
+function kakaoMap(){
+ const K = kakao.maps, el = $('map');
+ const map = new K.Map(el, {center:new K.LatLng(33.38,126.55), level:10});
+ map.addControl(new K.ZoomControl(), K.ControlPosition.RIGHT);
+ const pop = new K.CustomOverlay({yAnchor:1.9, zIndex:3});
+ const ovs = shops.map((s,i) => {
+  const d = document.createElement('div'); d.innerHTML = pinHtml(s,i); const p = d.firstChild;
+  p.addEventListener('click', () => { onPin(i); open(i); });
+  return new K.CustomOverlay({position:new K.LatLng(s.lat,s.lng), content:p, yAnchor:1, zIndex:2});
+ });
+ function open(i){ const d = document.createElement('div'); d.className = 'kpop'; d.innerHTML = popHtml(shops[i]); d.onclick = () => pop.setMap(null); pop.setContent(d); pop.setPosition(new K.LatLng(shops[i].lat, shops[i].lng)); pop.setMap(map); }
+ return {
+  show:(i,on) => ovs[i].setMap(on ? map : null),
+  fit:v => { if(v.length === 1){ map.setLevel(5); map.setCenter(new K.LatLng(v[0].lat, v[0].lng)); return; } const b = new K.LatLngBounds(); v.forEach(s => b.extend(new K.LatLng(s.lat, s.lng))); map.setBounds(b, 40, 40, 40, 40); },
+  mark:i => document.querySelectorAll('#map .pin').forEach(p => p.classList.toggle('on', +p.dataset.i === i)),
+  focus:i => { map.setLevel(4); map.setCenter(new K.LatLng(shops[i].lat, shops[i].lng)); open(i); },
+  resize:() => map.relayout()
+ };
+}
+/* 오픈스트리트맵 (카카오 키가 없거나 못 불러올 때) */
+function osmMap(){
+ const map = L.map('map', {scrollWheelZoom:false}).setView([33.38,126.55], 10);
+ const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© OpenStreetMap'}).addTo(map);
+ let ok = false;
+ const isl = L.layerGroup([
+  L.polygon(ISLAND, {color:'#9db5e6', weight:1.5, fillColor:getComputedStyle(document.documentElement).getPropertyValue('--land').trim() || '#f3efe4', fillOpacity:1}),
+  L.marker([33.362,126.533], {interactive:false, icon:L.divIcon({className:'isl', html:'▲ 한라산', iconSize:[60,16]})}),
+  L.marker([33.505,126.53], {interactive:false, icon:L.divIcon({className:'isl', html:'제주시', iconSize:[40,16]})}),
+  L.marker([33.27,126.56], {interactive:false, icon:L.divIcon({className:'isl', html:'서귀포시', iconSize:[50,16]})})
+ ]);
+ const fallback = () => { if(!ok && !map.hasLayer(isl)) isl.addTo(map); };
+ tiles.on('tileload', () => { ok = true; if(map.hasLayer(isl)) isl.remove(); });
+ tiles.on('tileerror', fallback);
+ setTimeout(fallback, 2500);
+ const ms = shops.map((s,i) => L.marker([s.lat, s.lng], {icon:L.divIcon({className:'', html:pinHtml(s,i), iconSize:[30,30], iconAnchor:[15,30], popupAnchor:[0,-28]})}).bindPopup(popHtml(s)).on('click', () => onPin(i)));
+ return {
+  show:(i,on) => on ? ms[i].addTo(map) : ms[i].remove(),
+  fit:v => map.fitBounds(v.map(s => [s.lat, s.lng]), {padding:[40,40], maxZoom:13}),
+  mark:i => document.querySelectorAll('#map .pin').forEach(p => p.classList.toggle('on', +p.dataset.i === i)),
+  focus:i => { map.setView([shops[i].lat, shops[i].lng], 14); ms[i].openPopup(); },
+  resize:() => map.invalidateSize()
+ };
+}
+async function initMap(){
+ if(KAKAO_KEY){
+  try{
+   await loadJS('https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&libraries=services&appkey=' + encodeURIComponent(KAKAO_KEY));
+   await new Promise(r => kakao.maps.load(r));
+   const gc = new kakao.maps.services.Geocoder();
+   await Promise.all(shops.filter(s => s.geo).map(s => new Promise(r => gc.addressSearch(s.addr, (res, st) => { if(st === kakao.maps.services.Status.OK){ s.lat = +res[0].y; s.lng = +res[0].x; } r(); }))));
+   M = kakaoMap(); return;
+  }catch(e){}
+ }
+ try{ await loadJS('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js'); M = osmMap(); }
+ catch(e){ $('map').innerHTML = '<div class="empty" style="margin:20px">지도를 불러오지 못했습니다. 아래 목록에서 보세요.</div>'; }
+}
+function setView(v){
+ $('main').className = 'wrap main ' + (v==='map' ? 'view-both' : 'view-list');
+ $('vMap').setAttribute('aria-pressed', v==='map'); $('vList').setAttribute('aria-pressed', v==='list');
+ if(M) setTimeout(() => M.resize(), 50);
+}
+/* 구글 시트(CSV) 읽기: 첫 줄 제목 = 가게이름,업종,주소,위도,경도,연락처,기수,소개,혜택,링크,소식지소개,공개동의 */
+function parseCSV(t){
+ const rows = []; let r = [], f = '', q = false;
+ for(let i = 0; i < t.length; i++){
+  const ch = t[i];
+  if(q){ if(ch === '"'){ if(t[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += ch; }
+  else if(ch === '"') q = true;
+  else if(ch === ','){ r.push(f); f = ''; }
+  else if(ch === '\n'){ r.push(f); rows.push(r); r = []; f = ''; }
+  else if(ch !== '\r') f += ch;
+ }
+ if(f || r.length){ r.push(f); rows.push(r); }
+ const h = rows.shift().map(x => x.trim());
+ const g = (row, k) => (row[h.indexOf(k)] || '').trim();
+ return rows.map(row => ({name:g(row,'가게이름'), cat:g(row,'업종'), addr:g(row,'주소'), lat:+g(row,'위도')||33.38, lng:+g(row,'경도')||126.55, geo:!g(row,'위도'), real:true, tel:g(row,'연락처'), gisu:parseInt(g(row,'기수'))||0, intro:g(row,'소개'), benefit:g(row,'혜택'), link:/^https:\/\//.test(g(row,'링크')) ? g(row,'링크') : '', feat:g(row,'소식지소개')==='O', ok:g(row,'공개동의'), pub:g(row,'공개')}))
+  .filter(s => s.name && s.ok.startsWith('동의') && (h.indexOf('공개') < 0 || s.pub === 'O'));
+}
+async function load(){
+ if(SHEET_CSV){
+  try{ const t = await (await fetch(SHEET_CSV)).text(); shops = parseCSV(t); document.querySelector('.sample').remove(); }
+  catch(e){ shops = []; $('count').textContent = '가게 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'; }
+ } else shops = SAMPLE;
+ if(FORM_URL) $('reg').href = FORM_URL;
+ if(!['전체', ...shops.map(s => s.cat)].includes(cat)) cat = '전체';
+ chips(); draw(); await initMap(); draw();
+}
+$('chips').addEventListener('click', e => {
+ const b = e.target.closest('.chip'); if(!b) return;
+ cat = b.dataset.k; try{ localStorage.setItem('matjip-cat', cat); }catch(err){}
+ chips(); draw();
+});
+$('list').addEventListener('click', e => { const b = e.target.closest('.pin-go'); if(b) pick(+b.dataset.i, true); });
+$('q').addEventListener('input', draw);
+$('sort').addEventListener('change', draw);
+$('vMap').addEventListener('click', () => setView('map'));
+$('vList').addEventListener('click', () => setView('list'));
+$('reg').addEventListener('click', e => { if(!FORM_URL){ e.preventDefault(); $('reg').textContent = '등록 양식 준비 중'; } });
+load();
+}
+</script>
+<!--BETA--><style>#beta-badge{position:fixed;top:10px;right:10px;z-index:99999;background:#d62828;color:#fff;font:700 13px/1 'Noto Sans KR',sans-serif;padding:7px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;pointer-events:auto;cursor:default}#beta-badge small{font-weight:500;opacity:.85;margin-left:4px}@media print{#beta-badge{display:none}}</style>
+<span id="beta-badge" title="연습판입니다. 확인 후 본판 반영하면 본판 주소에 올라갑니다.">연습판<small>검토용</small></span><!--/BETA--></body>
+</html>
