@@ -802,6 +802,36 @@ body{font-size:15px;line-height:1.55}
  #map{position:sticky;top:120px;height:calc(100vh - 140px)}
  .bar .wrap,.mast .wrap,.sample .wrap{max-width:none;padding-left:16px;padding-right:16px}
 }
+
+/* 상세 창 */
+.shop{cursor:pointer}
+.more{align-self:flex-start;margin-top:4px;background:none;border:0;padding:6px 0;font:inherit;font-size:14px;font-weight:700;color:var(--blue);cursor:pointer;min-height:36px}
+.sheet{position:fixed;inset:0;z-index:5000}
+.dbg{position:absolute;inset:0;background:rgba(6,14,32,.5);opacity:0;transition:opacity .2s}
+.dbox{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;background:var(--bg);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);transform:translateY(100%);transition:transform .22s ease-out}
+.sheet.open .dbg{opacity:1}
+.sheet.open .dbox{transform:none}
+.dx{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:1}
+.dimg{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:18px 18px 0 0}
+.dban{height:110px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:18px 18px 0 0}
+.dban svg{width:56px;height:56px}
+.dbd{padding:14px 18px 24px;display:flex;flex-direction:column;gap:8px}
+.dbd h2{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em}
+.din{margin:0;font-size:15.5px}
+.dtb{border-collapse:collapse;font-size:15px;margin:4px 0}
+.dtb th{text-align:left;color:var(--soft);font-weight:500;padding:4px 14px 4px 0;white-space:nowrap;vertical-align:top}
+.dtb td{padding:4px 0}
+.dact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.dact a,.dact button{display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:500;text-decoration:none;cursor:pointer;text-align:center}
+.dact .pri{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
+.dact button{grid-column:1/-1}
+.dnote{margin:2px 0 0;font-size:13.5px;color:var(--soft)}
+.dnote a{color:var(--blue);font-weight:700}
+@media(min-width:960px){
+ .dbox{left:auto;top:0;width:440px;max-height:none;border-radius:0;transform:translateX(100%)}
+ .dimg,.dban{border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){.dbox,.dbg{transition:none}}
 </style>
 </head>
 <body>
@@ -846,6 +876,8 @@ body{font-size:15px;line-height:1.55}
   </div>
  </div>
 </main>
+
+<div id="dt" class="sheet" hidden><div class="dbg" id="dbg"></div><section class="dbox" id="dbox" role="dialog" aria-modal="true" aria-labelledby="dtn"></section></div>
 
 <footer><div class="wrap">발행 제주제일고등학교 총동문회 (제32대) · 一脈 소식지와 함께 운영합니다.<br> 가게 정보는 각 동문이 제공했고, 혜택은 가게 사정에 따라 바뀔 수 있습니다.</div></footer>
 
@@ -927,9 +959,7 @@ function chips(){
 }
 function card(s){
  const c = catOf(s.cat), i = shops.indexOf(s);
- const go = `https://map.kakao.com/link/to/${encodeURIComponent(s.name)},${s.lat},${s.lng}`;
- const order = s.link ? s.link + (s.link.includes('?') ? '&' : '?') + 'ref=' + encodeURIComponent(REF) : '';
- return `<article class="shop${i===picked?' on':''}" id="s${i}" style="--c:${c.c}">
+return `<article data-d="${i}" class="shop${i===picked?' on':''}" id="s${i}" style="--c:${c.c}" tabindex="0">
   ${s.img?`<img class="ph" src="${esc(s.img)}" alt="${esc(s.name)} 사진" loading="lazy">`:''}
   <div class="bd">
    <div class="hd">${s.img?'':`<span class="ic">${icon(s.cat)}</span>`}<div>
@@ -938,14 +968,50 @@ function card(s){
    <p>${esc(s.intro)}</p>
    <p class="ad">${s.noLoc?'주소 확인 중':esc(s.addr)}</p>
    ${s.benefit?`<p class="bn"><b>동문 혜택</b> ${esc(s.benefit)}</p>`:''}
-   <div class="act">
-    ${s.noLoc?'':`<button data-i="${i}" class="pin-go">지도에서 보기</button>`}
-    ${s.tel?`<a href="tel:${esc(s.tel.replace(/[^0-9+]/g,''))}">전화</a>`:''}
-    ${s.noLoc?'':`<a href="${esc(go)}" target="_blank" rel="noopener">길찾기</a>`}
-    ${order?`<a class="pri" href="${esc(order)}" target="_blank" rel="noopener">주문·예약</a>`:''}
-   </div>
-   <span class="tel">${s.tel?esc(s.tel)+' · ':''}방문하시면 "일맥 동문 맛집 보고 왔어요" 한마디!</span>
+   <button class="more" data-d="${i}">자세히 보기 ›</button>
   </div></article>`;
+}
+/* 가게 상세 창: 카드나 지도 핀을 누르면 열림 */
+function detail(i){
+ const s = shops[i], c = catOf(s.cat);
+ const tel = s.tel ? s.tel.replace(/[^0-9+]/g,'') : '';
+ const kmap = s.noLoc ? `https://map.kakao.com/?q=${encodeURIComponent(s.name)}` : `https://map.kakao.com/link/map/${encodeURIComponent(s.name)},${s.lat},${s.lng}`;
+ const go = `https://map.kakao.com/link/to/${encodeURIComponent(s.name)},${s.lat},${s.lng}`;
+ const order = s.link ? s.link + (s.link.includes('?') ? '&' : '?') + 'ref=' + encodeURIComponent(REF) : '';
+ const row = (k,v) => v ? `<tr><th>${k}</th><td>${v}</td></tr>` : '';
+ $('dbox').style.setProperty('--c', c.c);
+ $('dbox').innerHTML = `
+  <button class="dx" id="dx" aria-label="닫기">×</button>
+  ${s.img ? `<img class="dimg" src="${esc(s.img)}" alt="${esc(s.name)} 사진">` : `<div class="dban">${icon(s.cat)}</div>`}
+  <div class="dbd">
+   <div class="tg">${s.gisu?`<span class="k">${esc(s.gisu)}회 동문 가게</span>`:''}<span>${esc(s.cat)}</span>${s.real?'<span class="ok">확정</span>':'<span class="tmp">임시</span>'}${s.feat?'<span class="f">소식지 소개</span>':''}</div>
+   <h2 id="dtn">${esc(s.name)}</h2>
+   ${s.intro?`<p class="din">${esc(s.intro)}</p>`:''}
+   ${s.benefit?`<p class="bn"><b>동문 혜택</b> ${esc(s.benefit)}</p>`:''}
+   <table class="dtb">
+    ${row('주소', s.noLoc ? '확인 중' : esc(s.addr))}
+    ${row('전화', esc(s.tel))}
+    ${row('운영', s.gisu ? esc(s.gisu)+'회 동문' : '')}
+   </table>
+   <div class="dact">
+    ${tel?`<a class="pri" href="tel:${esc(tel)}">전화 걸기</a>`:''}
+    <a href="${esc(kmap)}" target="_blank" rel="noopener">카카오맵에서 보기</a>
+    ${s.noLoc?'':`<a href="${esc(go)}" target="_blank" rel="noopener">길찾기</a>`}
+    ${order?`<a href="${esc(order)}" target="_blank" rel="noopener">주문·예약</a>`:''}
+    ${s.noLoc?'':`<button class="pin-go" data-i="${i}">이 지도에서 위치 보기</button>`}
+   </div>
+   ${s.feat?`<p class="dnote"><a href="../" target="_blank" rel="noopener">一脈 소식지에서 이 가게 소식 보기 ›</a></p>`:''}
+   <p class="dnote">방문하시면 "일맥 동문 맛집 보고 왔어요" 한마디 해 주세요!</p>
+  </div>`;
+ $('dt').hidden = false; document.body.style.overflow = 'hidden';
+ requestAnimationFrame(() => $('dt').classList.add('open'));
+ $('dx').focus();
+ pick(i);
+}
+function closeDetail(){
+ if($('dt').hidden) return;
+ $('dt').classList.remove('open'); document.body.style.overflow = '';
+ setTimeout(() => { $('dt').hidden = true; }, 200);
 }
 function draw(){
  const v = view();
@@ -969,7 +1035,7 @@ function pick(i, fly){
 const ISLAND = [[33.52,126.53],[33.54,126.63],[33.56,126.75],[33.55,126.82],[33.53,126.86],[33.51,126.90],[33.47,126.93],[33.44,126.94],[33.39,126.88],[33.32,126.84],[33.28,126.73],[33.27,126.68],[33.24,126.58],[33.24,126.50],[33.24,126.42],[33.23,126.32],[33.21,126.27],[33.22,126.24],[33.28,126.17],[33.31,126.16],[33.36,126.19],[33.41,126.25],[33.45,126.30],[33.47,126.33],[33.49,126.40],[33.50,126.45],[33.51,126.49]];
 const pinHtml = (s,i) => { const c = catOf(s.cat); return `<div class="pin" data-i="${i}" style="--c:${c.c}" title="${esc(s.name)}"><b>${icon(s.cat)}</b></div>`; };
 const popHtml = s => `<b>${esc(s.name)}</b><br>${s.gisu?esc(s.gisu)+'회 · ':''}${esc(s.cat)}${s.benefit?`<br>혜택: ${esc(s.benefit)}`:''}`;
-const onPin = i => { pick(i); const el = $('s'+i); if(el && innerWidth >= 960) el.scrollIntoView({block:'nearest', behavior:'smooth'}); };
+const onPin = i => { const el = $('s'+i); if(el && innerWidth >= 960) el.scrollIntoView({block:'nearest', behavior:'smooth'}); detail(i); };
 const loadJS = src => new Promise((ok, no) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); });
 
 /* 카카오맵 */
@@ -1077,7 +1143,11 @@ $('chips').addEventListener('click', e => {
  cat = b.dataset.k; try{ localStorage.setItem('matjip-cat', cat); }catch(err){}
  chips(); draw();
 });
-$('list').addEventListener('click', e => { const b = e.target.closest('.pin-go'); if(b) pick(+b.dataset.i, true); });
+$('list').addEventListener('click', e => { const a = e.target.closest('[data-d]'); if(a) detail(+a.dataset.d); });
+$('list').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.matches('.shop')) detail(+e.target.dataset.d); });
+$('dbox').addEventListener('click', e => { if(e.target.closest('#dx')) closeDetail(); const b = e.target.closest('.pin-go'); if(b){ closeDetail(); pick(+b.dataset.i, true); } });
+$('dbg').addEventListener('click', closeDetail);
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeDetail(); });
 $('q').addEventListener('input', draw);
 $('sort').addEventListener('change', draw);
 $('vMap').addEventListener('click', () => setView('map'));
