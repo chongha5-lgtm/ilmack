@@ -389,11 +389,11 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
   s.onload = function(){ while (q.length) { var x = q.shift(); ev(x[0], x[1]); } };
   // 버튼 누른 횟수
   var kinds = [
-    [/영상\s*보기/, "버튼-영상보기", "영상보기 버튼"],
-    [/기사\s*보기/, "버튼-기사보기", "기사 보기 버튼"],
-    [/2025년\s*자취/, "버튼-2025년자취", "2025년 자취 버튼"],
-    [/만만장학금/, "버튼-만만장학금", "만만장학금 버튼"],
-    [/자랑스러?[운런]\s*일고인/, "버튼-자랑스러운일고인", "자랑스러운 일고인 버튼"]
+    [/영상\s*보기/, "버튼: 영상보기", "영상보기 버튼"],
+    [/기사\s*보기/, "버튼: 기사 보기", "기사 보기 버튼"],
+    [/2025년\s*자취/, "버튼: 2025년 자취", "2025년 자취 버튼"],
+    [/만만장학금/, "버튼: 만만장학금", "만만장학금 버튼"],
+    [/자랑스러?[운런]\s*일고인/, "버튼: 자랑스러운 일고인", "자랑스러운 일고인 버튼"]
   ];
   document.addEventListener("click", function(e){
     var el = e.target.closest && e.target.closest("a,button");
@@ -403,17 +403,17 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
     if (/\/pride\//.test(el.getAttribute("href") || "")) ev(kinds[4][1], kinds[4][2]);
   }, true);
   // 많이 본 구역 (한 번 방문에 구역마다 1번만)
-  var names = {greet:"인사말", year:"한 해 달력", org:"총동문회 이렇게 일했습니다", festival:"일고인 축제의 날",
-               school:"모교와 함께", give:"장학과 나눔", grad:"졸업기념", "class":"회별기념",
-               people:"기타 소식·동문 동정", end:"2027년 맺음말"};
+  var names = {greet:"01 인사말", year:"02 한 해 달력", org:"03 총동문회 이렇게 일했습니다", festival:"04 일고인 축제의 날",
+               school:"05 모교와 함께", give:"06 장학과 나눔", grad:"07 졸업기념", "class":"08 회별기념",
+               people:"09 기타 소식·동문 동정", end:"10 2027년 맺음말"};
   if ("IntersectionObserver" in window) {
     var seen = {};
     var io = new IntersectionObserver(function(es){
       es.forEach(function(x){
         var id = x.target.id;
-        if (x.isIntersecting && !seen[id]) { seen[id] = 1; ev("구역-" + id, "구역: " + (names[id] || id)); io.unobserve(x.target); }
+        if (x.isIntersecting && !seen[id]) { seen[id] = 1; ev("구역 " + (names[id] || id), "소식지를 여기까지 내려 봄"); io.unobserve(x.target); }
       });
-    }, {threshold: 0.35});
+    }, {threshold: 0, rootMargin: "0px 0px -50% 0px"});
     var go2 = function(){ document.querySelectorAll("section[id]").forEach(function(sec){ io.observe(sec); }); };
     document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", go2) : go2();
   }
