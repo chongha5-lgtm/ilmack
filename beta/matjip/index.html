@@ -821,9 +821,9 @@ const CATS = [
 ];
 /* 예시 가게 (가상의 이름·번호) */
 const SAMPLE = [
+ {name:'천둥소리',real:true,geo:true,cat:'고기',addr:'제주시 원남6길 5',lat:33.487,lng:126.497,tel:'',gisu:0,intro:'넓은 고깃집, 점심엔 곰탕·접짝뼈국. 동문 모임 단골',benefit:'',link:'',feat:true},
+ {name:'국시트멍',real:true,geo:true,cat:'국수·면',addr:'제주시 진군길 31-3',lat:33.49,lng:126.51,tel:'064-725-7004',gisu:0,intro:'고기국수, 비빔고기국수, 제주 돈쌈',benefit:'',link:''},
  {name:'삼달리 꽃밭에서',real:true,geo:true,cat:'카페·빵',addr:'서귀포시 성산읍 삼달리 17-19',lat:33.383,lng:126.84,tel:'064-784-4187',gisu:19,intro:'사계절 꽃 정원과 카페. 애기동백 숲, 올리브 숲길',benefit:'',link:'',feat:true},
- {name:'예시) 한라 흑돼지집',cat:'고기',addr:'제주시 연동 (예시 주소)',lat:33.489,lng:126.489,tel:'064-000-0001',gisu:38,intro:'근고기와 멜젓, 단체석 40석',benefit:'동문 음료 1병 서비스',link:'',feat:true},
- {name:'예시) 탑동 고기국수',cat:'국수·면',addr:'제주시 삼도동 (예시 주소)',lat:33.514,lng:126.522,tel:'064-000-0002',gisu:45,intro:'새벽 6시부터 여는 국숫집',benefit:'동문 곱빼기 무료',link:''},
  {name:'예시) 서귀포 갈치명가',cat:'해산물·횟집',addr:'서귀포시 서귀동 (예시 주소)',lat:33.248,lng:126.563,tel:'064-000-0003',gisu:29,intro:'통갈치구이와 조림',benefit:'4인 이상 10% 할인',link:'https://example.com'},
  {name:'예시) 애월 바다카페',cat:'카페·빵',addr:'제주시 애월읍 (예시 주소)',lat:33.463,lng:126.31,tel:'064-000-0004',gisu:52,intro:'노을 보이는 창가, 직접 굽는 빵',benefit:'아메리카노 500원 할인',link:''},
  {name:'예시) 성산 해녀횟집',cat:'해산물·횟집',addr:'서귀포시 성산읍 (예시 주소)',lat:33.459,lng:126.931,tel:'064-000-0005',gisu:33,intro:'그날 잡은 자리돔·한치 물회',benefit:'동문 물회 곱빼기',link:''},
@@ -869,18 +869,18 @@ function card(s){
  return `<article class="shop${i===picked?' on':''}" id="s${i}" style="--c:${c.c}">
   <div class="ph" aria-hidden="true"><span>${esc(c.s)}</span><em>대표 사진 자리</em></div>
   <div class="bd">
-   <div class="tg"><span class="k">${esc(s.gisu)}회</span><span>${esc(s.cat)}</span>${s.real?'<span class="ok">확인</span>':''}${s.feat?'<span class="f">소식지 소개</span>':''}</div>
+   <div class="tg">${s.gisu?`<span class="k">${esc(s.gisu)}회</span>`:''}<span>${esc(s.cat)}</span>${s.real?'<span class="ok">확인</span>':''}${s.feat?'<span class="f">소식지 소개</span>':''}</div>
    <h3>${esc(s.name)}</h3>
    <p>${esc(s.intro)}</p>
    <p class="ad">${esc(s.addr)}</p>
    ${s.benefit?`<p class="bn"><b>동문 혜택</b> ${esc(s.benefit)}</p>`:''}
    <div class="act">
     <button data-i="${i}" class="pin-go">지도에서 보기</button>
-    <a href="tel:${esc(s.tel.replace(/[^0-9+]/g,''))}">전화</a>
+    ${s.tel?`<a href="tel:${esc(s.tel.replace(/[^0-9+]/g,''))}">전화</a>`:''}
     <a href="${esc(go)}" target="_blank" rel="noopener">길찾기</a>
     ${order?`<a class="pri" href="${esc(order)}" target="_blank" rel="noopener">주문·예약</a>`:''}
    </div>
-   <span class="tel">${esc(s.tel)} · 방문하시면 "일맥 동문 맛집 보고 왔어요" 한마디!</span>
+   <span class="tel">${s.tel?esc(s.tel)+' · ':''}방문하시면 "일맥 동문 맛집 보고 왔어요" 한마디!</span>
   </div></article>`;
 }
 function draw(){
@@ -903,7 +903,7 @@ function pick(i, fly){
 /* 제주 해안선 간략 윤곽: 지도 그림(타일)을 못 불러올 때만 보입니다 */
 const ISLAND = [[33.52,126.53],[33.54,126.63],[33.56,126.75],[33.55,126.82],[33.53,126.86],[33.51,126.90],[33.47,126.93],[33.44,126.94],[33.39,126.88],[33.32,126.84],[33.28,126.73],[33.27,126.68],[33.24,126.58],[33.24,126.50],[33.24,126.42],[33.23,126.32],[33.21,126.27],[33.22,126.24],[33.28,126.17],[33.31,126.16],[33.36,126.19],[33.41,126.25],[33.45,126.30],[33.47,126.33],[33.49,126.40],[33.50,126.45],[33.51,126.49]];
 const pinHtml = (s,i) => { const c = catOf(s.cat); return `<div class="pin" data-i="${i}" style="--c:${c.c}" title="${esc(s.name)}"><b>${esc(c.s)}</b></div>`; };
-const popHtml = s => `<b>${esc(s.name)}</b><br>${esc(s.gisu)}회 · ${esc(s.cat)}${s.benefit?`<br>혜택: ${esc(s.benefit)}`:''}`;
+const popHtml = s => `<b>${esc(s.name)}</b><br>${s.gisu?esc(s.gisu)+'회 · ':''}${esc(s.cat)}${s.benefit?`<br>혜택: ${esc(s.benefit)}`:''}`;
 const onPin = i => { pick(i); const el = $('s'+i); if(el && innerWidth >= 960) el.scrollIntoView({block:'nearest', behavior:'smooth'}); };
 const loadJS = src => new Promise((ok, no) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); });
 
