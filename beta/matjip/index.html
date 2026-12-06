@@ -958,7 +958,7 @@ const SAMPLE = [
   photos:[['img/chundung_mar19.jpg','3월 19일 일고인 축제의 날 준비회의'],['img/chundung_dec1.jpg','12월 1일 역대·현직 회장단 송년회']],
   history:[['2026. 3. 19.','일고인 축제의 날 준비회의'],['2026. 12. 1.','역대·현직 회장단 합동 송년회']]},
  {name:'피그',real:true,geo:true,cat:'중식·일식·양식',addr:'제주시 구남동1길 13',lat:33.497,lng:126.537,tel:'0507-1304-0317',gisu:54,intro:'돈가스 전문점',parking:'주차 가능',benefit:'',link:''},
- {name:'별오름정육식당',real:true,geo:true,cat:'고기',addr:'제주시 1100로 3213-27 B201호',lat:33.476,lng:126.482,tel:'064-745-9289',gisu:0,intro:'정육식당. 노형 중흥 S-클래스 아파트 맞은편',scale:'단체 이용 가능',benefit:'',link:'',history:[['2026. 11. 27.','모교 축구부 송년회']]},
+ {name:'별오름정육식당',real:true,tent:true,geo:true,cat:'고기',addr:'제주시 1100로 3213-27 B201호',lat:33.476,lng:126.482,tel:'064-745-9289',gisu:51,intro:'정육식당. 노형 중흥 S-클래스 아파트 맞은편',scale:'단체 이용 가능',benefit:'',link:'',history:[['2026. 11. 27.','모교 축구부 송년회']]},
  {name:'제주돈품',real:true,geo:true,cat:'고기',addr:'제주시 구남로 12',lat:33.494,lng:126.533,tel:'0507-1403-1238',gisu:0,intro:'돼지고기 구이. 이도초등학교 옆, 매주 일요일 휴무',scale:'단체 이용·예약 가능',benefit:'',link:'https://jejudonpum.mycafe24.com/',history:[['2026. 5. 14.','대외협력부·직능부·뉴미디어부 합동모임']]},
  {name:'우가네한우짝갈비살',real:true,geo:true,cat:'고기',addr:'제주시 원노형남1길 46',lat:33.486,lng:126.483,tel:'064-711-6899',gisu:38,intro:'한우 짝갈비살·소갈비살 구이. 매주 일요일 휴무',scale:'단체·예약 가능',benefit:'',link:''},
  {name:'국시트멍',real:true,geo:true,cat:'국수·면',addr:'제주시 진군길 31-3',lat:33.49,lng:126.51,tel:'064-725-7004',gisu:38,intro:'고기국수, 비빔고기국수, 제주 돈쌈',benefit:'',link:''},
@@ -1016,7 +1016,7 @@ return `<article data-d="${i}" class="shop${i===picked?' on':''}" id="s${i}" sty
   ${s.img?`<img class="ph" src="${esc(s.img)}" alt="${esc(s.name)} 사진" loading="lazy">`:''}
   <div class="bd">
    <div class="hd">${s.img?'':`<span class="ic">${icon(s.cat)}</span>`}<div>
-    <div class="tg">${s.gisu?`<span class="k">${esc(s.gisu)}회</span>`:''}<span>${esc(s.cat)}</span>${s.real?'<span class="ok">확정</span>':'<span class="tmp">임시</span>'}${s.feat?'<span class="f">소식지 소개</span>':''}</div>
+    <div class="tg">${s.gisu?`<span class="k">${esc(s.gisu)}회</span>`:''}<span>${esc(s.cat)}</span>${s.tent?'<span class="tmp">확인 중</span>':s.real?'<span class="ok">확정</span>':'<span class="tmp">임시</span>'}${s.feat?'<span class="f">소식지 소개</span>':''}</div>
     <h3>${esc(s.name)}</h3></div></div>
    <p>${esc(s.intro)}</p>
    <p class="ad">${s.noLoc?'주소 확인 중':esc(s.addr)}</p>
@@ -1041,7 +1041,7 @@ function detail(i){
   <div class="dbd">
    <p class="who">${s.gisu ? `<b>${esc(s.gisu)}회</b> ${s.owner ? esc(s.owner)+' ' : ''}동문 가게` : '동문 가게'}</p>
    <h2 id="dtn">${esc(s.name)}</h2>
-   <div class="tg"><span>${esc(s.cat)}</span>${s.real?'<span class="ok">확정</span>':'<span class="tmp">임시</span>'}${s.feat?'<span class="f">소식지 소개</span>':''}</div>
+   <div class="tg"><span>${esc(s.cat)}</span>${s.tent?'<span class="tmp">확인 중</span>':s.real?'<span class="ok">확정</span>':'<span class="tmp">임시</span>'}${s.feat?'<span class="f">소식지 소개</span>':''}</div>
    ${s.intro?`<p class="din">${esc(s.intro)}</p>`:''}
    ${s.benefit?`<div class="dben"><small>동문 혜택${s.benefitSample?' <em>(예시)</em>':''}</small><strong>${esc(s.benefit)}</strong><button class="cpn" id="cpn">동문 쿠폰 보기</button></div>`:''}
    <table class="dtb">
