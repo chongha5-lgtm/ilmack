@@ -854,6 +854,7 @@ body{font-size:15px;line-height:1.55}
 .dact{grid-template-columns:1fr 1fr}
 .dact a{min-height:52px;font-size:16px}
 .dact .wide{grid-column:1/-1}
+.dact .shr{background:#FEE500;border-color:#FEE500;color:#191919;font-weight:700}
 .dhis{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
 .dhis h3{font-family:"Noto Sans KR",sans-serif;font-size:15px;font-weight:700}
 .dhis ul{list-style:none;margin:6px 0;padding:0;font-size:14.5px}
@@ -975,14 +976,14 @@ const CATS = [
 ];
 /* 예시 가게 (가상의 이름·번호) */
 const SAMPLE = [
- {name:'천둥소리',real:true,geo:true,cat:'고기',addr:'제주시 원남6길 5',lat:33.487,lng:126.497,tel:'064-723-9200',gisu:34,intro:'제주산 암돼지만 쓰는 넓은 고깃집. 점심엔 곰탕·접짝뼈국. 동문 모임 단골',benefit:'동문 음료수 1병 서비스',won:3000,menu:[['흑돼지 오겹살·목살 1인분 180g','21,000원'],['오겹살·목살 1인분 180g','16,000원'],['천둥소리 모둠 大 720g','66,000원'],['양념갈비 1인분 300g','16,000원'],['점심 나주곰탕·접짝뼈국','8,000원']],menuNote:'가게 메뉴판 사진',menuImg:'img/chundung_menu.jpg',parking:'주차 40대',scale:'단체 이용 가능 · 단체 인원은 전화로 문의해 주세요',link:'',feat:true,
+ {id:'chundung',name:'천둥소리',real:true,geo:true,cat:'고기',addr:'제주시 원남6길 5',lat:33.487,lng:126.497,tel:'064-723-9200',gisu:34,intro:'제주산 암돼지만 쓰는 넓은 고깃집. 점심엔 곰탕·접짝뼈국. 동문 모임 단골',benefit:'동문 음료수 1병 서비스',won:3000,menu:[['흑돼지 오겹살·목살 1인분 180g','21,000원'],['오겹살·목살 1인분 180g','16,000원'],['천둥소리 모둠 大 720g','66,000원'],['양념갈비 1인분 300g','16,000원'],['점심 나주곰탕·접짝뼈국','8,000원']],menuNote:'가게 메뉴판 사진',menuImg:'img/chundung_menu.jpg',parking:'주차 40대',scale:'단체 이용 가능 · 단체 인원은 전화로 문의해 주세요',link:'',feat:true,
   photos:[['img/chundung_out.jpg','가게 외관 · 네이버 업체 사진'],['img/chundung_mar19.jpg','3월 19일 일고인 축제의 날 준비회의'],['img/chundung_dec1.jpg','12월 1일 역대·현직 회장단 송년회']],
   history:[['2026. 3. 19.','일고인 축제의 날 준비회의'],['2026. 12. 1.','역대·현직 회장단 합동 송년회']]},
- {name:'피그',real:true,geo:true,cat:'중식·일식·양식',addr:'제주시 구남동1길 13',lat:33.497,lng:126.537,tel:'0507-1304-0317',gisu:54,owner:'양은총',intro:'돈가스 전문점 PIGG TONKATSU. 이도이동 남광초 근처',hours:'11:00~20:00 (쉬는 시간 15:00~17:00), 일요일 휴무',photos:[['img/pigg_out.jpg','가게 외관 · 네이버 업체 사진'],['img/pigg_food.jpg','돈가스 정식 · 네이버 업체 사진']],parking:'주차 가능 (네이버 지도)',scale:'단체 인원은 전화로 문의해 주세요',benefit:'동문 음료수 1병 서비스',won:3000,link:''},
- {name:'별오름정육식당',real:true,tent:true,geo:true,cat:'고기',addr:'제주시 1100로 3213-27 B201호',lat:33.476,lng:126.482,tel:'064-745-9289',gisu:51,intro:'노형점. 정육식당. 노형 중흥 S-클래스 아파트 맞은편, 점심 특선도 있어요',hours:'11:30~22:00, 화요일 휴무 (온라인 확인)',parking:'무료 주차, 건물 옆 주차장 (온라인 확인)',scale:'룸 있음 (후기) · 단체 인원은 전화로 문의해 주세요',menu:[['한우 1++ 육회 160g','18,000원'],['청귤숙성 양념목살 180g','5,000원'],['점심 왕갈비탕 정식','14,000원'],['한우 된장찌개 · 얼큰 김치찌개','6,000원']],menuNote:'메뉴판 사진·다이닝코드',menuImg:'img/byeol_menu.jpg',photos:[['img/byeol_out.jpg','노형점 외관 · 네이버 업체 사진'],['img/byeol_menu.jpg','메뉴판 · 네이버 업체 사진']],benefit:'동문 5% 할인',link:'',history:[['2026. 11. 27.','모교 축구부 송년회']]},
- {name:'제주돈품',real:true,geo:true,cat:'고기',addr:'제주시 구남로 12 1층',lat:33.494,lng:126.533,tel:'064-900-1235',gisu:38,gisuTemp:true,intro:'제주산 생고기 전문점. 흑돼지를 큰 돌판에, 직접 만든 반찬. 이도초등학교 옆. 점심엔 두루치기·김치찌개·국수',hours:'매주 일요일 휴무',parking:'근처 공영주차장 (가게 앞 주차 단속 지역)',menu:[['흑돼지 오겹살 200g','20,000원'],['흑돼지 목살 200g','20,000원'],['흑돼지 한 판 800g','75,000원'],['점심 두루치기·김치찌개','10,000원']],menuNote:'가게 메뉴판 사진',photos:[['img/donpum_out.jpg','가게 외관 · 네이버 업체 사진'],['img/donpum_menu.jpg','메뉴판 · 네이버 업체 사진']],scale:'단체 예약 가능 · 단체 인원은 전화로 문의해 주세요',benefit:'동문 음료수 1병 서비스',won:3000,link:'https://jejudonpum.mycafe24.com/',history:[['2026. 5. 14.','대외협력부·직능부·뉴미디어부 합동모임']]},
- {name:'우가네한우짝갈비살',real:true,geo:true,cat:'고기',addr:'제주시 원노형남1길 46',lat:33.486,lng:126.483,tel:'064-711-6899',gisu:38,intro:'한우 소갈비살 전문점, 1++ 한우. 새벽까지 하는 2차 모임 장소',hours:'오후 3시~새벽 6시 (일요일은 밤 12시까지), 매월 첫째·셋째 일요일 휴무',scale:'단체 예약 가능 · 단체 인원은 전화로 문의해 주세요',menu:[['한우 소갈비살 모둠 (생/양념) 100g','15,000원'],['한우 채끝등심 100g','17,000원'],['한우 명품육회 150g','25,000원'],['한정: 살치살·안창살 100g','21,000원']],menuNote:'가게 메뉴판 사진',menuImg:'img/ugane_menu.jpg',photos:[['img/ugane_out.jpg','가게 홍보 이미지 · 네이버 업체 사진'],['img/ugane_menu.jpg','메뉴판 · 네이버 업체 사진']],benefit:'동문 음료수 1병 서비스',won:3000,link:''},
- {name:'국시트멍',real:true,geo:true,cat:'국수·면',addr:'제주시 진군길 31-3 1층',lat:33.49,lng:126.51,tel:'064-725-7004',gisu:38,intro:"'트멍'은 '틈'의 제주 사투리. 국수 한 그릇으로 마음을 트는 곳. 돼지 사골 육수 고기국수가 간판 메뉴",parking:'유료 주차 (온라인 확인)',menu:[['국시트멍 고기국수 (최고 인기)','10,000원'],['산도롱한면 (얼음국수)','10,000원'],['돈쌈 (수육)','15,000원']],menuNote:'가게 메뉴판 사진',menuImg:'img/gukssi_menu.jpg',photos:[['img/gukssi_food.jpg','국시트멍 고기국수 · 네이버 업체 사진'],['img/gukssi_menu.jpg','메뉴판 · 네이버 업체 사진']],scale:'단체 인원은 전화로 문의해 주세요',benefit:'동문 5% 할인',link:''},
+ {id:'pigg',name:'피그',real:true,geo:true,cat:'중식·일식·양식',addr:'제주시 구남동1길 13',lat:33.497,lng:126.537,tel:'0507-1304-0317',gisu:54,owner:'양은총',intro:'돈가스 전문점 PIGG TONKATSU. 이도이동 남광초 근처',hours:'11:00~20:00 (쉬는 시간 15:00~17:00), 일요일 휴무',photos:[['img/pigg_out.jpg','가게 외관 · 네이버 업체 사진'],['img/pigg_food.jpg','돈가스 정식 · 네이버 업체 사진']],parking:'주차 가능 (네이버 지도)',scale:'단체 인원은 전화로 문의해 주세요',benefit:'동문 음료수 1병 서비스',won:3000,link:''},
+ {id:'byeolorum',name:'별오름정육식당',real:true,tent:true,geo:true,cat:'고기',addr:'제주시 1100로 3213-27 B201호',lat:33.476,lng:126.482,tel:'064-745-9289',gisu:51,intro:'노형점. 정육식당. 노형 중흥 S-클래스 아파트 맞은편, 점심 특선도 있어요',hours:'11:30~22:00, 화요일 휴무 (온라인 확인)',parking:'무료 주차, 건물 옆 주차장 (온라인 확인)',scale:'룸 있음 (후기) · 단체 인원은 전화로 문의해 주세요',menu:[['한우 1++ 육회 160g','18,000원'],['청귤숙성 양념목살 180g','5,000원'],['점심 왕갈비탕 정식','14,000원'],['한우 된장찌개 · 얼큰 김치찌개','6,000원']],menuNote:'메뉴판 사진·다이닝코드',menuImg:'img/byeol_menu.jpg',photos:[['img/byeol_out.jpg','노형점 외관 · 네이버 업체 사진'],['img/byeol_menu.jpg','메뉴판 · 네이버 업체 사진']],benefit:'동문 5% 할인',link:'',history:[['2026. 11. 27.','모교 축구부 송년회']]},
+ {id:'donpum',name:'제주돈품',real:true,geo:true,cat:'고기',addr:'제주시 구남로 12 1층',lat:33.494,lng:126.533,tel:'064-900-1235',gisu:38,gisuTemp:true,intro:'제주산 생고기 전문점. 흑돼지를 큰 돌판에, 직접 만든 반찬. 이도초등학교 옆. 점심엔 두루치기·김치찌개·국수',hours:'매주 일요일 휴무',parking:'근처 공영주차장 (가게 앞 주차 단속 지역)',menu:[['흑돼지 오겹살 200g','20,000원'],['흑돼지 목살 200g','20,000원'],['흑돼지 한 판 800g','75,000원'],['점심 두루치기·김치찌개','10,000원']],menuNote:'가게 메뉴판 사진',photos:[['img/donpum_out.jpg','가게 외관 · 네이버 업체 사진'],['img/donpum_menu.jpg','메뉴판 · 네이버 업체 사진']],scale:'단체 예약 가능 · 단체 인원은 전화로 문의해 주세요',benefit:'동문 음료수 1병 서비스',won:3000,link:'https://jejudonpum.mycafe24.com/',history:[['2026. 5. 14.','대외협력부·직능부·뉴미디어부 합동모임']]},
+ {id:'ugane',name:'우가네한우짝갈비살',real:true,geo:true,cat:'고기',addr:'제주시 원노형남1길 46',lat:33.486,lng:126.483,tel:'064-711-6899',gisu:38,intro:'한우 소갈비살 전문점, 1++ 한우. 새벽까지 하는 2차 모임 장소',hours:'오후 3시~새벽 6시 (일요일은 밤 12시까지), 매월 첫째·셋째 일요일 휴무',scale:'단체 예약 가능 · 단체 인원은 전화로 문의해 주세요',menu:[['한우 소갈비살 모둠 (생/양념) 100g','15,000원'],['한우 채끝등심 100g','17,000원'],['한우 명품육회 150g','25,000원'],['한정: 살치살·안창살 100g','21,000원']],menuNote:'가게 메뉴판 사진',menuImg:'img/ugane_menu.jpg',photos:[['img/ugane_out.jpg','가게 홍보 이미지 · 네이버 업체 사진'],['img/ugane_menu.jpg','메뉴판 · 네이버 업체 사진']],benefit:'동문 음료수 1병 서비스',won:3000,link:''},
+ {id:'gukssi',name:'국시트멍',real:true,geo:true,cat:'국수·면',addr:'제주시 진군길 31-3 1층',lat:33.49,lng:126.51,tel:'064-725-7004',gisu:38,intro:"'트멍'은 '틈'의 제주 사투리. 국수 한 그릇으로 마음을 트는 곳. 돼지 사골 육수 고기국수가 간판 메뉴",parking:'유료 주차 (온라인 확인)',menu:[['국시트멍 고기국수 (최고 인기)','10,000원'],['산도롱한면 (얼음국수)','10,000원'],['돈쌈 (수육)','15,000원']],menuNote:'가게 메뉴판 사진',menuImg:'img/gukssi_menu.jpg',photos:[['img/gukssi_food.jpg','국시트멍 고기국수 · 네이버 업체 사진'],['img/gukssi_menu.jpg','메뉴판 · 네이버 업체 사진']],scale:'단체 인원은 전화로 문의해 주세요',benefit:'동문 5% 할인',link:''},
  {name:'예시) 서귀포 갈치명가',cat:'해산물·횟집',addr:'서귀포시 서귀동 (예시 주소)',lat:33.248,lng:126.563,tel:'064-000-0003',gisu:29,intro:'통갈치구이와 조림',benefit:'4인 이상 10% 할인',link:'https://example.com'},
  {name:'예시) 애월 바다카페',cat:'카페·빵',addr:'제주시 애월읍 (예시 주소)',lat:33.463,lng:126.31,tel:'064-000-0004',gisu:52,intro:'노을 보이는 창가, 직접 굽는 빵',benefit:'아메리카노 500원 할인',link:''},
  {name:'예시) 성산 해녀횟집',cat:'해산물·횟집',addr:'서귀포시 성산읍 (예시 주소)',lat:33.459,lng:126.931,tel:'064-000-0005',gisu:33,intro:'그날 잡은 자리돔·한치 물회',benefit:'동문 물회 곱빼기',link:''},
@@ -1076,6 +1077,7 @@ function detail(i){
    <div class="dact">
     ${tel?`<a class="pri" href="tel:${esc(tel)}">전화</a>`:''}
     <a href="${esc(kmap)}" target="_blank" rel="noopener">카카오맵에서 보기</a>
+    <button class="wide shr" id="shr" type="button">이 가게 공유하기 (카톡방에 올리기)</button>
     ${order?`<a class="wide" href="${esc(order)}" target="_blank" rel="noopener">주문·예약</a>`:''}
    </div>
    ${s.history && s.history.length ? `<div class="dhis"><h3>동문 모임 이력</h3><ul>${s.history.map(h => `<li><span>${esc(h[0])}</span>${esc(h[1])}</li>`).join('')}</ul></div>` : ''}
@@ -1086,7 +1088,21 @@ function detail(i){
  const gt = $('gtrack');
  if(gt && $('gcnt')) gt.addEventListener('scroll', () => { $('gcnt').textContent = `${Math.round(gt.scrollLeft / gt.clientWidth) + 1} / ${ph.length}`; });
  if($('cpn')) $('cpn').onclick = () => coupon(i);
+ $('shr').onclick = () => share(s);
  pick(i);
+}
+/* 가게 공유: 휴대폰은 기본 공유창(카톡 선택), 안 되면 주소 복사 */
+function shareUrl(s){
+ const base = location.href.split(/[?#]/)[0].replace(/[^/]*$/,'');
+ return s.id ? base + 's/' + s.id + '/' : base + '?s=' + encodeURIComponent(s.name);
+}
+async function share(s){
+ const url = shareUrl(s), b = $('shr');
+ const text = `${s.name}${s.gisu ? ' · ' + s.gisu + '회 동문 가게' : ''}${s.benefit ? '\n동문 혜택: ' + s.benefit : ''}\n一脈 동문 맛집 지도`;
+ if(navigator.share){ try{ await navigator.share({title: s.name + ' | 一脈 동문 맛집', text, url}); return; }catch(e){ if(e.name === 'AbortError') return; } }
+ try{ await navigator.clipboard.writeText(text + '\n' + url); }catch(e){ const t = document.createElement('textarea'); t.value = text + '\n' + url; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); }catch(err){} t.remove(); }
+ b.textContent = '주소를 복사했어요. 카톡방에 붙여 넣으세요 ✓';
+ setTimeout(() => { if($('shr') === b) b.textContent = '이 가게 공유하기 (카톡방에 올리기)'; }, 3500);
 }
 /* 동문 쿠폰: 기수·이름은 이 휴대폰에만 저장, 쿠폰을 연 횟수만 가게별로 셈 */
 let clock = null;
@@ -1274,11 +1290,14 @@ async function load(){
    try{ const r = await fetch(u); if(!r.ok) continue; const t = await r.text(); if(!t.includes('가게이름')) continue; rows = parseCSV(t); break; }catch(e){}
   }
   const names = new Set(rows.map(r => r.name));
+  rows.forEach(r => { const o = SAMPLE.find(x => x.name === r.name); if(o && o.id) r.id = o.id; });
   shops = [...rows, ...SAMPLE.filter(s => !names.has(s.name))];
  } else shops = SAMPLE;
  if(FORM_URL) $('reg').href = FORM_URL;
  if(!['전체', ...shops.map(s => s.cat)].includes(cat)) cat = '전체';
  chips(); draw(); await initMap(); draw();
+ const want = new URLSearchParams(location.search).get('s');
+ if(want){ const k = shops.findIndex(x => x.id === want || x.name === want); if(k >= 0) detail(k); }
 }
 $('chips').addEventListener('click', e => {
  const b = e.target.closest('.chip'); if(!b) return;
