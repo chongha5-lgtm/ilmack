@@ -893,6 +893,15 @@ body{font-size:15px;line-height:1.55}
 .cpdone{width:100%;border:3px solid #ff6b6f;color:#ff8a8d;border-radius:12px;padding:8px;font-size:26px;font-weight:800;transform:rotate(-3deg)}
 .cpdone small{display:block;font-size:14px;font-weight:500;color:#fff}
 .cpclk.used{opacity:.5}
+
+.dmenu{border-top:1px solid var(--line);padding-top:10px}
+.dmenu h3{font-family:"Noto Sans KR",sans-serif;font-size:15px;font-weight:700}
+.dmenu h3 em{font-style:normal;color:var(--soft);font-weight:500}
+.dmenu ul{list-style:none;margin:6px 0 4px;padding:0}
+.dmenu li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted var(--line);font-size:15px}
+.dmenu li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.dmenu img{width:100%;border-radius:10px;margin-top:6px}
+.dmenu small{font-size:12.5px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -966,7 +975,7 @@ const CATS = [
 ];
 /* 예시 가게 (가상의 이름·번호) */
 const SAMPLE = [
- {name:'천둥소리',real:true,geo:true,cat:'고기',addr:'제주시 원남6길 5',lat:33.487,lng:126.497,tel:'064-723-9200',gisu:34,intro:'넓은 고깃집, 점심엔 곰탕·접짝뼈국. 동문 모임 단골',benefit:'동문 음료 1병 서비스',benefitSample:true,won:3000,parking:'주차 40대',scale:'단체 이용 가능',link:'',feat:true,
+ {name:'천둥소리',real:true,geo:true,cat:'고기',addr:'제주시 원남6길 5',lat:33.487,lng:126.497,tel:'064-723-9200',gisu:34,intro:'넓은 고깃집, 점심엔 곰탕·접짝뼈국. 동문 모임 단골',benefit:'동문 음료 1병 서비스',benefitSample:true,won:3000,menu:[['나주곰탕 (점심)','8,000원'],['접짝뼈국 (점심)','8,000원'],['돼지 근고기 1인분','예시']],menuSample:true,parking:'주차 40대',scale:'단체 이용 가능',link:'',feat:true,
   photos:[['img/chundung_mar19.jpg','3월 19일 일고인 축제의 날 준비회의'],['img/chundung_dec1.jpg','12월 1일 역대·현직 회장단 송년회']],
   history:[['2026. 3. 19.','일고인 축제의 날 준비회의'],['2026. 12. 1.','역대·현직 회장단 합동 송년회']]},
  {name:'피그',real:true,geo:true,cat:'중식·일식·양식',addr:'제주시 구남동1길 13',lat:33.497,lng:126.537,tel:'0507-1304-0317',gisu:54,intro:'돈가스 전문점',parking:'주차 가능',benefit:'',link:''},
@@ -1056,6 +1065,7 @@ function detail(i){
    <div class="tg"><span>${esc(s.cat)}</span>${s.tent?'<span class="tmp">확인 중</span>':s.real?'<span class="ok">확정</span>':'<span class="tmp">임시</span>'}${s.feat?'<span class="f">소식지 소개</span>':''}</div>
    ${s.intro?`<p class="din">${esc(s.intro)}</p>`:''}
    ${s.benefit?`<div class="dben"><small>동문 혜택${s.benefitSample?' <em>(예시)</em>':''}</small><strong>${esc(s.benefit)}</strong><button class="cpn" id="cpn">동문 쿠폰 보기</button></div>`:''}
+   ${s.menu && s.menu.length ? `<div class="dmenu"><h3>대표 메뉴${s.menuSample?' <em>(예시)</em>':''}</h3><ul>${s.menu.map(m => `<li><span>${esc(m[0])}</span><b>${esc(m[1])}</b></li>`).join('')}</ul>${s.menuImg?`<img src="${esc(s.menuImg)}" alt="${esc(s.name)} 메뉴판" loading="lazy">`:''}<small>가격은 달라질 수 있어요</small></div>` : ''}
    <table class="dtb">
     ${row('주소', s.noLoc ? '확인 중' : esc(s.addr))}
     ${row('주차', esc(s.parking))}
@@ -1248,7 +1258,7 @@ function parseCSV(t){
  if(f || r.length){ r.push(f); rows.push(r); }
  const h = rows.shift().map(x => x.trim());
  const g = (row, k) => (row[h.indexOf(k)] || '').trim();
- return rows.map(row => ({name:g(row,'가게이름'), cat:g(row,'업종'), addr:g(row,'주소'), lat:+g(row,'위도')||33.38, lng:+g(row,'경도')||126.55, geo:!g(row,'위도'), real:true, tel:g(row,'연락처'), gisu:parseInt(g(row,'기수'))||0, intro:g(row,'소개'), parking:g(row,'주차'), scale:[g(row,'최대인원') && '최대 '+g(row,'최대인원'), g(row,'룸'), g(row,'단체예약')].filter(Boolean).join(' · '), owner:g(row,'동문이름'), img:photo(g(row,'사진')), benefit:g(row,'혜택'), link:/^https:\/\//.test(g(row,'링크')) ? g(row,'링크') : '', feat:g(row,'소식지소개')==='O', ok:g(row,'공개동의'), pub:g(row,'공개')}))
+ return rows.map(row => ({name:g(row,'가게이름'), cat:g(row,'업종'), addr:g(row,'주소'), lat:+g(row,'위도')||33.38, lng:+g(row,'경도')||126.55, geo:!g(row,'위도'), real:true, tel:g(row,'연락처'), gisu:parseInt(g(row,'기수'))||0, intro:g(row,'소개'), menu:[1,2,3].map(n => g(row,'메뉴'+n)).filter(Boolean).map(x => { const k = x.lastIndexOf(' '); return k > 0 && /[0-9]/.test(x.slice(k)) ? [x.slice(0,k), x.slice(k+1)] : [x, '']; }), menuImg:photo(g(row,'메뉴판사진')), parking:g(row,'주차'), scale:[g(row,'최대인원') && '최대 '+g(row,'최대인원'), g(row,'룸'), g(row,'단체예약')].filter(Boolean).join(' · '), owner:g(row,'동문이름'), img:photo(g(row,'사진')), benefit:g(row,'혜택'), link:/^https:\/\//.test(g(row,'링크')) ? g(row,'링크') : '', feat:g(row,'소식지소개')==='O', ok:g(row,'공개동의'), pub:g(row,'공개')}))
   .filter(s => s.name && s.ok.startsWith('동의') && (h.indexOf('공개') < 0 || s.pub === 'O'));
 }
 async function load(){
