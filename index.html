@@ -121,7 +121,7 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 <img src="img/fest1.jpg" alt="제45회 일고인 축제의 날, 개척·단결·승리·청룡·일맥 깃발 아래 모인 동문들">
 <div class="cap"><div class="wrap">
 <h1>동문 속으로 더 깊이, 2026 一脈이 걸어온 한 해</h1>
-<p>제32대 총동문회가 1월 장학기금 기탁부터 12월 역대·현직 회장단 송년회까지, 동문 여러분과 함께한 마흔여섯 가지 소식을 한 권에 담았습니다.</p>
+<p>제32대 총동문회가 1월 장학기금 기탁부터 12월 역대·현직 회장단 송년회까지, 동문 여러분과 함께한 <span id="nEvK">마흔여섯</span> 가지 소식을 한 권에 담았습니다.</p>
 </div></div>
 </section>
 
@@ -308,7 +308,7 @@ for(let m=1;m<=12;m++){const L=all.filter(x=>x.m===m);h+=`<div class="mo${L.leng
 mo.innerHTML=h;
 mo.addEventListener("click",ev=>{const b=ev.target.closest(".dot");if(!b)return;const i=+b.dataset.i;const el=i>=0?document.getElementById("e"+i):document.getElementById(i===-1?"festival":"people");el.scrollIntoView({behavior:"smooth",block:"start"});if(i>=0){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}});
 document.addEventListener("click",ev=>{const b=ev.target.closest(".vtog");if(!b)return;const p=document.getElementById("vp-"+b.dataset.f);const v=p.querySelector("video");const open=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",open);p.hidden=!open;if(open){for(const o of document.querySelectorAll(".vplay video"))if(o!==v)o.pause();if(!v.src){v.src="vid/"+b.dataset.f+".mp4";v.addEventListener("ended",()=>v.load())}v.play().catch(()=>{})}else v.pause()});
-document.getElementById("nEv").textContent=all.length;
+document.getElementById("nEv").textContent=all.length;document.getElementById("nEvK").textContent=(n=>{const T=["","열","스물","서른","마흔","쉰","예순","일흔","여든","아흔"],O=["","한","두","세","네","다섯","여섯","일곱","여덟","아홉"];if(n<1||n>99)return String(n);const t=Math.floor(n/10),o=n%10;return(t===2&&!o?"스무":T[t])+O[o]})(all.length);
 document.getElementById("nVid").textContent=new Set([...document.querySelectorAll("a[href]")].map(a=>a.href).concat([...document.querySelectorAll(".vtog")].map(b=>b.dataset.f)).filter(h=>h).filter(h=>/drive\.google|youtu/.test(h))).size;
 }
 </script>
