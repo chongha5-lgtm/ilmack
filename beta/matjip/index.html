@@ -854,7 +854,7 @@ body{font-size:15px;line-height:1.55}
 .dact{grid-template-columns:1fr 1fr}
 .dact a{min-height:52px;font-size:16px}
 .dact .wide{grid-column:1/-1}
-.school{background:#0f2f73;color:#fff;font-size:11px;font-weight:700;padding:3px 7px;border-radius:999px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap}
+.school{background:#0f2f73;color:#fff;font-size:10px;font-weight:700;padding:1px 6px;opacity:.85;border-radius:999px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap}
 .dact .shr{background:#FEE500;border-color:#FEE500;color:#191919;font-weight:700}
 .dhis{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
 .dhis h3{font-family:"Noto Sans KR",sans-serif;font-size:15px;font-weight:700}
@@ -1199,9 +1199,9 @@ function kakaoMap(){
  const K = kakao.maps, el = $('map');
  const map = new K.Map(el, {center:new K.LatLng(33.38,126.55), level:10});
  let moved = false; K.event.addListener(map, 'dragstart', () => { moved = true; });
- const home = () => { map.relayout(); const v = shops.filter(s => s.real && !s.noLoc), c = SCHOOL; if(v.length){ const b = new K.LatLngBounds(); v.forEach(s => { b.extend(new K.LatLng(s.lat, s.lng)); b.extend(new K.LatLng(2*c[0]-s.lat, 2*c[1]-s.lng)); }); map.setBounds(b, 30, 20, 20, 20); } else map.setLevel(6); map.setCenter(new K.LatLng(c[0], c[1])); };
+ const home = () => { map.relayout(); const v = shops.filter(s => s.real && !s.noLoc), c = SCHOOL; if(v.length){ const b = new K.LatLngBounds(); b.extend(new K.LatLng(c[0], c[1])); v.forEach(s => b.extend(new K.LatLng(s.lat, s.lng))); map.setBounds(b, 40, 16, 24, 16); } else { map.setLevel(6); map.setCenter(new K.LatLng(c[0], c[1])); } };
  const sc = document.createElement('div'); sc.className = 'school'; sc.textContent = '제주제일고';
- new K.CustomOverlay({position:new K.LatLng(SCHOOL[0], SCHOOL[1]), content:sc, yAnchor:.5, zIndex:1}).setMap(map);
+ new K.CustomOverlay({position:new K.LatLng(SCHOOL[0], SCHOOL[1]), content:sc, yAnchor:-0.4, zIndex:0}).setMap(map);
  map.addControl(new K.ZoomControl(), K.ControlPosition.RIGHT);
  const pop = new K.CustomOverlay({yAnchor:1.9, zIndex:3});
  const ovs = shops.map((s,i) => {
@@ -1240,7 +1240,7 @@ function osmMap(){
   fit:v => map.fitBounds(v.map(s => [s.lat, s.lng]), {padding:[40,40], maxZoom:13}),
   mark:i => document.querySelectorAll('#map .pin').forEach(p => p.classList.toggle('on', +p.dataset.i === i)),
   focus:i => { map.setView([shops[i].lat, shops[i].lng], 14); ms[i].openPopup(); },
-  home:() => { const go = () => { map.invalidateSize(); const v = shops.filter(s => s.real && !s.noLoc); if(v.length){ const c = SCHOOL, pts = v.flatMap(s => [[s.lat, s.lng], [2*c[0]-s.lat, 2*c[1]-s.lng]]); map.fitBounds(pts, {padding:[20,20]}); } else map.setView(SCHOOL, 14); }; go(); setTimeout(go, 300); },
+  home:() => { const go = () => { map.invalidateSize(); const v = shops.filter(s => s.real && !s.noLoc); if(v.length){ map.fitBounds([SCHOOL, ...v.map(s => [s.lat, s.lng])], {padding:[24,24]}); } else map.setView(SCHOOL, 14); }; go(); setTimeout(go, 300); },
   resize:() => map.invalidateSize()
  };
 }
