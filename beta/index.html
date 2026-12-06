@@ -28,7 +28,7 @@ h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.15;let
 .mast .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;padding-top:14px;padding-bottom:12px}
 .mast b{font-family:"Nanum Myeongjo",serif;font-size:26px;letter-spacing:-.01em}
 .mast span{font-size:14px;opacity:.85}
-.mast .mmg{display:flex;flex-wrap:wrap;gap:8px;align-self:center}.mast a.mm{align-self:center;display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;background:var(--gold);color:var(--deep);font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;white-space:nowrap}
+.mast .mmg{display:flex;flex-wrap:wrap;gap:8px;align-self:center}.mast button.mm{border:0;cursor:pointer;font-family:inherit}.mast .mm{align-self:center;display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;background:var(--gold);color:var(--deep);font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;white-space:nowrap}
 .hero{position:relative;background:#0d1a33;color:#fff}
 .hero img{width:100%;height:min(72vh,640px);object-fit:cover;object-position:center 40%}
 .hero .cap{position:absolute;left:0;right:0;bottom:0;padding:120px 0 30px;background:linear-gradient(transparent,rgba(6,14,32,.88))}
@@ -112,10 +112,11 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 @media(max-width:760px){.lead,.feat,.close .wrap{grid-template-columns:minmax(0,1fr)}.months{grid-template-columns:repeat(6,minmax(0,1fr))}.mo{min-height:110px}.people{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.meet{grid-template-columns:repeat(2,minmax(0,1fr))}.ad{grid-template-columns:minmax(0,1fr)}.ads{max-width:340px}.hero img{height:62vh}.months{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){.card.flash{animation:fl 1.6s ease}@keyframes fl{0%,40%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}}
+#y25{position:fixed;inset:0;z-index:100;background:rgba(6,14,32,.92);display:flex;align-items:center;justify-content:center;padding:16px}#y25[hidden]{display:none}#y25 .in{width:min(1100px,100%);color:#fff}#y25 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}#y25 h3{margin:0;font-size:clamp(16px,2.4vw,22px)}#y25 h3 small{display:block;font-size:.7em;font-weight:400;opacity:.8;margin-top:2px}#y25 .x{background:var(--gold);color:var(--deep);border:0;border-radius:999px;font:inherit;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap}#y25 video{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;display:block}
 </style>
 </head>
 <body>
-<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제32대 · 2026년 송년호</span><div class="mmg"><a class="mm" data-beta-link="1" href="manman/" target="_blank" rel="noopener">만만장학금 현황 보기 ›</a><a class="mm" data-beta-link="1" href="pride/" target="_blank" rel="noopener">자랑스런 일고인 ›</a></div></div></header>
+<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제32대 · 2026년 송년호</span><div class="mmg"><a class="mm" data-beta-link="1" href="manman/" target="_blank" rel="noopener">만만장학금 현황 보기 ›</a><a class="mm" data-beta-link="1" href="pride/" target="_blank" rel="noopener">자랑스런 일고인 ›</a><button type="button" class="mm" id="y25b" data-f="y2025">2025년 자취 ›</button></div></div></header>
 
 <section class="hero">
 <img src="img/fest1.jpg" alt="제45회 일고인 축제의 날, 개척·단결·승리·청룡·일맥 깃발 아래 모인 동문들">
@@ -318,6 +319,8 @@ document.getElementById("nEv").textContent=all.length;document.getElementById("n
 document.getElementById("nVid").textContent=new Set([...document.querySelectorAll("a[href]")].map(a=>a.href).concat([...document.querySelectorAll(".vtog")].map(b=>b.dataset.f)).filter(h=>h).filter(h=>/drive\.google|youtu/.test(h))).size;
 }
 </script>
+<div id="y25" hidden role="dialog" aria-modal="true" aria-label="2025 一脈 영상집"><div class="in"><div class="hd"><h3>2025 一脈 영상집 · 사진으로 돌아보는 한 해<small>2025.01 ~ 2025.12 · 7분 35초</small></h3><button type="button" class="x" id="y25x">닫기 ✕</button></div><video controls playsinline preload="none" poster="vid/y2025.jpg"></video></div></div>
+<script>(()=>{const m=document.getElementById("y25"),v=m.querySelector("video"),c=()=>{v.pause();m.hidden=true};document.getElementById("y25b").addEventListener("click",()=>{for(const o of document.querySelectorAll("video"))if(o!==v)o.pause();m.hidden=false;if(!v.src)v.src="vid/y2025.mp4";v.play().catch(()=>{})});document.getElementById("y25x").addEventListener("click",c);m.addEventListener("click",e=>{if(e.target===m)c()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden)c()})})();</script>
 <!-- GitHub Pages 전용: 유튜브 영상을 페이지 안에서 바로 재생 (tools/update.sh 가 자동으로 넣음) -->
 <style>.ytplay{display:block;margin-top:10px}.ytplay[hidden]{display:none}.ytplay .ytbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}.ytplay iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ytplay a{display:inline-block;margin-top:6px;font-size:.85em}</style>
 <script>
