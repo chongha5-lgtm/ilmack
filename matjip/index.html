@@ -1101,7 +1101,8 @@ function shareUrl(s){
 async function share(s){
  const url = shareUrl(s), b = $('shr');
  const text = `${s.name}${s.gisu ? ' (' + s.gisu + '회 동문 가게)' : ''}${s.benefit ? ' · ' + s.benefit : ''}`;
- if(navigator.share){ try{ await navigator.share({text, url}); return; }catch(e){ if(e.name === 'AbortError') return; } }
+ const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 960);
+ if(phone && navigator.share){ try{ await navigator.share({text, url}); return; }catch(e){ if(e.name === 'AbortError') return; } }
  try{ await navigator.clipboard.writeText(text + '\n' + url); }catch(e){ const t = document.createElement('textarea'); t.value = text + '\n' + url; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); }catch(err){} t.remove(); }
  b.textContent = '주소를 복사했어요. 카톡방에 붙여 넣으세요 ✓';
  setTimeout(() => { if($('shr') === b) b.textContent = '이 가게 공유하기 (카톡방에 올리기)'; }, 3500);
