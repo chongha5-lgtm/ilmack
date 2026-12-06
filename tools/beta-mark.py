@@ -1,0 +1,66 @@
+"""베타 표시 도우미 (tools/update.sh, tools/publish.sh 가 사용)
+
+  build SRC INJECT OUT : 원본 index.html 에 유튜브 인라인 재생 스크립트를 넣어 OUT 으로 저장
+  add FILE             : "베타" 배지 + 검색 제외 + 하위 페이지 링크를 베타 안으로
+  strip FILE           : add 로 넣은 것을 모두 되돌림 (공개 반영 때)
+"""
+import re
+import sys
+
+SITE = "https://chongha5-lgtm.github.io/ilmack/"
+START, END = "<!--BETA-->", "<!--/BETA-->"
+LINK_MARK = 'data-beta-link="1" '
+
+HEAD = START + '<meta name="robots" content="noindex,nofollow">' + END
+BADGE = START + """<style>#beta-badge{position:fixed;top:10px;right:10px;z-index:99999;background:#d62828;color:#fff;font:700 13px/1 'Noto Sans KR',sans-serif;padding:7px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;pointer-events:auto;cursor:default}#beta-badge small{font-weight:500;opacity:.85;margin-left:4px}@media print{#beta-badge{display:none}}</style>
+<span id="beta-badge" title="검토용 베타판입니다. 확인 후 공개 반영하면 공개 주소에 올라갑니다.">베타<small>검토용</small></span>""" + END
+
+SUB = ("manman", "pride", "shopmap")
+
+
+def read(p):
+    return open(p, encoding="utf-8").read()
+
+
+def write(p, h):
+    open(p, "w", encoding="utf-8").write(h)
+
+
+def strip(h):
+    h = re.sub(re.escape(START) + ".*?" + re.escape(END), "", h, flags=re.S)
+    # 베타용으로 바꾼 링크를 공개 주소로 되돌림
+    h = re.sub(LINK_MARK + r'href="(?:\.\./)?(' + "|".join(SUB) + r')/"',
+               lambda m: 'href="' + SITE + m.group(1) + '/"', h)
+    return h
+
+
+def add(h, is_sub):
+    h = strip(h)
+    h = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + HEAD, h, count=1)
+    i = h.rfind("</body>")
+    h = h[:i] + BADGE + h[i:] if i >= 0 else h + BADGE
+    pre = "../" if is_sub else ""
+    h = re.sub(r'href="' + re.escape(SITE) + "(" + "|".join(SUB) + ')/"',
+               lambda m: LINK_MARK + 'href="' + pre + m.group(1) + '/"', h)
+    return h
+
+
+def main():
+    cmd = sys.argv[1]
+    if cmd == "build":
+        src, inj, out = sys.argv[2:5]
+        h, s = read(src), read(inj)
+        i = h.rfind("</body>")
+        write(out, h[:i] + s + h[i:] if i >= 0 else h + s)
+    elif cmd == "add":
+        p = sys.argv[2]
+        write(p, add(read(p), "/" in p.replace("\\", "/")))
+    elif cmd == "strip":
+        p = sys.argv[2]
+        write(p, strip(read(p)))
+    else:
+        sys.exit("unknown command: " + cmd)
+
+
+if __name__ == "__main__":
+    main()

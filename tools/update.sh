@@ -1,13 +1,18 @@
 #!/usr/bin/env bash
-# 소식지 갱신: 프로젝트 폴더의 최신 소식지를 이 저장소로 복사하고 GitHub에 올립니다.
+# 소식지 갱신(베타): 프로젝트 폴더의 최신 소식지를 저장소의 beta/ 로 복사하고 GitHub에 올립니다.
 # 사용: bash tools/update.sh [원본폴더]   (기본: /mnt/project-files/2026-newsletter)
-# 결과 주소: https://chongha5-lgtm.github.io/ilmack/
+# 결과(검토용 베타): https://chongha5-lgtm.github.io/ilmack/beta/
+# 공개 주소(https://chongha5-lgtm.github.io/ilmack/)는 바뀌지 않습니다.
+# 회장님이 "공개 반영"이라고 하시면 그때: bash tools/publish.sh
 set -euo pipefail
 SRC="${1:-/mnt/project-files/2026-newsletter}"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO"
+git pull -q --no-rebase origin "$(git rev-parse --abbrev-ref HEAD)" || true
 html="$SRC/index.html"
 [ -f "$html" ] || { echo "원본 없음: $html"; exit 1; }
+mkdir -p beta
+cd beta
 
 rm -rf img vid; mkdir -p img vid
 # 페이지가 실제로 쓰는 사진·영상만 복사
@@ -28,26 +33,26 @@ done
 [ -f "$SRC/thumb.jpg" ] && cp "$SRC/thumb.jpg" thumb.jpg
 
 # index.html 복사 + 유튜브 인라인 재생 스크립트를 </body> 앞에 삽입
-python3 -I - "$html" tools/yt-inline.html index.html <<'PY'
-import sys
-src,inj,out=sys.argv[1:]
-h=open(src,encoding="utf-8").read(); s=open(inj,encoding="utf-8").read()
-i=h.rfind("</body>")
-h=h[:i]+s+h[i:] if i>=0 else h+s
-open(out,"w",encoding="utf-8").write(h)
-PY
-touch .nojekyll
+python3 -I "$REPO/tools/beta-mark.py" build "$html" "$REPO/tools/yt-inline.html" index.html
 # 만만장학금 현황 페이지(있으면 함께 갱신)
 MM="$(dirname "$SRC")/2026-manman/index.html"
-[ -f "$MM" ] && mkdir -p manman && cp "$MM" manman/index.html
+[ -f "$MM" ] && rm -rf manman && mkdir -p manman && cp "$MM" manman/index.html
 # 자랑스런 일고인 페이지(있으면 함께 갱신)
 PR="$(dirname "$SRC")/2026-pride"
 [ -f "$PR/index.html" ] && rm -rf pride && mkdir -p pride && cp -r "$PR"/. pride/
 
-[ "${NO_PUSH:-}" = 1 ] && { echo "NO_PUSH: 복사만 했습니다"; exit 0; }
-git add -A
+# 베타 표시: 모든 페이지에 "베타" 배지와 검색 제외 표시, 하위 페이지 링크는 베타 안에서 열리게
+for p in index.html manman/index.html pride/index.html; do
+  [ -f "$p" ] && python3 -I "$REPO/tools/beta-mark.py" add "$p"
+done
+cd "$REPO"
+touch .nojekyll
+
+[ "${NO_PUSH:-}" = 1 ] && { echo "NO_PUSH: 복사만 했습니다 (beta/)"; exit 0; }
+git add -A beta .nojekyll
 if git diff --cached --quiet; then echo "바뀐 내용 없음"; exit 0; fi
-git commit -q -m "소식지 갱신 $(date +%Y-%m-%d)" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
+git commit -q -m "베타 소식지 갱신 $(date +%Y-%m-%d)" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
 BR="$(git rev-parse --abbrev-ref HEAD)"
 for i in 1 2 3 4; do git push -u origin "$BR" && break; sleep $((2**i)); done
-echo "완료: https://chongha5-lgtm.github.io/ilmack/ (1~2분 뒤 반영)"
+echo "완료(베타): https://chongha5-lgtm.github.io/ilmack/beta/ (1~2분 뒤 반영)"
+echo "공개 주소는 그대로입니다. 공개 반영: bash tools/publish.sh"
