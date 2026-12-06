@@ -71,44 +71,44 @@ footer{border-top:1px solid var(--line);padding:16px 0 30px;color:var(--soft);fo
 <footer><div class="wrap">발행 제주제일고등학교 총동문회 (제32대 · 회장 강희석)</div></footer>
 <dialog id="zoom"><button class="close" id="zclose">닫기 ✕</button><div class="dlg"><img id="zimg" alt=""></div></dialog>
 <script>
-/* 기간을 추가할 때는 SETS 맨 앞에 하나 더 넣으면 됩니다. h: [구분, 기수, 이름, 내용, (선택) 소식지 링크, (선택) 기사 링크] */
+/* 기간을 추가할 때는 SETS 맨 앞에 하나 더 넣으면 됩니다. h: [구분, 기수, 이름, 내용, (선택) 언론 기사 링크] */
 const SETS=[
 {id:"2026h1",label:"2026 상반기",press:"2026년 7월 20일 삼다일보, 22일 한라일보, 24일 제민일보 8·9면 양면 광고 · 7월 20~26일 제주의소리 배너",
  imgs:["img/2026h1_1.jpg","img/2026h1_2.jpg"],
  h:[
-["취임",4,"문준식","(사)대한노인회 제주시지회장 취임·재선","../#people","https://www.100ssd.co.kr/news/articleView.html?idxno=208029"],
-["취임",12,"김양택","제주도문화원 연합회장","../#people","https://www.jejunews.com/news/articleView.html?idxno=2223472"],
+["취임",4,"문준식","(사)대한노인회 제주시지회장 취임·재선","https://www.100ssd.co.kr/news/articleView.html?idxno=208029"],
+["취임",12,"김양택","제주도문화원 연합회장","https://www.jejunews.com/news/articleView.html?idxno=2223472"],
 ["수상",16,"현동수","재정경제부장관 표창 (모범납세자)"],
-["취임",18,"강동우","제주특별자치도의회 의원 (구좌읍·우도면)"],
-["취임",19,"송석언","제주국제자유도시개발센터 이사장"],
+["취임",18,"강동우","제주특별자치도의회 의원 (구좌읍·우도면)","https://nocutnews.co.kr/news/6545933"],
+["취임",19,"송석언","제주국제자유도시개발센터 이사장","https://www.heraldk.com/article/2026061423355775516"],
 ["수훈",23,"강봉균","과학기술훈장 혁신장"],
-["취임",23,"이동철","여신금융협회장"],
+["취임",23,"이동철","여신금융협회장","https://www.twig24.com/news/finance/2026/06/16/20260616500191"],
 ["수훈",25,"백성익","국민포장"],
-["기여",26,"강지윤","총동문회 발전, 제31대 총동문회장"],
-["취임",27,"강희석","제주제일고등학교 제32대 총동문회장"],
-["취임",27,"양덕순","제주대학교 총장","../#people"],
-["취임",28,"강기훈","한국외국어대학교 총장","../#people","https://www.dhnews.co.kr/news/view/1065589830743769"],
+["기여",26,"강지윤","총동문회 발전, 제31대 총동문회장","https://www.jemin.com/news/articleView.html?idxno=832708"],
+["취임",27,"강희석","제주제일고등학교 제32대 총동문회장","https://www.jemin.com/news/articleView.html?idxno=832708"],
+["취임",27,"양덕순","제주대학교 총장","https://dhnews.co.kr/news/view/1065576156029737"],
+["취임",28,"강기훈","한국외국어대학교 총장","https://www.dhnews.co.kr/news/view/1065589830743769"],
 ["취임",28,"고성룡","대한민국해병대 ROTC 중앙회장"],
 ["수훈",28,"김승현","녹조근정훈장"],
-["수상",31,"강봉조","국무총리표창 (해양수산연구원장)","../#people"],
-["기여",33,"최태규","2026 일고인 축제의 날 성공 개최","../#festival"],
-["기여",33,"박시옥","2026 일고인 축제의 날 성공 개최","../#festival"],
-["승진",33,"문기철","총경","../#people","https://jnuri.net/news/article.html?no=68000"],
-["취임",33,"이춘협","농협중앙회 제주본부장"],
+["수상",31,"강봉조","국무총리표창 (해양수산연구원장)"],
+["기여",33,"최태규","2026 일고인 축제의 날 성공 개최"],
+["기여",33,"박시옥","2026 일고인 축제의 날 성공 개최"],
+["승진",33,"문기철","총경","https://jnuri.net/news/article.html?no=68000"],
+["취임",33,"이춘협","농협중앙회 제주본부장","https://www.jnuri.net/news/article.html?no=66341"],
 ["취임",34,"백승호","익산지방국토관리청장"],
-["승진",37,"현우식","해병대 준장","../#people","https://www.jnuri.net/mobile/article.html?no=66830"],
-["승진",38,"고태민","소방정","../#people","https://www.headlinejeju.co.kr/news/articleView.html?idxno=595254"],
+["승진",37,"현우식","해병대 준장","https://www.jnuri.net/mobile/article.html?no=66830"],
+["승진",38,"고태민","소방정","https://www.headlinejeju.co.kr/news/articleView.html?idxno=595254"],
 ["취임",39,"김현진","서울특별시 강서구의회 의원 (재선)"],
 ["합격",40,"양문보","건축사"],
-["취임",41,"김봉현","제주특별자치도의회 의원 (아라동갑)"],
+["취임",41,"김봉현","제주특별자치도의회 의원 (아라동갑)","https://nocutnews.co.kr/news/6565292"],
 ["취임",41,"조성배","제주중앙고등학교 교장"],
 ["취임",42,"지상원","제주시연합청년회 회장"],
-["취임",48,"강정범","제주특별자치도의회 의원 (오라동)"],
+["취임",48,"강정범","제주특별자치도의회 의원 (오라동)","https://www.news1.kr/local/jeju/6188143"],
 ["취득",58,"백동엽","포항공대 공학박사"],
 ["합격",59,"오민혁","변호사 합격, 검사 임관"],
-["기여",28,"고동현","2026 백호기 우승 (교장) · 최다 우승 17회","../#school"],
-["기여",39,"허제정","2026 백호기 우승 (감독)","../#school"],
-["기여",0,"축구부(70·71·72회)","2026 백호기 우승 · 3연패 3회 · 최다 우승 17회","../#school"]
+["기여",28,"고동현","2026 백호기 우승 (교장) · 최다 우승 17회"],
+["기여",39,"허제정","2026 백호기 우승 (감독)"],
+["기여",0,"축구부(70·71·72회)","2026 백호기 우승 · 3연패 3회 · 최다 우승 17회"]
  ]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -123,7 +123,7 @@ function render(){
  const q=$("q").value.trim().replace(/회$/,"");
  const L=cur.h.filter(x=>(kind==="전체"||kindOf(x[0])===kind)&&(!q||(x[1]&&String(x[1])===q)||(x[2]+x[3]+x[0]).includes(q))).sort((a,b)=>(a[1]||999)-(b[1]||999));
  $("count").textContent=`${L.length}명` + (L.length<cur.h.length?` / 전체 ${cur.h.length}명`:"");
- $("grid").innerHTML=L.length?L.map(x=>`<div class="h t-${esc(x[0])}"><span class="tag">${esc(x[0])}</span><p class="nm">${esc(x[2])}${x[1]?`<small>${x[1]}회</small>`:""}</p><p class="what">${esc(x[3])}</p>${x[4]?`<a href="${esc(x[4])}">소식지에서 보기 ›</a>`:""}${x[5]?`${x[4]?" · ":""}<a href="${esc(x[5])}" target="_blank" rel="noopener">기사 보기 ›</a>`:""}</div>`).join(""):`<p class="empty">찾는 동문이 없습니다.</p>`;
+ $("grid").innerHTML=L.length?L.map(x=>`<div class="h t-${esc(x[0])}"><span class="tag">${esc(x[0])}</span><p class="nm">${esc(x[2])}${x[1]?`<small>${x[1]}회</small>`:""}</p><p class="what">${esc(x[3])}</p>${x[4]?`<a href="${esc(x[4])}" target="_blank" rel="noopener">기사 보기 ›</a>`:""}</div>`).join(""):`<p class="empty">찾는 동문이 없습니다.</p>`;
  $("orig").innerHTML=cur.imgs.map((s,i)=>`<img src="${s}" alt="${esc(cur.label)} 자랑스런 일고인 신문 광고 ${i+1}면">`).join("")+`<p>사진을 누르면 크게 볼 수 있습니다.</p>`;
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=SETS.find(s=>s.id===b.dataset.id);tabs();render()});
