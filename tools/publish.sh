@@ -20,6 +20,7 @@ done
 for p in index.html manman/index.html pride/index.html matjip/index.html; do
   [ -f "$p" ] && python3 -I tools/beta-mark.py strip "$p"
 done
+[ -d matjip/s ] && find matjip/s -name index.html -exec sed -i 's#github.io/ilmack/beta/matjip/#github.io/ilmack/matjip/#g; s#<meta name="robots" content="noindex,nofollow">##' {} +
 grep -l 'BETA-->' index.html manman/index.html pride/index.html matjip/index.html 2>/dev/null && { echo "연습판 표시가 남아 있어 중단합니다"; exit 1; }
 touch .nojekyll
 

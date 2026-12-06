@@ -57,6 +57,11 @@ PR="$(dirname "$SRC")/2026-pride"
 MJ="$(dirname "$SRC")/2026-matjip/index.html"
 [ -f "$MJ" ] && rm -rf matjip && mkdir -p matjip && cp "$MJ" matjip/index.html
 [ -d "$(dirname "$MJ")/img" ] && cp -r "$(dirname "$MJ")/img" matjip/img
+# 가게별 공유 미리보기 페이지: 연습판에서는 미리보기 주소를 연습판으로
+if [ -d "$(dirname "$MJ")/s" ]; then
+  cp -r "$(dirname "$MJ")/s" matjip/s
+  find matjip/s -name index.html -exec sed -i 's#github.io/ilmack/matjip/#github.io/ilmack/beta/matjip/#g; s#<head><meta charset="utf-8">#<head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">#' {} +
+fi
 
 # 연습판 표시: 모든 페이지에 "연습판" 배지와 검색 제외 표시, 하위 페이지 링크는 연습판 안에서 열리게
 for p in index.html manman/index.html pride/index.html matjip/index.html; do
