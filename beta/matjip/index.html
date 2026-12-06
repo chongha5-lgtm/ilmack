@@ -881,6 +881,18 @@ body{font-size:15px;line-height:1.55}
 .cpf label{display:flex;flex-direction:column;gap:4px;font-size:15px}
 .cpf input{min-height:48px;font:inherit;font-size:18px;padding:8px 12px;border-radius:10px;border:0}
 .cpgo{min-height:50px;border:0;border-radius:12px;background:var(--gold);color:#1b1404;font:inherit;font-size:17px;font-weight:700;cursor:pointer;margin-top:4px}
+
+.cpuse{margin:4px 0 8px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.cpuse small{font-size:12.5px;opacity:.75}
+.cpok{width:100%;min-height:50px;border:2px solid #ffd56b;border-radius:12px;background:transparent;color:#ffd56b;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.cpq{margin:0;font-size:16px;font-weight:700}
+.cpyn{display:flex;gap:8px;width:100%}
+.cpyn button{flex:1;min-height:50px;border:0;border-radius:12px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.cpyn button:first-child{background:#ffd56b;color:#1b1404}
+.cpyn button:last-child{background:rgba(255,255,255,.15);color:#fff}
+.cpdone{width:100%;border:3px solid #ff6b6f;color:#ff8a8d;border-radius:12px;padding:8px;font-size:26px;font-weight:800;transform:rotate(-3deg)}
+.cpdone small{display:block;font-size:14px;font-weight:500;color:#fff}
+.cpclk.used{opacity:.5}
 </style>
 </head>
 <body>
@@ -954,7 +966,7 @@ const CATS = [
 ];
 /* 예시 가게 (가상의 이름·번호) */
 const SAMPLE = [
- {name:'천둥소리',real:true,geo:true,cat:'고기',addr:'제주시 원남6길 5',lat:33.487,lng:126.497,tel:'064-723-9200',gisu:34,intro:'넓은 고깃집, 점심엔 곰탕·접짝뼈국. 동문 모임 단골',benefit:'동문 음료 1병 서비스',benefitSample:true,parking:'주차 40대',scale:'단체 이용 가능',link:'',feat:true,
+ {name:'천둥소리',real:true,geo:true,cat:'고기',addr:'제주시 원남6길 5',lat:33.487,lng:126.497,tel:'064-723-9200',gisu:34,intro:'넓은 고깃집, 점심엔 곰탕·접짝뼈국. 동문 모임 단골',benefit:'동문 음료 1병 서비스',benefitSample:true,won:3000,parking:'주차 40대',scale:'단체 이용 가능',link:'',feat:true,
   photos:[['img/chundung_mar19.jpg','3월 19일 일고인 축제의 날 준비회의'],['img/chundung_dec1.jpg','12월 1일 역대·현직 회장단 송년회']],
   history:[['2026. 3. 19.','일고인 축제의 날 준비회의'],['2026. 12. 1.','역대·현직 회장단 합동 송년회']]},
  {name:'피그',real:true,geo:true,cat:'중식·일식·양식',addr:'제주시 구남동1길 13',lat:33.497,lng:126.537,tel:'0507-1304-0317',gisu:54,intro:'돈가스 전문점',parking:'주차 가능',benefit:'',link:''},
@@ -1086,15 +1098,35 @@ function coupon(i, edit){
   <div class="cpshop"><span>${esc(s.name)}</span><strong>${esc(s.benefit)}</strong>${s.benefitSample?'<small>(예시 혜택입니다)</small>':''}</div>
   <div class="cpclk" id="cpclk"></div>
   <p class="cpmsg">계산할 때 이 화면을 보여 주세요</p>
+  <div class="cpuse" id="cpuse"><button class="cpok" id="cpok">사장님 확인 · 사용 완료</button><small>사장님이 혜택을 드린 뒤 눌러 주세요</small></div>
   <button class="cped" id="cped">이름·기수 바꾸기</button>`;
  const tick = () => { const d = new Date(), p = n => String(n).padStart(2,'0'); $('cpclk').textContent = `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}. ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
  tick(); clearInterval(clock); clock = setInterval(tick, 1000);
  $('cpx').onclick = closeCoupon; $('cped').onclick = () => coupon(i, true);
- countCoupon(s.name);
+ $('cpok').onclick = () => {
+  $('cpuse').innerHTML = `<p class="cpq">사용 완료로 기록할까요?</p><div class="cpyn"><button id="cpy">예, 기록</button><button id="cpn2">아니요</button></div>`;
+  $('cpn2').onclick = () => coupon(i);
+  $('cpy').onclick = () => {
+   clearInterval(clock);
+   const d = new Date(), p = n => String(n).padStart(2,'0');
+   const ok = logCoupon(s, 'use');
+   $('cpuse').innerHTML = `<div class="cpdone">사용 완료<small>${d.getMonth()+1}월 ${d.getDate()}일 ${p(d.getHours())}:${p(d.getMinutes())}${ok ? '' : ' · 기록 연결 준비 중'}</small></div>`;
+   $('cpclk').classList.add('used');
+  };
+ };
+ countCoupon(s.name); logCoupon(s, 'open');
 }
 function closeCoupon(){ clearInterval(clock); $('cp').hidden = true; if($('dt').hidden) document.body.style.overflow = ''; }
 /* 쿠폰 연 횟수: 총동문회 방문 통계(GoatCounter)에 가게 이름만 보냄. 이름·기수는 보내지 않음 */
 const GC = 'ilmack38';
+const COUPON_URL = '';   // 쿠폰 기록기(구글 Apps Script 웹 앱) 주소
+function logCoupon(s, kind){
+ if(!COUPON_URL) return false;
+ const m = me() || {};
+ const q = new URLSearchParams({k:kind, s:s.name, g:m.g || '', b:s.benefit || '', w:s.won || '', t:/\/beta\//.test(location.pathname) ? 'beta' : ''});
+ fetch(COUPON_URL + '?' + q, {mode:'no-cors'}).catch(() => {});
+ return true;
+}
 function countCoupon(name){
  if(!/github\.io$/.test(location.hostname)) return;
  const path = (/\/beta\//.test(location.pathname) ? '연습판 ' : '') + '쿠폰: ' + name;
