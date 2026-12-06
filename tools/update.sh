@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# 소식지 갱신(베타): 프로젝트 폴더의 최신 소식지를 저장소의 beta/ 로 복사하고 GitHub에 올립니다.
+# 소식지 갱신(연습판): 프로젝트 폴더의 최신 소식지를 저장소의 beta/ 로 복사하고 GitHub에 올립니다.
 # 사용: bash tools/update.sh [원본폴더]   (기본: /mnt/project-files/2026-newsletter)
-# 결과(검토용 베타): https://chongha5-lgtm.github.io/ilmack/beta/
-# 공개 주소(https://chongha5-lgtm.github.io/ilmack/)는 바뀌지 않습니다.
-# 회장님이 "공개 반영"이라고 하시면 그때: bash tools/publish.sh
+# 결과(연습판): https://chongha5-lgtm.github.io/ilmack/beta/
+# 본판 주소(https://chongha5-lgtm.github.io/ilmack/)는 바뀌지 않습니다.
+# 회장님이 "본판 반영"이라고 하시면 그때: bash tools/publish.sh
 set -euo pipefail
 SRC="${1:-/mnt/project-files/2026-newsletter}"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -41,7 +41,7 @@ MM="$(dirname "$SRC")/2026-manman/index.html"
 PR="$(dirname "$SRC")/2026-pride"
 [ -f "$PR/index.html" ] && rm -rf pride && mkdir -p pride && cp -r "$PR"/. pride/
 
-# 베타 표시: 모든 페이지에 "베타" 배지와 검색 제외 표시, 하위 페이지 링크는 베타 안에서 열리게
+# 연습판 표시: 모든 페이지에 "연습판" 배지와 검색 제외 표시, 하위 페이지 링크는 연습판 안에서 열리게
 for p in index.html manman/index.html pride/index.html; do
   [ -f "$p" ] && python3 -I "$REPO/tools/beta-mark.py" add "$p"
 done
@@ -51,8 +51,8 @@ touch .nojekyll
 [ "${NO_PUSH:-}" = 1 ] && { echo "NO_PUSH: 복사만 했습니다 (beta/)"; exit 0; }
 git add -A beta .nojekyll
 if git diff --cached --quiet; then echo "바뀐 내용 없음"; exit 0; fi
-git commit -q -m "베타 소식지 갱신 $(date +%Y-%m-%d)" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
+git commit -q -m "연습판 소식지 갱신 $(date +%Y-%m-%d)" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
 BR="$(git rev-parse --abbrev-ref HEAD)"
 for i in 1 2 3 4; do git push -u origin "$BR" && break; sleep $((2**i)); done
-echo "완료(베타): https://chongha5-lgtm.github.io/ilmack/beta/ (1~2분 뒤 반영)"
-echo "공개 주소는 그대로입니다. 공개 반영: bash tools/publish.sh"
+echo "완료(연습판): https://chongha5-lgtm.github.io/ilmack/beta/ (1~2분 뒤 반영)"
+echo "본판 주소는 그대로입니다. 본판 반영: bash tools/publish.sh"

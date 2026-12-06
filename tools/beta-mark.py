@@ -13,7 +13,7 @@ LINK_MARK = 'data-beta-link="1" '
 
 HEAD = START + '<meta name="robots" content="noindex,nofollow">' + END
 BADGE = START + """<style>#beta-badge{position:fixed;top:10px;right:10px;z-index:99999;background:#d62828;color:#fff;font:700 13px/1 'Noto Sans KR',sans-serif;padding:7px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;pointer-events:auto;cursor:default}#beta-badge small{font-weight:500;opacity:.85;margin-left:4px}@media print{#beta-badge{display:none}}</style>
-<span id="beta-badge" title="검토용 베타판입니다. 확인 후 공개 반영하면 공개 주소에 올라갑니다.">베타<small>검토용</small></span>""" + END
+<span id="beta-badge" title="연습판입니다. 확인 후 본판 반영하면 본판 주소에 올라갑니다.">연습판<small>검토용</small></span>""" + END
 
 SUB = ("manman", "pride", "shopmap")
 
