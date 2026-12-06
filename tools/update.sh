@@ -34,6 +34,18 @@ done
 
 # index.html 복사 + 유튜브 인라인 재생 스크립트를 </body> 앞에 삽입
 python3 -I "$REPO/tools/beta-mark.py" build "$html" "$REPO/tools/yt-inline.html" index.html
+# 방문 통계(관리자용): 본판에서만 세고, 연습판에는 회장님용 바로가기만 보임
+GC_CODE="$(cat "$REPO/tools/goatcounter-code.txt" 2>/dev/null | tr -d '[:space:]' || true)"
+python3 -I - "$REPO/tools/stats.html" index.html "$GC_CODE" <<'PY'
+import sys
+snip, page, code = sys.argv[1], sys.argv[2], sys.argv[3]
+s = open(snip, encoding="utf-8").read()
+if code: s = s.replace("__GC_CODE__", code)
+h = open(page, encoding="utf-8").read()
+if "<!--STATS-->" in h: h = h[:h.index("<!--STATS-->")] + h[h.index("<!--/STATS-->") + len("<!--/STATS-->"):]
+i = h.rfind("</body>")
+open(page, "w", encoding="utf-8").write(h[:i] + s + h[i:])
+PY
 # 만만장학금 현황 페이지(있으면 함께 갱신)
 MM="$(dirname "$SRC")/2026-manman/index.html"
 [ -f "$MM" ] && rm -rf manman && mkdir -p manman && cp "$MM" manman/index.html

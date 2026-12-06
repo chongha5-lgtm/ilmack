@@ -351,6 +351,74 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
   },true);
 })();
 </script>
+<!--STATS-->
+<!-- 방문 통계(관리자용). 동문들 화면에는 아무것도 보이지 않습니다.
+     본판에서만 세고, 연습판에서는 세지 않습니다. 연습판에는 회장님용 "방문 통계" 바로가기만 보입니다.
+     GoatCounter(쿠키·개인정보 수집 없음) 사용. 코드 바꾸기: 아래 GC 값만 고치면 됩니다. -->
+<script>
+(function(){
+  var GC = "ilmack38";               // GoatCounter 코드 (예: ilmack38)
+  var ok = GC && GC.indexOf("__") < 0;
+  var beta = /\/beta(\/|$)/.test(location.pathname);
+  if (beta) {                            // 연습판: 회장님용 바로가기만
+    var go = function(){
+      var a = document.createElement("a");
+      a.id = "gc-admin";
+      a.textContent = ok ? "📊 방문 통계" : "📊 방문 통계(준비 중)";
+      a.href = ok ? "https://" + GC + ".goatcounter.com/" : "#";
+      a.target = "_blank"; a.rel = "noopener";
+      a.title = "본판 방문 통계 (로그인 필요, 회장님 전용)";
+      a.style.cssText = "position:fixed;left:10px;bottom:10px;z-index:99999;background:#1d3557;color:#fff;font:700 14px/1 'Noto Sans KR',sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3);text-decoration:none";
+      document.body.appendChild(a);
+    };
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", go) : go();
+    return;
+  }
+  if (!ok || !/github\.io$/.test(location.hostname)) return;   // 본판 주소에서만 셈
+  window.goatcounter = {};
+  var s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + GC + ".goatcounter.com/count");
+  document.head.appendChild(s);
+  var q = [];
+  function ev(path, title){
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: path, title: title, event: true});
+    else q.push([path, title]);
+  }
+  s.onload = function(){ while (q.length) { var x = q.shift(); ev(x[0], x[1]); } };
+  // 버튼 누른 횟수
+  var kinds = [
+    [/영상\s*보기/, "버튼-영상보기", "영상보기 버튼"],
+    [/기사\s*보기/, "버튼-기사보기", "기사 보기 버튼"],
+    [/2025년\s*자취/, "버튼-2025년자취", "2025년 자취 버튼"],
+    [/만만장학금/, "버튼-만만장학금", "만만장학금 버튼"],
+    [/자랑스러?[운런]\s*일고인/, "버튼-자랑스러운일고인", "자랑스러운 일고인 버튼"]
+  ];
+  document.addEventListener("click", function(e){
+    var el = e.target.closest && e.target.closest("a,button");
+    if (!el) return;
+    var t = (el.textContent || "").replace(/\s+/g, " ");
+    for (var i = 0; i < kinds.length; i++) if (kinds[i][0].test(t)) { ev(kinds[i][1], kinds[i][2]); return; }
+    if (/\/pride\//.test(el.getAttribute("href") || "")) ev(kinds[4][1], kinds[4][2]);
+  }, true);
+  // 많이 본 구역 (한 번 방문에 구역마다 1번만)
+  var names = {greet:"인사말", year:"한 해 달력", org:"총동문회 이렇게 일했습니다", festival:"일고인 축제의 날",
+               school:"모교와 함께", give:"장학과 나눔", grad:"졸업기념", "class":"회별기념",
+               people:"기타 소식·동문 동정", end:"2027년 맺음말"};
+  if ("IntersectionObserver" in window) {
+    var seen = {};
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(x){
+        var id = x.target.id;
+        if (x.isIntersecting && !seen[id]) { seen[id] = 1; ev("구역-" + id, "구역: " + (names[id] || id)); io.unobserve(x.target); }
+      });
+    }, {threshold: 0.35});
+    var go2 = function(){ document.querySelectorAll("section[id]").forEach(function(sec){ io.observe(sec); }); };
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", go2) : go2();
+  }
+})();
+</script>
+<!--/STATS-->
 <!--BETA--><style>#beta-badge{position:fixed;top:10px;right:10px;z-index:99999;background:#d62828;color:#fff;font:700 13px/1 'Noto Sans KR',sans-serif;padding:7px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;pointer-events:auto;cursor:default}#beta-badge small{font-weight:500;opacity:.85;margin-left:4px}@media print{#beta-badge{display:none}}</style>
 <span id="beta-badge" title="연습판입니다. 확인 후 본판 반영하면 본판 주소에 올라갑니다.">연습판<small>검토용</small></span><!--/BETA--></body>
 </html>
