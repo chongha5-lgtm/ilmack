@@ -1129,7 +1129,7 @@ function coupon(i, edit){
 function closeCoupon(){ clearInterval(clock); $('cp').hidden = true; if($('dt').hidden) document.body.style.overflow = ''; }
 /* 쿠폰 연 횟수: 총동문회 방문 통계(GoatCounter)에 가게 이름만 보냄. 이름·기수는 보내지 않음 */
 const GC = 'ilmack38';
-const COUPON_URL = '';   // 쿠폰 기록기(구글 Apps Script 웹 앱) 주소
+const COUPON_URL = 'https://script.google.com/macros/s/AKfycbwaCCuiHFcGrWjdKBb91PLYFRVHs3BNV0OF35G9SwKo198xx-5ys9ZIjr5eERFTMb-y/exec';   // 쿠폰 기록기(구글 Apps Script 웹 앱) 주소
 function logCoupon(s, kind){
  if(!COUPON_URL) return false;
  const m = me() || {};
