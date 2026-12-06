@@ -1055,7 +1055,7 @@ function detail(i){
     <a href="${esc(kmap)}" target="_blank" rel="noopener">카카오맵에서 보기</a>
     ${order?`<a class="wide" href="${esc(order)}" target="_blank" rel="noopener">주문·예약</a>`:''}
    </div>
-   ${s.history && s.history.length ? `<div class="dhis"><h3>동문 모임 이력</h3><ul>${s.history.map(h => `<li><span>${esc(h[0])}</span>${esc(h[1])}</li>`).join('')}</ul><a href="../" target="_blank" rel="noopener">一脈 소식지에서 보기 ›</a></div>` : ''}
+   ${s.history && s.history.length ? `<div class="dhis"><h3>동문 모임 이력</h3><ul>${s.history.map(h => `<li><span>${esc(h[0])}</span>${esc(h[1])}</li>`).join('')}</ul></div>` : ''}
   </div>`;
  $('dt').hidden = false; document.body.style.overflow = 'hidden';
  requestAnimationFrame(() => $('dt').classList.add('open'));
