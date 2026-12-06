@@ -56,6 +56,7 @@ PR="$(dirname "$SRC")/2026-pride"
 # 동문 맛집 지도(있으면 함께 갱신)
 MJ="$(dirname "$SRC")/2026-matjip/index.html"
 [ -f "$MJ" ] && rm -rf matjip && mkdir -p matjip && cp "$MJ" matjip/index.html
+[ -d "$(dirname "$MJ")/img" ] && cp -r "$(dirname "$MJ")/img" matjip/img
 
 # 연습판 표시: 모든 페이지에 "연습판" 배지와 검색 제외 표시, 하위 페이지 링크는 연습판 안에서 열리게
 for p in index.html manman/index.html pride/index.html matjip/index.html; do
