@@ -811,7 +811,11 @@ footer{color:var(--soft);font-size:13px;padding:18px 0 40px;border-top:1px solid
 <script>
 {
 /* ── 설정: 사무국이 정리한 구글 시트를 '웹에 게시(CSV)'한 주소를 넣으면 실제 가게로 바뀝니다 ── */
-const SHEET_CSV = '';
+const SHEET_ID = '1Kgy1fRwjEt0XxzRerp3Dp9L-oHN_sdnfyk04baAimhc', SHEET_GID = '250411697';
+const SHEET_CSV = [
+ 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTXyV5JlGbQZIsnDlm2IwU6ugrk1v5GyLajckGtBPPEDO9dO2ZqJmY1oa2I-LG2JRlf38qx_Xi8Zm_k/pub?gid=' + SHEET_GID + '&single=true&output=csv',
+ 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&gid=' + SHEET_GID
+];
 const FORM_URL = 'https://docs.google.com/forms/d/1Ki3oAuC8r-0QLgmYTgJzuGEUIC89GSW7JxMmpMqmFCE/viewform';   // 등록 설문지 주소
 const KAKAO_KEY = '7b1bd95d9b76cf017a2edec073122262';  // 카카오 JavaScript 키 (비어 있으면 오픈스트리트맵으로 보임)
 
@@ -989,6 +993,11 @@ function setView(v){
  if(M) setTimeout(() => M.resize(), 50);
 }
 /* 구글 시트(CSV) 읽기: 첫 줄 제목 = 가게이름,업종,주소,위도,경도,연락처,기수,소개,혜택,링크,소식지소개,공개동의 */
+function photo(u){
+ const m = u.match(/drive\.google\.com\/(?:open\?id=|file\/d\/|uc\?id=)([\w-]+)/);
+ if(m) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000';
+ return /^https:\/\//.test(u) ? u : '';
+}
 function parseCSV(t){
  const rows = []; let r = [], f = '', q = false;
  for(let i = 0; i < t.length; i++){
@@ -1002,13 +1011,18 @@ function parseCSV(t){
  if(f || r.length){ r.push(f); rows.push(r); }
  const h = rows.shift().map(x => x.trim());
  const g = (row, k) => (row[h.indexOf(k)] || '').trim();
- return rows.map(row => ({name:g(row,'가게이름'), cat:g(row,'업종'), addr:g(row,'주소'), lat:+g(row,'위도')||33.38, lng:+g(row,'경도')||126.55, geo:!g(row,'위도'), real:true, tel:g(row,'연락처'), gisu:parseInt(g(row,'기수'))||0, intro:g(row,'소개'), img:/^https:\/\//.test(g(row,'사진')) ? g(row,'사진') : '', benefit:g(row,'혜택'), link:/^https:\/\//.test(g(row,'링크')) ? g(row,'링크') : '', feat:g(row,'소식지소개')==='O', ok:g(row,'공개동의'), pub:g(row,'공개')}))
+ return rows.map(row => ({name:g(row,'가게이름'), cat:g(row,'업종'), addr:g(row,'주소'), lat:+g(row,'위도')||33.38, lng:+g(row,'경도')||126.55, geo:!g(row,'위도'), real:true, tel:g(row,'연락처'), gisu:parseInt(g(row,'기수'))||0, intro:g(row,'소개'), img:photo(g(row,'사진')), benefit:g(row,'혜택'), link:/^https:\/\//.test(g(row,'링크')) ? g(row,'링크') : '', feat:g(row,'소식지소개')==='O', ok:g(row,'공개동의'), pub:g(row,'공개')}))
   .filter(s => s.name && s.ok.startsWith('동의') && (h.indexOf('공개') < 0 || s.pub === 'O'));
 }
 async function load(){
- if(SHEET_CSV){
-  try{ const t = await (await fetch(SHEET_CSV)).text(); shops = parseCSV(t); document.querySelector('.sample').remove(); }
-  catch(e){ shops = []; $('count').textContent = '가게 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'; }
+ if(SHEET_CSV.length){
+  /* 시트에서 '공개'에 O 표시된 가게 + 지금까지 정리한 초안 목록(같은 이름이면 시트 우선) */
+  let rows = [];
+  for(const u of SHEET_CSV){
+   try{ const r = await fetch(u); if(!r.ok) continue; const t = await r.text(); if(!t.includes('가게이름')) continue; rows = parseCSV(t); break; }catch(e){}
+  }
+  const names = new Set(rows.map(r => r.name));
+  shops = [...rows, ...SAMPLE.filter(s => !names.has(s.name))];
  } else shops = SAMPLE;
  if(FORM_URL) $('reg').href = FORM_URL;
  if(!['전체', ...shops.map(s => s.cat)].includes(cat)) cat = '전체';
