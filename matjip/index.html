@@ -734,6 +734,8 @@ h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.15;let
 .pin.on{outline:3px solid var(--gold);outline-offset:1px}
 .leaflet-popup-content{font:14px/1.5 "Noto Sans KR",sans-serif;margin:10px 12px}
 .leaflet-popup-content b{font-size:15px}
+.kpop{background:#fff;color:#141a26;font:14px/1.5 "Noto Sans KR",sans-serif;padding:8px 12px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.3);white-space:nowrap}
+.pin{cursor:pointer}
 .isl{font:700 12px "Noto Sans KR",sans-serif;color:var(--soft);background:none;border:0;white-space:nowrap}
 .how{background:var(--deep);color:#fff;border-radius:14px;padding:18px 20px;margin-top:8px}
 .how h2{font-size:22px;color:#fff}
@@ -797,14 +799,14 @@ footer{color:var(--soft);font-size:13px;padding:18px 0 40px;border-top:1px solid
  </div>
 </main>
 
-<footer><div class="wrap">발행 제주제일고등학교 총동문회 (제32대) · 一脈 소식지와 함께 운영합니다.<br>지도 © OpenStreetMap 기여자. 가게 정보는 각 동문이 제공했고, 혜택은 가게 사정에 따라 바뀔 수 있습니다.</div></footer>
+<footer><div class="wrap">발행 제주제일고등학교 총동문회 (제32대) · 一脈 소식지와 함께 운영합니다.<br> 가게 정보는 각 동문이 제공했고, 혜택은 가게 사정에 따라 바뀔 수 있습니다.</div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
 {
 /* ── 설정: 사무국이 정리한 구글 시트를 '웹에 게시(CSV)'한 주소를 넣으면 실제 가게로 바뀝니다 ── */
 const SHEET_CSV = '';
-const FORM_URL = '';   // 기수회장용 등록 양식 주소
+const FORM_URL = '';   // 등록 설문지 주소
+const KAKAO_KEY = '';  // 카카오 JavaScript 키 (비어 있으면 오픈스트리트맵으로 보임)
 
 const CATS = [
  {k:'한식',c:'#c42a2f',s:'한'},
@@ -837,7 +839,7 @@ const catOf = k => CATS.find(c => c.k === k) || CATS[CATS.length-1];
 const today = (() => {const d = new Date(); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();})();
 const rnd = seed => () => {seed = (seed*1103515245 + 12345) % 2147483648; return seed/2147483648;};
 
-let shops = [], cat = '전체', map = null, marks = [], picked = -1;
+let shops = [], cat = '전체', M = null, picked = -1;
 try{ cat = localStorage.getItem('matjip-cat') || '전체'; }catch(e){}
 
 /* 매일 같은 순서(하루 동안은 고정), 날짜가 바뀌면 새로 섞음 → 어느 가게도 늘 맨 위에 있지 않음 */
@@ -884,25 +886,49 @@ function draw(){
  const v = view();
  $('count').textContent = `${cat === '전체' ? '모든 맛집' : cat} · ${v.length}곳${$('sort').value==='day' ? ' (오늘의 순서, 내일은 다시 섞여요)' : ''}`;
  $('list').innerHTML = v.length ? v.map(card).join('') : '<div class="empty">찾는 가게가 없습니다. 종류나 검색어를 바꿔 보세요.</div>';
- if(!map) return;
- marks.forEach((m,i) => { const on = v.includes(shops[i]); on ? m.addTo(map) : m.remove(); });
- const pts = v.map(s => [s.lat, s.lng]);
- if(pts.length) map.fitBounds(pts, {padding:[40,40], maxZoom:13});
+ if(!M) return;
+ shops.forEach((s,i) => M.show(i, v.includes(s)));
+ if(v.length) M.fit(v);
 }
 function pick(i, fly){
  picked = i;
  document.querySelectorAll('.shop.on').forEach(e => e.classList.remove('on'));
  const el = $('s'+i); if(el) el.classList.add('on');
- if(map){
-  marks.forEach((m,j) => m.getElement()?.querySelector('.pin')?.classList.toggle('on', j===i));
-  if(fly){ setView('map'); map.setView([shops[i].lat, shops[i].lng], 14); marks[i].openPopup(); $('map').scrollIntoView({block:'center'}); }
+ if(M){
+  M.mark(i);
+  if(fly){ setView('map'); M.focus(i); $('map').scrollIntoView({block:'center'}); }
  }
 }
 /* 제주 해안선 간략 윤곽: 지도 그림(타일)을 못 불러올 때만 보입니다 */
 const ISLAND = [[33.52,126.53],[33.54,126.63],[33.56,126.75],[33.55,126.82],[33.53,126.86],[33.51,126.90],[33.47,126.93],[33.44,126.94],[33.39,126.88],[33.32,126.84],[33.28,126.73],[33.27,126.68],[33.24,126.58],[33.24,126.50],[33.24,126.42],[33.23,126.32],[33.21,126.27],[33.22,126.24],[33.28,126.17],[33.31,126.16],[33.36,126.19],[33.41,126.25],[33.45,126.30],[33.47,126.33],[33.49,126.40],[33.50,126.45],[33.51,126.49]];
-function initMap(){
- if(!window.L){ $('map').innerHTML = '<div class="empty" style="margin:20px">지도를 불러오지 못했습니다. 아래 목록에서 보세요.</div>'; return; }
- map = L.map('map', {scrollWheelZoom:false, zoomControl:true, attributionControl:true}).setView([33.38,126.55], 10);
+const pinHtml = (s,i) => { const c = catOf(s.cat); return `<div class="pin" data-i="${i}" style="--c:${c.c}" title="${esc(s.name)}"><b>${esc(c.s)}</b></div>`; };
+const popHtml = s => `<b>${esc(s.name)}</b><br>${esc(s.gisu)}회 · ${esc(s.cat)}${s.benefit?`<br>혜택: ${esc(s.benefit)}`:''}`;
+const onPin = i => { pick(i); const el = $('s'+i); if(el && innerWidth >= 960) el.scrollIntoView({block:'nearest', behavior:'smooth'}); };
+const loadJS = src => new Promise((ok, no) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); });
+
+/* 카카오맵 */
+function kakaoMap(){
+ const K = kakao.maps, el = $('map');
+ const map = new K.Map(el, {center:new K.LatLng(33.38,126.55), level:10});
+ map.addControl(new K.ZoomControl(), K.ControlPosition.RIGHT);
+ const pop = new K.CustomOverlay({yAnchor:1.9, zIndex:3});
+ const ovs = shops.map((s,i) => {
+  const d = document.createElement('div'); d.innerHTML = pinHtml(s,i); const p = d.firstChild;
+  p.addEventListener('click', () => { onPin(i); open(i); });
+  return new K.CustomOverlay({position:new K.LatLng(s.lat,s.lng), content:p, yAnchor:1, zIndex:2});
+ });
+ function open(i){ const d = document.createElement('div'); d.className = 'kpop'; d.innerHTML = popHtml(shops[i]); d.onclick = () => pop.setMap(null); pop.setContent(d); pop.setPosition(new K.LatLng(shops[i].lat, shops[i].lng)); pop.setMap(map); }
+ return {
+  show:(i,on) => ovs[i].setMap(on ? map : null),
+  fit:v => { if(v.length === 1){ map.setLevel(5); map.setCenter(new K.LatLng(v[0].lat, v[0].lng)); return; } const b = new K.LatLngBounds(); v.forEach(s => b.extend(new K.LatLng(s.lat, s.lng))); map.setBounds(b, 40, 40, 40, 40); },
+  mark:i => document.querySelectorAll('#map .pin').forEach(p => p.classList.toggle('on', +p.dataset.i === i)),
+  focus:i => { map.setLevel(4); map.setCenter(new K.LatLng(shops[i].lat, shops[i].lng)); open(i); },
+  resize:() => map.relayout()
+ };
+}
+/* 오픈스트리트맵 (카카오 키가 없거나 못 불러올 때) */
+function osmMap(){
+ const map = L.map('map', {scrollWheelZoom:false}).setView([33.38,126.55], 10);
  const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© OpenStreetMap'}).addTo(map);
  let ok = false;
  const isl = L.layerGroup([
@@ -911,22 +937,34 @@ function initMap(){
   L.marker([33.505,126.53], {interactive:false, icon:L.divIcon({className:'isl', html:'제주시', iconSize:[40,16]})}),
   L.marker([33.27,126.56], {interactive:false, icon:L.divIcon({className:'isl', html:'서귀포시', iconSize:[50,16]})})
  ]);
- const fallback = () => { if(!ok && !map.hasLayer(isl)){ isl.addTo(map); isl.eachLayer(l => l.bringToBack && l.bringToBack()); } };
+ const fallback = () => { if(!ok && !map.hasLayer(isl)) isl.addTo(map); };
  tiles.on('tileload', () => { ok = true; if(map.hasLayer(isl)) isl.remove(); });
  tiles.on('tileerror', fallback);
  setTimeout(fallback, 2500);
- marks = shops.map((s,i) => {
-  const c = catOf(s.cat);
-  const m = L.marker([s.lat, s.lng], {icon:L.divIcon({className:'', html:`<div class="pin" style="--c:${c.c}"><b>${esc(c.s)}</b></div>`, iconSize:[30,30], iconAnchor:[15,30], popupAnchor:[0,-28]}), title:s.name});
-  m.bindPopup(`<b>${esc(s.name)}</b><br>${esc(s.gisu)}회 · ${esc(s.cat)}${s.benefit?`<br>혜택: ${esc(s.benefit)}`:''}`);
-  m.on('click', () => { pick(i); const el = $('s'+i); if(el && innerWidth >= 960) el.scrollIntoView({block:'nearest', behavior:'smooth'}); });
-  return m;
- });
+ const ms = shops.map((s,i) => L.marker([s.lat, s.lng], {icon:L.divIcon({className:'', html:pinHtml(s,i), iconSize:[30,30], iconAnchor:[15,30], popupAnchor:[0,-28]})}).bindPopup(popHtml(s)).on('click', () => onPin(i)));
+ return {
+  show:(i,on) => on ? ms[i].addTo(map) : ms[i].remove(),
+  fit:v => map.fitBounds(v.map(s => [s.lat, s.lng]), {padding:[40,40], maxZoom:13}),
+  mark:i => document.querySelectorAll('#map .pin').forEach(p => p.classList.toggle('on', +p.dataset.i === i)),
+  focus:i => { map.setView([shops[i].lat, shops[i].lng], 14); ms[i].openPopup(); },
+  resize:() => map.invalidateSize()
+ };
+}
+async function initMap(){
+ if(KAKAO_KEY){
+  try{
+   await loadJS('https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=' + encodeURIComponent(KAKAO_KEY));
+   await new Promise(r => kakao.maps.load(r));
+   M = kakaoMap(); return;
+  }catch(e){}
+ }
+ try{ await loadJS('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js'); M = osmMap(); }
+ catch(e){ $('map').innerHTML = '<div class="empty" style="margin:20px">지도를 불러오지 못했습니다. 아래 목록에서 보세요.</div>'; }
 }
 function setView(v){
  $('main').className = 'wrap main ' + (v==='map' ? 'view-both' : 'view-list');
  $('vMap').setAttribute('aria-pressed', v==='map'); $('vList').setAttribute('aria-pressed', v==='list');
- if(map) setTimeout(() => map.invalidateSize(), 50);
+ if(M) setTimeout(() => M.resize(), 50);
 }
 /* 구글 시트(CSV) 읽기: 첫 줄 제목 = 가게이름,업종,주소,위도,경도,연락처,기수,소개,혜택,링크,소식지소개,공개동의 */
 function parseCSV(t){
@@ -952,7 +990,7 @@ async function load(){
  } else shops = SAMPLE;
  if(FORM_URL) $('reg').href = FORM_URL;
  if(!['전체', ...shops.map(s => s.cat)].includes(cat)) cat = '전체';
- chips(); initMap(); draw();
+ chips(); draw(); await initMap(); draw();
 }
 $('chips').addEventListener('click', e => {
  const b = e.target.closest('.chip'); if(!b) return;
