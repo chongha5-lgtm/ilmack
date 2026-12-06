@@ -719,6 +719,7 @@ h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.15;let
 .tg span{padding:1px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
 .tg .k{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
 .tg .ok{background:#1f7a6d;border-color:#1f7a6d;color:#fff;font-weight:700}
+.tg .tmp{background:var(--soft);border-color:var(--soft);color:var(--bg);font-weight:700}
 .tg .f{background:var(--gold);border-color:var(--gold);color:#1b1404;font-weight:700}
 .shop h3{font-size:21px}
 .shop p{margin:0;font-size:15px}
@@ -766,7 +767,7 @@ footer{color:var(--soft);font-size:13px;padding:18px 0 40px;border-top:1px solid
  </div>
  <a class="reg" id="reg" href="#">우리 가게 올리기</a>
 </div></header>
-<div class="sample"><div class="wrap"><b>미리보기</b> · <b>확인된 동문 가게</b>는 "확인" 표시가 붙은 곳뿐이고, 이름 앞에 "예시)"가 붙은 가게는 화면을 보여 드리기 위한 가상의 가게입니다.</div></div>
+<div class="sample"><div class="wrap"><b>미리보기</b> · 초안입니다. "확정" 표시가 붙은 5곳은 동문 가게이고, "임시" 표시가 붙은 5곳(이름 앞에 "예시)")은 자리만 잡아 둔 가상의 가게입니다.</div></div>
 
 <div class="bar"><div class="wrap">
  <div class="chips" id="chips" role="group" aria-label="음식 종류"></div>
@@ -821,15 +822,16 @@ const CATS = [
 ];
 /* 예시 가게 (가상의 이름·번호) */
 const SAMPLE = [
- {name:'천둥소리',real:true,geo:true,cat:'고기',addr:'제주시 원남6길 5',lat:33.487,lng:126.497,tel:'',gisu:0,intro:'넓은 고깃집, 점심엔 곰탕·접짝뼈국. 동문 모임 단골',benefit:'',link:'',feat:true},
- {name:'국시트멍',real:true,geo:true,cat:'국수·면',addr:'제주시 진군길 31-3',lat:33.49,lng:126.51,tel:'064-725-7004',gisu:0,intro:'고기국수, 비빔고기국수, 제주 돈쌈',benefit:'',link:''},
+ {name:'천둥소리',real:true,geo:true,cat:'고기',addr:'제주시 원남6길 5',lat:33.487,lng:126.497,tel:'',gisu:34,intro:'넓은 고깃집, 점심엔 곰탕·접짝뼈국. 동문 모임 단골',benefit:'',link:'',feat:true},
+ {name:'피그',real:true,noLoc:true,cat:'고기',addr:'',lat:0,lng:0,tel:'',gisu:54,intro:'',benefit:'',link:''},
+ {name:'별마당 정육식당',real:true,noLoc:true,cat:'고기',addr:'',lat:0,lng:0,tel:'',gisu:0,intro:'정육식당. 축구부 송년회 장소',benefit:'',link:''},
+ {name:'제주돈품',real:true,noLoc:true,cat:'고기',addr:'',lat:0,lng:0,tel:'',gisu:0,intro:'동문 부서 합동모임 장소',benefit:'',link:''},
+ {name:'국시트멍',real:true,geo:true,cat:'국수·면',addr:'제주시 진군길 31-3',lat:33.49,lng:126.51,tel:'064-725-7004',gisu:38,intro:'고기국수, 비빔고기국수, 제주 돈쌈',benefit:'',link:''},
  {name:'예시) 서귀포 갈치명가',cat:'해산물·횟집',addr:'서귀포시 서귀동 (예시 주소)',lat:33.248,lng:126.563,tel:'064-000-0003',gisu:29,intro:'통갈치구이와 조림',benefit:'4인 이상 10% 할인',link:'https://example.com'},
  {name:'예시) 애월 바다카페',cat:'카페·빵',addr:'제주시 애월읍 (예시 주소)',lat:33.463,lng:126.31,tel:'064-000-0004',gisu:52,intro:'노을 보이는 창가, 직접 굽는 빵',benefit:'아메리카노 500원 할인',link:''},
  {name:'예시) 성산 해녀횟집',cat:'해산물·횟집',addr:'서귀포시 성산읍 (예시 주소)',lat:33.459,lng:126.931,tel:'064-000-0005',gisu:33,intro:'그날 잡은 자리돔·한치 물회',benefit:'동문 물회 곱빼기',link:''},
  {name:'예시) 중문 몸국집',cat:'한식',addr:'서귀포시 중문동 (예시 주소)',lat:33.252,lng:126.415,tel:'064-000-0006',gisu:41,intro:'몸국·접짝뼈국 아침 식사',benefit:'',link:''},
- {name:'예시) 노형 일식당',cat:'중식·일식·양식',addr:'제주시 노형동 (예시 주소)',lat:33.484,lng:126.478,tel:'064-000-0007',gisu:53,intro:'제주 생선 초밥, 점심 정식',benefit:'동문 디저트 서비스',link:'https://example.com'},
- {name:'예시) 한림 보리빵집',cat:'카페·빵',addr:'제주시 한림읍 (예시 주소)',lat:33.4,lng:126.27,tel:'064-000-0008',gisu:47,intro:'보리빵·쑥빵 택배 가능',benefit:'동문 10개 사면 1개 더',link:'https://example.com',feat:true},
- {name:'예시) 조천 동네술집',cat:'술집',addr:'제주시 조천읍 (예시 주소)',lat:33.536,lng:126.635,tel:'064-000-0009',gisu:36,intro:'제주 막걸리와 해산물 안주',benefit:'동문 모임 안주 1개',link:''}
+ {name:'예시) 노형 일식당',cat:'중식·일식·양식',addr:'제주시 노형동 (예시 주소)',lat:33.484,lng:126.478,tel:'064-000-0007',gisu:53,intro:'제주 생선 초밥, 점심 정식',benefit:'동문 디저트 서비스',link:'https://example.com'}
 ];
 const REF = '일맥동문맛집';   // 주문 링크 뒤에 붙는 표시 (나중에 수익 나눔 정산용)
 
@@ -868,15 +870,15 @@ function card(s){
  return `<article class="shop${i===picked?' on':''}" id="s${i}" style="--c:${c.c}">
   <div class="ph" aria-hidden="true"><span>${esc(c.s)}</span><em>대표 사진 자리</em></div>
   <div class="bd">
-   <div class="tg">${s.gisu?`<span class="k">${esc(s.gisu)}회</span>`:''}<span>${esc(s.cat)}</span>${s.real?'<span class="ok">확인</span>':''}${s.feat?'<span class="f">소식지 소개</span>':''}</div>
+   <div class="tg">${s.gisu?`<span class="k">${esc(s.gisu)}회</span>`:''}<span>${esc(s.cat)}</span>${s.real?'<span class="ok">확정</span>':'<span class="tmp">임시</span>'}${s.feat?'<span class="f">소식지 소개</span>':''}</div>
    <h3>${esc(s.name)}</h3>
    <p>${esc(s.intro)}</p>
-   <p class="ad">${esc(s.addr)}</p>
+   <p class="ad">${s.noLoc?'주소 확인 중':esc(s.addr)}</p>
    ${s.benefit?`<p class="bn"><b>동문 혜택</b> ${esc(s.benefit)}</p>`:''}
    <div class="act">
-    <button data-i="${i}" class="pin-go">지도에서 보기</button>
+    ${s.noLoc?'':`<button data-i="${i}" class="pin-go">지도에서 보기</button>`}
     ${s.tel?`<a href="tel:${esc(s.tel.replace(/[^0-9+]/g,''))}">전화</a>`:''}
-    <a href="${esc(go)}" target="_blank" rel="noopener">길찾기</a>
+    ${s.noLoc?'':`<a href="${esc(go)}" target="_blank" rel="noopener">길찾기</a>`}
     ${order?`<a class="pri" href="${esc(order)}" target="_blank" rel="noopener">주문·예약</a>`:''}
    </div>
    <span class="tel">${s.tel?esc(s.tel)+' · ':''}방문하시면 "일맥 동문 맛집 보고 왔어요" 한마디!</span>
@@ -887,8 +889,8 @@ function draw(){
  $('count').textContent = `${cat === '전체' ? '모든 맛집' : cat} · ${v.length}곳${$('sort').value==='day' ? ' (오늘의 순서, 내일은 다시 섞여요)' : ''}`;
  $('list').innerHTML = v.length ? v.map(card).join('') : '<div class="empty">찾는 가게가 없습니다. 종류나 검색어를 바꿔 보세요.</div>';
  if(!M) return;
- shops.forEach((s,i) => M.show(i, v.includes(s)));
- if(v.length) M.fit(v);
+ shops.forEach((s,i) => M.show(i, !s.noLoc && v.includes(s)));
+ const vl = v.filter(s => !s.noLoc); if(vl.length) M.fit(vl);
 }
 function pick(i, fly){
  picked = i;
@@ -956,7 +958,7 @@ async function initMap(){
    await loadJS('https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&libraries=services&appkey=' + encodeURIComponent(KAKAO_KEY));
    await new Promise(r => kakao.maps.load(r));
    const gc = new kakao.maps.services.Geocoder();
-   await Promise.all(shops.filter(s => s.geo).map(s => new Promise(r => gc.addressSearch(s.addr, (res, st) => { if(st === kakao.maps.services.Status.OK){ s.lat = +res[0].y; s.lng = +res[0].x; } r(); }))));
+   await Promise.all(shops.filter(s => s.geo && !s.noLoc).map(s => new Promise(r => gc.addressSearch(s.addr, (res, st) => { if(st === kakao.maps.services.Status.OK){ s.lat = +res[0].y; s.lng = +res[0].x; } r(); }))));
    M = kakaoMap(); return;
   }catch(e){}
  }
