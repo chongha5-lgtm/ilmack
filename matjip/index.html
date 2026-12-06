@@ -761,6 +761,47 @@ footer{color:var(--soft);font-size:13px;padding:18px 0 40px;border-top:1px solid
  .view-list #map,.view-map .listwrap{display:block}
 }
 @media(prefers-reduced-motion:reduce){.shop{transition:none}}
+
+/* ── 촘촘하게: 지도는 크게, 글자는 한 단계 작게 (카카오맵처럼) ── */
+body{font-size:15px;line-height:1.55}
+.mast .wrap{padding-top:10px;padding-bottom:10px;align-items:center}
+.mast small{font-size:12px}
+.mast h1{font-size:24px}
+.mast p{display:none}
+.mast a.reg{min-height:40px;font-size:14px;padding:6px 14px}
+.sample{font-size:13px;padding:6px 0}
+.bar{padding:8px 0 6px}
+.chip{min-height:36px;padding:4px 12px;font-size:14px}
+.row2 input{min-height:40px}
+.row2 select,.seg button{min-height:40px;font-size:14px}
+.main{gap:12px;padding-top:10px}
+#map{height:64vh;min-height:360px;border-radius:12px}
+.count{font-size:13px}
+.list{gap:10px}
+.shop{border-radius:12px}
+.bd{padding:10px 12px 12px;gap:4px}
+.hd{gap:10px}
+.ic{width:40px;height:40px;border-radius:10px}
+.ic svg{width:24px;height:24px}
+.tg{font-size:12px;gap:4px}
+.tg span{padding:0 7px}
+.hd .tg{margin-bottom:2px}
+.shop h3{font-size:18px;font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:-.01em}
+.shop p{font-size:14px}
+.ad{font-size:13px!important}
+.bn{font-size:13.5px!important;padding:4px 8px}
+.act{gap:5px;padding-top:4px}
+.act a,.act button{min-height:40px;font-size:14px;padding:4px 8px}
+.tel{font-size:12.5px}
+.how{padding:14px 16px}
+.how h2{font-size:18px}
+.how li,.how p{font-size:14px}
+@media(min-width:960px){
+ .wrap.main{max-width:none;padding-left:16px;padding-right:16px;grid-template-columns:400px minmax(0,1fr)}
+ .listwrap{order:-1;max-height:calc(100vh - 140px);overflow-y:auto;padding-right:4px}
+ #map{position:sticky;top:120px;height:calc(100vh - 140px)}
+ .bar .wrap,.mast .wrap,.sample .wrap{max-width:none;padding-left:16px;padding-right:16px}
+}
 </style>
 </head>
 <body>
@@ -862,7 +903,7 @@ const catOf = k => CATS.find(c => c.k === k) || CATS[CATS.length-1];
 const today = (() => {const d = new Date(); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();})();
 const rnd = seed => () => {seed = (seed*1103515245 + 12345) % 2147483648; return seed/2147483648;};
 
-let shops = [], cat = '전체', M = null, picked = -1;
+let shops = [], cat = '전체', M = null, picked = -1, firstView = true;
 try{ cat = localStorage.getItem('matjip-cat') || '전체'; }catch(e){}
 
 /* 매일 같은 순서(하루 동안은 고정), 날짜가 바뀌면 새로 섞음 → 어느 가게도 늘 맨 위에 있지 않음 */
@@ -912,7 +953,8 @@ function draw(){
  $('list').innerHTML = v.length ? v.map(card).join('') : '<div class="empty">찾는 가게가 없습니다. 종류나 검색어를 바꿔 보세요.</div>';
  if(!M) return;
  shops.forEach((s,i) => M.show(i, !s.noLoc && v.includes(s)));
- const vl = v.filter(s => !s.noLoc); if(vl.length) M.fit(vl);
+ const vl = v.filter(s => !s.noLoc);
+ if(firstView && cat === '전체' && !$('q').value){ M.home(); firstView = false; } else if(vl.length) M.fit(vl);
 }
 function pick(i, fly){
  picked = i;
@@ -947,6 +989,7 @@ function kakaoMap(){
   fit:v => { if(v.length === 1){ map.setLevel(5); map.setCenter(new K.LatLng(v[0].lat, v[0].lng)); return; } const b = new K.LatLngBounds(); v.forEach(s => b.extend(new K.LatLng(s.lat, s.lng))); map.setBounds(b, 40, 40, 40, 40); },
   mark:i => document.querySelectorAll('#map .pin').forEach(p => p.classList.toggle('on', +p.dataset.i === i)),
   focus:i => { map.setLevel(4); map.setCenter(new K.LatLng(shops[i].lat, shops[i].lng)); open(i); },
+  home:() => { map.setLevel(6); map.setCenter(new K.LatLng(33.497,126.52)); },
   resize:() => map.relayout()
  };
 }
@@ -971,6 +1014,7 @@ function osmMap(){
   fit:v => map.fitBounds(v.map(s => [s.lat, s.lng]), {padding:[40,40], maxZoom:13}),
   mark:i => document.querySelectorAll('#map .pin').forEach(p => p.classList.toggle('on', +p.dataset.i === i)),
   focus:i => { map.setView([shops[i].lat, shops[i].lng], 14); ms[i].openPopup(); },
+  home:() => map.setView([33.497,126.52], 14),
   resize:() => map.invalidateSize()
  };
 }
