@@ -1256,9 +1256,13 @@ function parseCSV(t){
   else if(ch !== '\r') f += ch;
  }
  if(f || r.length){ r.push(f); rows.push(r); }
- const h = rows.shift().map(x => x.trim());
- const g = (row, k) => (row[h.indexOf(k)] || '').trim();
- return rows.map(row => ({name:g(row,'가게이름'), cat:g(row,'업종'), addr:g(row,'주소'), lat:+g(row,'위도')||33.38, lng:+g(row,'경도')||126.55, geo:!g(row,'위도'), real:true, tel:g(row,'연락처'), gisu:parseInt(g(row,'기수'))||0, intro:g(row,'소개'), menu:[1,2,3].map(n => g(row,'메뉴'+n)).filter(Boolean).map(x => { const k = x.lastIndexOf(' '); return k > 0 && /[0-9]/.test(x.slice(k)) ? [x.slice(0,k), x.slice(k+1)] : [x, '']; }), menuImg:photo(g(row,'메뉴판사진')), won:+g(row,'혜택금액').replace(/[^0-9]/g,'') || '', parking:g(row,'주차'), scale:[g(row,'최대인원') && '최대 '+g(row,'최대인원'), g(row,'룸'), g(row,'단체예약')].filter(Boolean).join(' · '), owner:g(row,'동문이름'), img:photo(g(row,'사진')), benefit:g(row,'혜택'), link:/^https:\/\//.test(g(row,'링크')) ? g(row,'링크') : '', feat:g(row,'소식지소개')==='O', ok:g(row,'공개동의'), pub:g(row,'공개')}))
+ const h = rows.shift().map(x => x.replace(/\s/g,''));
+ const g = (row, ...ks) => { for(const k of ks){ const j = h.indexOf(k.replace(/\s/g,'')); if(j >= 0 && (row[j]||'').trim()) return row[j].trim(); } return ''; };
+ const menuOf = row => { let m = [1,2,3].map(n => g(row,'메뉴'+n)).filter(Boolean); if(!m.length) m = g(row,'대표메뉴','대표메뉴3가지').split(/\n|,(?!\d{3})|·|\//).map(x => x.trim()).filter(Boolean).slice(0,3);
+  return m.map(x => { x = x.replace(/^[0-9]+[.)]\s*/,''); const k = x.search(/\s[0-9][0-9,]*\s*원?$/); return k > 0 ? [x.slice(0,k).trim(), (+x.slice(k).replace(/[^0-9]/g,'')).toLocaleString('ko-KR')+'원'] : [x, '']; }); };
+ const scaleOf = row => { const mx = g(row,'최대인원'), rm = g(row,'룸','룸유무'), rn = g(row,'룸인원').replace(/[^0-9]/g,''), gr = g(row,'단체예약');
+  return [mx && '최대 '+mx, rm === '있음' ? '룸 있음'+(rn ? ' ('+rn+'명)' : '') : rm === '없음' ? '룸 없음' : rm, /^(예|가능|O)/.test(gr) ? '단체 예약 가능' : /^아니/.test(gr) ? '단체 예약 안 됨' : gr].filter(Boolean).join(' · '); };
+ return rows.map(row => ({name:g(row,'가게이름'), cat:g(row,'업종'), addr:g(row,'주소'), lat:+g(row,'위도')||33.38, lng:+g(row,'경도')||126.55, geo:!g(row,'위도'), real:true, tel:g(row,'연락처'), gisu:parseInt(g(row,'기수'))||0, intro:g(row,'소개'), menu:menuOf(row), menuImg:photo(g(row,'메뉴판사진')), won:+g(row,'혜택금액').replace(/[^0-9]/g,'') || '', parking:g(row,'주차'), scale:scaleOf(row), owner:g(row,'동문이름'), img:photo(g(row,'사진')), benefit:g(row,'혜택'), link:/^https:\/\//.test(g(row,'링크')) ? g(row,'링크') : '', feat:g(row,'소식지소개')==='O', ok:g(row,'공개동의'), pub:g(row,'공개')}))
   .filter(s => s.name && s.ok.startsWith('동의') && (h.indexOf('공개') < 0 || s.pub === 'O'));
 }
 async function load(){
