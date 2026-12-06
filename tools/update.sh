@@ -53,8 +53,12 @@ MM="$(dirname "$SRC")/2026-manman/index.html"
 PR="$(dirname "$SRC")/2026-pride"
 [ -f "$PR/index.html" ] && rm -rf pride && mkdir -p pride && cp -r "$PR"/. pride/
 
+# 동문 맛집 지도(있으면 함께 갱신)
+MJ="$(dirname "$SRC")/2026-matjip/index.html"
+[ -f "$MJ" ] && rm -rf matjip && mkdir -p matjip && cp "$MJ" matjip/index.html
+
 # 연습판 표시: 모든 페이지에 "연습판" 배지와 검색 제외 표시, 하위 페이지 링크는 연습판 안에서 열리게
-for p in index.html manman/index.html pride/index.html; do
+for p in index.html manman/index.html pride/index.html matjip/index.html; do
   [ -f "$p" ] && python3 -I "$REPO/tools/beta-mark.py" add "$p"
 done
 cd "$REPO"

@@ -11,20 +11,20 @@ git pull -q --no-rebase origin "$BR" || true
 [ -f beta/index.html ] || { echo "연습판이 없습니다. 먼저 bash tools/update.sh"; exit 1; }
 
 # 연습판에 있는 것만 본판 쪽으로 교체 (본판 쪽에만 있는 다른 페이지는 건드리지 않음)
-for item in index.html thumb.jpg img vid manman pride; do
+for item in index.html thumb.jpg img vid manman pride matjip; do
   [ -e "beta/$item" ] || continue
   rm -rf "./$item"
   cp -r "beta/$item" "./$item"
 done
 # 연습판 표시(배지·검색 제외·연습판 링크) 제거
-for p in index.html manman/index.html pride/index.html; do
+for p in index.html manman/index.html pride/index.html matjip/index.html; do
   [ -f "$p" ] && python3 -I tools/beta-mark.py strip "$p"
 done
-grep -l 'BETA-->' index.html manman/index.html pride/index.html 2>/dev/null && { echo "연습판 표시가 남아 있어 중단합니다"; exit 1; }
+grep -l 'BETA-->' index.html manman/index.html pride/index.html matjip/index.html 2>/dev/null && { echo "연습판 표시가 남아 있어 중단합니다"; exit 1; }
 touch .nojekyll
 
 [ "${NO_PUSH:-}" = 1 ] && { echo "NO_PUSH: 복사만 했습니다"; exit 0; }
-git add -A index.html thumb.jpg img vid manman pride .nojekyll
+git add -A index.html thumb.jpg img vid manman pride matjip .nojekyll
 if git diff --cached --quiet; then echo "본판이 이미 연습판과 같습니다"; exit 0; fi
 git commit -q -m "본판 반영 $(date +%Y-%m-%d) (연습판 → 본판)" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
 for i in 1 2 3 4; do git push -u origin "$BR" && break; sleep $((2**i)); done
