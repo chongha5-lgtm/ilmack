@@ -854,6 +854,7 @@ body{font-size:15px;line-height:1.55}
 .dact{grid-template-columns:1fr 1fr}
 .dact a{min-height:52px;font-size:16px}
 .dact .wide{grid-column:1/-1}
+.school{background:#0f2f73;color:#fff;font-size:11px;font-weight:700;padding:3px 7px;border-radius:999px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap}
 .dact .shr{background:#FEE500;border-color:#FEE500;color:#191919;font-weight:700}
 .dhis{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
 .dhis h3{font-family:"Noto Sans KR",sans-serif;font-size:15px;font-weight:700}
@@ -926,12 +927,12 @@ body{font-size:15px;line-height:1.55}
    <option value="name">이름 순</option>
   </select>
   <div class="seg segw" role="group" aria-label="보기">
-   <button id="vMap" aria-pressed="true">지도</button><button id="vList" aria-pressed="false">목록</button>
+   <button id="vList" aria-pressed="true">목록</button><button id="vMap" aria-pressed="false">지도로 보기</button>
   </div>
  </div>
 </div></div>
 
-<main class="wrap main view-both" id="main">
+<main class="wrap main view-list" id="main">
  <div id="map" role="region" aria-label="가게 지도"></div>
  <div class="listwrap">
   <p class="count" id="count"></p>
@@ -990,6 +991,7 @@ const SAMPLE = [
  {name:'예시) 중문 몸국집',cat:'한식',addr:'서귀포시 중문동 (예시 주소)',lat:33.252,lng:126.415,tel:'064-000-0006',gisu:41,intro:'몸국·접짝뼈국 아침 식사',benefit:'',link:''},
  {name:'예시) 노형 일식당',cat:'중식·일식·양식',addr:'제주시 노형동 (예시 주소)',lat:33.484,lng:126.478,tel:'064-000-0007',gisu:53,intro:'제주 생선 초밥, 점심 정식',benefit:'동문 디저트 서비스',link:'https://example.com'}
 ];
+let SCHOOL = [33.4795, 126.4812];   // 제주제일고 (카카오 장소 검색으로 정확한 위치로 바뀜)
 const REF = '일맥동문맛집';   // 주문 링크 뒤에 붙는 표시 (나중에 수익 나눔 정산용)
 
 /* 음식 종류 그림 (사진이 없을 때 쓰는 아이콘) */
@@ -1174,7 +1176,7 @@ function draw(){
  if(!M) return;
  shops.forEach((s,i) => M.show(i, !s.noLoc && v.includes(s)));
  const vl = v.filter(s => !s.noLoc);
- if(firstView && cat === '전체' && !$('q').value){ M.home(); firstView = false; } else if(vl.length) M.fit(vl);
+ if(firstView && cat === '전체' && !$('q').value){ M.home(); firstView = false; homed = innerWidth >= 960; } else if(vl.length) M.fit(vl);
 }
 function pick(i, fly){
  picked = i;
@@ -1197,7 +1199,9 @@ function kakaoMap(){
  const K = kakao.maps, el = $('map');
  const map = new K.Map(el, {center:new K.LatLng(33.38,126.55), level:10});
  let moved = false; K.event.addListener(map, 'dragstart', () => { moved = true; });
- const home = () => { map.relayout(); const v = shops.filter(s => s.real && !s.noLoc); if(v.length > 1){ const b = new K.LatLngBounds(); v.forEach(s => b.extend(new K.LatLng(s.lat, s.lng))); map.setBounds(b, 50, 30, 30, 30); } else { map.setLevel(6); map.setCenter(new K.LatLng(33.497,126.52)); } };
+ const home = () => { map.relayout(); const v = shops.filter(s => s.real && !s.noLoc), c = SCHOOL; if(v.length){ const b = new K.LatLngBounds(); v.forEach(s => { b.extend(new K.LatLng(s.lat, s.lng)); b.extend(new K.LatLng(2*c[0]-s.lat, 2*c[1]-s.lng)); }); map.setBounds(b, 30, 20, 20, 20); } else map.setLevel(6); map.setCenter(new K.LatLng(c[0], c[1])); };
+ const sc = document.createElement('div'); sc.className = 'school'; sc.textContent = '제주제일고';
+ new K.CustomOverlay({position:new K.LatLng(SCHOOL[0], SCHOOL[1]), content:sc, yAnchor:.5, zIndex:1}).setMap(map);
  map.addControl(new K.ZoomControl(), K.ControlPosition.RIGHT);
  const pop = new K.CustomOverlay({yAnchor:1.9, zIndex:3});
  const ovs = shops.map((s,i) => {
@@ -1236,7 +1240,7 @@ function osmMap(){
   fit:v => map.fitBounds(v.map(s => [s.lat, s.lng]), {padding:[40,40], maxZoom:13}),
   mark:i => document.querySelectorAll('#map .pin').forEach(p => p.classList.toggle('on', +p.dataset.i === i)),
   focus:i => { map.setView([shops[i].lat, shops[i].lng], 14); ms[i].openPopup(); },
-  home:() => { const go = () => { map.invalidateSize(); const v = shops.filter(s => s.real && !s.noLoc); if(v.length > 1) map.fitBounds(v.map(s => [s.lat, s.lng]), {padding:[30,30]}); else map.setView([33.497,126.52], 14); }; go(); setTimeout(go, 300); },
+  home:() => { const go = () => { map.invalidateSize(); const v = shops.filter(s => s.real && !s.noLoc); if(v.length){ const c = SCHOOL, pts = v.flatMap(s => [[s.lat, s.lng], [2*c[0]-s.lat, 2*c[1]-s.lng]]); map.fitBounds(pts, {padding:[20,20]}); } else map.setView(SCHOOL, 14); }; go(); setTimeout(go, 300); },
   resize:() => map.invalidateSize()
  };
 }
@@ -1247,6 +1251,7 @@ async function initMap(){
    await new Promise(r => kakao.maps.load(r));
    const gc = new kakao.maps.services.Geocoder();
    await Promise.all(shops.filter(s => s.geo && !s.noLoc).map(s => new Promise(r => gc.addressSearch(s.addr, (res, st) => { if(st === kakao.maps.services.Status.OK){ s.lat = +res[0].y; s.lng = +res[0].x; } r(); }))));
+   await new Promise(r => { try{ new kakao.maps.services.Places().keywordSearch('제주제일고등학교', (res, st) => { if(st === kakao.maps.services.Status.OK){ const h = res.find(x => /제주제일고등학교$/.test(x.place_name)) || res[0]; SCHOOL = [+h.y, +h.x]; } r(); }); }catch(e){ r(); } });
    M = kakaoMap(); return;
   }catch(e){}
  }
@@ -1256,8 +1261,9 @@ async function initMap(){
 function setView(v){
  $('main').className = 'wrap main ' + (v==='map' ? 'view-both' : 'view-list');
  $('vMap').setAttribute('aria-pressed', v==='map'); $('vList').setAttribute('aria-pressed', v==='list');
- if(M) setTimeout(() => M.resize(), 50);
+ if(M) setTimeout(() => { M.resize(); if(v === 'map' && !homed){ homed = true; M.home(); } }, 50);
 }
+let homed = false;
 /* 구글 시트(CSV) 읽기: 첫 줄 제목 = 가게이름,업종,주소,위도,경도,연락처,기수,소개,혜택,링크,소식지소개,공개동의 */
 function photo(u){
  const m = u.match(/drive\.google\.com\/(?:open\?id=|file\/d\/|uc\?id=)([\w-]+)/);
