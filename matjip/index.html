@@ -914,7 +914,7 @@ body{font-size:15px;line-height:1.55}
  </div>
  <a class="reg" id="reg" href="#" target="_blank" rel="noopener">우리 가게 올리기</a>
 </div></header>
-<div class="sample"><div class="wrap"><b>미리보기</b> · 초안입니다. "확정" 표시가 붙은 5곳은 동문 가게이고, "임시" 표시가 붙은 5곳(이름 앞에 "예시)")은 자리만 잡아 둔 가상의 가게입니다.</div></div>
+<div class="sample"><div class="wrap"><b>미리보기</b> · "임시" 가게는 자리만 잡아 둔 예시예요.</div></div>
 
 <div class="bar"><div class="wrap">
  <div class="chips" id="chips" role="group" aria-label="음식 종류"></div>
@@ -1098,8 +1098,8 @@ function shareUrl(s){
 }
 async function share(s){
  const url = shareUrl(s), b = $('shr');
- const text = `${s.name}${s.gisu ? ' · ' + s.gisu + '회 동문 가게' : ''}${s.benefit ? '\n동문 혜택: ' + s.benefit : ''}\n一脈 동문 맛집 지도`;
- if(navigator.share){ try{ await navigator.share({title: s.name + ' | 一脈 동문 맛집', text, url}); return; }catch(e){ if(e.name === 'AbortError') return; } }
+ const text = `${s.name}${s.gisu ? ' (' + s.gisu + '회 동문 가게)' : ''}${s.benefit ? ' · ' + s.benefit : ''}`;
+ if(navigator.share){ try{ await navigator.share({text, url}); return; }catch(e){ if(e.name === 'AbortError') return; } }
  try{ await navigator.clipboard.writeText(text + '\n' + url); }catch(e){ const t = document.createElement('textarea'); t.value = text + '\n' + url; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); }catch(err){} t.remove(); }
  b.textContent = '주소를 복사했어요. 카톡방에 붙여 넣으세요 ✓';
  setTimeout(() => { if($('shr') === b) b.textContent = '이 가게 공유하기 (카톡방에 올리기)'; }, 3500);
@@ -1196,6 +1196,8 @@ const loadJS = src => new Promise((ok, no) => { const t = document.createElement
 function kakaoMap(){
  const K = kakao.maps, el = $('map');
  const map = new K.Map(el, {center:new K.LatLng(33.38,126.55), level:10});
+ let moved = false; K.event.addListener(map, 'dragstart', () => { moved = true; });
+ const home = () => { map.relayout(); const v = shops.filter(s => s.real && !s.noLoc); if(v.length > 1){ const b = new K.LatLngBounds(); v.forEach(s => b.extend(new K.LatLng(s.lat, s.lng))); map.setBounds(b, 50, 30, 30, 30); } else { map.setLevel(6); map.setCenter(new K.LatLng(33.497,126.52)); } };
  map.addControl(new K.ZoomControl(), K.ControlPosition.RIGHT);
  const pop = new K.CustomOverlay({yAnchor:1.9, zIndex:3});
  const ovs = shops.map((s,i) => {
@@ -1209,7 +1211,7 @@ function kakaoMap(){
   fit:v => { if(v.length === 1){ map.setLevel(5); map.setCenter(new K.LatLng(v[0].lat, v[0].lng)); return; } const b = new K.LatLngBounds(); v.forEach(s => b.extend(new K.LatLng(s.lat, s.lng))); map.setBounds(b, 40, 40, 40, 40); },
   mark:i => document.querySelectorAll('#map .pin').forEach(p => p.classList.toggle('on', +p.dataset.i === i)),
   focus:i => { map.setLevel(4); map.setCenter(new K.LatLng(shops[i].lat, shops[i].lng)); open(i); },
-  home:() => { map.setLevel(6); map.setCenter(new K.LatLng(33.497,126.52)); },
+  home:() => { home(); [300, 900].forEach(t => setTimeout(() => { if(!moved) home(); }, t)); },
   resize:() => map.relayout()
  };
 }
@@ -1234,7 +1236,7 @@ function osmMap(){
   fit:v => map.fitBounds(v.map(s => [s.lat, s.lng]), {padding:[40,40], maxZoom:13}),
   mark:i => document.querySelectorAll('#map .pin').forEach(p => p.classList.toggle('on', +p.dataset.i === i)),
   focus:i => { map.setView([shops[i].lat, shops[i].lng], 14); ms[i].openPopup(); },
-  home:() => map.setView([33.497,126.52], 14),
+  home:() => { const go = () => { map.invalidateSize(); const v = shops.filter(s => s.real && !s.noLoc); if(v.length > 1) map.fitBounds(v.map(s => [s.lat, s.lng]), {padding:[30,30]}); else map.setView([33.497,126.52], 14); }; go(); setTimeout(go, 300); },
   resize:() => map.invalidateSize()
  };
 }
