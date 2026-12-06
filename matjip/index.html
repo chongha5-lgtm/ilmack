@@ -718,6 +718,7 @@ h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.15;let
 .tg{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
 .tg span{padding:1px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
 .tg .k{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
+.tg .ok{background:#1f7a6d;border-color:#1f7a6d;color:#fff;font-weight:700}
 .tg .f{background:var(--gold);border-color:var(--gold);color:#1b1404;font-weight:700}
 .shop h3{font-size:21px}
 .shop p{margin:0;font-size:15px}
@@ -765,7 +766,7 @@ footer{color:var(--soft);font-size:13px;padding:18px 0 40px;border-top:1px solid
  </div>
  <a class="reg" id="reg" href="#">우리 가게 올리기</a>
 </div></header>
-<div class="sample"><div class="wrap"><b>미리보기</b> · 지금 보이는 맛집 10곳은 모두 <b>예시</b>입니다. 실제 동문 가게가 아닙니다.</div></div>
+<div class="sample"><div class="wrap"><b>미리보기</b> · <b>확인된 동문 가게</b>는 "확인" 표시가 붙은 곳뿐이고, 이름 앞에 "예시)"가 붙은 가게는 화면을 보여 드리기 위한 가상의 가게입니다.</div></div>
 
 <div class="bar"><div class="wrap">
  <div class="chips" id="chips" role="group" aria-label="음식 종류"></div>
@@ -806,7 +807,7 @@ footer{color:var(--soft);font-size:13px;padding:18px 0 40px;border-top:1px solid
 /* ── 설정: 사무국이 정리한 구글 시트를 '웹에 게시(CSV)'한 주소를 넣으면 실제 가게로 바뀝니다 ── */
 const SHEET_CSV = '';
 const FORM_URL = '';   // 등록 설문지 주소
-const KAKAO_KEY = '';  // 카카오 JavaScript 키 (비어 있으면 오픈스트리트맵으로 보임)
+const KAKAO_KEY = '7b1bd95d9b76cf017a2edec073122262';  // 카카오 JavaScript 키 (비어 있으면 오픈스트리트맵으로 보임)
 
 const CATS = [
  {k:'한식',c:'#c42a2f',s:'한'},
@@ -820,6 +821,7 @@ const CATS = [
 ];
 /* 예시 가게 (가상의 이름·번호) */
 const SAMPLE = [
+ {name:'삼달리 꽃밭에서',real:true,geo:true,cat:'카페·빵',addr:'서귀포시 성산읍 삼달리 17-19',lat:33.383,lng:126.84,tel:'064-784-4187',gisu:19,intro:'사계절 꽃 정원과 카페. 애기동백 숲, 올리브 숲길',benefit:'',link:'',feat:true},
  {name:'예시) 한라 흑돼지집',cat:'고기',addr:'제주시 연동 (예시 주소)',lat:33.489,lng:126.489,tel:'064-000-0001',gisu:38,intro:'근고기와 멜젓, 단체석 40석',benefit:'동문 음료 1병 서비스',link:'',feat:true},
  {name:'예시) 탑동 고기국수',cat:'국수·면',addr:'제주시 삼도동 (예시 주소)',lat:33.514,lng:126.522,tel:'064-000-0002',gisu:45,intro:'새벽 6시부터 여는 국숫집',benefit:'동문 곱빼기 무료',link:''},
  {name:'예시) 서귀포 갈치명가',cat:'해산물·횟집',addr:'서귀포시 서귀동 (예시 주소)',lat:33.248,lng:126.563,tel:'064-000-0003',gisu:29,intro:'통갈치구이와 조림',benefit:'4인 이상 10% 할인',link:'https://example.com'},
@@ -828,8 +830,7 @@ const SAMPLE = [
  {name:'예시) 중문 몸국집',cat:'한식',addr:'서귀포시 중문동 (예시 주소)',lat:33.252,lng:126.415,tel:'064-000-0006',gisu:41,intro:'몸국·접짝뼈국 아침 식사',benefit:'',link:''},
  {name:'예시) 노형 일식당',cat:'중식·일식·양식',addr:'제주시 노형동 (예시 주소)',lat:33.484,lng:126.478,tel:'064-000-0007',gisu:53,intro:'제주 생선 초밥, 점심 정식',benefit:'동문 디저트 서비스',link:'https://example.com'},
  {name:'예시) 한림 보리빵집',cat:'카페·빵',addr:'제주시 한림읍 (예시 주소)',lat:33.4,lng:126.27,tel:'064-000-0008',gisu:47,intro:'보리빵·쑥빵 택배 가능',benefit:'동문 10개 사면 1개 더',link:'https://example.com',feat:true},
- {name:'예시) 조천 동네술집',cat:'술집',addr:'제주시 조천읍 (예시 주소)',lat:33.536,lng:126.635,tel:'064-000-0009',gisu:36,intro:'제주 막걸리와 해산물 안주',benefit:'동문 모임 안주 1개',link:''},
- {name:'예시) 표선 바당식당',cat:'한식',addr:'서귀포시 표선면 (예시 주소)',lat:33.326,lng:126.83,tel:'064-000-0010',gisu:61,intro:'성게미역국과 고등어구이',benefit:'동문 공깃밥 무료',link:''}
+ {name:'예시) 조천 동네술집',cat:'술집',addr:'제주시 조천읍 (예시 주소)',lat:33.536,lng:126.635,tel:'064-000-0009',gisu:36,intro:'제주 막걸리와 해산물 안주',benefit:'동문 모임 안주 1개',link:''}
 ];
 const REF = '일맥동문맛집';   // 주문 링크 뒤에 붙는 표시 (나중에 수익 나눔 정산용)
 
@@ -868,7 +869,7 @@ function card(s){
  return `<article class="shop${i===picked?' on':''}" id="s${i}" style="--c:${c.c}">
   <div class="ph" aria-hidden="true"><span>${esc(c.s)}</span><em>대표 사진 자리</em></div>
   <div class="bd">
-   <div class="tg"><span class="k">${esc(s.gisu)}회</span><span>${esc(s.cat)}</span>${s.feat?'<span class="f">소식지 소개</span>':''}</div>
+   <div class="tg"><span class="k">${esc(s.gisu)}회</span><span>${esc(s.cat)}</span>${s.real?'<span class="ok">확인</span>':''}${s.feat?'<span class="f">소식지 소개</span>':''}</div>
    <h3>${esc(s.name)}</h3>
    <p>${esc(s.intro)}</p>
    <p class="ad">${esc(s.addr)}</p>
@@ -953,8 +954,10 @@ function osmMap(){
 async function initMap(){
  if(KAKAO_KEY){
   try{
-   await loadJS('https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=' + encodeURIComponent(KAKAO_KEY));
+   await loadJS('https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&libraries=services&appkey=' + encodeURIComponent(KAKAO_KEY));
    await new Promise(r => kakao.maps.load(r));
+   const gc = new kakao.maps.services.Geocoder();
+   await Promise.all(shops.filter(s => s.geo).map(s => new Promise(r => gc.addressSearch(s.addr, (res, st) => { if(st === kakao.maps.services.Status.OK){ s.lat = +res[0].y; s.lng = +res[0].x; } r(); }))));
    M = kakaoMap(); return;
   }catch(e){}
  }
@@ -980,8 +983,8 @@ function parseCSV(t){
  if(f || r.length){ r.push(f); rows.push(r); }
  const h = rows.shift().map(x => x.trim());
  const g = (row, k) => (row[h.indexOf(k)] || '').trim();
- return rows.map(row => ({name:g(row,'가게이름'), cat:g(row,'업종'), addr:g(row,'주소'), lat:+g(row,'위도'), lng:+g(row,'경도'), tel:g(row,'연락처'), gisu:parseInt(g(row,'기수'))||0, intro:g(row,'소개'), benefit:g(row,'혜택'), link:/^https:\/\//.test(g(row,'링크')) ? g(row,'링크') : '', feat:g(row,'소식지소개')==='O', ok:g(row,'공개동의')}))
-  .filter(s => s.name && s.ok.startsWith('동의') && isFinite(s.lat) && s.lat && isFinite(s.lng) && s.lng);
+ return rows.map(row => ({name:g(row,'가게이름'), cat:g(row,'업종'), addr:g(row,'주소'), lat:+g(row,'위도')||33.38, lng:+g(row,'경도')||126.55, geo:!g(row,'위도'), real:true, tel:g(row,'연락처'), gisu:parseInt(g(row,'기수'))||0, intro:g(row,'소개'), benefit:g(row,'혜택'), link:/^https:\/\//.test(g(row,'링크')) ? g(row,'링크') : '', feat:g(row,'소식지소개')==='O', ok:g(row,'공개동의'), pub:g(row,'공개')}))
+  .filter(s => s.name && s.ok.startsWith('동의') && (h.indexOf('공개') < 0 || s.pub === 'O'));
 }
 async function load(){
  if(SHEET_CSV){
