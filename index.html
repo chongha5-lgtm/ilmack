@@ -286,6 +286,7 @@ const E=[
 const P=[
 ["1. 9.","현우식(37회), 해병대 준장 진급","제주시 화북동 출신으로 제주대 ROTC를 거쳐 1998년 해병 소위로 임관했습니다. 제주대 ROTC 출신으로는 두 번째 해병대 장성입니다.","https://www.jnuri.net/mobile/article.html?no=66830","제이누리"],
 ["3. 6.","강기훈(28회), 한국외국어대학교 제13대 총장 취임","한림읍 출신 통계학과 교수로, 이공계와 글로벌캠퍼스 출신 첫 총장입니다. 언어와 AI·데이터를 결합한 'AI 캠퍼스'를 내걸었습니다.","https://www.dhnews.co.kr/news/view/1065589830743769","대학저널"],
+["4. 9.","문준식(4회), (사)대한노인회 제주시지회장 재선","대의원 314명 투표에서 190표(60.5%)를 얻어 제17대 지회장으로 다시 뽑혔습니다. 지난 임기에 본관 리모델링과 엘리베이터·태양열 설비를 마쳤고, 경로당회장 활동비 인상과 섬 지역 회원 지원을 약속했습니다.","https://www.100ssd.co.kr/news/articleView.html?idxno=208029","백세시대"],
 ["4. 24.","문기철(33회), 제주경찰청 총경 승진 내정","1997년 순경으로 출발해 제주경찰청 여성보호계장으로 일하다 총경 승진 대상에 올랐습니다. 이번 승진에서 제주경찰청 소속으로는 유일합니다.","https://jnuri.net/news/article.html?no=68000","제이누리"],
 ["5. 22.","재부산동문회 회장 이취임 (김영은 24회 → 진성검 24회)"],
 ["6. 30.","고태민(38회), 제주소방 구조구급과장","소방안전본부 소방행정팀장으로 일하다 소방정으로 승진하며 7월 1일자로 구조구급과장을 맡았습니다.","https://www.headlinejeju.co.kr/news/articleView.html?idxno=595254","헤드라인제주"],
@@ -300,7 +301,7 @@ const card=(e,i)=>{if(e.f&&/youtu/.test(e.v[0][0]))e={...e,f:""};return `<articl
 for(const g of document.querySelectorAll(".grid[data-sec]")){g.innerHTML=E.map((e,i)=>e.s===g.dataset.sec?card(e,i):"").join("")}
 document.getElementById("plist").innerHTML=P.map(p=>`<li><span class="date">${esc(p[0])}</span><span>${esc(p[1])}${p[2]?`<small class="pd">${esc(p[2])}${p[3]?` <a href="${esc(p[3])}" target="_blank" rel="noopener">${esc(p[4]||"기사")} 기사 보기</a>`:""}</small>`:""}</span></li>`).join("");
 const fest=[[3,"fest"],[3,"fest"],[5,"fest"],[5,"fest"],[6,"fest"]];
-const all=E.map((e,i)=>({m:e.m,s:e.s,i,t:e.t})).concat(fest.map(f=>({m:f[0],s:f[1],i:-1,t:"축제의 날"}))).concat([[1,"people"],[3,"people"],[4,"people"],[5,"people"],[6,"people"],[11,"people"],[11,"people"]].map(f=>({m:f[0],s:f[1],i:-2,t:"동문 동정"})));
+const all=E.map((e,i)=>({m:e.m,s:e.s,i,t:e.t})).concat(fest.map(f=>({m:f[0],s:f[1],i:-1,t:"축제의 날"}))).concat([[1,"people"],[3,"people"],[4,"people"],[4,"people"],[5,"people"],[6,"people"],[11,"people"],[11,"people"]].map(f=>({m:f[0],s:f[1],i:-2,t:"동문 동정"})));
 const mo=document.getElementById("months");let h="";
 for(let m=1;m<=12;m++){const L=all.filter(x=>x.m===m);h+=`<div class="mo${L.length>=6?" hot":""}"><h4>${m}월</h4><div class="dots">${L.map(x=>`<button class="dot c-${x.s}" title="${esc(x.t)}" aria-label="${m}월 ${esc(x.t)}" data-i="${x.i}"></button>`).join("")}</div><small>${L.length}건</small></div>`}
 mo.innerHTML=h;
