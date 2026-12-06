@@ -832,6 +832,55 @@ body{font-size:15px;line-height:1.55}
  .dimg,.dban{border-radius:0}
 }
 @media(prefers-reduced-motion:reduce){.dbox,.dbg{transition:none}}
+
+/* 상세 창 2차 */
+.gal{position:relative;background:#0d1a33}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gtrack::-webkit-scrollbar{display:none}
+.gtrack figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}
+.gtrack img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.gtrack figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:13px}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.gp{left:8px}.gn{right:8px}
+.gcnt{position:absolute;right:10px;bottom:34px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
+.who{margin:0;font-size:16px;color:var(--soft)}
+.who b{color:var(--deep);font-size:20px}
+:root[data-theme=dark] .who b{color:var(--blue)}
+.dben{background:light-dark(#fff6df,#2c2410);border:2px solid var(--gold);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.dben small{font-size:13px;color:var(--gold);font-weight:700}
+.dben em{font-style:normal;color:var(--soft);font-weight:500}
+.dben strong{font-size:19px}
+.cpn{margin-top:6px;min-height:46px;border:0;border-radius:10px;background:var(--gold);color:#1b1404;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.dact{grid-template-columns:1fr 1fr}
+.dact a{min-height:52px;font-size:16px}
+.dact .wide{grid-column:1/-1}
+.dhis{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.dhis h3{font-family:"Noto Sans KR",sans-serif;font-size:15px;font-weight:700}
+.dhis ul{list-style:none;margin:6px 0;padding:0;font-size:14.5px}
+.dhis li{padding:3px 0}
+.dhis li span{display:inline-block;min-width:7.5em;color:var(--soft);font-variant-numeric:tabular-nums}
+.dhis a{font-size:14px;font-weight:700;color:var(--blue)}
+/* 쿠폰 */
+.cp[hidden],.sheet[hidden]{display:none}
+.cp{position:fixed;inset:0;z-index:6000;background:#0b1430;display:flex;align-items:center;justify-content:center;padding:16px}
+.cpbox{position:relative;width:min(420px,100%);max-height:100%;overflow:auto;background:linear-gradient(160deg,#0f2f73,#0b1f4d);color:#fff;border:3px solid var(--gold);border-radius:20px;padding:26px 22px 22px;text-align:center}
+.cpt small{display:block;font-size:13px;opacity:.8}
+.cpt span{display:block;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:22px;color:#ffd56b;margin-top:2px}
+.cpme{margin:18px 0 10px;padding:16px 0;border-top:1px dashed rgba(255,213,107,.6);border-bottom:1px dashed rgba(255,213,107,.6)}
+.cpme b{display:block;font-size:clamp(40px,13vw,56px);line-height:1.1;letter-spacing:.02em}
+.cpme em{display:block;font-style:normal;font-size:28px;font-weight:700;color:#ffd56b;margin-top:4px}
+.cpshop span{display:block;font-size:18px;opacity:.9}
+.cpshop strong{display:block;font-size:22px;margin-top:2px}
+.cpshop small{display:block;font-size:13px;opacity:.75}
+.cpclk{margin:16px auto 6px;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.1);border-radius:10px;padding:8px}
+.cpmsg{margin:8px 0 14px;font-size:16px}
+.cped{background:none;border:0;color:#cfd9ef;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;min-height:36px}
+.cpf{text-align:left;display:flex;flex-direction:column;gap:12px}
+.cpf h2{color:#ffd56b;font-size:22px}
+.cpf p{margin:0;font-size:14px;opacity:.85}
+.cpf label{display:flex;flex-direction:column;gap:4px;font-size:15px}
+.cpf input{min-height:48px;font:inherit;font-size:18px;padding:8px 12px;border-radius:10px;border:0}
+.cpgo{min-height:50px;border:0;border-radius:12px;background:var(--gold);color:#1b1404;font:inherit;font-size:17px;font-weight:700;cursor:pointer;margin-top:4px}
 </style>
 </head>
 <body>
@@ -877,6 +926,7 @@ body{font-size:15px;line-height:1.55}
  </div>
 </main>
 
+<div id="cp" class="cp" hidden><section class="cpbox" id="cpbox" role="dialog" aria-modal="true" aria-label="동문 쿠폰"></section></div>
 <div id="dt" class="sheet" hidden><div class="dbg" id="dbg"></div><section class="dbox" id="dbox" role="dialog" aria-modal="true" aria-labelledby="dtn"></section></div>
 
 <footer><div class="wrap">발행 제주제일고등학교 총동문회 (제32대) · 一脈 소식지와 함께 운영합니다.<br> 가게 정보는 각 동문이 제공했고, 혜택은 가게 사정에 따라 바뀔 수 있습니다.</div></footer>
@@ -904,7 +954,9 @@ const CATS = [
 ];
 /* 예시 가게 (가상의 이름·번호) */
 const SAMPLE = [
- {name:'천둥소리',real:true,geo:true,cat:'고기',addr:'제주시 원남6길 5',lat:33.487,lng:126.497,tel:'',gisu:34,intro:'넓은 고깃집, 점심엔 곰탕·접짝뼈국. 동문 모임 단골',benefit:'',link:'',feat:true},
+ {name:'천둥소리',real:true,geo:true,cat:'고기',addr:'제주시 원남6길 5',lat:33.487,lng:126.497,tel:'064-723-9200',gisu:34,intro:'넓은 고깃집, 점심엔 곰탕·접짝뼈국. 동문 모임 단골',benefit:'동문 음료 1병 서비스',benefitSample:true,parking:'주차 40대',scale:'단체 이용 가능',link:'',feat:true,
+  photos:[['img/chundung_mar19.jpg','3월 19일 일고인 축제의 날 준비회의'],['img/chundung_dec1.jpg','12월 1일 역대·현직 회장단 송년회']],
+  history:[['2026. 3. 19.','일고인 축제의 날 준비회의'],['2026. 12. 1.','역대·현직 회장단 합동 송년회']]},
  {name:'피그',real:true,noLoc:true,cat:'고기',addr:'',lat:0,lng:0,tel:'',gisu:54,intro:'',benefit:'',link:''},
  {name:'별마당 정육식당',real:true,noLoc:true,cat:'고기',addr:'',lat:0,lng:0,tel:'',gisu:0,intro:'정육식당. 축구부 송년회 장소',benefit:'',link:''},
  {name:'제주돈품',real:true,noLoc:true,cat:'고기',addr:'',lat:0,lng:0,tel:'',gisu:0,intro:'동문 부서 합동모임 장소',benefit:'',link:''},
@@ -976,37 +1028,79 @@ function detail(i){
  const s = shops[i], c = catOf(s.cat);
  const tel = s.tel ? s.tel.replace(/[^0-9+]/g,'') : '';
  const kmap = s.noLoc ? `https://map.kakao.com/?q=${encodeURIComponent(s.name)}` : `https://map.kakao.com/link/map/${encodeURIComponent(s.name)},${s.lat},${s.lng}`;
- const go = `https://map.kakao.com/link/to/${encodeURIComponent(s.name)},${s.lat},${s.lng}`;
  const order = s.link ? s.link + (s.link.includes('?') ? '&' : '?') + 'ref=' + encodeURIComponent(REF) : '';
  const row = (k,v) => v ? `<tr><th>${k}</th><td>${v}</td></tr>` : '';
+ const ph = s.photos && s.photos.length ? s.photos : (s.img ? [[s.img, '']] : []);
  $('dbox').style.setProperty('--c', c.c);
  $('dbox').innerHTML = `
   <button class="dx" id="dx" aria-label="닫기">×</button>
-  ${s.img ? `<img class="dimg" src="${esc(s.img)}" alt="${esc(s.name)} 사진">` : `<div class="dban">${icon(s.cat)}</div>`}
+  ${ph.length ? `<div class="gal"><div class="gtrack" id="gtrack">${ph.map(p => `<figure><img src="${esc(p[0])}" alt="${esc(p[1] || s.name)}" loading="lazy">${p[1]?`<figcaption>${esc(p[1])}</figcaption>`:''}</figure>`).join('')}</div>
+    ${ph.length > 1 ? `<button class="gnav gp" data-g="-1" aria-label="이전 사진">‹</button><button class="gnav gn" data-g="1" aria-label="다음 사진">›</button><span class="gcnt" id="gcnt">1 / ${ph.length}</span>` : ''}</div>`
+    : `<div class="dban">${icon(s.cat)}</div>`}
   <div class="dbd">
-   <div class="tg">${s.gisu?`<span class="k">${esc(s.gisu)}회 동문 가게</span>`:''}<span>${esc(s.cat)}</span>${s.real?'<span class="ok">확정</span>':'<span class="tmp">임시</span>'}${s.feat?'<span class="f">소식지 소개</span>':''}</div>
+   <p class="who">${s.gisu ? `<b>${esc(s.gisu)}회</b> ${s.owner ? esc(s.owner)+' ' : ''}동문 가게` : '동문 가게'}</p>
    <h2 id="dtn">${esc(s.name)}</h2>
+   <div class="tg"><span>${esc(s.cat)}</span>${s.real?'<span class="ok">확정</span>':'<span class="tmp">임시</span>'}${s.feat?'<span class="f">소식지 소개</span>':''}</div>
    ${s.intro?`<p class="din">${esc(s.intro)}</p>`:''}
-   ${s.benefit?`<p class="bn"><b>동문 혜택</b> ${esc(s.benefit)}</p>`:''}
+   ${s.benefit?`<div class="dben"><small>동문 혜택${s.benefitSample?' <em>(예시)</em>':''}</small><strong>${esc(s.benefit)}</strong><button class="cpn" id="cpn">동문 쿠폰 보기</button></div>`:''}
    <table class="dtb">
     ${row('주소', s.noLoc ? '확인 중' : esc(s.addr))}
+    ${row('주차', esc(s.parking))}
+    ${row('규모', esc(s.scale))}
     ${row('전화', esc(s.tel))}
-    ${row('운영', s.gisu ? esc(s.gisu)+'회 동문' : '')}
    </table>
    <div class="dact">
-    ${tel?`<a class="pri" href="tel:${esc(tel)}">전화 걸기</a>`:''}
+    ${tel?`<a class="pri" href="tel:${esc(tel)}">전화</a>`:''}
     <a href="${esc(kmap)}" target="_blank" rel="noopener">카카오맵에서 보기</a>
-    ${s.noLoc?'':`<a href="${esc(go)}" target="_blank" rel="noopener">길찾기</a>`}
-    ${order?`<a href="${esc(order)}" target="_blank" rel="noopener">주문·예약</a>`:''}
-    ${s.noLoc?'':`<button class="pin-go" data-i="${i}">이 지도에서 위치 보기</button>`}
+    ${order?`<a class="wide" href="${esc(order)}" target="_blank" rel="noopener">주문·예약</a>`:''}
    </div>
-   ${s.feat?`<p class="dnote"><a href="../" target="_blank" rel="noopener">一脈 소식지에서 이 가게 소식 보기 ›</a></p>`:''}
-   <p class="dnote">방문하시면 "일맥 동문 맛집 보고 왔어요" 한마디 해 주세요!</p>
+   ${s.history && s.history.length ? `<div class="dhis"><h3>동문 모임 이력</h3><ul>${s.history.map(h => `<li><span>${esc(h[0])}</span>${esc(h[1])}</li>`).join('')}</ul><a href="../" target="_blank" rel="noopener">一脈 소식지에서 보기 ›</a></div>` : ''}
   </div>`;
  $('dt').hidden = false; document.body.style.overflow = 'hidden';
  requestAnimationFrame(() => $('dt').classList.add('open'));
  $('dx').focus();
+ const gt = $('gtrack');
+ if(gt && $('gcnt')) gt.addEventListener('scroll', () => { $('gcnt').textContent = `${Math.round(gt.scrollLeft / gt.clientWidth) + 1} / ${ph.length}`; });
+ if($('cpn')) $('cpn').onclick = () => coupon(i);
  pick(i);
+}
+/* 동문 쿠폰: 기수·이름은 이 휴대폰에만 저장, 쿠폰을 연 횟수만 가게별로 셈 */
+let clock = null;
+function me(){ try{ return JSON.parse(localStorage.getItem('matjip-me') || 'null'); }catch(e){ return null; } }
+function coupon(i, edit){
+ const s = shops[i], m = me();
+ $('cp').hidden = false; document.body.style.overflow = 'hidden';
+ if(!m || edit){
+  $('cpbox').innerHTML = `<button class="dx" id="cpx" aria-label="닫기">×</button>
+   <form id="cpf" class="cpf"><h2>동문 확인</h2><p>처음 한 번만 적으면 이 휴대폰에 기억됩니다. 어디에도 전송되지 않아요.</p>
+   <label>졸업 기수<input id="cpg" type="number" inputmode="numeric" min="1" max="99" required placeholder="예: 38" value="${m ? esc(m.g) : ''}"></label>
+   <label>이름<input id="cpnm" required maxlength="10" placeholder="예: 홍길동" value="${m ? esc(m.n) : ''}"></label>
+   <button class="cpgo">쿠폰 보기</button></form>`;
+  $('cpf').onsubmit = e => { e.preventDefault(); try{ localStorage.setItem('matjip-me', JSON.stringify({g:$('cpg').value.trim(), n:$('cpnm').value.trim()})); }catch(err){} coupon(i); };
+  $('cpx').onclick = closeCoupon; $('cpg').focus(); return;
+ }
+ $('cpbox').innerHTML = `<button class="dx" id="cpx" aria-label="닫기">×</button>
+  <div class="cpt"><small>제주제일고등학교 총동문회 · 一脈</small><span>동문 쿠폰</span></div>
+  <div class="cpme"><b>${esc(m.n)}</b><em>${esc(m.g)}회 동문</em></div>
+  <div class="cpshop"><span>${esc(s.name)}</span><strong>${esc(s.benefit)}</strong>${s.benefitSample?'<small>(예시 혜택입니다)</small>':''}</div>
+  <div class="cpclk" id="cpclk"></div>
+  <p class="cpmsg">계산할 때 이 화면을 보여 주세요</p>
+  <button class="cped" id="cped">이름·기수 바꾸기</button>`;
+ const tick = () => { const d = new Date(), p = n => String(n).padStart(2,'0'); $('cpclk').textContent = `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}. ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
+ tick(); clearInterval(clock); clock = setInterval(tick, 1000);
+ $('cpx').onclick = closeCoupon; $('cped').onclick = () => coupon(i, true);
+ countCoupon(s.name);
+}
+function closeCoupon(){ clearInterval(clock); $('cp').hidden = true; if($('dt').hidden) document.body.style.overflow = ''; }
+/* 쿠폰 연 횟수: 총동문회 방문 통계(GoatCounter)에 가게 이름만 보냄. 이름·기수는 보내지 않음 */
+const GC = 'ilmack38';
+function countCoupon(name){
+ if(!/github\.io$/.test(location.hostname)) return;
+ const path = (/\/beta\//.test(location.pathname) ? '연습판 ' : '') + '쿠폰: ' + name;
+ const send = () => window.goatcounter.count({path, title:'동문 쿠폰 ' + name, event:true});
+ if(window.goatcounter && window.goatcounter.count) return send();
+ window.goatcounter = {no_onload:true, endpoint:'https://' + GC + '.goatcounter.com/count'};
+ loadJS('https://gc.zgo.at/count.js').then(() => { const t = setInterval(() => { if(window.goatcounter.count){ clearInterval(t); send(); } }, 100); }).catch(() => {});
 }
 function closeDetail(){
  if($('dt').hidden) return;
@@ -1121,7 +1215,7 @@ function parseCSV(t){
  if(f || r.length){ r.push(f); rows.push(r); }
  const h = rows.shift().map(x => x.trim());
  const g = (row, k) => (row[h.indexOf(k)] || '').trim();
- return rows.map(row => ({name:g(row,'가게이름'), cat:g(row,'업종'), addr:g(row,'주소'), lat:+g(row,'위도')||33.38, lng:+g(row,'경도')||126.55, geo:!g(row,'위도'), real:true, tel:g(row,'연락처'), gisu:parseInt(g(row,'기수'))||0, intro:g(row,'소개'), img:photo(g(row,'사진')), benefit:g(row,'혜택'), link:/^https:\/\//.test(g(row,'링크')) ? g(row,'링크') : '', feat:g(row,'소식지소개')==='O', ok:g(row,'공개동의'), pub:g(row,'공개')}))
+ return rows.map(row => ({name:g(row,'가게이름'), cat:g(row,'업종'), addr:g(row,'주소'), lat:+g(row,'위도')||33.38, lng:+g(row,'경도')||126.55, geo:!g(row,'위도'), real:true, tel:g(row,'연락처'), gisu:parseInt(g(row,'기수'))||0, intro:g(row,'소개'), parking:g(row,'주차'), scale:[g(row,'최대인원') && '최대 '+g(row,'최대인원'), g(row,'룸'), g(row,'단체예약')].filter(Boolean).join(' · '), owner:g(row,'동문이름'), img:photo(g(row,'사진')), benefit:g(row,'혜택'), link:/^https:\/\//.test(g(row,'링크')) ? g(row,'링크') : '', feat:g(row,'소식지소개')==='O', ok:g(row,'공개동의'), pub:g(row,'공개')}))
   .filter(s => s.name && s.ok.startsWith('동의') && (h.indexOf('공개') < 0 || s.pub === 'O'));
 }
 async function load(){
@@ -1145,9 +1239,9 @@ $('chips').addEventListener('click', e => {
 });
 $('list').addEventListener('click', e => { const a = e.target.closest('[data-d]'); if(a) detail(+a.dataset.d); });
 $('list').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.matches('.shop')) detail(+e.target.dataset.d); });
-$('dbox').addEventListener('click', e => { if(e.target.closest('#dx')) closeDetail(); const b = e.target.closest('.pin-go'); if(b){ closeDetail(); pick(+b.dataset.i, true); } });
+$('dbox').addEventListener('click', e => { const g = e.target.closest('.gnav'); if(g){ const t = $('gtrack'); t.scrollBy({left: +g.dataset.g * t.clientWidth, behavior:'smooth'}); } if(e.target.closest('#dx')) closeDetail(); const b = e.target.closest('.pin-go'); if(b){ closeDetail(); pick(+b.dataset.i, true); } });
 $('dbg').addEventListener('click', closeDetail);
-document.addEventListener('keydown', e => { if(e.key === 'Escape') closeDetail(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ if(!$('cp').hidden) closeCoupon(); else closeDetail(); } });
 $('q').addEventListener('input', draw);
 $('sort').addEventListener('change', draw);
 $('vMap').addEventListener('click', () => setView('map'));
