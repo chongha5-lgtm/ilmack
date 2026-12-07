@@ -15,7 +15,7 @@ p{margin:14px 0 0}a{color:#f6c945;font-size:1rem;margin-right:16px}
 </main>
 <script>
 (function(){
-  var V="1207e",q=new URLSearchParams(location.search),f=q.get("f"),y=q.get("y"),d=q.get("d"),t=q.get("t")||"";
+  var V="1207e",q=new URLSearchParams(location.search),f=q.get("f"),y=q.get("y"),d=q.get("d"),s=q.get("s"),t=q.get("t")||"";
   var ok=function(s){return /^[\w-]+$/.test(s||"")};
   document.getElementById("t").textContent=t||"영상 보기";
   if(t)document.title=t+" · 一脈 소식지";
@@ -24,8 +24,8 @@ p{margin:14px 0 0}a{color:#f6c945;font-size:1rem;margin-right:16px}
     var v=document.createElement("video");v.controls=true;v.setAttribute("playsinline","");v.preload="metadata";
     v.poster="vid/"+f+".jpg";v.src="vid/"+f+".mp4?v="+V;box.appendChild(v);
   }else if(ok(y)){
-    box.innerHTML='<iframe src="https://www.youtube.com/embed/'+y+'?playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="영상"></iframe>';
-    links.innerHTML+='<a href="https://youtu.be/'+y+'" target="_blank" rel="noopener">유튜브에서 보기</a>';
+    box.innerHTML='<iframe src="https://www.youtube.com/embed/'+y+'?playsinline=1&rel=0'+(/^\d+$/.test(s||"")?'&start='+s:'')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="영상"></iframe>';
+    links.innerHTML+='<a href="https://youtu.be/'+y+(/^\d+$/.test(s||"")?'?t='+s:'')+'" target="_blank" rel="noopener">유튜브에서 보기</a>';
   }else if(ok(d)){
     box.innerHTML='<iframe src="https://drive.google.com/file/d/'+d+'/preview" allow="autoplay; fullscreen" allowfullscreen title="영상"></iframe>';
   }else{box.innerHTML='<p style="padding:20px">영상을 찾지 못했어요.</p>'}
