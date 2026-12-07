@@ -31,6 +31,7 @@ for k in $( (grep -oE '[^a-z]f:"[A-Za-z0-9_-]+"' "$html" | sed -E 's/.*f:"(.*)"/
   done
 done
 [ -f "$SRC/thumb.jpg" ] && cp "$SRC/thumb.jpg" thumb.jpg
+cp "$REPO/tools/watch.html" watch.html   # "새 창에서 보기" 전용 영상 페이지
 
 # index.html 복사 + 유튜브 인라인 재생 스크립트를 </body> 앞에 삽입
 python3 -I "$REPO/tools/beta-mark.py" build "$html" "$REPO/tools/yt-inline.html" index.html

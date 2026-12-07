@@ -6,13 +6,13 @@
   document.querySelectorAll('a[href*="youtu.be/"],a[href*="youtube.com/watch"],a.vbtn[href*="drive.google.com/file/d/"]').forEach(function(a){
     var dr=a.href.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
     var m=dr||a.href.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/);if(!m)return;
-    var id=m[1],pid="yt-"+id+"-"+(n++);
+    var id=m[1],ttl=((a.closest('.card')&&a.closest('.card').querySelector('h3'))||{}).textContent||((a.closest('li')&&a.closest('li').textContent)||'').replace(/영상보기.*/,'').trim().slice(0,40),pid="yt-"+id+"-"+(n++);
     var b=document.createElement("button");b.type="button";
     b.className=a.classList.contains("vbtn")?a.className+" vtog ytog":"vlink ytog";
     b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls",pid);b.dataset.yt=id;if(dr)b.dataset.dr="1";
     b.textContent=a.textContent;
     var p=document.createElement(a.closest(".vids")?"div":"span");p.className="ytplay";p.id=pid;p.hidden=true;
-    p.innerHTML='<span class="ytbox" style="display:block"></span><a href="'+(dr?a.href:'https://youtu.be/'+id)+'" target="_blank" rel="noopener">'+(dr?'영상이 안 나오면 새 창에서 보기':'유튜브에서 보기')+'</a>';
+    p.innerHTML='<span class="ytbox" style="display:block"></span><a href="watch.html?'+(dr?'d=':'y=')+id+'&t='+encodeURIComponent(ttl)+'" target="_blank" rel="noopener">영상이 안 나오면 새 창에서 보기</a>';
     a.replaceWith(b);
     var host=b.closest(".vids");(host||b).after(p);
   });
