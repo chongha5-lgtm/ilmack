@@ -122,7 +122,7 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 <img src="img/fest1.jpg" alt="제45회 일고인 축제의 날, 개척·단결·승리·청룡·일맥 깃발 아래 모인 동문들">
 <div class="cap"><div class="wrap">
 <h1>동문 속으로 더 깊이, 2026 一脈이 걸어온 한 해</h1>
-<p>제32대 총동문회가 1월 장학기금 기탁부터 12월 역대·현직 회장단 송년회까지, 동문 여러분과 함께한 <span id="nEvK">마흔여섯</span> 가지 소식을 한 권에 담았습니다.</p>
+<p>제32대 총동문회가 1월 장학기금 기탁부터 12월 역대·현직 회장단 송년회까지, 동문 여러분과 함께한 <span id="nEvK">일흔일곱</span> 가지 소식을 한 권에 담았습니다.</p>
 </div></div>
 </section>
 
@@ -138,8 +138,8 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 <p class="sign">2026년 12월, 제주제일고등학교 총동문회</p>
 </div>
 <div class="nums" aria-label="숫자로 보는 2026년">
-<div><b id="nEv">46</b><span>소식지에 담은 행사와 소식</span></div>
-<div><b id="nVid">34</b><span>영상으로 남은 행사</span></div>
+<div><b id="nEv">77</b><span>소식지에 담은 행사와 소식</span></div>
+<div><b id="nVid">44</b><span>영상으로 남은 행사</span></div>
 <div><b>7차</b><span>회장단 회의</span></div>
 <div><b>2천여 명</b><span>축제의 날 참석 (한라일보 보도)</span></div>
 </div>
@@ -325,7 +325,7 @@ mo.innerHTML=h;
 mo.addEventListener("click",ev=>{const b=ev.target.closest(".dot");if(!b)return;const i=+b.dataset.i;const el=i>=0?document.getElementById("e"+i):document.getElementById(i===-1?"festival":"people");el.scrollIntoView({behavior:"smooth",block:"start"});if(i>=0){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}});
 document.addEventListener("click",ev=>{const b=ev.target.closest(".vtog");if(!b)return;const p=document.getElementById("vp-"+b.dataset.f);const v=p.querySelector("video");const open=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",open);p.hidden=!open;if(open){for(const o of document.querySelectorAll(".vplay video"))if(o!==v)o.pause();if(!v.src){v.src="vid/"+b.dataset.f+".mp4?v=1207e";v.addEventListener("ended",()=>v.load())}v.play().catch(()=>{})}else v.pause()});
 document.getElementById("nEv").textContent=all.length;document.getElementById("nEvK").textContent=(n=>{const T=["","열","스물","서른","마흔","쉰","예순","일흔","여든","아흔"],O=["","한","두","세","네","다섯","여섯","일곱","여덟","아홉"];if(n<1||n>99)return String(n);const t=Math.floor(n/10),o=n%10;return(t===2&&!o?"스무":T[t])+O[o]})(all.length);
-document.getElementById("nVid").textContent=new Set([...document.querySelectorAll("a[href]")].map(a=>a.href).concat([...document.querySelectorAll(".vtog")].map(b=>b.dataset.f)).filter(h=>h).filter(h=>/drive\.google|youtu/.test(h))).size;
+document.getElementById("nVid").textContent=new Set([...document.querySelectorAll(".vtog")].map(b=>"f:"+b.dataset.f).concat([...document.querySelectorAll("a[href]")].filter(a=>/drive\.google|youtu/.test(a.href)&&!/새 창/.test(a.textContent)).map(a=>a.href))).size;
 }
 </script>
 <div id="y25" hidden role="dialog" aria-modal="true" aria-label="2025 一脈 영상집"><div class="in"><div class="hd"><h3>2025 一脈 영상집 · 사진으로 돌아보는 한 해<small>2025.01 ~ 2025.12 · 7분 35초</small></h3><button type="button" class="x" id="y25x">닫기 ✕</button></div><video controls playsinline preload="none" poster="vid/y2025.jpg"></video></div></div>
