@@ -32,8 +32,8 @@ h = h.replace("const P=[", "const P=window.__P=[", 1)
 nav_old = re.search(r'<nav aria-label="꼭지 바로가기">.*?</nav>', h, re.S).group(0)
 h = h.replace(nav_old, "")
 nav_new = ('<nav id="menu" aria-label="장 바로가기"><div class="wrap">'
-           '<a href="#org">총동문회</a><a href="#festival">축제</a><a href="#school">모교와 함께</a>'
-           '<a href="#grad">졸업기념</a><a href="#class">회별기념</a><a href="#people">기타</a><a href="#rep">대표행사</a>'
+           '<a href="#rep">一脈 행사</a><a href="#org">총동문회</a><a href="#festival">축제</a><a href="#school">모교와 함께</a>'
+           '<a href="#grad">졸업기념</a><a href="#class">회별기념</a><a href="#people">기타</a>'
            '</div></nav>')
 h = h.replace("</header>", "</header>\n" + nav_new, 1)
 
@@ -48,7 +48,7 @@ pride = '''
 # 6) 대표행사 + 함께한 마음 (맺는 글 앞)
 rep_html = '''
 <section class="band" id="rep" style="background:var(--card)"><div class="wrap">
-<div class="sec-h"><h2>대표행사</h2><p>매년 돌아오는 큰 행사를 해마다 모았습니다. 그 해에 자료가 있는 행사만 보입니다.</p></div>
+<div class="sec-h"><h2>一脈 행사</h2><p>매년 돌아오는 큰 행사를 해마다 모았습니다. 그 해에 자료가 있는 행사만 보입니다.</p></div>
 <div class="years" id="repYears" role="tablist" aria-label="연도 고르기"></div>
 <div class="grid rep-grid" id="repGrid"></div>
 <p class="note">옛날 자료는 찾는 대로 연도를 더해 가겠습니다.</p>
