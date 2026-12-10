@@ -20,7 +20,7 @@ P = [("초대","고점상",1),("2·3·5대",None,1),("4대","홍춘기",1),("6�
      ("29대","양경필",0),("30대","김양근",0),("31대","강지윤",0),("32대","강희석",0)]
 
 pcards = []
-for d, n, dead in P:
+for d, n, dead in reversed(P):
     cur = d == "32대"
     name = ("故 " if dead else "") + n if n else "이름 확인 중"
     cls = "pc2" + (" cur" if cur else "") + ("" if n else " tbd")
@@ -40,7 +40,7 @@ nav.sub a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .gchart svg{display:block;width:100%;height:auto;overflow:visible}
 .gchart text{font-family:inherit;fill:var(--soft);font-size:12px}
 .gchart .val{fill:var(--ink);font-weight:700;font-size:13px}
-.plist2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.plist2{list-style:none;margin:0;padding:0 0 10px;display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:132px;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.plist2 .pc2{scroll-snap-align:start}
 .pc2{background:var(--card);border-radius:12px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
 .pc2 .av{width:64px;height:64px;border-radius:50%;background:var(--line);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;margin-bottom:6px}
 .pc2 .av svg{width:56px;height:56px;fill:var(--soft);opacity:.55}
@@ -74,7 +74,7 @@ top = '''
 <hr class="sp">
 <section id="pres">
 <h2 class="part">역대 총동문회장</h2>
-<p class="lead">초대부터 현재 제32대까지 이어 온 회장님입니다. 사진은 원본을 받는 대로 바꿔 넣습니다.</p>
+<p class="lead">현재 제32대 회장님부터 초대까지 이어 온 회장님입니다. 옆으로 넘겨 보세요. 사진은 원본을 받는 대로 바꿔 넣습니다.</p>
 <ul class="plist2">%s</ul>
 <p class="note">故는 고인이 되신 분입니다. 이름이 &lsquo;확인 중&rsquo;인 곳은 총동문회 사무국 확인 후 채웁니다.</p>
 </section>

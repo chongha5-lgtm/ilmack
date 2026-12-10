@@ -48,6 +48,11 @@ nums_new = ('<div class="nums" aria-label="숫자로 보는 총동문회">'
             '<span id="nEv" hidden></span><span id="nVid" hidden></span></p>')
 h = h.replace(nums_old, nums_new, 1)
 
+# 4-3) 축제 장의 긴 문구(5.7.)를 간략하게
+_m = re.search(r"제2차 축제 점검과 제3차 회장단 회의\..*?다짐했습니다\.", h, re.S)
+assert _m, "축제 5.7. 문구를 찾지 못함"
+h = h.replace(_m.group(0), "제2차 축제 점검과 제3차 회장단 회의. 책자 412쪽에 광고가 늘고, 푸짐한 경품과 Clean 축제를 준비했습니다.", 1)
+
 # 5) 올해의 자랑 (여는 글 아래)
 pride = '''
 <section class="band" id="pride" style="background:var(--card)"><div class="wrap">
@@ -71,6 +76,7 @@ hist_html = '''
 <section class="band" id="hist"><div class="wrap">
 <div class="sec-h"><h2>一脈 역사관</h2><p>一脈의 역사를 1편부터 6편까지 차례로 만나 보세요. 새 편은 공개 시각(한국시간)이 되면 저절로 열립니다. 옆으로 넘겨 보세요.</p></div>
 <div class="rail" id="histRail" tabindex="0" aria-label="一脈 역사관 1편부터 6편"></div>
+<p class="aiq">※ 역사관 포스터의 그림은 AI가 만든 이미지입니다.</p>
 </div></section>
 '''
 heart_html = '''
@@ -204,7 +210,7 @@ body.pop-open{overflow:hidden}
 .rail .pc .vb{bottom:8px;right:8px}
 .rail .pc.hc .pi{display:flex;align-items:center;justify-content:center;background:#0f1d3d;color:#fff;aspect-ratio:3/4;padding:0}
 .rail .pc.hc .pi img{object-position:center}
-.hintro{padding:14px 16px 24px;text-align:center}.hintro img{display:block;width:100%;max-width:420px;max-height:64vh;object-fit:contain;margin:0 auto;border-radius:6px}.hintro .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}.hintro .row button{min-height:48px;padding:0 22px;font-size:18px;font-weight:700;border-radius:999px;border:0;cursor:pointer}.hintro .go{background:var(--red);color:#fff}.hintro .no{background:var(--card);color:var(--ink);border:1px solid var(--line)!important}
+.hintro{padding:12px 16px 18px;text-align:center}.hintro img{display:block;width:auto;max-width:min(300px,72vw);max-height:46vh;object-fit:contain;margin:0 auto;border-radius:6px}.hintro .aiq{margin:8px 0 0}#pop.intro .foot{display:none}#pop.intro .sheet{max-height:none}@media(max-width:700px){#pop.intro .sheet{border-radius:18px 18px 0 0}}.aiq{font-size:14px;color:var(--soft);margin:10px 0 0}.hintro .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}.hintro .row button{min-height:48px;padding:0 22px;font-size:18px;font-weight:700;border-radius:999px;border:0;cursor:pointer}.hintro .go{background:var(--red);color:#fff}.hintro .no{background:var(--card);color:var(--ink);border:1px solid var(--line)!important}
 .rail .pc.hc .hn{font:800 40px/1 "Nanum Myeongjo",serif}
 .rail .pc.hc.soon{cursor:default;opacity:.85}
 .rail .pc .vb.soonb{background:rgba(0,0,0,.45);box-shadow:none}
@@ -273,6 +279,7 @@ js = r'''
     pop.querySelector(".xx").focus();
   }
   function close(quiet){
+    pop.classList.remove("intro");
     if(pop.hidden&&!cur&&!custom)return;
     if(cur){
       stopMedia(cur);
@@ -407,7 +414,8 @@ js = r'''
       var seen=0;try{seen=+localStorage.getItem("histSeen")||0}catch(_){}
       if(last.n>seen){
         setTimeout(function(){
-          openHTML('<div class="hintro"><img src="'+last.p+'" alt="일맥역사관 '+last.n+'편 안내 포스터"><div class="row"><button type="button" class="go" id="hiGo">\u25b6 '+last.n+'편 보기</button></div></div>');
+          openHTML('<div class="hintro"><img src="'+last.p+'" alt="일맥역사관 '+last.n+'편 안내 포스터"><p class="aiq">※ 포스터 그림은 AI가 만든 이미지입니다.</p><div class="row"><button type="button" class="go" id="hiGo">\u25b6 '+last.n+'편 보기</button></div></div>');
+          pop.classList.add("intro");
           try{localStorage.setItem("histSeen",String(last.n))}catch(_){}
           document.getElementById("hiGo").addEventListener("click",function(){hPlay(last)});
         },700);
