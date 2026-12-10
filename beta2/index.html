@@ -264,7 +264,7 @@ nav#menu a{min-height:40px}
 </head>
 <body>
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제32대 · 2026년 송년호</span><div class="mmg"><a class="mm" data-beta-link="1" href="../beta/manman/" target="_blank" rel="noopener">만만장학금 현황 보기 ›</a><a class="mm" data-beta-link="1" href="../beta/pride/" target="_blank" rel="noopener">자랑스런 일고인 ›</a><a class="mm" data-beta-link="1" href="../beta/matjip/" target="_blank" rel="noopener">동문 맛집 지도 ›</a><button type="button" class="mm" id="y25b" data-f="y2025">2025년 자취 ›</button></div></div></header>
-<nav id="menu" aria-label="장 바로가기"><div class="wrap"><a href="#rep">一脈 행사</a><a href="#hist">一脈 역사관</a><a href="#org">총동문회</a><a href="#festival">축제</a><a href="#school">모교와 함께</a><a href="#grad">졸업기념</a><a href="#class">회별기념</a><a href="#people">기타</a><a href="archive/">총동문회 자료실</a></div></nav>
+<nav id="menu" aria-label="장 바로가기"><div class="wrap"><a href="#greet">인사말</a><a href="#rep">一脈 행사</a><a href="#hist">一脈 역사관</a><a href="#year">한 해 달력</a><a href="#org">총동문회</a><a href="#festival">축제</a><a href="#school">모교와 함께</a><a href="#give">장학과 나눔</a><a href="#grad">졸업기념</a><a href="#class">회별기념</a><a href="#people">기타</a><a href="#pride">자랑스런 일고인</a><a href="#heart">함께한 마음</a><a href="archive/">총동문회 자료실</a></div></nav>
 
 <section class="hero">
 <img src="../beta/img/fest1.jpg" alt="제45회 일고인 축제의 날, 개척·단결·승리·청룡·일맥 깃발 아래 모인 동문들">
@@ -726,12 +726,19 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
     if(!f.length)return;var a=f[0],z=f[f.length-1];
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
   });
-  /* 메뉴: 지금 보는 장에 불 켜기 */
-  var links=[].slice.call(document.querySelectorAll("#menu a"));
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){links.forEach(function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+x.target.id)});var on=document.querySelector('#menu a[aria-current="true"]');if(on&&on.scrollIntoView)on.parentNode.scrollTo({left:on.offsetLeft-16,behavior:"smooth"})}})},{rootMargin:"-30% 0px -60% 0px"});
-    document.querySelectorAll("section[id]").forEach(function(s){io.observe(s)});
+  /* 메뉴: 지금 보는 장에 파란 둥근 표시 (화면 위쪽 30% 선을 지난 마지막 장) */
+  var links=[].slice.call(document.querySelectorAll("#menu a[href^='#']"));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});
+  var lastOn=null,tick=false;
+  function spy(){
+    tick=false;var y=window.innerHeight*0.3,cur=0;
+    secs.forEach(function(sc,i){if(sc&&sc.getBoundingClientRect().top<=y)cur=i});
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=secs.length-1;
+    links.forEach(function(a,i){a.setAttribute("aria-current",i===cur?"true":"false")});
+    if(cur!==lastOn){lastOn=cur;var on=links[cur];if(on&&on.parentNode)on.parentNode.scrollTo({left:on.offsetLeft-16,behavior:"smooth"})}
   }
+  window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});
+  window.addEventListener("resize",spy);spy();
 })();
 </script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;pointer-events:auto;cursor:default}#beta-badge small{font-weight:500;opacity:.85;margin-left:4px}@media print{#beta-badge{display:none}}</style>

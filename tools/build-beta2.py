@@ -32,8 +32,10 @@ h = h.replace("const P=[", "const P=window.__P=[", 1)
 nav_old = re.search(r'<nav aria-label="꼭지 바로가기">.*?</nav>', h, re.S).group(0)
 h = h.replace(nav_old, "")
 nav_new = ('<nav id="menu" aria-label="장 바로가기"><div class="wrap">'
-           '<a href="#rep">一脈 행사</a><a href="#hist">一脈 역사관</a><a href="#org">총동문회</a><a href="#festival">축제</a><a href="#school">모교와 함께</a>'
-           '<a href="#grad">졸업기념</a><a href="#class">회별기념</a><a href="#people">기타</a><a href="archive/">총동문회 자료실</a>'
+           '<a href="#greet">인사말</a><a href="#rep">一脈 행사</a><a href="#hist">一脈 역사관</a><a href="#year">한 해 달력</a>'
+           '<a href="#org">총동문회</a><a href="#festival">축제</a><a href="#school">모교와 함께</a><a href="#give">장학과 나눔</a>'
+           '<a href="#grad">졸업기념</a><a href="#class">회별기념</a><a href="#people">기타</a>'
+           '<a href="#pride">자랑스런 일고인</a><a href="#heart">함께한 마음</a><a href="archive/">총동문회 자료실</a>'
            '</div></nav>')
 h = h.replace("</header>", "</header>\n" + nav_new, 1)
 
@@ -434,12 +436,19 @@ js = r'''
     if(!f.length)return;var a=f[0],z=f[f.length-1];
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
   });
-  /* 메뉴: 지금 보는 장에 불 켜기 */
-  var links=[].slice.call(document.querySelectorAll("#menu a"));
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){links.forEach(function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+x.target.id)});var on=document.querySelector('#menu a[aria-current="true"]');if(on&&on.scrollIntoView)on.parentNode.scrollTo({left:on.offsetLeft-16,behavior:"smooth"})}})},{rootMargin:"-30% 0px -60% 0px"});
-    document.querySelectorAll("section[id]").forEach(function(s){io.observe(s)});
+  /* 메뉴: 지금 보는 장에 파란 둥근 표시 (화면 위쪽 30% 선을 지난 마지막 장) */
+  var links=[].slice.call(document.querySelectorAll("#menu a[href^='#']"));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});
+  var lastOn=null,tick=false;
+  function spy(){
+    tick=false;var y=window.innerHeight*0.3,cur=0;
+    secs.forEach(function(sc,i){if(sc&&sc.getBoundingClientRect().top<=y)cur=i});
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=secs.length-1;
+    links.forEach(function(a,i){a.setAttribute("aria-current",i===cur?"true":"false")});
+    if(cur!==lastOn){lastOn=cur;var on=links[cur];if(on&&on.parentNode)on.parentNode.scrollTo({left:on.offsetLeft-16,behavior:"smooth"})}
   }
+  window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});
+  window.addEventListener("resize",spy);spy();
 })();
 </script>
 '''
