@@ -30,3 +30,6 @@
 
 ## 화면이 안 바뀔 때
 - 병합 후 1~2분이 지나도 새 화면이 안 보이면 GitHub의 [Actions](https://github.com/chongha5-lgtm/ilmack/actions) 에서 맨 위 "pages build and deployment" 상태를 봅니다. 빨간 X면 "Re-run failed jobs", "대기 중"이 오래가면 작은 수정을 새로 병합해 새 배포를 시작합니다.
+
+## 연습판2 총동문회 자료실 (beta2b/archive/ 등)
+졸업생 수 그래프, 역대 총동문회장(사진은 교체 예정), 만만장학금 현황을 한 페이지에 모은 자료실입니다. 소식지 첫머리 숫자 칸과 메뉴에서 연결됩니다. `python3 tools/build-beta2.py` 로 함께 만들어집니다.
