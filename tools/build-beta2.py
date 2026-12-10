@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""연습판2 만들기: beta/index.html 을 읽어 beta2/index.html 을 만듭니다.
+본판(루트)과 연습판(beta/)은 건드리지 않습니다. 사진·영상은 ../beta/ 것을 그대로 씁니다.
+사용: python3 -I tools/build-beta2.py
+"""
+import re, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+src = (ROOT / "beta" / "index.html").read_text(encoding="utf-8")
+h = src
+
+# 1) 사진·영상·보조 페이지 길을 ../beta/ 로
+h = re.sub(r'(["\'`(=])(img|vid)/', r'\1../beta/\2/', h)
+h = h.replace('href="manman/"', 'href="../beta/manman/"').replace('href="pride/"', 'href="../beta/pride/"').replace('href="matjip/"', 'href="../beta/matjip/"')
+h = h.replace('watch.html?', '../beta/watch.html?')
+h = h.replace('href="thumb.jpg"', 'href="../beta/thumb.jpg"')
+
+# 2) 방문 통계(본판용) 제거, 제목·표지 이름 바꾸기
+if "<!--STATS-->" in h:
+    h = h[:h.index("<!--STATS-->")] + h[h.index("<!--/STATS-->") + len("<!--/STATS-->"):]
+h = h.replace("<title>2026 一脈 소식지</title>", "<title>2026 一脈 소식지 · 연습판2</title>")
+h = h.replace("연습판<small>검토용</small>", "연습판2<small>검토용</small>")
+h = h.replace("연습판입니다. 확인 후 본판 반영하면 본판 주소에 올라갑니다.", "연습판2입니다. 새 화면을 시험하는 곳이며 본판과 무관합니다.")
+
+# 3) 데이터를 뒤쪽 스크립트에서도 쓸 수 있게
+h = h.replace("const E=[", "const E=window.__E=[", 1)
+h = h.replace("const P=[", "const P=window.__P=[", 1)
+
+# 4) 고정 메뉴: 맨 위(제호 바로 아래)로 옮기고 7개로
+nav_old = re.search(r'<nav aria-label="꼭지 바로가기">.*?</nav>', h, re.S).group(0)
+h = h.replace(nav_old, "")
+nav_new = ('<nav id="menu" aria-label="장 바로가기"><div class="wrap">'
+           '<a href="#org">총동문회</a><a href="#festival">축제</a><a href="#school">모교와 함께</a>'
+           '<a href="#grad">졸업기념</a><a href="#class">회별기념</a><a href="#people">기타</a><a href="#rep">대표행사</a>'
+           '</div></nav>')
+h = h.replace("</header>", "</header>\n" + nav_new, 1)
+
+# 5) 올해의 자랑 (여는 글 아래)
+pride = '''
+<section class="band" id="pride" style="background:var(--card)"><div class="wrap">
+<div class="sec-h"><h2>⭐ 올해의 자랑</h2><p>2026년 이름을 빛낸 일고인을 옆으로 넘겨 보세요.</p></div>
+<div class="rail" id="prideRail" tabindex="0" aria-label="올해의 자랑 카드 목록"></div>
+</div></section>
+'''
+h = h.replace('<section class="band cal" id="year">', pride + '\n<section class="band cal" id="year">', 1)
+
+# 6) 대표행사 + 함께한 마음 (맺는 글 앞)
+rep = '''
+<section class="band" id="rep"><div class="wrap">
+<div class="sec-h"><h2>대표행사</h2><p>매년 돌아오는 큰 행사를 해마다 모았습니다. 그 해에 자료가 있는 행사만 보입니다.</p></div>
+<div class="years" id="repYears" role="tablist" aria-label="연도 고르기"></div>
+<div class="grid rep-grid" id="repGrid"></div>
+<p class="note">옛날 자료는 찾는 대로 연도를 더해 가겠습니다.</p>
+</div></section>
+
+<section class="band" id="heart" style="background:var(--card)"><div class="wrap">
+<div class="sec-h"><h2>💙 함께한 마음 · 만만장학금</h2><p>후배들을 위해 동문 만 명이 만 원 이상. 2026년 11월 26일 기준입니다.</p></div>
+<div class="nums heart-nums">
+<div><b>742명</b><span>올해 참여 동문</span></div>
+<div><b>1,356만 원</b><span>올해 모금액</span></div>
+<div><b>500만 원</b><span>6월 5일 모교에 전달</span></div>
+<div><b>5,420만 원</b><span>2022년부터 누적 기부</span></div>
+</div>
+<div class="meter" aria-label="목표 1만 명 중 742명 참여"><div class="bar"><i style="width:7.42%"></i></div><div class="row"><span>목표 동문 <b>1만 명</b>까지</span><span><b>742명</b> · 7.4%</span></div></div>
+<p style="margin:18px 0 0"><a class="vbtn ghost-link" href="../beta/manman/" target="_blank" rel="noopener">만만장학금 현황 자세히 보기 ›</a></p>
+</div></section>
+'''
+h = h.replace('<section class="band close" id="end">', rep + '\n<section class="band close" id="end">', 1)
+
+# 7) CSS
+css = r'''
+<style id="beta2-css">
+/* ===== 연습판2: 맨 위 고정 메뉴 ===== */
+html{scroll-padding-top:70px}
+nav#menu{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--blue);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+nav#menu .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav#menu .wrap::-webkit-scrollbar{display:none}
+nav#menu a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;font-size:17px;font-weight:700;color:var(--ink);background:var(--card);border-radius:999px;text-decoration:none;white-space:nowrap}
+nav#menu a[aria-current=true]{background:var(--blue);color:#fff}
+nav#menu a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* ===== 짧은 카드 (폰 2열 / PC 3열) ===== */
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.card{position:relative}
+.card:not(.in-modal){cursor:pointer;border-radius:6px;overflow:hidden;transition:transform .12s}
+.card:not(.in-modal):hover{transform:translateY(-2px)}
+.card:not(.in-modal):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card:not(.in-modal) .ph{aspect-ratio:4/3!important;position:relative}
+.card:not(.in-modal) .ph img{object-position:center 30%}
+.card:not(.in-modal) .ph.txt{background:#e9edf5}
+.card:not(.in-modal) .ph.txt img{object-fit:contain}
+.card:not(.in-modal) .noph{aspect-ratio:4/3;font-size:17px;line-height:1.3;padding:12px;position:relative;overflow:hidden}
+.card:not(.in-modal) .bd{padding:10px 12px 14px;gap:4px}
+.card:not(.in-modal) .bd>*:not(.date):not(h3):not(.pfh){display:none!important}
+.card:not(.in-modal) h3{font-size:17px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card:not(.in-modal) .pfh h3{margin-top:0}
+.card:not(.in-modal) .pf{width:56px;height:68px}
+.card:not(.in-modal) .pfh{position:relative}
+@media(min-width:701px){.card:not(.in-modal) h3{font-size:19px}}
+.date{font-size:15px}
+.vb{position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:4px 12px;border:0;border-radius:999px;background:rgba(196,42,47,.95);color:#fff;font:700 15px/1 "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.vb:focus-visible{outline:3px solid var(--gold)}
+.pfh .vb{bottom:0}
+/* ===== 팝업 (폰은 아래에서 올라오는 창) ===== */
+#pop{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,14,32,.72)}
+#pop[hidden]{display:none}
+#pop .sheet{width:min(760px,100%);max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;background:var(--bg);border-radius:18px 18px 0 0;overflow:hidden;animation:up .22s ease-out}
+@media(min-width:701px){#pop{align-items:center;padding:24px}#pop .sheet{border-radius:14px;max-height:90vh}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#pop .sheet{animation:none}}
+#pop .bar{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+#pop .bar button{min-height:48px;padding:0 18px;border:0;border-radius:999px;font:700 17px/1 "Noto Sans KR",sans-serif;cursor:pointer}
+#pop .back{background:var(--card);color:var(--ink)}
+#pop .xx{background:var(--blue);color:#fff}
+#pop .body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#pop .body>.card{background:transparent}
+.card.in-modal{display:flex;flex-direction:column}
+.card.in-modal .bd{display:contents}
+.card.in-modal .ph{order:1;aspect-ratio:auto!important}
+.card.in-modal .ph img{height:auto;object-fit:contain}
+.card.in-modal .noph{order:1}
+.card.in-modal .vplay,.card.in-modal .ytplay{order:0;margin:0}
+.card.in-modal .vplay video{border-radius:0}
+.card.in-modal .ytplay .ytbox{border-radius:0}
+.card.in-modal .ytplay>a,.card.in-modal .vplay>a{margin:6px 18px}
+.card.in-modal .bd>*:not(.vplay):not(.ytplay){margin-left:18px;margin-right:18px}
+.card.in-modal .date{order:2;margin-top:16px;font-size:16px}
+.card.in-modal h3{order:3;font-size:clamp(22px,4.6vw,28px);margin-top:4px}
+.card.in-modal .pfh{order:2;margin-top:16px}
+.card.in-modal .vids{order:4;margin-top:12px;padding-top:0}
+.card.in-modal p{order:5;font-size:17.5px;line-height:1.75;margin-top:12px}
+.card.in-modal .gph{order:6}
+.card.in-modal .bd>*:last-child{margin-bottom:28px}
+body.pop-open{overflow:hidden}
+.vbtn,.vlink{font-size:16px}
+.vbtn{min-height:48px}
+/* ===== 올해의 자랑 (옆으로 넘기는 카드) ===== */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
+.rail .pc{flex:none;width:min(240px,64vw);scroll-snap-align:start;background:var(--bg);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;border:1px solid var(--line);text-align:left;font:inherit;color:inherit;padding:0}
+.rail .pc:focus-visible{outline:3px solid var(--gold)}
+.rail .pc .pi{aspect-ratio:4/3;background:var(--blue);overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font:800 22px/1.2 "Nanum Myeongjo",serif;padding:10px;text-align:center}
+.rail .pc .pi img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.rail .pc .pt{padding:10px 12px 14px;display:flex;flex-direction:column;gap:3px}
+.rail .pc b{font:800 19px/1.3 "Nanum Myeongjo",serif}
+.rail .pc small{color:var(--red);font-weight:700;font-size:15px}
+.rail .pc span{font-size:15.5px;line-height:1.45}
+.rail .pc .art{margin-top:6px;font-size:15px;font-weight:700;color:var(--blue);text-decoration:underline}
+.rail .pc.more{background:var(--deep);color:#fff;justify-content:center;align-items:center;text-align:center;padding:20px;gap:8px;text-decoration:none}
+.rail .pc.more b{font-size:22px}
+/* ===== 대표행사 ===== */
+.years{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.years button{min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);font:800 19px/1 "Nanum Myeongjo",serif;cursor:pointer}
+.years button[aria-selected=true]{background:var(--blue);color:#fff}
+.rep-grid .rc{background:var(--card);border-radius:6px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;border:0;padding:0;text-align:left;font:inherit;color:inherit;position:relative}
+.rep-grid .rc:focus-visible{outline:3px solid var(--gold)}
+.rep-grid .rc .pi{aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--line)}
+.rep-grid .rc .pi img{width:100%;height:100%;object-fit:cover}
+.rep-grid .rc .pt{padding:10px 12px 14px;display:flex;flex-direction:column;gap:4px}
+.rep-grid .rc .kind{font-size:14px;font-weight:700;color:var(--red)}
+.rep-grid .rc b{font:800 19px/1.35 "Nanum Myeongjo",serif}
+/* ===== 장별 영상 모아 보기 (재생목록 연결 전에는 준비 중) ===== */
+.plist-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;padding:0 16px;border-radius:999px;border:2px dashed var(--soft);color:var(--soft);font-size:15.5px;font-weight:700;text-decoration:none;background:transparent}
+.plist-btn[href]{border:2px solid var(--red);background:var(--red);color:#fff}
+/* ===== 함께한 마음 ===== */
+.heart-nums{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){.heart-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.heart-nums b{font-size:clamp(24px,3.4vw,38px)}
+.meter{margin-top:16px}
+.meter .bar{height:16px;background:var(--line);border-radius:8px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--blue);border-radius:8px}
+.meter .row{display:flex;justify-content:space-between;font-size:15px;color:var(--soft);margin-top:6px}
+.ghost-link{background:var(--blue)!important;color:#fff!important}
+.ghost-link::before{display:none!important}
+</style>
+'''
+h = h.replace("</head>", css + "</head>", 1)
+
+# 8) 스크립트 (맨 끝, 영상 재생 스크립트 뒤)
+js = r'''
+<div id="pop" hidden role="dialog" aria-modal="true" aria-label="소식 자세히 보기"><div class="sheet"><div class="bar"><button type="button" class="back">← 목록으로</button><button type="button" class="xx" aria-label="닫기">✕ 닫기</button></div><div class="body" id="popBody"></div></div></div>
+<script>
+(function(){
+  var E=window.__E||[];
+  var pop=document.getElementById("pop"),body=document.getElementById("popBody"),cur=null,ph=null,lastFocus=null,custom=false;
+  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]})};
+  function stopMedia(root){
+    root.querySelectorAll('[aria-expanded="true"]').forEach(function(b){b.click()});
+    root.querySelectorAll("video").forEach(function(v){v.pause()});
+    root.querySelectorAll(".ytbox").forEach(function(b){b.innerHTML=""});
+  }
+  function open(card,autoplay){
+    if(!card)return;
+    close(true);
+    lastFocus=document.activeElement;
+    ph=document.createElement("div");ph.style.height=card.offsetHeight+"px";ph.className="card-ph";
+    card.parentNode.insertBefore(ph,card);
+    card.classList.add("in-modal");card.removeAttribute("tabindex");card.removeAttribute("role");
+    var b=card.querySelector(".vb");if(b)b.hidden=true;
+    body.appendChild(card);cur=card;custom=false;
+    pop.hidden=false;document.body.classList.add("pop-open");body.scrollTop=0;
+    if(autoplay){var t=card.querySelector(".vids .vtog,.vids .ytog");if(t&&t.getAttribute("aria-expanded")!=="true")t.click()}
+    pop.querySelector(".xx").focus();
+  }
+  function openHTML(html){
+    close(true);lastFocus=document.activeElement;
+    body.innerHTML=html;custom=true;cur=null;
+    pop.hidden=false;document.body.classList.add("pop-open");body.scrollTop=0;
+    pop.querySelector(".xx").focus();
+  }
+  function close(quiet){
+    if(pop.hidden&&!cur&&!custom)return;
+    if(cur){
+      stopMedia(cur);
+      cur.classList.remove("in-modal");cur.setAttribute("tabindex","0");cur.setAttribute("role","button");
+      var b=cur.querySelector(".vb");if(b)b.hidden=false;
+      if(ph&&ph.parentNode){ph.parentNode.insertBefore(cur,ph);ph.remove()}
+      cur=null;ph=null;
+    }
+    if(custom){body.innerHTML="";custom=false}
+    pop.hidden=true;document.body.classList.remove("pop-open");
+    if(!quiet&&lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}
+  }
+  window.__openCard=function(i,autoplay){open(document.getElementById("e"+i),autoplay)};
+  pop.querySelector(".back").addEventListener("click",function(){close()});
+  pop.querySelector(".xx").addEventListener("click",function(){close()});
+  pop.addEventListener("click",function(e){if(e.target===pop)close()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pop.hidden)close()});
+
+  /* 카드를 짧게: 영상 표시(▶)와 누르면 팝업 */
+  document.querySelectorAll(".grid .card").forEach(function(card){
+    var h3=card.querySelector("h3"),noph=card.querySelector(".noph"),title=(h3?h3.textContent:noph?noph.textContent:"");
+    card.setAttribute("tabindex","0");card.setAttribute("role","button");card.setAttribute("aria-label",title+" 자세히 보기");
+    var ph=card.querySelector(".ph");if(ph&&ph.style.aspectRatio)ph.classList.add("txt");
+    var vb=card.querySelector(".vids .vbtn,.vids .vlink");
+    if(vb){
+      var m=vb.textContent.match(/\((\d+분\s*\d+초|\d+분|\d+초)\)/);
+      var btn=document.createElement("button");btn.type="button";btn.className="vb";btn.textContent="▶ "+(m?m[1]:"영상");btn.setAttribute("aria-label",title+" 영상 바로 보기");
+      var host=ph||noph||card.querySelector(".pfh");if(host){if(getComputedStyle(host).position==="static")host.style.position="relative";host.appendChild(btn)}
+    }
+  });
+  document.addEventListener("click",function(e){
+    var card=e.target.closest(".grid .card");if(!card||card.classList.contains("in-modal"))return;
+    var vb=e.target.closest(".vb");
+    open(card,!!vb);
+  });
+  document.addEventListener("keydown",function(e){
+    if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")&&!e.target.classList.contains("in-modal")){e.preventDefault();open(e.target,false)}
+  });
+
+  /* 올해의 자랑 */
+  var rail=document.getElementById("prideRail"),ph2="";
+  E.forEach(function(e,i){
+    if(e.s!=="people")return;
+    var m=e.t.match(/^(.+?)\((\d+회)\)\s*(.*)$/),name=m?m[1]:e.t,gi=m?m[2]:"",line=m?m[3].replace(/^,\s*/,""):"";
+    if(m&&!/^,/.test(m[3])&&m[3]){line=m[3]}
+    var imgs=e.pf||e.img,photo=imgs?'<img loading="lazy" src="../beta/img/'+imgs+'.jpg" alt="'+esc(e.t)+'">':esc(name);
+    ph2+='<button type="button" class="pc" data-i="'+i+'"><span class="pi">'+photo+'</span><span class="pt"><b>'+esc(name)+'</b><small>'+esc(gi)+'</small><span>'+esc(line||e.t)+'</span>'+(e.u?'<span class="art">'+esc(e.un||"")+' 기사 보기</span>':'<span class="art">자세히 보기</span>')+'</span></button>';
+  });
+  ph2+='<a class="pc more" href="../beta/pride/" target="_blank" rel="noopener"><b>7월 신문 광고<br>30명 보기 ›</b><span>상반기 자랑스런 일고인 전체 명단</span></a>';
+  rail.innerHTML=ph2;
+  rail.addEventListener("click",function(e){
+    var b=e.target.closest(".pc[data-i]");if(!b)return;
+    var i=+b.dataset.i,en=E[i];
+    if(en.u&&e.target.closest(".art")){window.open(en.u,"_blank","noopener");return}
+    window.__openCard(i,false);
+  });
+
+  /* 대표행사 */
+  var REP={
+    "2026":[
+      {kind:"신년하례회·정기총회",t:"제32대 신년하례회·정기총회",d:"1월 24일",img:"jan24",card:E.findIndex(function(e){return e.img==="jan24"})},
+      {kind:"일고인 축제의 날",t:"제45회 일고인 축제의 날",d:"5월 17일",img:"fest4",yt:"mZXcGC9zkYU",len:"3분 4초",go:"#festival",txt:"모교 운동장에서 열린 제45회 축제의 날. 동문 등 약 2천 명이 모였습니다."},
+      {kind:"일고인의 밤",t:"제37회 일고인의 밤",d:"12월 4일",img:"ilgoin37b",card:E.findIndex(function(e){return e.img==="ilgoin37b"})}
+    ],
+    "2025":[
+      {kind:"한 해 영상",t:"2025 一脈 영상집",d:"2025년 1월~12월",poster:"y2025",len:"7분 35초",y25:true}
+    ]
+  };
+  var yb=document.getElementById("repYears"),rg=document.getElementById("repGrid");
+  function showYear(y){
+    yb.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.y===y)});
+    rg.innerHTML=REP[y].map(function(r,k){
+      var im=r.poster?'../beta/vid/'+r.poster+'.jpg':'../beta/img/'+r.img+'.jpg';
+      var hasV=r.len||(r.card>=0&&E[r.card]&&E[r.card].v.length);
+      return '<button type="button" class="rc" data-k="'+k+'"><span class="pi"'+(r.img==="jan24"?' style="background:#e9edf5"':'')+'><img loading="lazy" src="'+im+'" alt="'+esc(r.t)+'"'+(r.img==="jan24"?' style="object-fit:contain"':'')+'>'+(r.len?'<span class="vb" style="pointer-events:none">▶ '+esc(r.len)+'</span>':'')+'</span><span class="pt"><span class="kind">'+esc(r.d)+' · '+esc(r.kind)+'</span><b>'+esc(r.t)+'</b></span></button>';
+    }).join("");
+    rg.dataset.y=y;
+  }
+  Object.keys(REP).sort().reverse().forEach(function(y,i){
+    var b=document.createElement("button");b.type="button";b.dataset.y=y;b.setAttribute("role","tab");b.textContent=y+"년";
+    b.addEventListener("click",function(){showYear(y)});yb.appendChild(b);
+  });
+  showYear("2026");
+  rg.addEventListener("click",function(e){
+    var b=e.target.closest(".rc");if(!b)return;
+    var r=REP[rg.dataset.y][+b.dataset.k];
+    if(r.card>=0){window.__openCard(r.card,true);return}
+    if(r.y25){document.getElementById("y25b").click();return}
+    if(r.yt){
+      openHTML('<div class="ytplay" style="display:block"><div class="ytbox" style="position:relative;width:100%;aspect-ratio:16/9;background:#000"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/'+r.yt+'?autoplay=1&playsinline=1&rel=0" title="영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div><div style="padding:16px 18px 28px"><span class="date">'+esc(r.d)+'</span><h3 style="font-size:clamp(22px,4.6vw,28px);margin-top:4px">'+esc(r.t)+'</h3><p style="font-size:17.5px;margin:12px 0 0">'+esc(r.txt||"")+'</p><p style="margin:16px 0 0"><a class="vbtn" id="goFest" href="'+r.go+'">특집 기사 읽기</a></p></div>');
+      var g=document.getElementById("goFest");if(g)g.addEventListener("click",function(){close(true)});
+    }
+  });
+
+  /* 장별 영상 모아 보기 (유튜브 재생목록이 생기면 아래 주소만 채우면 됩니다) */
+  var PLAYLISTS={org:"",festival:"",school:"",give:"",grad:"",class:"",people:""};
+  Object.keys(PLAYLISTS).forEach(function(id){
+    var sec=document.getElementById(id);if(!sec)return;
+    var hd=sec.querySelector(".sec-h");if(!hd)return;
+    var a=document.createElement("a");a.className="plist-btn";
+    if(PLAYLISTS[id]){a.href=PLAYLISTS[id];a.target="_blank";a.rel="noopener";a.textContent="▶ 이 장 영상 모아 보기"}
+    else{a.setAttribute("aria-disabled","true");a.textContent="▶ 이 장 영상 모아 보기 · 준비 중"}
+    hd.appendChild(a);
+  });
+
+  /* 메뉴: 지금 보는 장에 불 켜기 */
+  var links=[].slice.call(document.querySelectorAll("#menu a"));
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){links.forEach(function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+x.target.id)});var on=document.querySelector('#menu a[aria-current="true"]');if(on&&on.scrollIntoView)on.parentNode.scrollTo({left:on.offsetLeft-16,behavior:"smooth"})}})},{rootMargin:"-30% 0px -60% 0px"});
+    links.forEach(function(a){var s=document.querySelector(a.getAttribute("href"));if(s)io.observe(s)});
+  }
+})();
+</script>
+'''
+h = h.replace("<!--BETA--><style>#beta-badge", js + "<!--BETA--><style>#beta-badge", 1)
+
+out = ROOT / "beta2"
+out.mkdir(exist_ok=True)
+(out / "index.html").write_text(h, encoding="utf-8")
+print("beta2/index.html", len(h))
