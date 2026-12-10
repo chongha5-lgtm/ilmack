@@ -389,7 +389,7 @@ js = r'''
     if(!hr)return;
     hr.innerHTML=HIST.map(function(x,k){
       var on=hOpen(x);
-      return '<button type="button" class="pc hc'+(on?'':' soon')+'" data-k="'+k+'"'+(on?'':' aria-disabled="true"')+'><span class="pi"><img src="'+x.p+'" alt="일맥역사관 '+x.n+'편 안내 포스터" loading="lazy">'+(on?'<span class="vb" style="pointer-events:none">▶ 보기</span>':'<span class="vb soonb" style="pointer-events:none">'+hWhen(x)+' 공개</span>')+'</span><span class="pt"><small>一脈 역사관'+(on?'':' · 공개 예정')+'</small><b class="rt">'+esc(x.t)+'</b></span></button>';
+      return '<button type="button" class="pc hc'+(on?'':' soon')+'" data-k="'+k+'"'+(on?'':' aria-disabled="true"')+'><span class="pi"><img src="'+x.p+'" alt="일맥역사관 '+x.n+'편 안내 포스터" loading="lazy">'+(on?'<span class="vb" style="pointer-events:none">▶ 보기</span>':'')+'</span><span class="pt"><small>一脈 역사관'+(on?'':' · '+hWhen(x)+' 공개 예정')+'</small><b class="rt">'+esc(x.t)+'</b></span></button>';
     }).join("");
   }
   if(hr){
