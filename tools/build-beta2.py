@@ -66,7 +66,7 @@ pride = '''
 # 6) 대표행사 + 함께한 마음 (맺는 글 앞)
 rep_html = '''
 <section class="band" id="rep" style="background:var(--card)"><div class="wrap">
-<div class="sec-h"><h2>一脈 행사</h2><p>해마다 이어지는 큰 행사 영상을 모았습니다. 옆으로 넘겨 보세요.</p></div>
+<div class="sec-h"><h2>一脈 행사</h2><p>이곳은 아래 소식들을 주제별로 모은 통합 영상으로 채워질 공간입니다. 지금은 대표 영상을 먼저 올렸습니다. 옆으로 넘겨 보세요.</p></div>
 <div class="years" id="repYears" role="tablist" aria-label="연도 고르기"></div>
 <div class="rail" id="repGrid"></div>
 <p class="note">옛날 자료는 찾는 대로 연도를 더해 가겠습니다.</p>
@@ -78,7 +78,7 @@ hist_html = '''
 <section class="band" id="hist"><div class="wrap">
 <div class="sec-h"><h2>一脈 역사관</h2><p>一脈의 역사를 1편부터 6편까지 차례로 만나 보세요. 새 편은 공개 시각(한국시간)이 되면 저절로 열립니다. 옆으로 넘겨 보세요.</p></div>
 <div class="rail" id="histRail" tabindex="0" aria-label="一脈 역사관 1편부터 6편"></div>
-<p class="aiq">※ 역사관 포스터의 그림은 AI가 만든 이미지입니다.</p>
+<p class="aiq">※ 일맥역사관은 제주제일고등학교 홈페이지 자료를 기반으로 제작되었습니다.<br>※ 포스터 그림은 AI가 만든 이미지입니다.</p>
 </div></section>
 '''
 heart_html = '''
