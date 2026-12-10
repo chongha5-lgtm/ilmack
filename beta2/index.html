@@ -222,6 +222,10 @@ body.pop-open{overflow:hidden}
 .rail .pc .art{font-size:14px}
 .rail .pc .rt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .rail .pc .vb{bottom:8px;right:8px}
+.rail .pc.hc .pi{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff}
+.rail .pc.hc .hn{font:800 40px/1 "Nanum Myeongjo",serif}
+.rail .pc.hc.soon{cursor:default;opacity:.85}
+.rail .pc .vb.soonb{background:rgba(0,0,0,.45);box-shadow:none}
 /* ===== 함께한 마음 ===== */
 .heart-nums{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:700px){.heart-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -236,7 +240,7 @@ body.pop-open{overflow:hidden}
 </head>
 <body>
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제32대 · 2026년 송년호</span><div class="mmg"><a class="mm" data-beta-link="1" href="../beta/manman/" target="_blank" rel="noopener">만만장학금 현황 보기 ›</a><a class="mm" data-beta-link="1" href="../beta/pride/" target="_blank" rel="noopener">자랑스런 일고인 ›</a><a class="mm" data-beta-link="1" href="../beta/matjip/" target="_blank" rel="noopener">동문 맛집 지도 ›</a><button type="button" class="mm" id="y25b" data-f="y2025">2025년 자취 ›</button></div></div></header>
-<nav id="menu" aria-label="장 바로가기"><div class="wrap"><a href="#rep">一脈 행사</a><a href="#org">총동문회</a><a href="#festival">축제</a><a href="#school">모교와 함께</a><a href="#grad">졸업기념</a><a href="#class">회별기념</a><a href="#people">기타</a></div></nav>
+<nav id="menu" aria-label="장 바로가기"><div class="wrap"><a href="#rep">一脈 행사</a><a href="#hist">一脈 역사관</a><a href="#org">총동문회</a><a href="#festival">축제</a><a href="#school">모교와 함께</a><a href="#grad">졸업기념</a><a href="#class">회별기념</a><a href="#people">기타</a></div></nav>
 
 <section class="hero">
 <img src="../beta/img/fest1.jpg" alt="제45회 일고인 축제의 날, 개척·단결·승리·청룡·일맥 깃발 아래 모인 동문들">
@@ -271,6 +275,12 @@ body.pop-open{overflow:hidden}
 <p class="note">옛날 자료는 찾는 대로 연도를 더해 가겠습니다.</p>
 </div></section>
 
+
+
+<section class="band" id="hist"><div class="wrap">
+<div class="sec-h"><h2>一脈 역사관</h2><p>一脈의 역사를 1편부터 7편까지 차례로 만나 보세요. 옆으로 넘겨 보세요.</p></div>
+<div class="rail" id="histRail" tabindex="0" aria-label="一脈 역사관 1편부터 7편"></div>
+</div></section>
 
 <section class="band cal" id="year"><div class="wrap">
 <h2>2026년 한 해 달력</h2>
@@ -636,6 +646,21 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
     }
   });
 
+  /* 一脈 역사관 1~7편: 영상 주소(유튜브)가 정해지면 아래 목록의 url 에만 적으면 됩니다 */
+  var HIST=[
+    {n:1,t:"",url:""},{n:2,t:"",url:""},{n:3,t:"",url:""},{n:4,t:"",url:""},{n:5,t:"",url:""},{n:6,t:"",url:""},{n:7,t:"",url:""}
+  ];
+  var hr=document.getElementById("histRail");
+  if(hr){
+    hr.innerHTML=HIST.map(function(x,k){
+      var on=!!x.url;
+      return '<button type="button" class="pc hc'+(on?'':' soon')+'" data-k="'+k+'"'+(on?'':' aria-disabled="true"')+'><span class="pi"><span class="hn">'+x.n+'편</span>'+(on?'<span class="vb" style="pointer-events:none">\u25b6 \ubcf4\uae30</span>':'<span class="vb soonb" style="pointer-events:none">\uc900\ube44 \uc911</span>')+'</span><span class="pt"><small>\u4e00\u8108 \uc5ed\uc0ac\uad00</small><b class="rt">'+esc(x.t||(x.n+"\ud3b8"))+'</b></span></button>';
+    }).join("");
+    hr.addEventListener("click",function(e){
+      var b=e.target.closest(".hc");if(!b)return;
+      var x=HIST[+b.dataset.k];if(x.url)window.open(x.url,"_blank","noopener");
+    });
+  }
   /* 메뉴: 지금 보는 장에 불 켜기 */
   var links=[].slice.call(document.querySelectorAll("#menu a"));
   if("IntersectionObserver" in window){
