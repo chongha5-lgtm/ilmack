@@ -12,13 +12,15 @@ FONT = os.environ.get("THUMB_FONT", os.path.join(HERE, "NotoSansKR.ttf"))
 
 # ---- 고정 틀 (여기 숫자는 시안 확정 전 임시값. 바꾸면 모든 안이 같이 바뀜) ----
 W, H = 1080, 1920
-TOP = 576                      # 상단 30%: 브랜드·작은글·제목은 이 안에
+TOP = 660                      # 상단 30%: 브랜드·작은글·제목은 이 안에
 NAVY, GOLD, WHITE = (13, 27, 46), (255, 200, 64), (255, 255, 255)
 BRAND_Y, LOGO_H = 40, 130
-SMALL_Y, SMALL_SIZE = 200, 48  # 작은 글자 자리(없어도 비워 둠)
-TITLE_Y, TITLE_SIZE, LINE_GAP = 265, 112, 1.18
+SMALL_Y, SMALL_SIZE = 232, 52  # 작은 글자 자리(없어도 비워 둠)
+TITLE_Y, TITLE_SIZE, LINE_GAP = 320, 112, 1.18
 LEFT, MAX_W = 60, 960          # 제목이 MAX_W 넘으면 줄이지 않고 오류(문구를 줄여 쓰기)
 PHOTO_Y = TOP + 20
+PHOTO_H = 1000                 # 사진 높이 (아래 쇼츠 버튼 가려지는 곳은 남색으로 비움)
+PHOTO_CX = float(os.environ.get('PHOTO_CX', 0.5))
 
 def font(size, weight):
     f = ImageFont.truetype(FONT, size)
@@ -48,9 +50,13 @@ def render(photo_path, line1, line2, small=None):
             raise ValueError(f"제목이 너무 깁니다({int(w)}px>{MAX_W}): '{t}' → 문구를 줄여 주세요")
         d.text((LEFT, TITLE_Y + i * TITLE_SIZE * LINE_GAP), t, font=tf, fill=c)
     ph = Image.open(photo_path).convert("RGB")
-    s = min(W / ph.width, (H - PHOTO_Y) / ph.height)   # 원본 비율 유지, 확대는 너비까지만
-    ph = ph.resize((int(ph.width * s), int(ph.height * s)), Image.LANCZOS)
-    img.paste(ph, ((W - ph.width) // 2, PHOTO_Y))
+    # 사진을 칸(W x PHOTO_H)에 꽉 채워 자름. 가운데 기준, PHOTO_CX(0~1)로 중심 이동
+    cw = min(ph.width, int(ph.height * W / PHOTO_H))
+    ch = int(cw * PHOTO_H / W)
+    x0 = int(min(max(PHOTO_CX * ph.width - cw / 2, 0), ph.width - cw))
+    y0 = (ph.height - ch) // 2
+    ph = ph.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, PHOTO_H), Image.LANCZOS)
+    img.paste(ph, (0, PHOTO_Y))
     return img
 
 if __name__ == "__main__":
