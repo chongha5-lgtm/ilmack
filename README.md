@@ -36,5 +36,5 @@
 
 ## 본판 반영 (2026-12-10)
 - 연습판2 2안을 본판(루트)에 반영했습니다. 맛집 지도는 제외, 방문 통계는 본판 것을 유지했습니다.
-- 이전 본판은 `old-2026-12-10/index.html`(주소 `/ilmack/old-2026-12-10/`)과 git 태그 `honpan-backup-20261210` 에 보관되어 있습니다.
+- 이전 본판은 `old-2026-12-10/index.html`(주소 `/ilmack/old-2026-12-10/`)에 보관되어 있습니다. git 기록에도 남아 있어 되돌릴 수 있습니다.
 - 본판 생성: `python3 tools/build-beta2.py && python3 tools/publish-honpan.py`
