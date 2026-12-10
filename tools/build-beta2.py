@@ -48,9 +48,9 @@ pride = '''
 # 6) 대표행사 + 함께한 마음 (맺는 글 앞)
 rep_html = '''
 <section class="band" id="rep" style="background:var(--card)"><div class="wrap">
-<div class="sec-h"><h2>一脈 행사</h2><p>매년 돌아오는 큰 행사를 해마다 모았습니다. 그 해에 자료가 있는 행사만 보입니다.</p></div>
+<div class="sec-h"><h2>一脈 행사</h2><p>해마다 이어지는 큰 행사 영상을 모았습니다. 옆으로 넘겨 보세요.</p></div>
 <div class="years" id="repYears" role="tablist" aria-label="연도 고르기"></div>
-<div class="grid rep-grid" id="repGrid"></div>
+<div class="rail" id="repGrid"></div>
 <p class="note">옛날 자료는 찾는 대로 연도를 더해 가겠습니다.</p>
 </div></section>
 
@@ -143,7 +143,7 @@ body.pop-open{overflow:hidden}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
 .rail .pc{flex:none;width:min(240px,64vw);scroll-snap-align:start;background:var(--bg);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;border:1px solid var(--line);text-align:left;font:inherit;color:inherit;padding:0}
 .rail .pc:focus-visible{outline:3px solid var(--gold)}
-.rail .pc .pi{aspect-ratio:4/3;background:var(--blue);overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font:800 22px/1.2 "Nanum Myeongjo",serif;padding:10px;text-align:center}
+.rail .pc .pi{position:relative;aspect-ratio:4/3;background:var(--blue);overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font:800 22px/1.2 "Nanum Myeongjo",serif;padding:10px;text-align:center}
 .rail .pc .pi img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
 .rail .pc .pt{padding:10px 12px 14px;display:flex;flex-direction:column;gap:3px}
 .rail .pc b{font:800 19px/1.3 "Nanum Myeongjo",serif}
@@ -178,8 +178,8 @@ body.pop-open{overflow:hidden}
 .rail .pc small{font-size:14px}
 .rail .pc span{font-size:14.5px}
 .rail .pc .art{font-size:14px}
-.rep-grid .rc b{font-size:17px}
-.rep-grid .rc .kind{font-size:13px}
+.rail .pc .rt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rail .pc .vb{bottom:8px;right:8px}
 /* ===== 함께한 마음 ===== */
 .heart-nums{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:700px){.heart-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -284,36 +284,38 @@ js = r'''
     window.__openCard(i,false);
   });
 
-  /* 대표행사 */
-  var REP={
-    "2026":[
-      {kind:"신년하례회·정기총회",t:"제32대 신년하례회·정기총회",d:"1월 24일",img:"jan24",card:E.findIndex(function(e){return e.img==="jan24"})},
-      {kind:"일고인 축제의 날",t:"제45회 일고인 축제의 날",d:"5월 17일",img:"fest4",yt:"mZXcGC9zkYU",len:"3분 4초",go:"#festival",txt:"모교 운동장에서 열린 제45회 축제의 날. 동문 등 약 2천 명이 모였습니다."},
-      {kind:"일고인의 밤",t:"제37회 일고인의 밤",d:"12월 4일",img:"ilgoin37b",card:E.findIndex(function(e){return e.img==="ilgoin37b"})}
-    ],
-    "2025":[
-      {kind:"한 해 영상",t:"2025 一脈 영상집",d:"2025년 1월~12월",poster:"y2025",len:"7분 35초",y25:true}
-    ]
-  };
+  /* 一脈 행사: 1분이 넘는 영상을 옆으로 넘겨 보기 (한 해 영상 포함) */
   var yb=document.getElementById("repYears"),rg=document.getElementById("repGrid");
+  var secOf=function(t){var mi=String(t).replace(/^\d+[부차]\s*/,"").match(/(\d+)분/),se=String(t).replace(/^\d+[부차]\s*/,"").match(/(\d+)초/);return (mi?+mi[1]*60:0)+(se?+se[1]:0)};
+  var fmt=function(s){var m=Math.floor(s/60),r=s%60;return m?(m+"분"+(r?" "+r+"초":"")):(r+"초")};
+  var dayOf=function(d){var m=String(d).match(/(\d+)\.\s*(\d+)/);return m?(+m[1])*100+(+m[2]):0};
+  /* 올릴 영상은 자동으로 고르지 않고, 기범오빠가 정한 것만 아래 목록에 적습니다.
+     img = 소식 카드의 사진 이름(E 목록), 날짜 순서대로 적으면 그 순서로 보입니다. */
+  var PICK26=["jan24","FEST","ilgoin37b"];
+  var list26=[];
+  PICK26.forEach(function(k){
+    if(k==="FEST"){list26.push({fest:true,t:"제45회 일고인 축제의 날",d:"5. 17.",len:"3분 4초",img:"fest4",yt:"mZXcGC9zkYU",go:"#festival",txt:"모교 운동장에서 열린 제45회 축제의 날. 동문 등 약 2천 명이 모였습니다."});return}
+    var i=E.findIndex(function(e){return e.img===k});if(i<0)return;var e=E[i];
+    list26.push({card:i,t:e.t,d:e.d,len:fmt(secOf(e.v[0][1])),img:e.pf||e.img});
+  });
+  var REP={"2026":list26,"2025":[{t:"2025 一脈 영상집",d:"2025년 1월~12월",poster:"y2025",len:"7분 35초",y25:true}]};
   function showYear(y){
     yb.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.y===y)});
     rg.innerHTML=REP[y].map(function(r,k){
-      var im=r.poster?'../beta/vid/'+r.poster+'.jpg':'../beta/img/'+r.img+'.jpg';
-      var hasV=r.len||(r.card>=0&&E[r.card]&&E[r.card].v.length);
-      return '<button type="button" class="rc" data-k="'+k+'"><span class="pi"'+(r.img==="jan24"?' style="background:#e9edf5"':'')+'><img loading="lazy" src="'+im+'" alt="'+esc(r.t)+'"'+(r.img==="jan24"?' style="object-fit:contain"':'')+'>'+(r.len?'<span class="vb" style="pointer-events:none">▶ '+esc(r.len)+'</span>':'')+'</span><span class="pt"><span class="kind">'+esc(r.d)+' · '+esc(r.kind)+'</span><b>'+esc(r.t)+'</b></span></button>';
+      var im=r.poster?"../beta/vid/"+r.poster+".jpg":"../beta/img/"+r.img+".jpg";
+      return '<button type="button" class="pc" data-k="'+k+'"><span class="pi"><img loading="lazy" src="'+im+'" alt="'+esc(r.t)+'"><span class="vb" style="pointer-events:none">▶ '+esc(r.len)+'</span></span><span class="pt"><small>'+esc(r.d)+'</small><b class="rt">'+esc(r.t)+'</b></span></button>';
     }).join("");
-    rg.dataset.y=y;
+    rg.dataset.y=y;rg.scrollLeft=0;
   }
-  Object.keys(REP).sort().reverse().forEach(function(y,i){
+  Object.keys(REP).sort().reverse().forEach(function(y){
     var b=document.createElement("button");b.type="button";b.dataset.y=y;b.setAttribute("role","tab");b.textContent=y+"년";
     b.addEventListener("click",function(){showYear(y)});yb.appendChild(b);
   });
   showYear("2026");
   rg.addEventListener("click",function(e){
-    var b=e.target.closest(".rc");if(!b)return;
+    var b=e.target.closest(".pc");if(!b)return;
     var r=REP[rg.dataset.y][+b.dataset.k];
-    if(r.card>=0){window.__openCard(r.card,true);return}
+    if(r.card>=0&&r.card!==undefined){window.__openCard(r.card,true);return}
     if(r.y25){document.getElementById("y25b").click();return}
     if(r.yt){
       openHTML('<div class="ytplay" style="display:block"><div class="ytbox" style="position:relative;width:100%;aspect-ratio:16/9;background:#000"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/'+r.yt+'?autoplay=1&playsinline=1&rel=0" title="영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div><div style="padding:16px 18px 28px"><span class="date">'+esc(r.d)+'</span><h3 style="font-size:clamp(22px,4.6vw,28px);margin-top:4px">'+esc(r.t)+'</h3><p style="font-size:17.5px;margin:12px 0 0">'+esc(r.txt||"")+'</p><p style="margin:16px 0 0"><a class="vbtn" id="goFest" href="'+r.go+'">특집 기사 읽기</a></p></div>');
@@ -332,7 +334,104 @@ js = r'''
 '''
 h = h.replace("<!--BETA--><style>#beta-badge", js + "<!--BETA--><style>#beta-badge", 1)
 
+
 out = ROOT / "beta2"
 out.mkdir(exist_ok=True)
 (out / "index.html").write_text(h, encoding="utf-8")
 print("beta2/index.html", len(h))
+
+# ===== 디자인 2안·3안: 같은 내용에 글씨체 한 가지(프리텐다드)와 새 옷만 입힘 =====
+FONT_LINK = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">'
+COMMON = r"""
+:root{--ff:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif}
+html *{font-family:var(--ff)!important}
+body{font-weight:400;letter-spacing:-.01em}
+h1,h2,h3,.rail .pc b,.heart-nums b,.nums b,.meet b,.years button,.noph{font-weight:800!important;letter-spacing:-.03em}
+.card h3{font-weight:700!important}
+.date,.vbtn,.vlink,.vb,.plist-btn,nav#menu a,.mm,.pc small,.rt{font-weight:700}
+.rail .pc b,.card:not(.in-modal) h3{line-height:1.35}
+.nums b,.meet b,.heart-nums b{font-weight:800!important}
+"""
+THEMES = {
+ "beta2b": ("2안 · 맑은 앱 느낌", r"""
+:root{--bg:light-dark(#ffffff,#0b1120);--card:light-dark(#f5f7fb,#121a2d);--line:light-dark(#e6eaf2,#222c42);--soft:light-dark(#5d6678,#a7b2c6)}
+.mast{background:var(--bg)!important;color:var(--blue)!important;border-bottom:1px solid var(--line)!important}
+.mast b{font-weight:800}.mast span{color:var(--soft);opacity:1}
+.mast .mm,.mast button.mm{background:var(--card)!important;color:var(--blue)!important}
+nav#menu{border-bottom:1px solid var(--line);box-shadow:none}
+nav#menu a{background:transparent;color:var(--soft)}
+nav#menu a[aria-current=true]{background:var(--blue);color:#fff}
+.hero{margin:14px max(3vw,10px);border-radius:26px;overflow:hidden}
+.hero .cap{padding-top:140px}
+.band{padding-top:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7vw,88px)}
+.sec-h{border-bottom:0;margin-bottom:28px}
+.sec-h h2{font-size:clamp(28px,3.6vw,42px)}
+.card:not(.in-modal){background:var(--bg);border-radius:20px;box-shadow:0 2px 16px rgba(16,24,40,.09)}
+#org .card:not(.in-modal),#class .card:not(.in-modal),#give .card:not(.in-modal){background:var(--bg)}
+.cal{background:var(--card)!important;color:var(--ink)!important}
+.cal .sub{opacity:1;color:var(--soft)}
+.mo{background:var(--bg);border-top:3px solid var(--line);border-radius:12px}
+.mo.hot{border-top-color:var(--blue)}
+.dot.c-org{box-shadow:inset 0 0 0 1.5px #aab4c8}
+.legend{color:var(--ink)}
+.nums{background:transparent;border:0;gap:12px}
+.nums div{background:var(--card);border-radius:18px;padding:20px 22px}
+.rail .pc{border:0;border-radius:20px;box-shadow:0 2px 16px rgba(16,24,40,.1)}
+.rail .pc .pi{background:var(--card);padding:0}
+.rail .pc .pi img{border-radius:0}
+.years button{border-width:1px}
+.vbtn{border-radius:999px}
+footer{border-top:0}
+.mast{border-bottom:1px solid var(--line)}
+#pop .sheet{border-radius:26px 26px 0 0}
+#heart,#pride,#rep{background:var(--card)!important}
+"""),
+ "beta2c": ("3안 · 따뜻한 잡지 느낌", r"""
+:root{--bg:light-dark(#fbf7f0,#0b1120);--card:light-dark(#f3ece0,#121a2d);--line:light-dark(#e5dac8,#222c42);--ink:light-dark(#1c2230,#e9eef8);--soft:light-dark(#6a6252,#a7b2c6);--blue:light-dark(#173a7a,#6f9bff);--deep:light-dark(#122b5c,#0e1d40)}
+.mast{background:var(--bg)!important;color:var(--deep)!important;border-bottom:1px solid var(--line)!important}
+.mast span{color:var(--soft);opacity:1}
+.mast .mm,.mast button.mm{background:transparent!important;color:var(--deep)!important;border:1.5px solid var(--deep)!important}
+nav#menu{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:none}
+nav#menu a{background:transparent;color:var(--soft);border-radius:0;padding:0 14px;border-bottom:3px solid transparent}
+nav#menu a[aria-current=true]{background:transparent;color:var(--deep);border-bottom-color:var(--red)}
+.hero img{border-radius:0}
+.band{padding-top:clamp(52px,7vw,96px);padding-bottom:clamp(52px,7vw,96px)}
+.sec-h{border-bottom:0;margin-bottom:30px}
+.sec-h h2{font-size:clamp(30px,4vw,48px);color:var(--deep)}
+.sec-h h2::before{content:"";display:block;width:44px;height:4px;background:var(--red);margin-bottom:14px}
+.card:not(.in-modal){background:transparent;border-radius:0;overflow:visible;box-shadow:none}
+.card:not(.in-modal) .ph,.card:not(.in-modal) .noph{border-radius:16px;overflow:hidden}
+.card:not(.in-modal) .bd{padding:12px 2px 6px}
+.card:not(.in-modal) .pfh{margin:0}
+.card:not(.in-modal) .pf{border-radius:16px}
+.card:not(.in-modal) .pfh>div{padding:10px 2px 0}
+.cal{background:var(--card)!important;color:var(--ink)!important}
+.cal .sub{opacity:1;color:var(--soft)}
+.mo{background:var(--bg);border-top:3px solid var(--line);border-radius:0}
+.mo.hot{border-top-color:var(--red)}
+.dot.c-org{box-shadow:inset 0 0 0 1.5px #b3a68f}
+.legend{color:var(--ink)}
+.nums{background:transparent;border:0;border-top:2px solid var(--deep);gap:0}
+.nums div{background:transparent;border-bottom:1px solid var(--line);padding:16px 4px}
+.rail .pc{background:transparent;border:0;border-radius:0}
+.rail .pc .pi{background:var(--card);padding:0;border-radius:16px;overflow:hidden}
+.rail .pc .pt{padding:12px 2px}
+.years button{border-radius:0;border-width:0 0 3px 0;background:transparent;padding:0 6px;color:var(--soft)}
+.years button[aria-selected=true]{background:transparent;color:var(--deep);border-bottom-color:var(--red)}
+.vbtn{border-radius:8px}
+.date{letter-spacing:0}
+footer{border-top:0}
+#pop .sheet{border-radius:22px 22px 0 0}
+#heart{background:var(--card)}
+#pride,#rep{background:var(--bg)!important}
+#rep{border-top:1px solid var(--line)}
+"""),
+}
+for name,(label,css) in THEMES.items():
+    t = h.replace("</head>", FONT_LINK + "<style id='theme'>" + COMMON + css + "</style></head>", 1)
+    t = t.replace("연습판2<small>검토용</small>", "연습판2<small>" + label + "</small>")
+    t = t.replace("<title>2026 一脈 소식지 · 연습판2</title>", "<title>2026 一脈 소식지 · 연습판2 " + label.split(' ')[0] + "</title>")
+    d = ROOT / name
+    d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(t, encoding="utf-8")
+    print(name + "/index.html", len(t))

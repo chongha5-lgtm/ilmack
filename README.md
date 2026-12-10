@@ -26,3 +26,4 @@
 - 주소: https://chongha5-lgtm.github.io/ilmack/beta2/  (본판·연습판은 그대로, 사진·영상은 `beta/` 것을 함께 씀)
 - 만들기: `python3 -I tools/build-beta2.py`  (`beta/index.html` 을 읽어 `beta2/index.html` 생성)
 - 바뀐 점: 맨 위 고정 메뉴 7개, 짧은 카드(폰 2열/PC 3열), 누르면 팝업, ▶ 표시는 바로 재생, 一脈 행사, 올해의 자랑, 함께한 마음
+- 디자인 비교(같은 내용, 새 옷): 2안 `beta2b/`(맑은 앱 느낌), 3안 `beta2c/`(따뜻한 잡지 느낌). 모두 `python3 -I tools/build-beta2.py` 로 한 번에 만듭니다.
