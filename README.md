@@ -27,3 +27,6 @@
 - 만들기: `python3 -I tools/build-beta2.py`  (`beta/index.html` 을 읽어 `beta2/index.html` 생성)
 - 바뀐 점: 맨 위 고정 메뉴 7개, 짧은 카드(폰 2열/PC 3열), 누르면 팝업, ▶ 표시는 바로 재생, 一脈 행사, 올해의 자랑, 함께한 마음
 - 디자인 비교(같은 내용, 새 옷): 2안 `beta2b/`(맑은 앱 느낌), 3안 `beta2c/`(따뜻한 잡지 느낌). 모두 `python3 -I tools/build-beta2.py` 로 한 번에 만듭니다.
+
+## 화면이 안 바뀔 때
+- 병합 후 1~2분이 지나도 새 화면이 안 보이면 GitHub의 [Actions](https://github.com/chongha5-lgtm/ilmack/actions) 에서 맨 위 "pages build and deployment" 상태를 봅니다. 빨간 X면 "Re-run failed jobs", "대기 중"이 오래가면 작은 수정을 새로 병합해 새 배포를 시작합니다.
