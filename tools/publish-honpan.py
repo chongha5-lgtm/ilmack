@@ -1,6 +1,6 @@
 # 연습판2 2안(beta2b)을 본판(루트)에 반영한다. 맛집은 제외, 방문 통계는 본판 것을 유지.
 # 사용: python3 tools/build-beta2.py && python3 tools/publish-honpan.py
-# 이전 본판은 old-2026-12-10/ 에 보관되어 있고, git 태그 honpan-backup-20261210 으로도 남겨 둔다.
+# 이전 본판은 old-2026-12-10/ 에 보관되어 있고.
 import re, pathlib, shutil
 R = pathlib.Path(__file__).resolve().parent.parent
 old = (R / "old-2026-12-10/index.html").read_text(encoding="utf-8")
