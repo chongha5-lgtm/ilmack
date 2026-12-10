@@ -226,7 +226,9 @@ body.pop-open{overflow:hidden}
 .rail .pc .art{font-size:14px}
 .rail .pc .rt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .rail .pc .vb{bottom:8px;right:8px}
-.rail .pc.hc .pi{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff}
+.rail .pc.hc .pi{display:flex;align-items:center;justify-content:center;background:#0f1d3d;color:#fff;aspect-ratio:3/4;padding:0}
+.rail .pc.hc .pi img{object-position:center}
+.hintro{padding:14px 16px 24px;text-align:center}.hintro img{display:block;width:100%;max-width:420px;max-height:64vh;object-fit:contain;margin:0 auto;border-radius:6px}.hintro .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}.hintro .row button{min-height:48px;padding:0 22px;font-size:18px;font-weight:700;border-radius:999px;border:0;cursor:pointer}.hintro .go{background:var(--red);color:#fff}.hintro .no{background:var(--card);color:var(--ink);border:1px solid var(--line)!important}
 .rail .pc.hc .hn{font:800 40px/1 "Nanum Myeongjo",serif}
 .rail .pc.hc.soon{cursor:default;opacity:.85}
 .rail .pc .vb.soonb{background:rgba(0,0,0,.45);box-shadow:none}
@@ -714,12 +716,12 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
 
   /* 一脈 역사관 1~6편: 공개 시각(한국시간, at)이 지나면 자동으로 '보기'가 켜집니다. 주소·제목·공개일은 아래 목록에서만 고치면 됩니다 */
   var HIST=[
-    {n:1,t:"교실 한 칸 없이 시작된 전설",at:"2026-12-10T19:00:00+09:00",yt:"QNRVCVTe9-E"},
-    {n:2,t:"광양벌에 울려 퍼진 승리의 메아리",at:"2026-12-14T09:00:00+09:00",yt:"bzDIAgbxjQk"},
-    {n:3,t:"제일정신을 기르는 머나먼 여로, 원보훈련",at:"2026-12-17T09:00:00+09:00",yt:"-PP7YnJ-BCw"},
-    {n:4,t:"가교사에서 노형벌까지, 일고 교사의 변천",at:"2026-12-21T09:00:00+09:00",yt:"apQoVPAWroI"},
-    {n:5,t:"자주·창조·협동, 제일정신의 뿌리",at:"2026-12-24T09:00:00+09:00",yt:"l9H8UbJ6aT4"},
-    {n:6,t:"모교와 함께 걸어온 세월, 一脈 총동문회",at:"2026-12-28T09:00:00+09:00",yt:"R32dRYZMV34"}
+    {n:1,p:"../beta2/hist/hist1.jpg",t:"교실 한 칸 없이 시작된 전설",at:"2026-12-10T19:00:00+09:00",yt:"QNRVCVTe9-E"},
+    {n:2,p:"../beta2/hist/hist2.jpg",t:"광양벌에 울려 퍼진 승리의 메아리",at:"2026-12-14T09:00:00+09:00",yt:"bzDIAgbxjQk"},
+    {n:3,p:"../beta2/hist/hist3.jpg",t:"제일정신을 기르는 머나먼 여로, 원보훈련",at:"2026-12-17T09:00:00+09:00",yt:"-PP7YnJ-BCw"},
+    {n:4,p:"../beta2/hist/hist4.jpg",t:"가교사에서 노형벌까지, 일고 교사의 변천",at:"2026-12-21T09:00:00+09:00",yt:"apQoVPAWroI"},
+    {n:5,p:"../beta2/hist/hist5.jpg",t:"자주·창조·협동, 제일정신의 뿌리",at:"2026-12-24T09:00:00+09:00",yt:"l9H8UbJ6aT4"},
+    {n:6,p:"../beta2/hist/hist6.jpg",t:"모교와 함께 걸어온 세월, 一脈 총동문회",at:"2026-12-28T09:00:00+09:00",yt:"R32dRYZMV34"}
   ];
   var hr=document.getElementById("histRail");
   function hOpen(x){return Date.now()>=new Date(x.at).getTime()}
@@ -732,16 +734,30 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
     if(!hr)return;
     hr.innerHTML=HIST.map(function(x,k){
       var on=hOpen(x);
-      return '<button type="button" class="pc hc'+(on?'':' soon')+'" data-k="'+k+'"'+(on?'':' aria-disabled="true"')+'><span class="pi"><span class="hn">'+x.n+'편</span>'+(on?'<span class="vb" style="pointer-events:none">▶ 보기</span>':'<span class="vb soonb" style="pointer-events:none">'+hWhen(x)+' 공개</span>')+'</span><span class="pt"><small>一脈 역사관'+(on?'':' · 공개 예정')+'</small><b class="rt">'+esc(x.t)+'</b></span></button>';
+      return '<button type="button" class="pc hc'+(on?'':' soon')+'" data-k="'+k+'"'+(on?'':' aria-disabled="true"')+'><span class="pi"><img src="'+x.p+'" alt="일맥역사관 '+x.n+'편 안내 포스터" loading="lazy">'+(on?'<span class="vb" style="pointer-events:none">▶ 보기</span>':'<span class="vb soonb" style="pointer-events:none">'+hWhen(x)+' 공개</span>')+'</span><span class="pt"><small>一脈 역사관'+(on?'':' · 공개 예정')+'</small><b class="rt">'+esc(x.t)+'</b></span></button>';
     }).join("");
   }
   if(hr){
     hDraw();setInterval(hDraw,60000);
+    function hPlay(x){
+      openHTML('<div class="ytplay" style="display:block"><div class="ytbox" style="position:relative;width:100%;aspect-ratio:16/9;background:#000"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/'+x.yt+'?autoplay=1&playsinline=1&rel=0" title="一脈 역사관 '+x.n+'편" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div><div style="padding:16px 18px 28px"><span class="date">一脈 역사관 '+x.n+'편 · '+hWhen(x)+' 공개</span><h3 style="font-size:clamp(22px,4.6vw,28px);margin-top:4px">'+esc(x.t)+'</h3><p style="margin:16px 0 0"><a class="vbtn" href="https://youtu.be/'+x.yt+'" target="_blank" rel="noopener">영상이 안 나오면 유튜브에서 보기</a></p></div>');
+    }
     hr.addEventListener("click",function(e){
       var b=e.target.closest(".hc");if(!b)return;
-      var x=HIST[+b.dataset.k];if(!hOpen(x))return;
-      openHTML('<div class="ytplay" style="display:block"><div class="ytbox" style="position:relative;width:100%;aspect-ratio:16/9;background:#000"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/'+x.yt+'?autoplay=1&playsinline=1&rel=0" title="一脈 역사관 '+x.n+'편" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div><div style="padding:16px 18px 28px"><span class="date">一脈 역사관 '+x.n+'편 · '+hWhen(x)+' 공개</span><h3 style="font-size:clamp(22px,4.6vw,28px);margin-top:4px">'+esc(x.t)+'</h3><p style="margin:16px 0 0"><a class="vbtn" href="https://youtu.be/'+x.yt+'" target="_blank" rel="noopener">영상이 안 나오면 유튜브에서 보기</a></p></div>');
+      var x=HIST[+b.dataset.k];if(!hOpen(x))return;hPlay(x);
     });
+    /* 안내 팝업: 가장 최근에 공개된 편의 포스터를 처음 방문할 때 한 번 보여 줍니다(같은 기기에서는 새 편이 열릴 때까지 다시 안 뜸) */
+    var last=null;HIST.forEach(function(x){if(hOpen(x))last=x});
+    if(last){
+      var seen=0;try{seen=+localStorage.getItem("histSeen")||0}catch(_){}
+      if(last.n>seen){
+        setTimeout(function(){
+          openHTML('<div class="hintro"><img src="'+last.p+'" alt="일맥역사관 '+last.n+'편 안내 포스터"><div class="row"><button type="button" class="go" id="hiGo">\u25b6 '+last.n+'편 보기</button></div></div>');
+          try{localStorage.setItem("histSeen",String(last.n))}catch(_){}
+          document.getElementById("hiGo").addEventListener("click",function(){hPlay(last)});
+        },700);
+      }
+    }
   }
   /* 옆으로 넘기는 줄: 끝까지 가면 흐림 제거 */
   [].slice.call(document.querySelectorAll(".rail,#menu .wrap")).forEach(function(el){
