@@ -312,6 +312,8 @@ js = r'''
     if(PLAYLISTS[id]){a.href=PLAYLISTS[id];a.target="_blank";a.rel="noopener";a.textContent="▶ 이 장 영상 모아 보기"}
     else{a.setAttribute("aria-disabled","true");a.textContent="▶ 이 장 영상 모아 보기 · 준비 중"}
     hd.appendChild(a);
+    var wrap=sec.querySelector(".wrap"),a2=a.cloneNode(true);a2.style.marginTop="22px";a2.style.display="inline-flex";
+    var box=document.createElement("div");box.style.textAlign="center";box.appendChild(a2);wrap.appendChild(box);
   });
 
   /* 메뉴: 지금 보는 장에 불 켜기 */
