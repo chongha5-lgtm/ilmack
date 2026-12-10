@@ -296,8 +296,8 @@ nav#menu a{min-height:40px}
 
 
 <section class="band" id="hist"><div class="wrap">
-<div class="sec-h"><h2>一脈 역사관</h2><p>一脈의 역사를 1편부터 6편까지 차례로 만나 보세요. 옆으로 넘겨 보세요.</p></div>
-<div class="rail" id="histRail" tabindex="0" aria-label="一脈 역사관 1편부터 7편"></div>
+<div class="sec-h"><h2>一脈 역사관</h2><p>一脈의 역사를 1편부터 6편까지 차례로 만나 보세요. 새 편은 공개 시각(한국시간)이 되면 저절로 열립니다. 옆으로 넘겨 보세요.</p></div>
+<div class="rail" id="histRail" tabindex="0" aria-label="一脈 역사관 1편부터 6편"></div>
 </div></section>
 
 <section class="band cal" id="year"><div class="wrap">
@@ -664,19 +664,35 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
     }
   });
 
-  /* 一脈 역사관 1~6편: 영상 주소(유튜브)가 정해지면 아래 목록의 url 에만 적으면 됩니다 */
+  /* 一脈 역사관 1~6편: 공개 시각(한국시간, at)이 지나면 자동으로 '보기'가 켜집니다. 주소·제목·공개일은 아래 목록에서만 고치면 됩니다 */
   var HIST=[
-    {n:1,t:"",url:""},{n:2,t:"",url:""},{n:3,t:"",url:""},{n:4,t:"",url:""},{n:5,t:"",url:""},{n:6,t:"",url:""}
+    {n:1,t:"교실 한 칸 없이 시작된 전설",at:"2026-12-10T19:00:00+09:00",yt:"QNRVCVTe9-E"},
+    {n:2,t:"광양벌에 울려 퍼진 승리의 메아리",at:"2026-12-14T09:00:00+09:00",yt:"bzDIAgbxjQk"},
+    {n:3,t:"제일정신을 기르는 머나먼 여로, 원보훈련",at:"2026-12-17T09:00:00+09:00",yt:"-PP7YnJ-BCw"},
+    {n:4,t:"가교사에서 노형벌까지, 일고 교사의 변천",at:"2026-12-21T09:00:00+09:00",yt:"apQoVPAWroI"},
+    {n:5,t:"자주·창조·협동, 제일정신의 뿌리",at:"2026-12-24T09:00:00+09:00",yt:"l9H8UbJ6aT4"},
+    {n:6,t:"모교와 함께 걸어온 세월, 一脈 총동문회",at:"2026-12-28T09:00:00+09:00",yt:"R32dRYZMV34"}
   ];
   var hr=document.getElementById("histRail");
-  if(hr){
+  function hOpen(x){return Date.now()>=new Date(x.at).getTime()}
+  function hWhen(x){
+    var y=+x.at.slice(0,4),m=+x.at.slice(5,7),d=+x.at.slice(8,10),h=+x.at.slice(11,13);
+    var w="일월화수목금토".charAt(new Date(Date.UTC(y,m-1,d)).getUTCDay());
+    return m+"/"+d+"("+w+") "+(h<12?"오전 ":"오후 ")+(h%12||12)+"시";
+  }
+  function hDraw(){
+    if(!hr)return;
     hr.innerHTML=HIST.map(function(x,k){
-      var on=!!x.url;
-      return '<button type="button" class="pc hc'+(on?'':' soon')+'" data-k="'+k+'"'+(on?'':' aria-disabled="true"')+'><span class="pi"><span class="hn">'+x.n+'편</span>'+(on?'<span class="vb" style="pointer-events:none">\u25b6 \ubcf4\uae30</span>':'<span class="vb soonb" style="pointer-events:none">\uc900\ube44 \uc911</span>')+'</span><span class="pt"><small>\u4e00\u8108 \uc5ed\uc0ac\uad00</small><b class="rt">'+esc(x.t||(x.n+"\ud3b8"))+'</b></span></button>';
+      var on=hOpen(x);
+      return '<button type="button" class="pc hc'+(on?'':' soon')+'" data-k="'+k+'"'+(on?'':' aria-disabled="true"')+'><span class="pi"><span class="hn">'+x.n+'편</span>'+(on?'<span class="vb" style="pointer-events:none">▶ 보기</span>':'<span class="vb soonb" style="pointer-events:none">'+hWhen(x)+' 공개</span>')+'</span><span class="pt"><small>一脈 역사관'+(on?'':' · 공개 예정')+'</small><b class="rt">'+esc(x.t)+'</b></span></button>';
     }).join("");
+  }
+  if(hr){
+    hDraw();setInterval(hDraw,60000);
     hr.addEventListener("click",function(e){
       var b=e.target.closest(".hc");if(!b)return;
-      var x=HIST[+b.dataset.k];if(x.url)window.open(x.url,"_blank","noopener");
+      var x=HIST[+b.dataset.k];if(!hOpen(x))return;
+      openHTML('<div class="ytplay" style="display:block"><div class="ytbox" style="position:relative;width:100%;aspect-ratio:16/9;background:#000"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/'+x.yt+'?autoplay=1&playsinline=1&rel=0" title="一脈 역사관 '+x.n+'편" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div><div style="padding:16px 18px 28px"><span class="date">一脈 역사관 '+x.n+'편 · '+hWhen(x)+' 공개</span><h3 style="font-size:clamp(22px,4.6vw,28px);margin-top:4px">'+esc(x.t)+'</h3><p style="margin:16px 0 0"><a class="vbtn" href="https://youtu.be/'+x.yt+'" target="_blank" rel="noopener">영상이 안 나오면 유튜브에서 보기</a></p></div>');
     });
   }
   /* 옆으로 넘기는 줄: 끝까지 가면 흐림 제거 */
