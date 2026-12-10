@@ -1,0 +1,32 @@
+# 연습판2 2안(beta2b)을 본판(루트)에 반영한다. 맛집은 제외, 방문 통계는 본판 것을 유지.
+# 사용: python3 tools/build-beta2.py && python3 tools/publish-honpan.py
+# 이전 본판은 old-2026-12-10/ 에 보관되어 있고.
+import re, pathlib, shutil
+R = pathlib.Path(__file__).resolve().parent.parent
+old = (R / "old-2026-12-10/index.html").read_text(encoding="utf-8")
+m = re.search(r"<!--STATS-->.*?<!--/STATS-->", old, re.S)
+assert m, "방문 통계 블록을 찾지 못함"
+stats = m.group(0)
+
+def honpan(h, title, with_stats):
+    h = re.sub(r'<!--BETA--><meta name="robots"[^>]*><!--/BETA-->', "", h)
+    h = h.replace("../beta2/hist/", "hist/").replace("../beta/", "")
+    h = h.replace(' data-beta-link="1"', "").replace("/* ===== 연습판2: ", "/* ===== ")
+    h = re.sub(r'<a class="mm"[^>]*href="matjip/"[^>]*>[^<]*</a>', "", h)       # 맛집 지도 제외
+    h = re.sub(r"<title>[^<]*</title>", "<title>%s</title>" % title, h, count=1)
+    i = h.index("<!--BETA--><style>#beta-badge")
+    j = h.index("<!--/BETA-->", i) + len("<!--/BETA-->")
+    h = h[:i] + (stats + "\n" if with_stats else "") + h[j:]
+    return h
+
+idx = honpan((R / "beta2b/index.html").read_text(encoding="utf-8"), "2026 一脈 소식지", True)
+arc = honpan((R / "beta2b/archive/index.html").read_text(encoding="utf-8"), "총동문회 자료실 · 제주제일고등학교 총동문회", False)
+for bad in ("matjip", "beta", "연습판"):
+    for name, t in (("index", idx), ("archive", arc)):
+        if bad in t:
+            print("경고:", name, "에 '%s' 남음:" % bad, [t[max(0, k.start()-30):k.end()+30] for k in re.finditer(bad, t)][:3])
+(R / "index.html").write_text(idx, encoding="utf-8")
+(R / "archive").mkdir(exist_ok=True)
+(R / "archive/index.html").write_text(arc, encoding="utf-8")
+shutil.copytree(R / "beta2/hist", R / "hist", dirs_exist_ok=True)
+print("index.html", len(idx), "archive/index.html", len(arc))

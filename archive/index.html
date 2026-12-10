@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>총동문회 자료실 · 제주제일고등학교 총동문회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1120);--ink:light-dark(#141a26,#e9eef8);--soft:light-dark(#5a6475,#a7b2c6);--line:light-dark(#dfe4ee,#222c42);--card:light-dark(#f4f6fb,#121a2d);--blue:light-dark(#1747a6,#6f9bff);--blue2:light-dark(#9db5e6,#3a5aa0);--deep:light-dark(#0f2f73,#0e1d40);--red:light-dark(#c42a2f,#ff6b6f);--gold:#b8902f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.2;letter-spacing:-.02em;margin:0}
+.mast{background:var(--deep);color:#fff;border-bottom:4px solid var(--gold)}
+.mast .wrap{padding-top:28px;padding-bottom:26px}
+.mast small{display:block;opacity:.8;font-size:14px;margin-bottom:6px}
+.mast h1{font-size:clamp(30px,7vw,46px)}
+.mast p{margin:10px 0 0;opacity:.9;font-size:16px}
+.mast b.k{color:#ffd56b}
+section{padding:30px 0 6px}
+h2{font-size:24px;margin-bottom:6px}
+.lead{color:var(--soft);font-size:15px;margin:0 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.tile{background:var(--card);border-radius:12px;padding:16px 18px}
+.tile .l{font-size:14px;color:var(--soft)}
+.tile .v{font-size:36px;font-weight:700;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile .v small{font-size:18px;font-weight:500;margin-left:2px}
+.tile .s{font-size:13px;color:var(--soft)}
+.meter{margin-top:14px}
+.meter .bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--blue);border-radius:7px}
+.meter .row{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:6px}
+.chart{background:var(--card);border-radius:12px;padding:14px 10px 6px;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:inherit;fill:var(--soft);font-size:12px}
+.chart .val{fill:var(--ink);font-weight:700;font-size:13px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .1s;z-index:2}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.cap{font-size:14px;font-weight:700;margin:0 0 4px 6px}
+.note{font-size:13px;color:var(--soft);margin:8px 2px 0}
+.callout{border-left:4px solid var(--gold);background:var(--card);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:14px;font-size:15.5px}
+.how{background:var(--deep);color:#fff;border-radius:14px;padding:20px 22px;margin:8px 0 10px}
+.how h2{color:#fff}
+.how dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 0}
+.how dt{opacity:.75}
+.how dd{margin:0;font-weight:700}
+details{margin-top:10px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right}
+td:first-child,th:first-child{text-align:left}
+footer{color:var(--soft);font-size:13px;padding:22px 0 40px;border-top:1px solid var(--line);margin-top:28px}
+
+.part{font-size:26px;margin:0 0 4px}
+nav.sub{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.sub .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.sub .wrap::-webkit-scrollbar{display:none}
+nav.sub a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;font-size:17px;font-weight:700;color:var(--ink);background:var(--card);border-radius:999px;text-decoration:none;white-space:nowrap}
+nav.sub a.back{background:transparent;color:var(--soft)}
+nav.sub a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gchart{background:var(--card);border-radius:12px;padding:14px 10px 6px;position:relative}
+.gchart svg{display:block;width:100%;height:auto;overflow:visible}
+.gchart text{font-family:inherit;fill:var(--soft);font-size:12px}
+.gchart .val{fill:var(--ink);font-weight:700;font-size:13px}
+.plist2{list-style:none;margin:0;padding:0 0 10px;display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:132px;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.plist2 .pc2{scroll-snap-align:start}
+.pc2{background:var(--card);border-radius:12px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pc2 .av{width:64px;height:64px;border-radius:50%;background:var(--line);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;margin-bottom:6px}
+.pc2 .av svg{width:56px;height:56px;fill:var(--soft);opacity:.55}
+.pc2 b{font-size:14px;color:var(--blue)}
+.pc2 span:not(.av){font-size:17px;font-weight:700}
+.pc2 em{font-style:normal;font-size:13px;color:var(--soft)}
+.pc2.cur{outline:2px solid var(--blue)}
+.pc2.tbd span:not(.av){color:var(--soft);font-weight:500;font-size:15px}
+.mast a.back{color:#fff;opacity:.85;font-size:14px}
+@media(max-width:600px){.tiles{grid-template-columns:1fr 1fr}.tile{padding:14px}.tile .v{font-size:28px}.tile .v small{font-size:15px}}
+hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style id="theme">:root{--ff:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif}html *{font-family:var(--ff)!important}h1,h2{font-weight:800!important;letter-spacing:-.03em}.mast{background:var(--bg)!important;color:var(--blue)!important;border-bottom:1px solid var(--line)!important}.mast small,.mast p{color:var(--soft)!important;opacity:1!important}.mast b.k{color:var(--red)!important}.mast a.back{color:var(--soft)!important}</style></head>
+<body>
+<header class="mast"><div class="wrap">
+<small>제주제일고등학교 총동문회 · 一脈</small>
+<h1>총동문회 자료실</h1>
+<p>졸업생 수, 역대 회장, 만만장학금까지. 총동문회의 기록을 한곳에 모았습니다.</p>
+</div></header>
+<nav class="sub" aria-label="자료실 바로가기"><div class="wrap"><a class="back" href="../">← 소식지</a><a href="#grad">졸업생 수</a><a href="#pres">역대 회장</a><a href="#manman">만만장학금</a></div></nav>
+
+<main class="wrap">
+
+<section id="grad">
+<h2 class="part">기수별 졸업생 수</h2>
+<p class="lead">1회부터 69회까지, 졸업생이 이렇게 이어져 왔습니다. 막대를 누르면 그 기수의 숫자가 나옵니다.</p>
+<div class="tiles">
+ <div class="tile"><div class="l">총 졸업생</div><div class="v">25,668<small>명</small></div><div class="s">1회(1958)~69회(2026)</div></div>
+ <div class="tile"><div class="l">가장 많은 기수</div><div class="v">29회<small></small></div><div class="s">566명 (1986년 졸업)</div></div>
+ <div class="tile"><div class="l">첫 졸업생</div><div class="v">58<small>명</small></div><div class="s">1회, 1958년</div></div>
+ <div class="tile"><div class="l">올해 졸업</div><div class="v">381<small>명</small></div><div class="s">69회, 2026년</div></div>
+</div>
+<div class="gchart" id="g1" style="margin-top:14px"></div>
+<p class="note">졸업 연도는 기수에 1957을 더한 값입니다(1회=1958). 자료: 총동문회 사무국 기수별 졸업 내역(합계 25,668명).</p>
+<details><summary>표로 보기 (69개 기수)</summary><table id="gtbl"><tr><th>기수</th><th>졸업 연도</th><th>졸업생(명)</th></tr></table></details>
+</section>
+<hr class="sp">
+<section id="pres">
+<h2 class="part">역대 총동문회장</h2>
+<p class="lead">현재 제32대 회장님부터 초대까지 이어 온 회장님입니다. 옆으로 넘겨 보세요. 사진은 원본을 받는 대로 바꿔 넣습니다.</p>
+<ul class="plist2"><li class="pc2 cur"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>32대</b><span>강희석</span><em>현재 회장</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>31대</b><span>강지윤</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>30대</b><span>김양근</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>29대</b><span>양경필</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>28대</b><span>문성종</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>27대</b><span>이기창</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>26대</b><span>정승영</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>25대</b><span>우용구</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>24대</b><span>현용행</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>23대</b><span>이연봉</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>22대</b><span>강관보</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>21대</b><span>故 현성우</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>20대</b><span>이상윤</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>19대</b><span>조한신</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>17·18대</b><span>부평국</span><em>사진 준비 중</em></li><li class="pc2 tbd"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>16대</b><span>이름 확인 중</span><em>사진 준비 중</em></li><li class="pc2 tbd"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>15대</b><span>이름 확인 중</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>14대</b><span>故 김만순</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>13대</b><span>한경훈</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>12대</b><span>현승탁</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>11대</b><span>고영섭</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>10대</b><span>이용희</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>9대</b><span>故 고상린</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>8대</b><span>故 문승배</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>7대</b><span>김하종</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>6대</b><span>故 윤한수</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>4대</b><span>故 홍춘기</span><em>사진 준비 중</em></li><li class="pc2 tbd"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>2·3·5대</b><span>이름 확인 중</span><em>사진 준비 중</em></li><li class="pc2"><span class="av" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9"/><path d="M6 46c1-11 9-17 18-17s17 6 18 17z"/></svg></span><b>초대</b><span>故 고점상</span><em>사진 준비 중</em></li></ul>
+<p class="note">故는 고인이 되신 분입니다. 이름이 &lsquo;확인 중&rsquo;인 곳은 총동문회 사무국 확인 후 채웁니다.</p>
+</section>
+<hr class="sp">
+<h2 class="part" id="manman" style="padding-top:26px">만만장학금</h2>
+<section>
+<h2>한눈에 보기</h2>
+<p class="lead">2026년 11월 26일 기준</p>
+<div class="tiles">
+ <div class="tile"><div class="l">올해 참여 동문</div><div class="v">742<small>명</small></div><div class="s">동창회 단체 참여 포함</div></div>
+ <div class="tile"><div class="l">올해 모금액</div><div class="v">1,356<small>만원</small></div><div class="s">작년 이월 17만원 포함</div></div>
+ <div class="tile"><div class="l">모교에 전달</div><div class="v">500<small>만원</small></div><div class="s">6월 5일 모교 장학금 기탁</div></div>
+ <div class="tile"><div class="l">2022년부터 누적 기부</div><div class="v">5,420<small>만원</small></div><div class="s">6월 8일 발표 기준</div></div>
+</div>
+<div class="meter" aria-label="목표 1만 명 중 742명 참여">
+ <div class="bar"><i style="width:7.42%"></i></div>
+ <div class="row"><span>목표 동문 <b>1만 명</b>까지</span><span><b style="color:var(--ink)">742명</b> · 7.4%</span></div>
+</div>
+</section>
+
+<section>
+<h2>참여는 이렇게 늘었어요</h2>
+<p class="lead">임원방에 올라온 현황 25번을 이어 그렸습니다. 점을 누르면 그날 숫자가 나옵니다.</p>
+<div class="grid2">
+ <div><p class="cap">참여 동문 (누적)</p><div class="chart" id="c1"></div></div>
+ <div><p class="cap">모금액 (누적)</p><div class="chart" id="c2"></div></div>
+</div>
+<div class="callout">봄에 가장 많이 모였습니다. <b>3~4월 두 달 동안 268명</b>이 새로 참여했고, 특히 4월 7일부터 15일까지 8일 동안 82명이 늘었습니다.</div>
+</section>
+
+<section>
+<h2>달마다 새로 참여한 동문</h2>
+<p class="lead">각 달의 마지막 현황에서 앞 달 현황을 뺀 수입니다. 현황이 매달 말일에 올라오지는 않아 대략적인 값입니다.</p>
+<div class="chart" id="c3"></div>
+</section>
+
+<section>
+<h2>얼마씩 보탰을까</h2>
+<p class="lead">금액대별 참여 인원입니다.</p>
+<div class="chart" id="c4"></div>
+<div class="callout"><b>10명 중 8명(82%)이 1만 원</b>으로 함께했습니다. 큰 금액보다 많은 사람이 조금씩, 만만장학금의 뜻 그대로입니다.</div>
+<p class="note">1만 원 인원(612명)은 전체 인원에서 다른 금액대를 뺀 값입니다. 20만 원 1건은 10회 동창회 단체 기부입니다.</p>
+</section>
+
+<section>
+<div class="how">
+<h2>함께하기</h2>
+<p style="margin:8px 0 0;opacity:.9">1년에 한 번, 1만 원 이상. 납부가 아니라 기부입니다.</p>
+<dl>
+ <dt>입금 계좌</dt><dd>제주은행 39-01-016313</dd>
+ <dt>예금주</dt><dd>제주제일고등학교 총동문회</dd>
+ <dt>입금할 때</dt><dd>이름 뒤에 졸업 기수 (예: 홍길동38)</dd>
+ <dt>문의</dt><dd>총동문회 사무국</dd>
+</dl>
+</div>
+</section>
+
+<details><summary>표로 보기 (현황 25회)</summary><table id="tbl"><tr><th>기준일</th><th>참여 인원</th><th>모금액(만원)</th></tr></table></details>
+</main>
+
+<footer><div class="wrap">자료: 2026 제32대 총동문회 임원방 만만장학금 현황 공지(2026.2.13~11.26). 모금액은 6월 5일 모교 기탁 500만원을 더한 올해 전체 금액입니다.<br>발행 제주제일고등학교 총동문회 (제32대)</div></footer>
+
+<script>
+const D=[["2.13",151,305],["2.20",168,439],["2.27",195,487],["3.10",213,516],["3.16",257,590],["3.20",284,639],["3.31",312,681],["4.7",365,752],["4.15",447,864],["4.24",463,885],["5.18",504,945],["5.27",530,984],["6.8",537,995],["6.22",561,1029],["7.1",567,1035],["7.21",582,1059],["8.6",644,1185],["8.14",652,1193],["8.26",659,1229],["9.4",686,1271],["9.22",693,1282],["10.2",697,1291],["10.12",713,1319],["11.3",732,1345],["11.26",742,1356]];
+const M=[["1~2월",195],["3월",117],["4월",151],["5월",67],["6월",31],["7월",21],["8월",77],["9월",34],["10월",20],["11월",29]];
+const T=[["1만원",612],["2만원",41],["3만원",26],["5만원",44],["6만원",1],["10만원",14],["20만원",1,"10회 동창회"],["30만원",1],["50만원",1],["100만원",1]];
+const ns="http://www.w3.org/2000/svg",fmt=n=>n.toLocaleString("ko-KR");
+function el(t,a,p){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+function tipFor(box){const t=document.createElement("div");t.className="tip";box.appendChild(t);return(h,x,y)=>{if(h==null){t.style.opacity=0;return}t.innerHTML=h;t.style.opacity=1;const bw=box.clientWidth,tw=t.offsetWidth;t.style.left=Math.max(4,Math.min(bw-tw-4,x-tw/2))+"px";t.style.top=(y-t.offsetHeight-10)+"px"}}
+function niceMax(v){const s=[1,2,2.5,5,10];const p=10**Math.floor(Math.log10(v));for(const m of s)if(m*p>=v)return m*p}
+function line(id,idx,unit){
+ const box=document.getElementById(id),W=Math.max(280,box.clientWidth-20),H=250,L=44,R=14,Tp=14,B=28;
+ const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img"},box);
+ const max=niceMax(Math.max(...D.map(d=>d[idx]))*1.05),x=i=>L+i*(W-L-R)/(D.length-1),y=v=>Tp+(H-Tp-B)*(1-v/max);
+ for(let k=0;k<=4;k++){const v=max*k/4;el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--line)","stroke-width":1},svg);el("text",{x:L-6,y:y(v)+4,"text-anchor":"end"},svg).textContent=fmt(v)}
+ ["2.13","4.7","6.8","8.6","10.2","11.26"].forEach(lab=>{const i=D.findIndex(d=>d[0]==lab);el("text",{x:x(i),y:H-8,"text-anchor":"middle"},svg).textContent=lab});
+ const pts=D.map((d,i)=>[x(i),y(d[idx])]);
+ el("path",{d:"M"+pts.map(p=>p.join(",")).join("L")+`L${x(D.length-1)},${y(0)}L${x(0)},${y(0)}Z`,fill:"var(--blue)",opacity:.1},svg);
+ el("path",{d:"M"+pts.map(p=>p.join(",")).join("L"),fill:"none",stroke:"var(--blue)","stroke-width":2.5,"stroke-linejoin":"round"},svg);
+ if(idx==2){const i=D.findIndex(d=>d[0]=="6.8");el("line",{x1:x(i),x2:x(i),y1:Tp,y2:y(0),stroke:"var(--gold)","stroke-dasharray":"3 3"},svg);el("text",{x:x(i)-4,y:Tp+10,"text-anchor":"end"},svg).textContent="6.5 모교 500만원 기탁"}
+ const last=pts[pts.length-1];el("circle",{cx:last[0],cy:last[1],r:4.5,fill:"var(--blue)",stroke:"var(--card)","stroke-width":2},svg);
+ el("text",{x:last[0]-6,y:last[1]-10,"text-anchor":"end",class:"val"},svg).textContent=fmt(D[D.length-1][idx])+unit;
+ const dot=el("circle",{r:5,fill:"var(--blue)",stroke:"var(--card)","stroke-width":2,opacity:0},svg),vl=el("line",{y1:Tp,y2:y(0),stroke:"var(--soft)","stroke-width":1,opacity:0},svg);
+ const tip=tipFor(box);
+ const ov=el("rect",{x:L,y:0,width:W-L-R,height:H,fill:"transparent"},svg);
+ const mv=e=>{const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*W/r.width;let i=Math.round((sx-L)/((W-L-R)/(D.length-1)));i=Math.max(0,Math.min(D.length-1,i));const[px,py]=pts[i];dot.setAttribute("cx",px);dot.setAttribute("cy",py);dot.setAttribute("opacity",1);vl.setAttribute("x1",px);vl.setAttribute("x2",px);vl.setAttribute("opacity",.5);const sc=r.width/W;tip(`<b>${D[i][0]}</b> 기준<br>${fmt(D[i][1])}명 · ${fmt(D[i][2])}만원`,px*sc+10,py*sc+14)};
+ ov.addEventListener("pointermove",mv);ov.addEventListener("pointerdown",mv);ov.addEventListener("pointerleave",()=>{tip(null);dot.setAttribute("opacity",0);vl.setAttribute("opacity",0)});
+}
+function vbars(){
+ const box=document.getElementById("c3"),W=Math.max(280,box.clientWidth-20),H=230,L=36,R=8,Tp=22,B=28;const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img"},box);
+ const max=niceMax(Math.max(...M.map(m=>m[1]))),bw=(W-L-R)/M.length,y=v=>Tp+(H-Tp-B)*(1-v/max);
+ for(let k=0;k<=4;k++){const v=max*k/4;el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--line)"},svg);el("text",{x:L-6,y:y(v)+4,"text-anchor":"end"},svg).textContent=v}
+ const tip=tipFor(box);
+ M.forEach((m,i)=>{const w=bw-Math.min(10,bw*.25),x0=L+i*bw+(bw-w)/2,top=y(m[1]),h=y(0)-top;
+  el("path",{d:`M${x0},${y(0)}V${top+4}Q${x0},${top} ${x0+4},${top}H${x0+w-4}Q${x0+w},${top} ${x0+w},${top+4}V${y(0)}Z`,fill:i<3?"var(--blue)":"var(--blue2)"},svg);
+  el("text",{x:x0+w/2,y:top-6,"text-anchor":"middle",class:"val"},svg).textContent=m[1];
+  el("text",{x:x0+w/2,y:H-8,"text-anchor":"middle"},svg).textContent=bw<40?m[0].replace("월",""):m[0];
+  const hit=el("rect",{x:L+i*bw,y:Tp-20,width:bw,height:H-Tp,fill:"transparent"},svg);
+  const show=()=>{const sc=svg.getBoundingClientRect().width/W;tip(`<b>${m[0]}</b> 새 참여 약 ${m[1]}명`,(x0+w/2)*sc+10,top*sc+14)};hit.addEventListener("pointerenter",show);hit.addEventListener("pointerdown",show);hit.addEventListener("pointerleave",()=>tip(null))});
+}
+function hbars(){
+ const box=document.getElementById("c4"),W=Math.max(280,Math.min(700,box.clientWidth-20)),rh=30,L=70,R=60,H=T.length*rh+8;const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img"},box);
+ const max=612,x=v=>(W-L-R)*v/max,tip=tipFor(box),tot=742;
+ T.forEach((t,i)=>{const y0=4+i*rh,w=Math.max(3,x(t[1]));
+  el("text",{x:L-10,y:y0+rh/2+4,"text-anchor":"end"},svg).textContent=t[0];
+  el("path",{d:`M${L},${y0+5}H${L+w-4}Q${L+w},${y0+5} ${L+w},${y0+9}V${y0+rh-9}Q${L+w},${y0+rh-5} ${L+w-4},${y0+rh-5}H${L}Z`,fill:"var(--blue)"},svg);
+  el("text",{x:L+w+8,y:y0+rh/2+4,class:"val"},svg).textContent=t[1]+"명";
+  const hit=el("rect",{x:0,y:y0,width:W,height:rh,fill:"transparent"},svg);
+  const show=()=>{const sc=svg.getBoundingClientRect().width/W;tip(`<b>${t[0]}</b> ${t[1]}명${t[2]?" ("+t[2]+")":""} · ${(t[1]/tot*100).toFixed(1)}%`,(L+w)*sc,y0*sc+8)};hit.addEventListener("pointerenter",show);hit.addEventListener("pointerdown",show);hit.addEventListener("pointerleave",()=>tip(null))});
+}
+function draw(){document.querySelectorAll(".chart").forEach(c=>c.innerHTML="");line("c1",1,"명");line("c2",2,"만원");vbars();hbars()}
+draw();let rw=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-rw)>40){rw=innerWidth;draw()}});
+const tb=document.getElementById("tbl");D.forEach(d=>{const r=tb.insertRow();[d[0],fmt(d[1]),fmt(d[2])].forEach(v=>r.insertCell().textContent=v)});
+</script>
+
+<script>
+(function(){
+const G=[58, 47, 39, 16, 32, 66, 59, 132, 136, 173, 180, 216, 211, 229, 224, 251, 314, 356, 386, 363, 333, 439, 427, 501, 547, 542, 554, 560, 566, 512, 527, 510, 531, 510, 498, 475, 453, 425, 426, 399, 431, 429, 448, 426, 389, 364, 372, 394, 374, 351, 398, 412, 384, 457, 466, 475, 539, 534, 529, 471, 481, 434, 452, 413, 464, 409, 352, 416, 381];
+function gdraw(){
+ const box=document.getElementById("g1");box.innerHTML="";
+ const W=Math.max(300,box.clientWidth-20),H=250,L=40,R=10,Tp=26,B=30,n=G.length,bw=(W-L-R)/n;
+ const svg=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"기수별 졸업생 수 막대그래프"},box);
+ const max=600,y=v=>Tp+(H-Tp-B)*(1-v/max);
+ for(let k=0;k<=3;k++){const v=200*k;el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--line)"},svg);el("text",{x:L-6,y:y(v)+4,"text-anchor":"end"},svg).textContent=v}
+ const pk=G.indexOf(Math.max.apply(null,G));
+ const bars=G.map((g,i)=>{const w=Math.max(1.5,bw-1),x0=L+i*bw,r=el("rect",{x:x0,y:y(g),width:w,height:y(0)-y(g),fill:i===pk?"var(--red)":"var(--blue)",rx:1},svg);return[r,x0+w/2,y(g)]});
+ [1,10,20,30,40,50,60,69].forEach(k=>{const i=k-1;el("text",{x:L+i*bw+bw/2,y:H-10,"text-anchor":"middle"},svg).textContent=k+"회"});
+ el("text",{x:bars[pk][1],y:bars[pk][2]-6,"text-anchor":"middle",class:"val"},svg).textContent="29회 566명";
+ const tip=tipFor(box),hl=el("rect",{width:0,height:0,fill:"none",stroke:"var(--ink)","stroke-width":1.5},svg);
+ const ov=el("rect",{x:L,y:0,width:W-L-R,height:H,fill:"transparent"},svg);
+ const mv=e=>{const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*W/r.width;let i=Math.floor((sx-L)/bw);i=Math.max(0,Math.min(n-1,i));const b=bars[i][0];hl.setAttribute("x",b.getAttribute("x"));hl.setAttribute("y",b.getAttribute("y"));hl.setAttribute("width",b.getAttribute("width"));hl.setAttribute("height",b.getAttribute("height"));const sc=r.width/W;tip("<b>"+(i+1)+"회</b> ("+(1958+i)+"년)<br>"+G[i]+"명",bars[i][1]*sc,bars[i][2]*sc+8)};
+ ov.addEventListener("pointermove",mv);ov.addEventListener("pointerdown",mv);ov.addEventListener("pointerleave",()=>{tip(null);hl.setAttribute("width",0)});
+}
+gdraw();let rw=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-rw)>40){rw=innerWidth;gdraw()}});
+const gt=document.getElementById("gtbl");G.forEach((g,i)=>{const r=gt.insertRow();[(i+1)+"회",1958+i,g].forEach(v=>r.insertCell().textContent=v)});
+})();
+</script>
+</body>
+</html>
