@@ -334,7 +334,104 @@ js = r'''
 '''
 h = h.replace("<!--BETA--><style>#beta-badge", js + "<!--BETA--><style>#beta-badge", 1)
 
+
 out = ROOT / "beta2"
 out.mkdir(exist_ok=True)
 (out / "index.html").write_text(h, encoding="utf-8")
 print("beta2/index.html", len(h))
+
+# ===== 디자인 2안·3안: 같은 내용에 글씨체 한 가지(프리텐다드)와 새 옷만 입힘 =====
+FONT_LINK = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">'
+COMMON = r"""
+:root{--ff:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif}
+html *{font-family:var(--ff)!important}
+body{font-weight:400;letter-spacing:-.01em}
+h1,h2,h3,.rail .pc b,.heart-nums b,.nums b,.meet b,.years button,.noph{font-weight:800!important;letter-spacing:-.03em}
+.card h3{font-weight:700!important}
+.date,.vbtn,.vlink,.vb,.plist-btn,nav#menu a,.mm,.pc small,.rt{font-weight:700}
+.rail .pc b,.card:not(.in-modal) h3{line-height:1.35}
+.nums b,.meet b,.heart-nums b{font-weight:800!important}
+"""
+THEMES = {
+ "beta2b": ("2안 · 맑은 앱 느낌", r"""
+:root{--bg:light-dark(#ffffff,#0b1120);--card:light-dark(#f5f7fb,#121a2d);--line:light-dark(#e6eaf2,#222c42);--soft:light-dark(#5d6678,#a7b2c6)}
+.mast{background:var(--bg)!important;color:var(--blue)!important;border-bottom:1px solid var(--line)!important}
+.mast b{font-weight:800}.mast span{color:var(--soft);opacity:1}
+.mast .mm,.mast button.mm{background:var(--card)!important;color:var(--blue)!important}
+nav#menu{border-bottom:1px solid var(--line);box-shadow:none}
+nav#menu a{background:transparent;color:var(--soft)}
+nav#menu a[aria-current=true]{background:var(--blue);color:#fff}
+.hero{margin:14px max(3vw,10px);border-radius:26px;overflow:hidden}
+.hero .cap{padding-top:140px}
+.band{padding-top:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7vw,88px)}
+.sec-h{border-bottom:0;margin-bottom:28px}
+.sec-h h2{font-size:clamp(28px,3.6vw,42px)}
+.card:not(.in-modal){background:var(--bg);border-radius:20px;box-shadow:0 2px 16px rgba(16,24,40,.09)}
+#org .card:not(.in-modal),#class .card:not(.in-modal),#give .card:not(.in-modal){background:var(--bg)}
+.cal{background:var(--card)!important;color:var(--ink)!important}
+.cal .sub{opacity:1;color:var(--soft)}
+.mo{background:var(--bg);border-top:3px solid var(--line);border-radius:12px}
+.mo.hot{border-top-color:var(--blue)}
+.dot.c-org{box-shadow:inset 0 0 0 1.5px #aab4c8}
+.legend{color:var(--ink)}
+.nums{background:transparent;border:0;gap:12px}
+.nums div{background:var(--card);border-radius:18px;padding:20px 22px}
+.rail .pc{border:0;border-radius:20px;box-shadow:0 2px 16px rgba(16,24,40,.1)}
+.rail .pc .pi{background:var(--card);padding:0}
+.rail .pc .pi img{border-radius:0}
+.years button{border-width:1px}
+.vbtn{border-radius:999px}
+footer{border-top:0}
+.mast{border-bottom:1px solid var(--line)}
+#pop .sheet{border-radius:26px 26px 0 0}
+#heart,#pride,#rep{background:var(--card)!important}
+"""),
+ "beta2c": ("3안 · 따뜻한 잡지 느낌", r"""
+:root{--bg:light-dark(#fbf7f0,#0b1120);--card:light-dark(#f3ece0,#121a2d);--line:light-dark(#e5dac8,#222c42);--ink:light-dark(#1c2230,#e9eef8);--soft:light-dark(#6a6252,#a7b2c6);--blue:light-dark(#173a7a,#6f9bff);--deep:light-dark(#122b5c,#0e1d40)}
+.mast{background:var(--bg)!important;color:var(--deep)!important;border-bottom:1px solid var(--line)!important}
+.mast span{color:var(--soft);opacity:1}
+.mast .mm,.mast button.mm{background:transparent!important;color:var(--deep)!important;border:1.5px solid var(--deep)!important}
+nav#menu{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:none}
+nav#menu a{background:transparent;color:var(--soft);border-radius:0;padding:0 14px;border-bottom:3px solid transparent}
+nav#menu a[aria-current=true]{background:transparent;color:var(--deep);border-bottom-color:var(--red)}
+.hero img{border-radius:0}
+.band{padding-top:clamp(52px,7vw,96px);padding-bottom:clamp(52px,7vw,96px)}
+.sec-h{border-bottom:0;margin-bottom:30px}
+.sec-h h2{font-size:clamp(30px,4vw,48px);color:var(--deep)}
+.sec-h h2::before{content:"";display:block;width:44px;height:4px;background:var(--red);margin-bottom:14px}
+.card:not(.in-modal){background:transparent;border-radius:0;overflow:visible;box-shadow:none}
+.card:not(.in-modal) .ph,.card:not(.in-modal) .noph{border-radius:16px;overflow:hidden}
+.card:not(.in-modal) .bd{padding:12px 2px 6px}
+.card:not(.in-modal) .pfh{margin:0}
+.card:not(.in-modal) .pf{border-radius:16px}
+.card:not(.in-modal) .pfh>div{padding:10px 2px 0}
+.cal{background:var(--card)!important;color:var(--ink)!important}
+.cal .sub{opacity:1;color:var(--soft)}
+.mo{background:var(--bg);border-top:3px solid var(--line);border-radius:0}
+.mo.hot{border-top-color:var(--red)}
+.dot.c-org{box-shadow:inset 0 0 0 1.5px #b3a68f}
+.legend{color:var(--ink)}
+.nums{background:transparent;border:0;border-top:2px solid var(--deep);gap:0}
+.nums div{background:transparent;border-bottom:1px solid var(--line);padding:16px 4px}
+.rail .pc{background:transparent;border:0;border-radius:0}
+.rail .pc .pi{background:var(--card);padding:0;border-radius:16px;overflow:hidden}
+.rail .pc .pt{padding:12px 2px}
+.years button{border-radius:0;border-width:0 0 3px 0;background:transparent;padding:0 6px;color:var(--soft)}
+.years button[aria-selected=true]{background:transparent;color:var(--deep);border-bottom-color:var(--red)}
+.vbtn{border-radius:8px}
+.date{letter-spacing:0}
+footer{border-top:0}
+#pop .sheet{border-radius:22px 22px 0 0}
+#heart{background:var(--card)}
+#pride,#rep{background:var(--bg)!important}
+#rep{border-top:1px solid var(--line)}
+"""),
+}
+for name,(label,css) in THEMES.items():
+    t = h.replace("</head>", FONT_LINK + "<style id='theme'>" + COMMON + css + "</style></head>", 1)
+    t = t.replace("연습판2<small>검토용</small>", "연습판2<small>" + label + "</small>")
+    t = t.replace("<title>2026 一脈 소식지 · 연습판2</title>", "<title>2026 一脈 소식지 · 연습판2 " + label.split(' ')[0] + "</title>")
+    d = ROOT / name
+    d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(t, encoding="utf-8")
+    print(name + "/index.html", len(t))
