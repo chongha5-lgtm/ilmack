@@ -265,7 +265,7 @@ body.pop-open{overflow:hidden}
 
 
 <section class="band" id="rep" style="background:var(--card)"><div class="wrap">
-<div class="sec-h"><h2>一脈 행사</h2><p>1분이 넘는 영상을 모았습니다. 옆으로 넘겨 보세요.</p></div>
+<div class="sec-h"><h2>一脈 행사</h2><p>해마다 이어지는 큰 행사 영상을 모았습니다. 옆으로 넘겨 보세요.</p></div>
 <div class="years" id="repYears" role="tablist" aria-label="연도 고르기"></div>
 <div class="rail" id="repGrid"></div>
 <p class="note">옛날 자료는 찾는 대로 연도를 더해 가겠습니다.</p>
@@ -602,14 +602,15 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
   var secOf=function(t){var mi=String(t).replace(/^\d+[부차]\s*/,"").match(/(\d+)분/),se=String(t).replace(/^\d+[부차]\s*/,"").match(/(\d+)초/);return (mi?+mi[1]*60:0)+(se?+se[1]:0)};
   var fmt=function(s){var m=Math.floor(s/60),r=s%60;return m?(m+"분"+(r?" "+r+"초":"")):(r+"초")};
   var dayOf=function(d){var m=String(d).match(/(\d+)\.\s*(\d+)/);return m?(+m[1])*100+(+m[2]):0};
+  /* 올릴 영상은 자동으로 고르지 않고, 기범오빠가 정한 것만 아래 목록에 적습니다.
+     img = 소식 카드의 사진 이름(E 목록), 날짜 순서대로 적으면 그 순서로 보입니다. */
+  var PICK26=["jan24","FEST","ilgoin37b"];
   var list26=[];
-  E.forEach(function(e,i){
-    if(!e.v||!e.v.length)return;
-    var s=secOf(e.v[0][1]);
-    if(s>=60)list26.push({sort:dayOf(e.d),card:i,t:e.t,d:e.d,len:fmt(s),img:e.pf||e.img});
+  PICK26.forEach(function(k){
+    if(k==="FEST"){list26.push({fest:true,t:"제45회 일고인 축제의 날",d:"5. 17.",len:"3분 4초",img:"fest4",yt:"mZXcGC9zkYU",go:"#festival",txt:"모교 운동장에서 열린 제45회 축제의 날. 동문 등 약 2천 명이 모였습니다."});return}
+    var i=E.findIndex(function(e){return e.img===k});if(i<0)return;var e=E[i];
+    list26.push({card:i,t:e.t,d:e.d,len:fmt(secOf(e.v[0][1])),img:e.pf||e.img});
   });
-  list26.push({sort:517,fest:true,t:"제45회 일고인 축제의 날",d:"5. 17.",len:"3분 4초",img:"fest4",yt:"mZXcGC9zkYU",go:"#festival",txt:"모교 운동장에서 열린 제45회 축제의 날. 동문 등 약 2천 명이 모였습니다."});
-  list26.sort(function(a,b){return a.sort-b.sort});
   var REP={"2026":list26,"2025":[{t:"2025 一脈 영상집",d:"2025년 1월~12월",poster:"y2025",len:"7분 35초",y25:true}]};
   function showYear(y){
     yb.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.y===y)});
