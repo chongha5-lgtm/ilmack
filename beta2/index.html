@@ -636,9 +636,10 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
   var dayOf=function(d){var m=String(d).match(/(\d+)\.\s*(\d+)/);return m?(+m[1])*100+(+m[2]):0};
   /* 올릴 영상은 자동으로 고르지 않고, 기범오빠가 정한 것만 아래 목록에 적습니다.
      img = 소식 카드의 사진 이름(E 목록), 날짜 순서대로 적으면 그 순서로 보입니다. */
-  var PICK26=["jan24","FEST","ilgoin37b"];
+  var PICK26=["jan24","BAEKHO","FEST","ilgoin37b"];
   var list26=[];
   PICK26.forEach(function(k){
+    if(k==="BAEKHO"){list26.push({t:"백호기, 세대를 잇는 응원",d:"4. 9.~12.",len:"영상",img:"baekho",yt:"_UpxXsDKTFI",txt:"출정식과 OB축구단 격려, 결승 응원까지. 모교 축구부가 백호기 정상에 서기까지 선후배가 한 목소리로 응원했습니다."});return}
     if(k==="FEST"){list26.push({fest:true,t:"제45회 일고인 축제의 날",d:"5. 17.",len:"3분 4초",img:"fest4",yt:"mZXcGC9zkYU",go:"#festival",txt:"모교 운동장에서 열린 제45회 축제의 날. 동문 등 약 2천 명이 모였습니다."});return}
     var i=E.findIndex(function(e){return e.img===k});if(i<0)return;var e=E[i];
     list26.push({card:i,t:e.t,d:e.d,len:fmt(secOf(e.v[0][1])),img:e.pf||e.img});
@@ -663,7 +664,7 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
     if(r.card>=0&&r.card!==undefined){window.__openCard(r.card,true);return}
     if(r.y25){document.getElementById("y25b").click();return}
     if(r.yt){
-      openHTML('<div class="ytplay" style="display:block"><div class="ytbox" style="position:relative;width:100%;aspect-ratio:16/9;background:#000"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/'+r.yt+'?autoplay=1&playsinline=1&rel=0" title="영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div><div style="padding:16px 18px 28px"><span class="date">'+esc(r.d)+'</span><h3 style="font-size:clamp(22px,4.6vw,28px);margin-top:4px">'+esc(r.t)+'</h3><p style="font-size:18px;margin:12px 0 0">'+esc(r.txt||"")+'</p><p style="margin:16px 0 0"><a class="vbtn" id="goFest" href="'+r.go+'">특집 기사 읽기</a></p></div>');
+      openHTML('<div class="ytplay" style="display:block"><div class="ytbox" style="position:relative;width:100%;aspect-ratio:16/9;background:#000"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/'+r.yt+'?autoplay=1&playsinline=1&rel=0" title="영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div><div style="padding:16px 18px 28px"><span class="date">'+esc(r.d)+'</span><h3 style="font-size:clamp(22px,4.6vw,28px);margin-top:4px">'+esc(r.t)+'</h3><p style="font-size:18px;margin:12px 0 0">'+esc(r.txt||"")+'</p>'+(r.go?'<p style="margin:16px 0 0"><a class="vbtn" id="goFest" href="'+r.go+'">특집 기사 읽기</a></p>':'')+'</div>');
       var g=document.getElementById("goFest");if(g)g.addEventListener("click",function(){close(true)});
     }
   });
