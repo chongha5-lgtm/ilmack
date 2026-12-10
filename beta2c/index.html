@@ -145,8 +145,10 @@ nav#menu a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .card:not(.in-modal) .pfh{position:relative}
 @media(min-width:701px){.card:not(.in-modal) h3{font-size:19px}}
 .date{font-size:15px}
-.vb{position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:4px 12px;border:0;border-radius:999px;background:rgba(196,42,47,.95);color:#fff;font:700 15px/1 "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.vb{position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:4px 16px;border:0;border-radius:999px;background:rgba(196,42,47,.95);color:#fff;font:700 16px/1 "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.4)}
 .vb:focus-visible{outline:3px solid var(--gold)}
+.vb[hidden]{display:none!important}
+.vb.inline{position:static;display:inline-flex;margin-top:8px;box-shadow:none}
 .pfh .vb{bottom:0}
 /* ===== 팝업 (폰은 아래에서 올라오는 창) ===== */
 #pop{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,14,32,.72)}
@@ -155,9 +157,11 @@ nav#menu a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(min-width:701px){#pop{align-items:center;padding:24px}#pop .sheet{border-radius:14px;max-height:90vh}}
 @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){#pop .sheet{animation:none}}
-#pop .bar{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+#pop .bar{flex:none;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
 #pop .bar button{min-height:48px;padding:0 18px;border:0;border-radius:999px;font:700 17px/1 "Noto Sans KR",sans-serif;cursor:pointer}
-#pop .back{background:var(--card);color:var(--ink)}
+#pop .back{background:var(--card);color:var(--ink);width:100%;min-height:52px}
+#pop .foot{flex:none;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+#pop .foot button{border:0;border-radius:999px;font:700 17px/1 "Noto Sans KR",sans-serif;cursor:pointer}
 #pop .xx{background:var(--blue);color:#fff}
 #pop .body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #pop .body>.card{background:transparent}
@@ -175,7 +179,7 @@ nav#menu a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .card.in-modal h3{order:3;font-size:clamp(22px,4.6vw,28px);margin-top:4px}
 .card.in-modal .pfh{order:2;margin-top:16px}
 .card.in-modal .vids{order:4;margin-top:12px;padding-top:0}
-.card.in-modal p{order:5;font-size:17.5px;line-height:1.75;margin-top:12px}
+.card.in-modal p{order:5;font-size:18px;line-height:1.75;margin-top:12px}
 .card.in-modal .gph{order:6}
 .card.in-modal .bd>*:last-child{margin-bottom:28px}
 body.pop-open{overflow:hidden}
@@ -212,7 +216,7 @@ body.pop-open{overflow:hidden}
 .card:not(.in-modal) .noph{font-size:16px}
 .card:not(.in-modal) .pfh{display:flex;flex-direction:column-reverse;gap:0;margin:-10px -12px 0}
 .card:not(.in-modal) .pfh>div{padding:10px 12px 0}
-.card:not(.in-modal) .pf{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center top;border-radius:0}
+.card:not(.in-modal) .pf{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center;background:#e9edf5;border-radius:0}
 .card:not(.in-modal) .pfh .vb{bottom:auto;top:8px}
 .card.in-modal .ph{aspect-ratio:4/3!important;background:#111827}
 .card.in-modal .ph img{width:100%;height:100%;object-fit:contain}
@@ -226,6 +230,24 @@ body.pop-open{overflow:hidden}
 .rail .pc.hc .hn{font:800 40px/1 "Nanum Myeongjo",serif}
 .rail .pc.hc.soon{cursor:default;opacity:.85}
 .rail .pc .vb.soonb{background:rgba(0,0,0,.45);box-shadow:none}
+@media(max-width:700px){
+.mast .wrap{padding-top:8px;padding-bottom:6px;gap:2px 12px}
+.mast b{font-size:22px}
+.mast span{font-size:12.5px}
+.mast .mmg{flex-wrap:nowrap;overflow-x:auto;gap:6px;width:100%;padding-bottom:2px;scrollbar-width:none}
+.mast .mmg::-webkit-scrollbar{display:none}
+.mast .mm{min-height:36px;padding:4px 12px;font-size:13.5px}
+nav#menu .wrap{padding-top:6px;padding-bottom:6px}
+nav#menu a{min-height:40px}
+}
+.rail,nav#menu .wrap{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+.rail.at-end,nav#menu .wrap.at-end{-webkit-mask-image:none;mask-image:none}
+.steps .vlink{display:inline-flex;align-items:center;min-height:40px;margin-left:8px;padding:0 14px;border-radius:999px;background:var(--red);color:#fff!important;text-decoration:none!important;font-weight:700;font-size:15px;white-space:nowrap;vertical-align:middle}
+.steps .vlink::before{content:"\25b6";font-size:11px;margin-right:6px}
+@media(prefers-color-scheme:dark){nav#menu a[aria-current=true],.years button[aria-selected=true],#pop .xx,.ghost-link{color:#0b1120!important}}
+/* 동문 동정 목록: 제목과 기사 보기만 (설명 줄은 숨김) */
+.people .pd{display:block;font-size:0;line-height:0;margin:0}
+.people .pd a{display:inline-flex;align-items:center;min-height:40px;margin-top:4px;font-size:15px;line-height:1.4;font-weight:700;color:var(--red)}
 /* ===== 함께한 마음 ===== */
 .heart-nums{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:700px){.heart-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -248,16 +270,16 @@ h1,h2,h3,.rail .pc b,.heart-nums b,.nums b,.meet b,.years button,.noph{font-weig
 .nums b,.meet b,.heart-nums b{font-weight:800!important}
 
 :root{--bg:light-dark(#fbf7f0,#0b1120);--card:light-dark(#f3ece0,#121a2d);--line:light-dark(#e5dac8,#222c42);--ink:light-dark(#1c2230,#e9eef8);--soft:light-dark(#6a6252,#a7b2c6);--blue:light-dark(#173a7a,#6f9bff);--deep:light-dark(#122b5c,#0e1d40)}
-.mast{background:var(--bg)!important;color:var(--deep)!important;border-bottom:1px solid var(--line)!important}
+.mast{background:var(--bg)!important;color:light-dark(#122b5c,#e9eef8)!important;border-bottom:1px solid var(--line)!important}
 .mast span{color:var(--soft);opacity:1}
-.mast .mm,.mast button.mm{background:transparent!important;color:var(--deep)!important;border:1.5px solid var(--deep)!important}
+.mast .mm,.mast button.mm{background:transparent!important;color:light-dark(#122b5c,#e9eef8)!important;border:1.5px solid light-dark(#122b5c,#e9eef8)!important}
 nav#menu{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:none}
 nav#menu a{background:transparent;color:var(--soft);border-radius:0;padding:0 14px;border-bottom:3px solid transparent}
-nav#menu a[aria-current=true]{background:transparent;color:var(--deep);border-bottom-color:var(--red)}
+nav#menu a[aria-current=true]{background:transparent!important;color:light-dark(#122b5c,#e9eef8)!important;border-bottom-color:var(--red)}
 .hero img{border-radius:0}
 .band{padding-top:clamp(52px,7vw,96px);padding-bottom:clamp(52px,7vw,96px)}
 .sec-h{border-bottom:0;margin-bottom:30px}
-.sec-h h2{font-size:clamp(30px,4vw,48px);color:var(--deep)}
+.sec-h h2{font-size:clamp(30px,4vw,48px);color:light-dark(#122b5c,#e9eef8)}
 .sec-h h2::before{content:"";display:block;width:44px;height:4px;background:var(--red);margin-bottom:14px}
 .card:not(.in-modal){background:transparent;border-radius:0;overflow:visible;box-shadow:none}
 .card:not(.in-modal) .ph,.card:not(.in-modal) .noph{border-radius:16px;overflow:hidden}
@@ -277,7 +299,7 @@ nav#menu a[aria-current=true]{background:transparent;color:var(--deep);border-bo
 .rail .pc .pi{background:var(--card);padding:0;border-radius:16px;overflow:hidden}
 .rail .pc .pt{padding:12px 2px}
 .years button{border-radius:0;border-width:0 0 3px 0;background:transparent;padding:0 6px;color:var(--soft)}
-.years button[aria-selected=true]{background:transparent;color:var(--deep);border-bottom-color:var(--red)}
+.years button[aria-selected=true]{background:transparent!important;color:light-dark(#122b5c,#e9eef8)!important;border-bottom-color:var(--red)}
 .vbtn{border-radius:8px}
 .date{letter-spacing:0}
 footer{border-top:0}
@@ -326,7 +348,7 @@ footer{border-top:0}
 
 
 <section class="band" id="hist"><div class="wrap">
-<div class="sec-h"><h2>一脈 역사관</h2><p>一脈의 역사를 1편부터 7편까지 차례로 만나 보세요. 옆으로 넘겨 보세요.</p></div>
+<div class="sec-h"><h2>一脈 역사관</h2><p>一脈의 역사를 1편부터 6편까지 차례로 만나 보세요. 옆으로 넘겨 보세요.</p></div>
 <div class="rail" id="histRail" tabindex="0" aria-label="一脈 역사관 1편부터 7편"></div>
 </div></section>
 
@@ -567,7 +589,7 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
 </script>
 
 
-<div id="pop" hidden role="dialog" aria-modal="true" aria-label="소식 자세히 보기"><div class="sheet"><div class="bar"><button type="button" class="back">← 목록으로</button><button type="button" class="xx" aria-label="닫기">✕ 닫기</button></div><div class="body" id="popBody"></div></div></div>
+<div id="pop" hidden role="dialog" aria-modal="true" aria-label="소식 자세히 보기"><div class="sheet"><div class="bar"><button type="button" class="xx" aria-label="닫기">✕ 닫기</button></div><div class="body" id="popBody"></div><div class="foot"><button type="button" class="back">← 목록으로</button></div></div></div>
 <script>
 (function(){
   var E=window.__E||[];
@@ -625,7 +647,7 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
     if(vb){
       var m=vb.textContent.match(/\((\d+분\s*\d+초|\d+분|\d+초)\)/);
       var btn=document.createElement("button");btn.type="button";btn.className="vb";btn.textContent="▶ "+(m?m[1]:"영상");btn.setAttribute("aria-label",title+" 영상 바로 보기");
-      var host=ph||noph||card.querySelector(".pfh");if(host){if(getComputedStyle(host).position==="static")host.style.position="relative";host.appendChild(btn)}
+      var host=ph||noph;if(host){if(getComputedStyle(host).position==="static")host.style.position="relative";host.appendChild(btn)}else{var pt=card.querySelector(".pfh>div");if(pt){btn.classList.add("inline");pt.appendChild(btn)}}
     }
   });
   document.addEventListener("click",function(e){
@@ -689,14 +711,14 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
     if(r.card>=0&&r.card!==undefined){window.__openCard(r.card,true);return}
     if(r.y25){document.getElementById("y25b").click();return}
     if(r.yt){
-      openHTML('<div class="ytplay" style="display:block"><div class="ytbox" style="position:relative;width:100%;aspect-ratio:16/9;background:#000"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/'+r.yt+'?autoplay=1&playsinline=1&rel=0" title="영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div><div style="padding:16px 18px 28px"><span class="date">'+esc(r.d)+'</span><h3 style="font-size:clamp(22px,4.6vw,28px);margin-top:4px">'+esc(r.t)+'</h3><p style="font-size:17.5px;margin:12px 0 0">'+esc(r.txt||"")+'</p><p style="margin:16px 0 0"><a class="vbtn" id="goFest" href="'+r.go+'">특집 기사 읽기</a></p></div>');
+      openHTML('<div class="ytplay" style="display:block"><div class="ytbox" style="position:relative;width:100%;aspect-ratio:16/9;background:#000"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/'+r.yt+'?autoplay=1&playsinline=1&rel=0" title="영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div><div style="padding:16px 18px 28px"><span class="date">'+esc(r.d)+'</span><h3 style="font-size:clamp(22px,4.6vw,28px);margin-top:4px">'+esc(r.t)+'</h3><p style="font-size:18px;margin:12px 0 0">'+esc(r.txt||"")+'</p><p style="margin:16px 0 0"><a class="vbtn" id="goFest" href="'+r.go+'">특집 기사 읽기</a></p></div>');
       var g=document.getElementById("goFest");if(g)g.addEventListener("click",function(){close(true)});
     }
   });
 
-  /* 一脈 역사관 1~7편: 영상 주소(유튜브)가 정해지면 아래 목록의 url 에만 적으면 됩니다 */
+  /* 一脈 역사관 1~6편: 영상 주소(유튜브)가 정해지면 아래 목록의 url 에만 적으면 됩니다 */
   var HIST=[
-    {n:1,t:"",url:""},{n:2,t:"",url:""},{n:3,t:"",url:""},{n:4,t:"",url:""},{n:5,t:"",url:""},{n:6,t:"",url:""},{n:7,t:"",url:""}
+    {n:1,t:"",url:""},{n:2,t:"",url:""},{n:3,t:"",url:""},{n:4,t:"",url:""},{n:5,t:"",url:""},{n:6,t:"",url:""}
   ];
   var hr=document.getElementById("histRail");
   if(hr){
@@ -709,6 +731,18 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
       var x=HIST[+b.dataset.k];if(x.url)window.open(x.url,"_blank","noopener");
     });
   }
+  /* 옆으로 넘기는 줄: 끝까지 가면 흐림 제거 */
+  [].slice.call(document.querySelectorAll(".rail,#menu .wrap")).forEach(function(el){
+    var f=function(){el.classList.toggle("at-end",el.scrollLeft+el.clientWidth>=el.scrollWidth-4)};
+    el.addEventListener("scroll",f,{passive:true});window.addEventListener("resize",f);setTimeout(f,300);f();
+  });
+  /* 팝업 안에서 Tab 키가 밖으로 나가지 않게 */
+  pop.addEventListener("keydown",function(e){
+    if(e.key!=="Tab")return;
+    var f=[].slice.call(pop.querySelectorAll('button,a[href],[tabindex="0"]')).filter(function(x){return x.offsetParent!==null&&!x.hidden});
+    if(!f.length)return;var a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  });
   /* 메뉴: 지금 보는 장에 불 켜기 */
   var links=[].slice.call(document.querySelectorAll("#menu a"));
   if("IntersectionObserver" in window){
