@@ -40,10 +40,10 @@ h = h.replace("</header>", "</header>\n" + nav_new, 1)
 # 4-2) 숫자로 보는 2026년 → 총동문회 자료실 숫자 4칸 (+자료실 링크). nEv/nVid 는 스크립트가 찾으므로 숨겨서 남김
 nums_old = re.search(r'<div class="nums" aria-label="숫자로 보는 2026년">.*?</div>\n</div>', h, re.S).group(0)
 nums_new = ('<div class="nums" aria-label="숫자로 보는 총동문회">'
-            '<div><b>25,668명</b><span>총 졸업생</span></div>'
-            '<div><b>제32대</b><span>현재 총동문회</span></div>'
-            '<div><b>2천여 명</b><span>제45회 축제의 날 참석 (한라일보 보도)</span></div>'
-            '<div><b>742명</b><span>만만장학금 후원 동문</span></div>'
+            '<div><b>25,668</b><span>총 졸업생 (명)</span></div>'
+            '<div><b>32</b><span>총동문회 대수</span></div>'
+            '<div><b>2,000+</b><span>제45회 축제의 날 참석 (명, 한라일보 보도)</span></div>'
+            '<div><b>742</b><span>만만장학금 후원 동문 (명)</span></div>'
             '</div>\n<p style="margin:14px 0 0"><a class="ghost-link" href="archive/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none">총동문회 자료실 보기 →</a>'
             '<span id="nEv" hidden></span><span id="nVid" hidden></span></p>')
 h = h.replace(nums_old, nums_new, 1)
