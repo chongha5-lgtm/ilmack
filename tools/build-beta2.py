@@ -24,6 +24,8 @@ h = h.replace("연습판입니다. 확인 후 본판 반영하면 본판 주소�
 
 # 3) 데이터를 뒤쪽 스크립트에서도 쓸 수 있게
 h = h.replace("const E=[", "const E=window.__E=[", 1)
+h = h.replace('var b=ev.target.closest(".ytog");if(!b)return;ev.stopImmediatePropagation();',
+              'var b=ev.target.closest(".ytog");if(!b)return;ev.stopImmediatePropagation();if(b.dataset.dr){window.open("https://drive.google.com/file/d/"+b.dataset.yt+"/view","_blank","noopener");return}', 1)
 h = h.replace("const P=[", "const P=window.__P=[", 1)
 
 # 4) 고정 메뉴: 맨 위(제호 바로 아래)로 옮기고 7개로
@@ -38,22 +40,23 @@ h = h.replace("</header>", "</header>\n" + nav_new, 1)
 # 5) 올해의 자랑 (여는 글 아래)
 pride = '''
 <section class="band" id="pride" style="background:var(--card)"><div class="wrap">
-<div class="sec-h"><h2>⭐ 올해의 자랑</h2><p>2026년 이름을 빛낸 일고인을 옆으로 넘겨 보세요.</p></div>
+<div class="sec-h"><h2>자랑스런 일고인</h2><p>2026년 이름을 빛낸 일고인을 옆으로 넘겨 보세요.</p></div>
 <div class="rail" id="prideRail" tabindex="0" aria-label="올해의 자랑 카드 목록"></div>
 </div></section>
 '''
-h = h.replace('<section class="band cal" id="year">', pride + '\n<section class="band cal" id="year">', 1)
 
 # 6) 대표행사 + 함께한 마음 (맺는 글 앞)
-rep = '''
-<section class="band" id="rep"><div class="wrap">
+rep_html = '''
+<section class="band" id="rep" style="background:var(--card)"><div class="wrap">
 <div class="sec-h"><h2>대표행사</h2><p>매년 돌아오는 큰 행사를 해마다 모았습니다. 그 해에 자료가 있는 행사만 보입니다.</p></div>
 <div class="years" id="repYears" role="tablist" aria-label="연도 고르기"></div>
 <div class="grid rep-grid" id="repGrid"></div>
 <p class="note">옛날 자료는 찾는 대로 연도를 더해 가겠습니다.</p>
 </div></section>
 
-<section class="band" id="heart" style="background:var(--card)"><div class="wrap">
+'''
+heart_html = '''
+<section class="band" id="heart"><div class="wrap">
 <div class="sec-h"><h2>💙 함께한 마음 · 만만장학금</h2><p>후배들을 위해 동문 만 명이 만 원 이상. 2026년 11월 26일 기준입니다.</p></div>
 <div class="nums heart-nums">
 <div><b>742명</b><span>올해 참여 동문</span></div>
@@ -65,7 +68,8 @@ rep = '''
 <p style="margin:18px 0 0"><a class="vbtn ghost-link" href="../beta/manman/" target="_blank" rel="noopener">만만장학금 현황 자세히 보기 ›</a></p>
 </div></section>
 '''
-h = h.replace('<section class="band close" id="end">', rep + '\n<section class="band close" id="end">', 1)
+h = h.replace('<section class="band cal" id="year">', rep_html + '\n<section class="band cal" id="year">', 1)
+h = h.replace('<section class="band close" id="end">', pride + '\n' + heart_html + '\n<section class="band close" id="end">', 1)
 
 # 7) CSS
 css = r'''
@@ -159,6 +163,23 @@ body.pop-open{overflow:hidden}
 .rep-grid .rc .pt{padding:10px 12px 14px;display:flex;flex-direction:column;gap:4px}
 .rep-grid .rc .kind{font-size:14px;font-weight:700;color:var(--red)}
 .rep-grid .rc b{font:800 19px/1.35 "Nanum Myeongjo",serif}
+/* ===== 2차 손질: 사진 크기 고정 · 아래 글자 한 단계 작게 ===== */
+.card:not(.in-modal) h3{font-size:16px}
+.card:not(.in-modal) .date{font-size:14px}
+@media(min-width:701px){.card:not(.in-modal) h3{font-size:18px}}
+.card:not(.in-modal) .noph{font-size:16px}
+.card:not(.in-modal) .pfh{display:flex;flex-direction:column-reverse;gap:0;margin:-10px -12px 0}
+.card:not(.in-modal) .pfh>div{padding:10px 12px 0}
+.card:not(.in-modal) .pf{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center top;border-radius:0}
+.card:not(.in-modal) .pfh .vb{bottom:auto;top:8px}
+.card.in-modal .ph{aspect-ratio:4/3!important;background:#111827}
+.card.in-modal .ph img{width:100%;height:100%;object-fit:contain}
+.rail .pc b{font-size:17px}
+.rail .pc small{font-size:14px}
+.rail .pc span{font-size:14.5px}
+.rail .pc .art{font-size:14px}
+.rep-grid .rc b{font-size:17px}
+.rep-grid .rc .kind{font-size:13px}
 /* ===== 함께한 마음 ===== */
 .heart-nums{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:700px){.heart-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -196,7 +217,7 @@ js = r'''
     var b=card.querySelector(".vb");if(b)b.hidden=true;
     body.appendChild(card);cur=card;custom=false;
     pop.hidden=false;document.body.classList.add("pop-open");body.scrollTop=0;
-    if(autoplay){var t=card.querySelector(".vids .vtog,.vids .ytog");if(t&&t.getAttribute("aria-expanded")!=="true")t.click()}
+    if(autoplay){var t=card.querySelector(".vids .vtog,.vids .ytog");if(t&&!t.dataset.dr&&t.getAttribute("aria-expanded")!=="true")t.click()}
     pop.querySelector(".xx").focus();
   }
   function openHTML(html){
@@ -304,7 +325,7 @@ js = r'''
   var links=[].slice.call(document.querySelectorAll("#menu a"));
   if("IntersectionObserver" in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){links.forEach(function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+x.target.id)});var on=document.querySelector('#menu a[aria-current="true"]');if(on&&on.scrollIntoView)on.parentNode.scrollTo({left:on.offsetLeft-16,behavior:"smooth"})}})},{rootMargin:"-30% 0px -60% 0px"});
-    links.forEach(function(a){var s=document.querySelector(a.getAttribute("href"));if(s)io.observe(s)});
+    document.querySelectorAll("section[id]").forEach(function(s){io.observe(s)});
   }
 })();
 </script>
