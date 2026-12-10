@@ -48,9 +48,9 @@ pride = '''
 # 6) 대표행사 + 함께한 마음 (맺는 글 앞)
 rep_html = '''
 <section class="band" id="rep" style="background:var(--card)"><div class="wrap">
-<div class="sec-h"><h2>一脈 행사</h2><p>매년 돌아오는 큰 행사를 해마다 모았습니다. 그 해에 자료가 있는 행사만 보입니다.</p></div>
+<div class="sec-h"><h2>一脈 행사</h2><p>1분이 넘는 영상을 모았습니다. 옆으로 넘겨 보세요.</p></div>
 <div class="years" id="repYears" role="tablist" aria-label="연도 고르기"></div>
-<div class="grid rep-grid" id="repGrid"></div>
+<div class="rail" id="repGrid"></div>
 <p class="note">옛날 자료는 찾는 대로 연도를 더해 가겠습니다.</p>
 </div></section>
 
@@ -143,7 +143,7 @@ body.pop-open{overflow:hidden}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
 .rail .pc{flex:none;width:min(240px,64vw);scroll-snap-align:start;background:var(--bg);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;border:1px solid var(--line);text-align:left;font:inherit;color:inherit;padding:0}
 .rail .pc:focus-visible{outline:3px solid var(--gold)}
-.rail .pc .pi{aspect-ratio:4/3;background:var(--blue);overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font:800 22px/1.2 "Nanum Myeongjo",serif;padding:10px;text-align:center}
+.rail .pc .pi{position:relative;aspect-ratio:4/3;background:var(--blue);overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font:800 22px/1.2 "Nanum Myeongjo",serif;padding:10px;text-align:center}
 .rail .pc .pi img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
 .rail .pc .pt{padding:10px 12px 14px;display:flex;flex-direction:column;gap:3px}
 .rail .pc b{font:800 19px/1.3 "Nanum Myeongjo",serif}
@@ -178,8 +178,8 @@ body.pop-open{overflow:hidden}
 .rail .pc small{font-size:14px}
 .rail .pc span{font-size:14.5px}
 .rail .pc .art{font-size:14px}
-.rep-grid .rc b{font-size:17px}
-.rep-grid .rc .kind{font-size:13px}
+.rail .pc .rt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rail .pc .vb{bottom:8px;right:8px}
 /* ===== 함께한 마음 ===== */
 .heart-nums{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:700px){.heart-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -284,36 +284,37 @@ js = r'''
     window.__openCard(i,false);
   });
 
-  /* 대표행사 */
-  var REP={
-    "2026":[
-      {kind:"신년하례회·정기총회",t:"제32대 신년하례회·정기총회",d:"1월 24일",img:"jan24",card:E.findIndex(function(e){return e.img==="jan24"})},
-      {kind:"일고인 축제의 날",t:"제45회 일고인 축제의 날",d:"5월 17일",img:"fest4",yt:"mZXcGC9zkYU",len:"3분 4초",go:"#festival",txt:"모교 운동장에서 열린 제45회 축제의 날. 동문 등 약 2천 명이 모였습니다."},
-      {kind:"일고인의 밤",t:"제37회 일고인의 밤",d:"12월 4일",img:"ilgoin37b",card:E.findIndex(function(e){return e.img==="ilgoin37b"})}
-    ],
-    "2025":[
-      {kind:"한 해 영상",t:"2025 一脈 영상집",d:"2025년 1월~12월",poster:"y2025",len:"7분 35초",y25:true}
-    ]
-  };
+  /* 一脈 행사: 1분이 넘는 영상을 옆으로 넘겨 보기 (한 해 영상 포함) */
   var yb=document.getElementById("repYears"),rg=document.getElementById("repGrid");
+  var secOf=function(t){var mi=String(t).replace(/^\d+[부차]\s*/,"").match(/(\d+)분/),se=String(t).replace(/^\d+[부차]\s*/,"").match(/(\d+)초/);return (mi?+mi[1]*60:0)+(se?+se[1]:0)};
+  var fmt=function(s){var m=Math.floor(s/60),r=s%60;return m?(m+"분"+(r?" "+r+"초":"")):(r+"초")};
+  var dayOf=function(d){var m=String(d).match(/(\d+)\.\s*(\d+)/);return m?(+m[1])*100+(+m[2]):0};
+  var list26=[];
+  E.forEach(function(e,i){
+    if(!e.v||!e.v.length)return;
+    var s=secOf(e.v[0][1]);
+    if(s>=60)list26.push({sort:dayOf(e.d),card:i,t:e.t,d:e.d,len:fmt(s),img:e.pf||e.img});
+  });
+  list26.push({sort:517,fest:true,t:"제45회 일고인 축제의 날",d:"5. 17.",len:"3분 4초",img:"fest4",yt:"mZXcGC9zkYU",go:"#festival",txt:"모교 운동장에서 열린 제45회 축제의 날. 동문 등 약 2천 명이 모였습니다."});
+  list26.sort(function(a,b){return a.sort-b.sort});
+  var REP={"2026":list26,"2025":[{t:"2025 一脈 영상집",d:"2025년 1월~12월",poster:"y2025",len:"7분 35초",y25:true}]};
   function showYear(y){
     yb.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.y===y)});
     rg.innerHTML=REP[y].map(function(r,k){
-      var im=r.poster?'../beta/vid/'+r.poster+'.jpg':'../beta/img/'+r.img+'.jpg';
-      var hasV=r.len||(r.card>=0&&E[r.card]&&E[r.card].v.length);
-      return '<button type="button" class="rc" data-k="'+k+'"><span class="pi"'+(r.img==="jan24"?' style="background:#e9edf5"':'')+'><img loading="lazy" src="'+im+'" alt="'+esc(r.t)+'"'+(r.img==="jan24"?' style="object-fit:contain"':'')+'>'+(r.len?'<span class="vb" style="pointer-events:none">▶ '+esc(r.len)+'</span>':'')+'</span><span class="pt"><span class="kind">'+esc(r.d)+' · '+esc(r.kind)+'</span><b>'+esc(r.t)+'</b></span></button>';
+      var im=r.poster?"../beta/vid/"+r.poster+".jpg":"../beta/img/"+r.img+".jpg";
+      return '<button type="button" class="pc" data-k="'+k+'"><span class="pi"><img loading="lazy" src="'+im+'" alt="'+esc(r.t)+'"><span class="vb" style="pointer-events:none">▶ '+esc(r.len)+'</span></span><span class="pt"><small>'+esc(r.d)+'</small><b class="rt">'+esc(r.t)+'</b></span></button>';
     }).join("");
-    rg.dataset.y=y;
+    rg.dataset.y=y;rg.scrollLeft=0;
   }
-  Object.keys(REP).sort().reverse().forEach(function(y,i){
+  Object.keys(REP).sort().reverse().forEach(function(y){
     var b=document.createElement("button");b.type="button";b.dataset.y=y;b.setAttribute("role","tab");b.textContent=y+"년";
     b.addEventListener("click",function(){showYear(y)});yb.appendChild(b);
   });
   showYear("2026");
   rg.addEventListener("click",function(e){
-    var b=e.target.closest(".rc");if(!b)return;
+    var b=e.target.closest(".pc");if(!b)return;
     var r=REP[rg.dataset.y][+b.dataset.k];
-    if(r.card>=0){window.__openCard(r.card,true);return}
+    if(r.card>=0&&r.card!==undefined){window.__openCard(r.card,true);return}
     if(r.y25){document.getElementById("y25b").click();return}
     if(r.yt){
       openHTML('<div class="ytplay" style="display:block"><div class="ytbox" style="position:relative;width:100%;aspect-ratio:16/9;background:#000"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/'+r.yt+'?autoplay=1&playsinline=1&rel=0" title="영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div><div style="padding:16px 18px 28px"><span class="date">'+esc(r.d)+'</span><h3 style="font-size:clamp(22px,4.6vw,28px);margin-top:4px">'+esc(r.t)+'</h3><p style="font-size:17.5px;margin:12px 0 0">'+esc(r.txt||"")+'</p><p style="margin:16px 0 0"><a class="vbtn" id="goFest" href="'+r.go+'">특집 기사 읽기</a></p></div>');
