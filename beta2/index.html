@@ -148,6 +148,7 @@ nav#menu a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .vb{position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:4px 16px;border:0;border-radius:999px;background:rgba(196,42,47,.95);color:#fff;font:700 16px/1 "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.4)}
 .vb:focus-visible{outline:3px solid var(--gold)}
 .vb[hidden]{display:none!important}
+.vb.inline{position:static;display:inline-flex;margin-top:8px;box-shadow:none}
 .pfh .vb{bottom:0}
 /* ===== 팝업 (폰은 아래에서 올라오는 창) ===== */
 #pop{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,14,32,.72)}
@@ -215,7 +216,7 @@ body.pop-open{overflow:hidden}
 .card:not(.in-modal) .noph{font-size:16px}
 .card:not(.in-modal) .pfh{display:flex;flex-direction:column-reverse;gap:0;margin:-10px -12px 0}
 .card:not(.in-modal) .pfh>div{padding:10px 12px 0}
-.card:not(.in-modal) .pf{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center top;border-radius:0}
+.card:not(.in-modal) .pf{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center;background:#e9edf5;border-radius:0}
 .card:not(.in-modal) .pfh .vb{bottom:auto;top:8px}
 .card.in-modal .ph{aspect-ratio:4/3!important;background:#111827}
 .card.in-modal .ph img{width:100%;height:100%;object-fit:contain}
@@ -598,7 +599,7 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
     if(vb){
       var m=vb.textContent.match(/\((\d+분\s*\d+초|\d+분|\d+초)\)/);
       var btn=document.createElement("button");btn.type="button";btn.className="vb";btn.textContent="▶ "+(m?m[1]:"영상");btn.setAttribute("aria-label",title+" 영상 바로 보기");
-      var host=ph||noph||card.querySelector(".pfh");if(host){if(getComputedStyle(host).position==="static")host.style.position="relative";host.appendChild(btn)}
+      var host=ph||noph;if(host){if(getComputedStyle(host).position==="static")host.style.position="relative";host.appendChild(btn)}else{var pt=card.querySelector(".pfh>div");if(pt){btn.classList.add("inline");pt.appendChild(btn)}}
     }
   });
   document.addEventListener("click",function(e){
