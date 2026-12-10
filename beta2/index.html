@@ -205,9 +205,6 @@ body.pop-open{overflow:hidden}
 .rep-grid .rc .pt{padding:10px 12px 14px;display:flex;flex-direction:column;gap:4px}
 .rep-grid .rc .kind{font-size:14px;font-weight:700;color:var(--red)}
 .rep-grid .rc b{font:800 19px/1.35 "Nanum Myeongjo",serif}
-/* ===== 장별 영상 모아 보기 (재생목록 연결 전에는 준비 중) ===== */
-.plist-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;padding:0 16px;border-radius:999px;border:2px dashed var(--soft);color:var(--soft);font-size:15.5px;font-weight:700;text-decoration:none;background:transparent}
-.plist-btn[href]{border:2px solid var(--red);background:var(--red);color:#fff}
 /* ===== 함께한 마음 ===== */
 .heart-nums{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:700px){.heart-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -616,19 +613,6 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
       openHTML('<div class="ytplay" style="display:block"><div class="ytbox" style="position:relative;width:100%;aspect-ratio:16/9;background:#000"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/'+r.yt+'?autoplay=1&playsinline=1&rel=0" title="영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div><div style="padding:16px 18px 28px"><span class="date">'+esc(r.d)+'</span><h3 style="font-size:clamp(22px,4.6vw,28px);margin-top:4px">'+esc(r.t)+'</h3><p style="font-size:17.5px;margin:12px 0 0">'+esc(r.txt||"")+'</p><p style="margin:16px 0 0"><a class="vbtn" id="goFest" href="'+r.go+'">특집 기사 읽기</a></p></div>');
       var g=document.getElementById("goFest");if(g)g.addEventListener("click",function(){close(true)});
     }
-  });
-
-  /* 장별 영상 모아 보기 (유튜브 재생목록이 생기면 아래 주소만 채우면 됩니다) */
-  var PLAYLISTS={org:"",festival:"",school:"",give:"",grad:"",class:"",people:""};
-  Object.keys(PLAYLISTS).forEach(function(id){
-    var sec=document.getElementById(id);if(!sec)return;
-    var hd=sec.querySelector(".sec-h");if(!hd)return;
-    var a=document.createElement("a");a.className="plist-btn";
-    if(PLAYLISTS[id]){a.href=PLAYLISTS[id];a.target="_blank";a.rel="noopener";a.textContent="▶ 이 장 영상 모아 보기"}
-    else{a.setAttribute("aria-disabled","true");a.textContent="▶ 이 장 영상 모아 보기 · 준비 중"}
-    hd.appendChild(a);
-    var wrap=sec.querySelector(".wrap"),a2=a.cloneNode(true);a2.style.marginTop="22px";a2.style.display="inline-flex";
-    var box=document.createElement("div");box.style.textAlign="center";box.appendChild(a2);wrap.appendChild(box);
   });
 
   /* 메뉴: 지금 보는 장에 불 켜기 */
