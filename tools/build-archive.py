@@ -145,3 +145,31 @@ for name, label, themed in (("beta2", "검토용", False), ("beta2b", "2안", Tr
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(t, encoding="utf-8")
     print(name + "/archive/index.html", len(t))
+
+
+# ---- 만만장학금 단독 페이지 (소식지 위쪽 '자세히 보기' 단추가 가는 곳): 글씨체·모양을 소식지와 맞추고 연도 단추를 단다.
+mm = src
+mm = mm.replace("<title>2026 만만장학금 현황</title>", "<title>만만장학금 · 제주제일고등학교 총동문회</title>")
+mm = mm.replace("</style>\n</head>", css + "</style>\n</head>", 1)
+mm = mm.replace("<h1>2026 만만장학금 현황</h1>", "<h1>만만장학금</h1>", 1)
+mm = mm.replace('<small>제주제일고등학교 총동문회 · 一脈</small>', '<a class="back" href="../">← 소식지</a><br><small>제주제일고등학교 총동문회 · 一脈</small>', 1)
+mm = mm.replace('<main class="wrap">\n<section>', '<main class="wrap">\n' + (
+    '<div class="ytabs" role="tablist" aria-label="만만장학금 연도 고르기"><button type="button" role="tab" data-y="2026" aria-selected="true">2026년</button>'
+    '<button type="button" role="tab" data-y="2027" aria-selected="false">2027년</button></div>\n<div id="mm2026">\n<section>'), 1)
+assert 'id="mm2026"' in mm
+mm = mm.replace("</main>", '</div>\n<div id="mm2027" hidden><div class="ynew"><b>2027년 만만장학금</b><br>새해에 새로 시작합니다.<br>참여 현황은 시작하는 대로 이곳에 올립니다.</div></div>\n'
+                '<p class="note" style="margin-top:22px"><a href="../archive/#grad">총동문회 자료실에서 졸업생 수·역대 회장도 보기 →</a></p>\n</main>', 1)
+tabjs = ('<script>document.querySelectorAll(".ytabs button").forEach(b=>b.addEventListener("click",()=>{'
+         'document.querySelectorAll(".ytabs button").forEach(x=>x.setAttribute("aria-selected",x===b));'
+         '["2026","2027"].forEach(y=>{document.getElementById("mm"+y).hidden=(y!==b.dataset.y)})}));</script>\n')
+mm = mm.replace("<!--BETA--><style>#beta-badge", tabjs + "<!--BETA--><style>#beta-badge", 1)
+assert "ytabs button" in mm
+for name, label, themed in (("beta2", "검토용", False), ("beta2b", "2안", True), ("beta2c", "3안", True)):
+    t = mm
+    if themed:
+        t = t.replace("</head>", FONT_LINK + FONT_CSS + "</head>", 1)
+    t = t.replace("연습판<small>검토용</small>", "연습판2<small>만만장학금 " + ("" if not themed else label) + "</small>")
+    d = ROOT / name / "manman"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(t, encoding="utf-8")
+    print(name + "/manman/index.html", len(t))

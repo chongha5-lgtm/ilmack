@@ -25,6 +25,12 @@ for bad in ("matjip", "beta", "연습판"):
     for name, t in (("index", idx), ("archive", arc)):
         if bad in t:
             print("경고:", name, "에 '%s' 남음:" % bad, [t[max(0, k.start()-30):k.end()+30] for k in re.finditer(bad, t)][:3])
+mmp = honpan((R / "beta2b/manman/index.html").read_text(encoding="utf-8"), "만만장학금 · 제주제일고등학교 총동문회", False)
+for bad in ("matjip", "beta", "연습판"):
+    if bad in mmp:
+        print("경고: manman 에 '%s' 남음" % bad)
+(R / "manman").mkdir(exist_ok=True)
+(R / "manman/index.html").write_text(mmp, encoding="utf-8")
 (R / "index.html").write_text(idx, encoding="utf-8")
 (R / "archive").mkdir(exist_ok=True)
 (R / "archive/index.html").write_text(arc, encoding="utf-8")
