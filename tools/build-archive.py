@@ -4,6 +4,14 @@ import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 src = (ROOT / "beta/manman/index.html").read_text(encoding="utf-8")
 
+# '표로 보기 (현황 25회)' 접기 단추를 맨 밑에서 '한눈에 보기' 바로 아래로 올린다
+import re as _re
+_m = _re.search(r'<details><summary>표로 보기 \(현황 25회\)</summary>.*?</details>\n?', src, _re.S)
+assert _m, "현황 표 접기 블록을 찾지 못함"
+src = src.replace(_m.group(0), "", 1)
+_i = src.index("</section>") + len("</section>")
+src = src[:_i] + "\n\n" + _m.group(0).rstrip("\n") + src[_i:]
+
 # 기수별 졸업생 수 (총동문회 사무국 게시판, 1회~69회, 합계 25,668명 = 게시판 총 졸업자수와 일치)
 G = [58,47,39,16,32,66,59,132,136,173,180,216,211,229,224,251,314,356,386,363,333,439,427,501,547,
      542,554,560,566,512,527,510,531,510,498,475,453,425,426,399,431,429,448,426,389,364,372,394,374,351,
