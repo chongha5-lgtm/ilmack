@@ -202,6 +202,7 @@ a.pc,a.pc *{text-decoration:none!important}a.pc{color:inherit}
 .rail .pc:focus-visible{outline:3px solid var(--gold)}
 .rail .pc .pi{position:relative;aspect-ratio:4/3;background:var(--blue);overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font:800 22px/1.2 "Nanum Myeongjo",serif;padding:10px;text-align:center}
 .rail .pc .pi img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.rail .pc .pi.wide{background:#07131c}.rail .pc .pi.wide img{object-fit:contain;object-position:center}
 .rail .pc .pt{padding:10px 12px 14px;display:flex;flex-direction:column;gap:3px}
 .rail .pc b{font:800 19px/1.3 "Nanum Myeongjo",serif}
 .rail .pc small{color:var(--red);font-weight:700;font-size:15px}
@@ -698,7 +699,7 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
   var PICK26=["FOOT1","jan24","BAEKHO","FEST","ilgoin37b"];
   var list26=[];
   PICK26.forEach(function(k){
-    if(k==="FOOT1"){list26.push({t:"2026 一脈 발자취\n① 총동문회 활동",d:"2026 한 해",len:"영상",img:"footstep1",yt:"ous1xpTeyPs",txt:"함께 걸어온 한 해, 하나로 이어지는 길"});return}
+    if(k==="FOOT1"){list26.push({t:"2026 一脈 발자취\n① 총동문회 활동",d:"2026 한 해",len:"영상",img:"footstep1",yt:"ous1xpTeyPs",wide:1,txt:"함께 걸어온 한 해, 하나로 이어지는 길"});return}
     if(k==="BAEKHO"){list26.push({t:"백호기, 세대를 잇는 응원",d:"4. 9.~12.",len:"영상",img:"baekho",yt:"_UpxXsDKTFI",txt:"출정식과 OB축구단 격려, 결승 응원까지. 모교 축구부가 백호기 정상에 서기까지 선후배가 한 목소리로 응원했습니다."});return}
     if(k==="FEST"){list26.push({fest:true,t:"제45회 일고인 축제의 날",d:"5. 17.",len:"3분 4초",img:"fest4",yt:"mZXcGC9zkYU",go:"#festival",txt:"모교 운동장에서 열린 제45회 축제의 날. 동문 등 약 2천 명이 모였습니다."});return}
     var i=E.findIndex(function(e){return e.img===k});if(i<0)return;var e=E[i];
@@ -709,7 +710,7 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
     yb.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.y===y)});
     rg.innerHTML=REP[y].map(function(r,k){
       var im=r.poster?"../beta/vid/"+r.poster+".jpg":"../beta/img/"+r.img+".jpg";
-      return '<button type="button" class="pc" data-k="'+k+'"><span class="pi"><img loading="lazy" src="'+im+'" alt="'+esc(r.t)+'"><span class="vb" style="pointer-events:none">▶ '+esc(r.len)+'</span></span><span class="pt"><small>'+esc(r.d)+'</small><b class="rt">'+esc(r.t)+'</b></span></button>';
+      return '<button type="button" class="pc" data-k="'+k+'"><span class="pi'+(r.wide?' wide':'')+'"><img loading="lazy" src="'+im+'" alt="'+esc(r.t)+'"><span class="vb" style="pointer-events:none">▶ '+esc(r.len)+'</span></span><span class="pt"><small>'+esc(r.d)+'</small><b class="rt">'+esc(r.t)+'</b></span></button>';
     }).join("");
     rg.dataset.y=y;rg.scrollLeft=0;
   }
