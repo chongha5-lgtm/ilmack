@@ -78,6 +78,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 .ytabs{display:flex;gap:10px;margin:12px 0 6px}
 .ytabs button{font:inherit;font-size:18px;font-weight:800;padding:10px 22px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;min-height:44px}
 .ytabs button[aria-selected="true"]{background:var(--blue);color:#fff}
+.tblgo{font:inherit;font-size:15px;font-weight:800;margin-left:12px;padding:6px 14px;border-radius:999px;border:0;background:var(--blue)!important;color:#fff!important;cursor:pointer;vertical-align:middle;min-height:36px;letter-spacing:0}
 .ynew{background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;padding:26px 22px;margin:14px 0;text-align:center;font-size:18px;line-height:1.6}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style id="theme">:root{--ff:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif}html *{font-family:var(--ff)!important}h1,h2{font-weight:800!important;letter-spacing:-.03em}.mast{background:var(--bg)!important;color:var(--blue)!important;border-bottom:1px solid var(--line)!important}.mast small,.mast p{color:var(--soft)!important;opacity:1!important}.mast b.k{color:var(--red)!important}.mast a.back{color:var(--soft)!important}</style></head>
@@ -112,7 +113,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 <p class="note">故는 고인이 되신 분입니다. 이름이 &lsquo;확인 중&rsquo;인 곳은 총동문회 사무국 확인 후 채웁니다.</p>
 </section>
 <hr class="sp">
-<h2 class="part" id="manman" style="padding-top:26px">만만장학금</h2>
+<h2 class="part" id="manman" style="padding-top:26px">만만장학금<button type="button" class="tblgo">표로 보기</button></h2>
 <p class="lead">만만장학금은 해마다 새로 시작합니다. 연도를 눌러 지난해 자료도 볼 수 있습니다.</p>
 <div class="ytabs" role="tablist" aria-label="만만장학금 연도 고르기"><button type="button" role="tab" data-y="2026" aria-selected="true">2026년</button><button type="button" role="tab" data-y="2027" aria-selected="false">2027년</button></div>
 <div id="mm2026">
@@ -131,7 +132,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 </div>
 </section>
 
-<details><summary>표로 보기 (현황 25회)</summary><table id="tbl"><tr><th>기준일</th><th>참여 인원</th><th>모금액(만원)</th></tr></table></details>
+<details id="tblbox"><summary>표로 보기 (현황 25회)</summary><table id="tbl"><tr><th>기준일</th><th>참여 인원</th><th>모금액(만원)</th></tr></table></details>
 
 <section>
 <h2>참여는 이렇게 늘었어요</h2>
@@ -247,6 +248,7 @@ function gdraw(){
  const mv=e=>{const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*W/r.width;let i=Math.floor((sx-L)/bw);i=Math.max(0,Math.min(n-1,i));const b=bars[i][0];hl.setAttribute("x",b.getAttribute("x"));hl.setAttribute("y",b.getAttribute("y"));hl.setAttribute("width",b.getAttribute("width"));hl.setAttribute("height",b.getAttribute("height"));const sc=r.width/W;tip("<b>"+(i+1)+"회</b> ("+(1958+i)+"년)<br>"+G[i]+"명",bars[i][1]*sc,bars[i][2]*sc+8)};
  ov.addEventListener("pointermove",mv);ov.addEventListener("pointerdown",mv);ov.addEventListener("pointerleave",()=>{tip(null);hl.setAttribute("width",0)});
 }
+document.querySelectorAll(".tblgo").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelector('.ytabs button[data-y="2026"]');if(t)t.click();const x=document.getElementById("tblbox");x.open=true;x.scrollIntoView({behavior:"smooth",block:"start"})}));
 document.querySelectorAll(".ytabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".ytabs button").forEach(x=>x.setAttribute("aria-selected",x===b));["2026","2027"].forEach(y=>{document.getElementById("mm"+y).hidden=(y!==b.dataset.y)})}));
 gdraw();let rw=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-rw)>40){rw=innerWidth;gdraw()}});
 const gt=document.getElementById("gtbl");G.forEach((g,i)=>{const r=gt.insertRow();[(i+1)+"회",1958+i,g].forEach(v=>r.insertCell().textContent=v)});

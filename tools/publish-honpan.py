@@ -31,6 +31,14 @@ for bad in ("matjip", "beta", "연습판"):
         print("경고: manman 에 '%s' 남음" % bad)
 (R / "manman").mkdir(exist_ok=True)
 (R / "manman/index.html").write_text(mmp, encoding="utf-8")
+pr = (R / "beta2b/pride/index.html").read_text(encoding="utf-8")
+pr = re.sub(r'<!--BETA-->.*?<!--/BETA-->', '', pr, flags=re.S)
+pr = pr.replace('<base href="../../beta/pride/">', '').replace('href="../../beta2b/"', 'href="../"')
+for bad in ("beta", "연습판"):
+    if bad in pr:
+        print("경고: pride 에 '%s' 남음" % bad)
+(R / "pride").mkdir(exist_ok=True)
+(R / "pride/index.html").write_text(pr, encoding="utf-8")
 (R / "index.html").write_text(idx, encoding="utf-8")
 (R / "archive").mkdir(exist_ok=True)
 (R / "archive/index.html").write_text(arc, encoding="utf-8")

@@ -10,7 +10,7 @@ _m = _re.search(r'<details><summary>표로 보기 \(현황 25회\)</summary>.*?<
 assert _m, "현황 표 접기 블록을 찾지 못함"
 src = src.replace(_m.group(0), "", 1)
 _i = src.index("</section>") + len("</section>")
-src = src[:_i] + "\n\n" + _m.group(0).rstrip("\n") + src[_i:]
+src = src[:_i] + "\n\n" + _m.group(0).rstrip("\n").replace("<details>","<details id=\"tblbox\">",1) + src[_i:]
 
 # 기수별 졸업생 수 (총동문회 사무국 게시판, 1회~69회, 합계 25,668명 = 게시판 총 졸업자수와 일치)
 G = [58,47,39,16,32,66,59,132,136,173,180,216,211,229,224,251,314,356,386,363,333,439,427,501,547,
@@ -63,6 +63,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 .ytabs{display:flex;gap:10px;margin:12px 0 6px}
 .ytabs button{font:inherit;font-size:18px;font-weight:800;padding:10px 22px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;min-height:44px}
 .ytabs button[aria-selected="true"]{background:var(--blue);color:#fff}
+.tblgo{font:inherit;font-size:15px;font-weight:800;margin-left:12px;padding:6px 14px;border-radius:999px;border:0;background:var(--blue)!important;color:#fff!important;cursor:pointer;vertical-align:middle;min-height:36px;letter-spacing:0}
 .ynew{background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;padding:26px 22px;margin:14px 0;text-align:center;font-size:18px;line-height:1.6}
 """
 
@@ -91,7 +92,7 @@ top = '''
 <p class="note">故는 고인이 되신 분입니다. 이름이 &lsquo;확인 중&rsquo;인 곳은 총동문회 사무국 확인 후 채웁니다.</p>
 </section>
 <hr class="sp">
-<h2 class="part" id="manman" style="padding-top:26px">만만장학금</h2>
+<h2 class="part" id="manman" style="padding-top:26px">만만장학금<button type="button" class="tblgo">표로 보기</button></h2>
 <p class="lead">만만장학금은 해마다 새로 시작합니다. 연도를 눌러 지난해 자료도 볼 수 있습니다.</p>
 <div class="ytabs" role="tablist" aria-label="만만장학금 연도 고르기"><button type="button" role="tab" data-y="2026" aria-selected="true">2026년</button><button type="button" role="tab" data-y="2027" aria-selected="false">2027년</button></div>
 <div id="mm2026">
@@ -116,6 +117,7 @@ function gdraw(){
  const mv=e=>{const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*W/r.width;let i=Math.floor((sx-L)/bw);i=Math.max(0,Math.min(n-1,i));const b=bars[i][0];hl.setAttribute("x",b.getAttribute("x"));hl.setAttribute("y",b.getAttribute("y"));hl.setAttribute("width",b.getAttribute("width"));hl.setAttribute("height",b.getAttribute("height"));const sc=r.width/W;tip("<b>"+(i+1)+"회</b> ("+(1958+i)+"년)<br>"+G[i]+"명",bars[i][1]*sc,bars[i][2]*sc+8)};
  ov.addEventListener("pointermove",mv);ov.addEventListener("pointerdown",mv);ov.addEventListener("pointerleave",()=>{tip(null);hl.setAttribute("width",0)});
 }
+document.querySelectorAll(".tblgo").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelector('.ytabs button[data-y="2026"]');if(t)t.click();const x=document.getElementById("tblbox");x.open=true;x.scrollIntoView({behavior:"smooth",block:"start"})}));
 document.querySelectorAll(".ytabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".ytabs button").forEach(x=>x.setAttribute("aria-selected",x===b));["2026","2027"].forEach(y=>{document.getElementById("mm"+y).hidden=(y!==b.dataset.y)})}));
 gdraw();let rw=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-rw)>40){rw=innerWidth;gdraw()}});
 const gt=document.getElementById("gtbl");G.forEach((g,i)=>{const r=gt.insertRow();[(i+1)+"회",1958+i,g].forEach(v=>r.insertCell().textContent=v)});
@@ -159,7 +161,7 @@ for name, label, themed in (("beta2", "검토용", False), ("beta2b", "2안", Tr
 mm = src
 mm = mm.replace("<title>2026 만만장학금 현황</title>", "<title>만만장학금 · 제주제일고등학교 총동문회</title>")
 mm = mm.replace("</style>\n</head>", css + "</style>\n</head>", 1)
-mm = mm.replace("<h1>2026 만만장학금 현황</h1>", "<h1>만만장학금</h1>", 1)
+mm = mm.replace("<h1>2026 만만장학금 현황</h1>", '<h1>만만장학금<button type="button" class="tblgo">표로 보기</button></h1>', 1)
 mm = mm.replace('<small>제주제일고등학교 총동문회 · 一脈</small>', '<a class="back" href="../">← 소식지</a><br><small>제주제일고등학교 총동문회 · 一脈</small>', 1)
 mm = mm.replace('<main class="wrap">\n<section>', '<main class="wrap">\n' + (
     '<div class="ytabs" role="tablist" aria-label="만만장학금 연도 고르기"><button type="button" role="tab" data-y="2026" aria-selected="true">2026년</button>'
@@ -167,7 +169,7 @@ mm = mm.replace('<main class="wrap">\n<section>', '<main class="wrap">\n' + (
 assert 'id="mm2026"' in mm
 mm = mm.replace("</main>", '</div>\n<div id="mm2027" hidden><div class="ynew"><b>2027년 만만장학금</b><br>새해에 새로 시작합니다.<br>참여 현황은 시작하는 대로 이곳에 올립니다.</div></div>\n'
                 '<p class="note" style="margin-top:22px"><a href="../archive/#grad">총동문회 자료실에서 졸업생 수·역대 회장도 보기 →</a></p>\n</main>', 1)
-tabjs = ('<script>document.querySelectorAll(".ytabs button").forEach(b=>b.addEventListener("click",()=>{'
+tabjs = ('<script>' + '''document.querySelectorAll(".tblgo").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelector('.ytabs button[data-y="2026"]');if(t)t.click();const x=document.getElementById("tblbox");x.open=true;x.scrollIntoView({behavior:"smooth",block:"start"})}));''' + '\n' + 'document.querySelectorAll(".ytabs button").forEach(b=>b.addEventListener("click",()=>{'
          'document.querySelectorAll(".ytabs button").forEach(x=>x.setAttribute("aria-selected",x===b));'
          '["2026","2027"].forEach(y=>{document.getElementById("mm"+y).hidden=(y!==b.dataset.y)})}));</script>\n')
 mm = mm.replace("<!--BETA--><style>#beta-badge", tabjs + "<!--BETA--><style>#beta-badge", 1)

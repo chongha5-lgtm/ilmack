@@ -78,13 +78,14 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 .ytabs{display:flex;gap:10px;margin:12px 0 6px}
 .ytabs button{font:inherit;font-size:18px;font-weight:800;padding:10px 22px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;min-height:44px}
 .ytabs button[aria-selected="true"]{background:var(--blue);color:#fff}
+.tblgo{font:inherit;font-size:15px;font-weight:800;margin-left:12px;padding:6px 14px;border-radius:999px;border:0;background:var(--blue)!important;color:#fff!important;cursor:pointer;vertical-align:middle;min-height:36px;letter-spacing:0}
 .ynew{background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;padding:26px 22px;margin:14px 0;text-align:center;font-size:18px;line-height:1.6}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style id="theme">:root{--ff:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif}html *{font-family:var(--ff)!important}h1,h2{font-weight:800!important;letter-spacing:-.03em}.mast{background:var(--bg)!important;color:var(--blue)!important;border-bottom:1px solid var(--line)!important}.mast small,.mast p{color:var(--soft)!important;opacity:1!important}.mast b.k{color:var(--red)!important}.mast a.back{color:var(--soft)!important}</style></head>
 <body>
 <header class="mast"><div class="wrap">
 <a class="back" href="../">← 소식지</a><br><small>제주제일고등학교 총동문회 · 一脈</small>
-<h1>만만장학금</h1>
+<h1>만만장학금<button type="button" class="tblgo">표로 보기</button></h1>
 <p>후배들을 위해 동문 <b class="k">만</b> 명이 <b class="k">만</b> 원 이상. 1년에 딱 한 번, 2022년 4월 15일부터 이어온 일맥인의 자부심입니다.</p>
 </div></header>
 
@@ -106,7 +107,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 </div>
 </section>
 
-<details><summary>표로 보기 (현황 25회)</summary><table id="tbl"><tr><th>기준일</th><th>참여 인원</th><th>모금액(만원)</th></tr></table></details>
+<details id="tblbox"><summary>표로 보기 (현황 25회)</summary><table id="tbl"><tr><th>기준일</th><th>참여 인원</th><th>모금액(만원)</th></tr></table></details>
 
 <section>
 <h2>참여는 이렇게 늘었어요</h2>
@@ -204,7 +205,8 @@ function draw(){document.querySelectorAll(".chart").forEach(c=>c.innerHTML="");l
 draw();let rw=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-rw)>40){rw=innerWidth;draw()}});
 const tb=document.getElementById("tbl");D.forEach(d=>{const r=tb.insertRow();[d[0],fmt(d[1]),fmt(d[2])].forEach(v=>r.insertCell().textContent=v)});
 </script>
-<script>document.querySelectorAll(".ytabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".ytabs button").forEach(x=>x.setAttribute("aria-selected",x===b));["2026","2027"].forEach(y=>{document.getElementById("mm"+y).hidden=(y!==b.dataset.y)})}));</script>
+<script>document.querySelectorAll(".tblgo").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelector('.ytabs button[data-y="2026"]');if(t)t.click();const x=document.getElementById("tblbox");x.open=true;x.scrollIntoView({behavior:"smooth",block:"start"})}));
+document.querySelectorAll(".ytabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".ytabs button").forEach(x=>x.setAttribute("aria-selected",x===b));["2026","2027"].forEach(y=>{document.getElementById("mm"+y).hidden=(y!==b.dataset.y)})}));</script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;pointer-events:auto;cursor:default}#beta-badge small{font-weight:500;opacity:.85;margin-left:4px}@media print{#beta-badge{display:none}}</style>
 <span id="beta-badge" title="연습판입니다. 확인 후 본판 반영하면 본판 주소에 올라갑니다.">연습판2<small>만만장학금 2안</small></span><!--/BETA--></body>
 </html>
