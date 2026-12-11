@@ -11,7 +11,7 @@ h = src
 
 # 1) 사진·영상·보조 페이지 길을 ../beta/ 로
 h = re.sub(r'(["\'`(=])(img|vid)/', r'\1../beta/\2/', h)
-h = h.replace('href="manman/"', 'href="../beta/manman/"').replace('href="pride/"', 'href="../beta/pride/"').replace('href="matjip/"', 'href="../beta/matjip/"')
+h = h.replace('href="pride/"', 'href="../beta/pride/"').replace('href="matjip/"', 'href="../beta/matjip/"')
 h = h.replace('watch.html?', '../beta/watch.html?')
 h = h.replace('href="thumb.jpg"', 'href="../beta/thumb.jpg"')
 
@@ -91,7 +91,7 @@ heart_html = '''
 <div><b>5,420만 원</b><span>2022년부터 누적 기부</span></div>
 </div>
 <div class="meter" aria-label="목표 1만 명 중 742명 참여"><div class="bar"><i style="width:7.42%"></i></div><div class="row"><span>목표 동문 <b>1만 명</b>까지</span><span><b>742명</b> · 7.4%</span></div></div>
-<p style="margin:18px 0 0"><a class="vbtn ghost-link" href="../beta/manman/" target="_blank" rel="noopener">만만장학금 현황 자세히 보기 ›</a></p>
+<p style="margin:18px 0 0"><a class="vbtn ghost-link" href="manman/" target="_blank" rel="noopener">만만장학금 현황 자세히 보기 ›</a></p>
 </div></section>
 '''
 h = h.replace('<section class="band cal" id="year">', rep_html + '\n' + hist_html + '\n<section class="band cal" id="year">', 1)
