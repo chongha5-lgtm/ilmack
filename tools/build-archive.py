@@ -52,6 +52,10 @@ nav.sub a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .mast a.back{color:#fff;opacity:.85;font-size:14px}
 @media(max-width:600px){.tiles{grid-template-columns:1fr 1fr}.tile{padding:14px}.tile .v{font-size:28px}.tile .v small{font-size:15px}}
 hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
+.ytabs{display:flex;gap:10px;margin:12px 0 6px}
+.ytabs button{font:inherit;font-size:18px;font-weight:800;padding:10px 22px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;min-height:44px}
+.ytabs button[aria-selected="true"]{background:var(--blue);color:#fff}
+.ynew{background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;padding:26px 22px;margin:14px 0;text-align:center;font-size:18px;line-height:1.6}
 """
 
 nav = ('<nav class="sub" aria-label="자료실 바로가기"><div class="wrap">'
@@ -80,6 +84,9 @@ top = '''
 </section>
 <hr class="sp">
 <h2 class="part" id="manman" style="padding-top:26px">만만장학금</h2>
+<p class="lead">만만장학금은 해마다 새로 시작합니다. 연도를 눌러 지난해 자료도 볼 수 있습니다.</p>
+<div class="ytabs" role="tablist" aria-label="만만장학금 연도 고르기"><button type="button" role="tab" data-y="2026" aria-selected="true">2026년</button><button type="button" role="tab" data-y="2027" aria-selected="false">2027년</button></div>
+<div id="mm2026">
 ''' % "".join(pcards)
 
 script = '''
@@ -101,6 +108,7 @@ function gdraw(){
  const mv=e=>{const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*W/r.width;let i=Math.floor((sx-L)/bw);i=Math.max(0,Math.min(n-1,i));const b=bars[i][0];hl.setAttribute("x",b.getAttribute("x"));hl.setAttribute("y",b.getAttribute("y"));hl.setAttribute("width",b.getAttribute("width"));hl.setAttribute("height",b.getAttribute("height"));const sc=r.width/W;tip("<b>"+(i+1)+"회</b> ("+(1958+i)+"년)<br>"+G[i]+"명",bars[i][1]*sc,bars[i][2]*sc+8)};
  ov.addEventListener("pointermove",mv);ov.addEventListener("pointerdown",mv);ov.addEventListener("pointerleave",()=>{tip(null);hl.setAttribute("width",0)});
 }
+document.querySelectorAll(".ytabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".ytabs button").forEach(x=>x.setAttribute("aria-selected",x===b));["2026","2027"].forEach(y=>{document.getElementById("mm"+y).hidden=(y!==b.dataset.y)})}));
 gdraw();let rw=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-rw)>40){rw=innerWidth;gdraw()}});
 const gt=document.getElementById("gtbl");G.forEach((g,i)=>{const r=gt.insertRow();[(i+1)+"회",1958+i,g].forEach(v=>r.insertCell().textContent=v)});
 })();
@@ -119,6 +127,8 @@ h = h.replace("<h2>참여는 이렇게 늘었어요</h2>", "<h2>참여는 이렇
 h = h.replace("</script>\n<!--BETA-->", "</script>\n" + script + "<!--BETA-->", 1)
 assert "gdraw" in h
 h = h.replace("제주은행 39-01-016313", "제주은행 39-01-016313")
+h = h.replace("</main>", '</div>\n<div id="mm2027" hidden><div class="ynew"><b>2027년 만만장학금</b><br>새해에 새로 시작합니다.<br>참여 현황은 시작하는 대로 이곳에 올립니다.</div></div>\n</main>', 1)
+assert 'id="mm2027"' in h
 
 FONT_LINK = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">'
 FONT_CSS = ('<style id="theme">:root{--ff:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif}'
