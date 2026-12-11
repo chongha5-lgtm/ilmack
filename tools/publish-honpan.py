@@ -40,6 +40,7 @@ for bad in ("beta", "연습판"):
 (R / "pride").mkdir(exist_ok=True)
 (R / "pride/index.html").write_text(pr, encoding="utf-8")
 shutil.copy(R / "beta/img/footstep1.jpg", R / "img/footstep1.jpg")
+shutil.copy(R / "beta/img/footstep2.jpg", R / "img/footstep2.jpg")
 (R / "index.html").write_text(idx, encoding="utf-8")
 (R / "archive").mkdir(exist_ok=True)
 (R / "archive/index.html").write_text(arc, encoding="utf-8")
