@@ -11,6 +11,9 @@ assert _m, "현황 표 접기 블록을 찾지 못함"
 src = src.replace(_m.group(0), "", 1)
 _i = src.index("</section>") + len("</section>")
 src = src[:_i] + "\n\n" + _m.group(0).rstrip("\n").replace("<details>","<details id=\"tblbox\">",1) + src[_i:]
+_how = _re.search(r'<section>\s*<div class="how">.*?</section>', src, _re.S)
+assert _how, "함께하기 칸을 찾지 못함"
+HOW = _how.group(0)
 
 # 기수별 졸업생 수 (총동문회 사무국 게시판, 1회~69회, 합계 25,668명 = 게시판 총 졸업자수와 일치)
 G = [58,47,39,16,32,66,59,132,136,173,180,216,211,229,224,251,314,356,386,363,333,439,427,501,547,
@@ -137,7 +140,7 @@ h = h.replace("<h2>참여는 이렇게 늘었어요</h2>", "<h2>참여는 이렇
 h = h.replace("</script>\n<!--BETA-->", "</script>\n" + script + "<!--BETA-->", 1)
 assert "gdraw" in h
 h = h.replace("제주은행 39-01-016313", "제주은행 39-01-016313")
-h = h.replace("</main>", '</div>\n<div id="mm2027" hidden><div class="ynew"><b>2027년 만만장학금</b><br>새해에 새로 시작합니다.<br>참여 현황은 시작하는 대로 이곳에 올립니다.</div></div>\n</main>', 1)
+h = h.replace("</main>", '</div>\n<div id="mm2027" hidden><div class="ynew"><b>2027년 만만장학금</b><br>새해에 새로 시작합니다.<br>참여 현황은 시작하는 대로 이곳에 올립니다.</div>' + HOW + '</div>\n</main>', 1)
 assert 'id="mm2027"' in h
 
 FONT_LINK = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">'
@@ -167,7 +170,7 @@ mm = mm.replace('<main class="wrap">\n<section>', '<main class="wrap">\n' + (
     '<div class="ytabs" role="tablist" aria-label="만만장학금 연도 고르기"><button type="button" role="tab" data-y="2026" aria-selected="true">2026년</button>'
     '<button type="button" role="tab" data-y="2027" aria-selected="false">2027년</button></div>\n<div id="mm2026">\n<section>'), 1)
 assert 'id="mm2026"' in mm
-mm = mm.replace("</main>", '</div>\n<div id="mm2027" hidden><div class="ynew"><b>2027년 만만장학금</b><br>새해에 새로 시작합니다.<br>참여 현황은 시작하는 대로 이곳에 올립니다.</div></div>\n'
+mm = mm.replace("</main>", '</div>\n<div id="mm2027" hidden><div class="ynew"><b>2027년 만만장학금</b><br>새해에 새로 시작합니다.<br>참여 현황은 시작하는 대로 이곳에 올립니다.</div>' + HOW + '</div>\n'
                 '<p class="note" style="margin-top:22px"><a href="../archive/#grad">총동문회 자료실에서 졸업생 수·역대 회장도 보기 →</a></p>\n</main>', 1)
 tabjs = ('<script>' + '''document.querySelectorAll(".tblgo").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelector('.ytabs button[data-y="2026"]');if(t)t.click();const x=document.getElementById("tblbox");x.open=true;x.scrollIntoView({behavior:"smooth",block:"start"})}));''' + '\n' + 'document.querySelectorAll(".ytabs button").forEach(b=>b.addEventListener("click",()=>{'
          'document.querySelectorAll(".ytabs button").forEach(x=>x.setAttribute("aria-selected",x===b));'
