@@ -58,7 +58,7 @@ h = h.replace(_m.group(0), "제2차 축제 점검과 제3차 회장단 회의. �
 # 5) 올해의 자랑 (여는 글 아래)
 pride = '''
 <section class="band" id="pride" style="background:var(--card)"><div class="wrap">
-<div class="sec-h"><h2>자랑스런 일고인</h2><p>2026년 이름을 빛낸 일고인을 옆으로 넘겨 보세요.</p></div>
+<div class="sec-h"><h2>자랑스런 일고인</h2><p>7월 신문 광고에 실린 상반기 자랑스런 일고인 명단입니다. 옆으로 넘겨 보세요.</p></div>
 <div class="rail" id="prideRail" tabindex="0" aria-label="올해의 자랑 카드 목록"></div>
 </div></section>
 '''
@@ -170,6 +170,8 @@ body.pop-open{overflow:hidden}
 .vbtn,.vlink{font-size:16px}
 .vbtn{min-height:48px}
 /* ===== 올해의 자랑 (옆으로 넘기는 카드) ===== */
+a.pc,a.pc *{text-decoration:none!important}a.pc{color:inherit}
+#prideRail .pi.nm{display:flex;align-items:center;justify-content:center;background:#e9eefb;color:var(--blue);font-size:30px;font-weight:800;letter-spacing:-.02em}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
 .rail .pc{flex:none;width:min(240px,64vw);scroll-snap-align:start;background:var(--bg);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;border:1px solid var(--line);text-align:left;font:inherit;color:inherit;padding:0}
 .rail .pc:focus-visible{outline:3px solid var(--gold)}
@@ -249,6 +251,11 @@ nav#menu a{min-height:40px}
 h = h.replace("</head>", css + "</head>", 1)
 
 # 8) 스크립트 (맨 끝, 영상 재생 스크립트 뒤)
+import json as _json, re as _re2
+_pp = (ROOT / "beta/pride/index.html").read_text(encoding="utf-8")
+_rows = _re2.findall(r'^\["([^"]*)",(\d+),"([^"]*)","([^"]*)"(?:,"([^"]*)")?\]', _pp, _re2.M)
+assert len(_rows) >= 30, len(_rows)
+PRIDE_JSON = _json.dumps([[t, int(g) or "", n, c, u] for t, g, n, c, u in _rows], ensure_ascii=False)
 js = r'''
 <div id="pop" hidden role="dialog" aria-modal="true" aria-label="소식 자세히 보기"><div class="sheet"><div class="bar"><button type="button" class="xx" aria-label="닫기">✕ 닫기</button></div><div class="body" id="popBody"></div><div class="foot"><button type="button" class="back">← 목록으로</button></div></div></div>
 <script>
@@ -323,14 +330,13 @@ js = r'''
 
   /* 올해의 자랑 */
   var rail=document.getElementById("prideRail"),ph2="";
-  E.forEach(function(e,i){
-    if(e.s!=="people")return;
-    var m=e.t.match(/^(.+?)\((\d+회)\)\s*(.*)$/),name=m?m[1]:e.t,gi=m?m[2]:"",line=m?m[3].replace(/^,\s*/,""):"";
-    if(m&&!/^,/.test(m[3])&&m[3]){line=m[3]}
-    var imgs=e.pf||e.img,photo=imgs?'<img loading="lazy" src="../beta/img/'+imgs+'.jpg" alt="'+esc(e.t)+'">':esc(name);
-    ph2+='<button type="button" class="pc" data-i="'+i+'"><span class="pi">'+photo+'</span><span class="pt"><b>'+esc(name)+'</b><small>'+esc(gi)+'</small><span>'+esc(line||e.t)+'</span>'+(e.u?'<span class="art">'+esc(e.un||"")+' 기사 보기</span>':'<span class="art">자세히 보기</span>')+'</span></button>';
+  var PR=__PRIDE_JSON__;
+  ph2+='<a class="pc" href="pride/" target="_blank" rel="noopener"><span class="pi"><img loading="lazy" src="../beta/pride/img/2026h1_1.jpg" alt="7월 신문 광고"></span><span class="pt"><b>7월 신문 광고</b><small>2026 상반기</small><span>삼다일보·한라일보·제민일보 양면 광고</span><span class="art">전체 명단 보기</span></span></a>';
+  PR.forEach(function(p){
+    var gi=p[1]?p[1]+"회":"",inner='<span class="pi nm">'+esc(p[0]||"일고인")+'</span><span class="pt"><b>'+esc(p[2])+'</b><small>'+esc(gi)+'</small><span>'+esc(p[3])+'</span>'+(p[4]?'<span class="art">기사 보기</span>':'')+'</span>';
+    ph2+=p[4]?'<a class="pc" href="'+esc(p[4])+'" target="_blank" rel="noopener">'+inner+'</a>':'<button type="button" class="pc" data-no="1">'+inner+'</button>';
   });
-  ph2+='<a class="pc more" href="pride/" target="_blank" rel="noopener"><b>7월 신문 광고<br>30명 보기 ›</b><span>상반기 자랑스런 일고인 전체 명단</span></a>';
+  ph2+='<a class="pc more" href="pride/" target="_blank" rel="noopener"><b>7월 신문 광고<br>전체 명단 보기 ›</b><span>상반기 자랑스런 일고인 명단</span></a>';
   rail.innerHTML=ph2;
   rail.addEventListener("click",function(e){
     var b=e.target.closest(".pc[data-i]");if(!b)return;
@@ -453,6 +459,7 @@ js = r'''
 })();
 </script>
 '''
+js = js.replace("__PRIDE_JSON__", PRIDE_JSON)
 h = h.replace("<!--BETA--><style>#beta-badge", js + "<!--BETA--><style>#beta-badge", 1)
 
 
