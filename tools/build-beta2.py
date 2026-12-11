@@ -171,6 +171,7 @@ body.pop-open{overflow:hidden}
 .vbtn,.vlink{font-size:16px}
 .vbtn{min-height:48px}
 /* ===== 올해의 자랑 (옆으로 넘기는 카드) ===== */
+#repGrid .rt{white-space:pre-line}
 a.pc,a.pc *{text-decoration:none!important}a.pc{color:inherit}
 #prideRail .pi.ph{position:relative;display:flex;align-items:flex-end;justify-content:center;background:#e9eefb;overflow:hidden}
 #prideRail .pi.ph{align-items:center}
@@ -364,7 +365,7 @@ js = r'''
   var PICK26=["FOOT1","jan24","BAEKHO","FEST","ilgoin37b"];
   var list26=[];
   PICK26.forEach(function(k){
-    if(k==="FOOT1"){list26.push({t:"2026 一脈 발자취 ① 총동문회 활동",d:"2026 한 해",len:"영상",img:"footstep1",yt:"ous1xpTeyPs",txt:"함께 걸어온 한 해, 하나로 이어지는 길"});return}
+    if(k==="FOOT1"){list26.push({t:"2026 一脈 발자취 ①\n총동문회 활동",d:"2026 한 해",len:"영상",img:"footstep1",yt:"ous1xpTeyPs",txt:"함께 걸어온 한 해, 하나로 이어지는 길"});return}
     if(k==="BAEKHO"){list26.push({t:"백호기, 세대를 잇는 응원",d:"4. 9.~12.",len:"영상",img:"baekho",yt:"_UpxXsDKTFI",txt:"출정식과 OB축구단 격려, 결승 응원까지. 모교 축구부가 백호기 정상에 서기까지 선후배가 한 목소리로 응원했습니다."});return}
     if(k==="FEST"){list26.push({fest:true,t:"제45회 일고인 축제의 날",d:"5. 17.",len:"3분 4초",img:"fest4",yt:"mZXcGC9zkYU",go:"#festival",txt:"모교 운동장에서 열린 제45회 축제의 날. 동문 등 약 2천 명이 모였습니다."});return}
     var i=E.findIndex(function(e){return e.img===k});if(i<0)return;var e=E[i];
@@ -390,7 +391,7 @@ js = r'''
     if(r.card>=0&&r.card!==undefined){window.__openCard(r.card,true);return}
     if(r.y25){document.getElementById("y25b").click();return}
     if(r.yt){
-      openHTML('<div class="ytplay" style="display:block"><div class="ytbox" style="position:relative;width:100%;aspect-ratio:16/9;background:#000"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/'+r.yt+'?autoplay=1&playsinline=1&rel=0" title="영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div><div style="padding:16px 18px 28px"><span class="date">'+esc(r.d)+'</span><h3 style="font-size:clamp(22px,4.6vw,28px);margin-top:4px">'+esc(r.t)+'</h3><p style="font-size:18px;margin:12px 0 0">'+esc(r.txt||"")+'</p>'+(r.go?'<p style="margin:16px 0 0"><a class="vbtn" id="goFest" href="'+r.go+'">특집 기사 읽기</a></p>':'')+'</div>');
+      openHTML('<div class="ytplay" style="display:block"><div class="ytbox" style="position:relative;width:100%;aspect-ratio:16/9;background:#000"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/'+r.yt+'?autoplay=1&playsinline=1&rel=0" title="영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div><div style="padding:16px 18px 28px"><span class="date">'+esc(r.d)+'</span><h3 style="font-size:clamp(22px,4.6vw,28px);margin-top:4px;white-space:pre-line">'+esc(r.t)+'</h3><p style="font-size:18px;margin:12px 0 0">'+esc(r.txt||"")+'</p>'+(r.go?'<p style="margin:16px 0 0"><a class="vbtn" id="goFest" href="'+r.go+'">특집 기사 읽기</a></p>':'')+'</div>');
       var g=document.getElementById("goFest");if(g)g.addEventListener("click",function(){close(true)});
     }
   });
