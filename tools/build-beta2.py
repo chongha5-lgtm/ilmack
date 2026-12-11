@@ -59,6 +59,7 @@ h = h.replace(_m.group(0), "제2차 축제 점검과 제3차 회장단 회의. �
 pride = '''
 <section class="band" id="pride" style="background:var(--card)"><div class="wrap">
 <div class="sec-h"><h2>자랑스런 일고인</h2><p>7월 신문 광고에 실린 상반기 자랑스런 일고인 명단입니다. 옆으로 넘겨 보세요.</p></div>
+<p class="plg"><i class="bd bd-취임">취임</i> 취임 <i class="bd bd-수상">수상</i> 수상 <i class="bd bd-수훈">수훈</i> 훈장·포장 <i class="bd bd-기여">기여</i> 기여 <i class="bd bd-승진">승진</i> 승진·진급 <i class="bd bd-합격">합격</i> 합격·취득</p>
 <div class="rail" id="prideRail" tabindex="0" aria-label="올해의 자랑 카드 목록"></div>
 </div></section>
 '''
@@ -171,7 +172,13 @@ body.pop-open{overflow:hidden}
 .vbtn{min-height:48px}
 /* ===== 올해의 자랑 (옆으로 넘기는 카드) ===== */
 a.pc,a.pc *{text-decoration:none!important}a.pc{color:inherit}
-#prideRail .pi.nm{display:flex;align-items:center;justify-content:center;background:#e9eefb;color:var(--blue);font-size:30px;font-weight:800;letter-spacing:-.02em}
+#prideRail .pi.ph{position:relative;display:flex;align-items:flex-end;justify-content:center;background:#e9eefb;overflow:hidden}
+#prideRail .pi.ph img{height:100%;width:auto;max-width:100%;object-fit:cover;object-position:50% 15%}
+.bd{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;font:800 14px/1 var(--ff,sans-serif);font-style:normal;color:#fff;letter-spacing:-.04em;box-shadow:0 1px 4px rgba(0,0,0,.25);flex:none}
+#prideRail .pi.ph .bd{position:absolute;left:8px;top:8px}
+.plg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;margin:2px 0 12px;color:var(--soft,#555)}
+.plg .bd{width:30px;height:30px;font-size:11px;box-shadow:none}
+.bd-취임{background:#1f4aa8}.bd-수상{background:#c9282d}.bd-수훈{background:#7a3fc0}.bd-기여{background:#1c8a4e}.bd-승진{background:#d9731a}.bd-합격,.bd-취득{background:#0f8f94}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
 .rail .pc{flex:none;width:min(240px,64vw);scroll-snap-align:start;background:var(--bg);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;border:1px solid var(--line);text-align:left;font:inherit;color:inherit;padding:0}
 .rail .pc:focus-visible{outline:3px solid var(--gold)}
@@ -255,7 +262,7 @@ import json as _json, re as _re2
 _pp = (ROOT / "beta/pride/index.html").read_text(encoding="utf-8")
 _rows = _re2.findall(r'^\["([^"]*)",(\d+),"([^"]*)","([^"]*)"(?:,"([^"]*)")?\]', _pp, _re2.M)
 assert len(_rows) >= 30, len(_rows)
-PRIDE_JSON = _json.dumps([[t, int(g) or "", n, c, u] for t, g, n, c, u in _rows], ensure_ascii=False)
+PRIDE_JSON = _json.dumps([[t, int(g) or "", n, c, u, i + 1] for i, (t, g, n, c, u) in enumerate(_rows)], ensure_ascii=False)
 js = r'''
 <div id="pop" hidden role="dialog" aria-modal="true" aria-label="소식 자세히 보기"><div class="sheet"><div class="bar"><button type="button" class="xx" aria-label="닫기">✕ 닫기</button></div><div class="body" id="popBody"></div><div class="foot"><button type="button" class="back">← 목록으로</button></div></div></div>
 <script>
@@ -333,7 +340,7 @@ js = r'''
   var PR=__PRIDE_JSON__;
   ph2+='<a class="pc" href="pride/" target="_blank" rel="noopener"><span class="pi"><img loading="lazy" src="../beta/pride/img/2026h1_1.jpg" alt="7월 신문 광고"></span><span class="pt"><b>7월 신문 광고</b><small>2026 상반기</small><span>삼다일보·한라일보·제민일보 양면 광고</span><span class="art">전체 명단 보기</span></span></a>';
   PR.forEach(function(p){
-    var gi=p[1]?p[1]+"회":"",inner='<span class="pi nm">'+esc(p[0]||"일고인")+'</span><span class="pt"><b>'+esc(p[2])+'</b><small>'+esc(gi)+'</small><span>'+esc(p[3])+'</span>'+(p[4]?'<span class="art">기사 보기</span>':'')+'</span>';
+    var gi=p[1]?p[1]+"회":"",inner='<span class="pi ph"><img loading="lazy" src="../beta/pride/img/p'+("0"+p[5]).slice(-2)+'.jpg" alt="'+esc(p[2])+'"><i class="bd bd-'+esc(p[0])+'">'+esc(p[0])+'</i></span><span class="pt"><b>'+esc(p[2])+'</b><small>'+esc(gi)+'</small><span>'+esc(p[3])+'</span>'+(p[4]?'<span class="art">기사 보기</span>':'')+'</span>';
     ph2+=p[4]?'<a class="pc" href="'+esc(p[4])+'" target="_blank" rel="noopener">'+inner+'</a>':'<button type="button" class="pc" data-no="1">'+inner+'</button>';
   });
   ph2+='<a class="pc more" href="pride/" target="_blank" rel="noopener"><b>7월 신문 광고<br>전체 명단 보기 ›</b><span>상반기 자랑스런 일고인 명단</span></a>';
