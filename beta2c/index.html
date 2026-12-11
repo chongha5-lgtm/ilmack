@@ -311,7 +311,7 @@ footer{border-top:0}
 #rep{border-top:1px solid var(--line)}
 </style></head>
 <body>
-<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제32대 · 2026년 송년호</span><div class="mmg"><a class="mm" data-beta-link="1" href="manman/" target="_blank" rel="noopener">만만장학금 현황 보기 ›</a><a class="mm" data-beta-link="1" href="../beta/pride/" target="_blank" rel="noopener">자랑스런 일고인 ›</a><a class="mm" data-beta-link="1" href="../beta/matjip/" target="_blank" rel="noopener">동문 맛집 지도 ›</a><button type="button" class="mm" id="y25b" data-f="y2025">2025년 자취 ›</button></div></div></header>
+<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제32대 · 2026년 송년호</span><div class="mmg"><a class="mm" data-beta-link="1" href="manman/" target="_blank" rel="noopener">만만장학금 현황 보기 ›</a><a class="mm" data-beta-link="1" href="pride/" target="_blank" rel="noopener">자랑스런 일고인 ›</a><a class="mm" data-beta-link="1" href="../beta/matjip/" target="_blank" rel="noopener">동문 맛집 지도 ›</a><button type="button" class="mm" id="y25b" data-f="y2025">2025년 자취 ›</button></div></div></header>
 <nav id="menu" aria-label="장 바로가기"><div class="wrap"><a href="#greet">인사말</a><a href="#rep">一脈 행사</a><a href="#hist">一脈 역사관</a><a href="#year">한 해 달력</a><a href="#org">총동문회</a><a href="#festival">축제</a><a href="#school">모교와 함께</a><a href="#give">장학과 나눔</a><a href="#grad">졸업기념</a><a href="#class">회별기념</a><a href="#people">기타</a><a href="#pride">자랑스런 일고인</a><a href="#heart">함께한 마음</a><a href="archive/">총동문회 자료실</a></div></nav>
 
 <section class="hero">
@@ -668,7 +668,7 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
     var imgs=e.pf||e.img,photo=imgs?'<img loading="lazy" src="../beta/img/'+imgs+'.jpg" alt="'+esc(e.t)+'">':esc(name);
     ph2+='<button type="button" class="pc" data-i="'+i+'"><span class="pi">'+photo+'</span><span class="pt"><b>'+esc(name)+'</b><small>'+esc(gi)+'</small><span>'+esc(line||e.t)+'</span>'+(e.u?'<span class="art">'+esc(e.un||"")+' 기사 보기</span>':'<span class="art">자세히 보기</span>')+'</span></button>';
   });
-  ph2+='<a class="pc more" href="../beta/pride/" target="_blank" rel="noopener"><b>7월 신문 광고<br>30명 보기 ›</b><span>상반기 자랑스런 일고인 전체 명단</span></a>';
+  ph2+='<a class="pc more" href="pride/" target="_blank" rel="noopener"><b>7월 신문 광고<br>30명 보기 ›</b><span>상반기 자랑스런 일고인 전체 명단</span></a>';
   rail.innerHTML=ph2;
   rail.addEventListener("click",function(e){
     var b=e.target.closest(".pc[data-i]");if(!b)return;

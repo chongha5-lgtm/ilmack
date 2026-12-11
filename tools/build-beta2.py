@@ -11,7 +11,7 @@ h = src
 
 # 1) 사진·영상·보조 페이지 길을 ../beta/ 로
 h = re.sub(r'(["\'`(=])(img|vid)/', r'\1../beta/\2/', h)
-h = h.replace('href="pride/"', 'href="../beta/pride/"').replace('href="matjip/"', 'href="../beta/matjip/"')
+h = h.replace('href="matjip/"', 'href="../beta/matjip/"')
 h = h.replace('watch.html?', '../beta/watch.html?')
 h = h.replace('href="thumb.jpg"', 'href="../beta/thumb.jpg"')
 
@@ -330,7 +330,7 @@ js = r'''
     var imgs=e.pf||e.img,photo=imgs?'<img loading="lazy" src="../beta/img/'+imgs+'.jpg" alt="'+esc(e.t)+'">':esc(name);
     ph2+='<button type="button" class="pc" data-i="'+i+'"><span class="pi">'+photo+'</span><span class="pt"><b>'+esc(name)+'</b><small>'+esc(gi)+'</small><span>'+esc(line||e.t)+'</span>'+(e.u?'<span class="art">'+esc(e.un||"")+' 기사 보기</span>':'<span class="art">자세히 보기</span>')+'</span></button>';
   });
-  ph2+='<a class="pc more" href="../beta/pride/" target="_blank" rel="noopener"><b>7월 신문 광고<br>30명 보기 ›</b><span>상반기 자랑스런 일고인 전체 명단</span></a>';
+  ph2+='<a class="pc more" href="pride/" target="_blank" rel="noopener"><b>7월 신문 광고<br>30명 보기 ›</b><span>상반기 자랑스런 일고인 전체 명단</span></a>';
   rail.innerHTML=ph2;
   rail.addEventListener("click",function(e){
     var b=e.target.closest(".pc[data-i]");if(!b)return;
@@ -560,3 +560,4 @@ for name,(label,css) in THEMES.items():
 
 import runpy
 runpy.run_path(str(ROOT / "tools" / "build-archive.py"))
+runpy.run_path(str(ROOT / "tools" / "build-pride.py"))
