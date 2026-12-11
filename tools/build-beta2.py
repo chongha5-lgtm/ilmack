@@ -173,7 +173,9 @@ body.pop-open{overflow:hidden}
 /* ===== 올해의 자랑 (옆으로 넘기는 카드) ===== */
 a.pc,a.pc *{text-decoration:none!important}a.pc{color:inherit}
 #prideRail .pi.ph{position:relative;display:flex;align-items:flex-end;justify-content:center;background:#e9eefb;overflow:hidden}
-#prideRail .pi.ph img{height:100%;width:auto;max-width:100%;object-fit:cover;object-position:50% 15%}
+#prideRail .pi.ph{align-items:center}
+#prideRail .pi.ph img{width:132px;height:132px;max-width:none;border-radius:50%;object-fit:cover;object-position:50% 18%;border:4px solid #fff;box-shadow:0 0 0 5px #c9d6f5,0 4px 10px rgba(30,60,140,.18)}
+#prideRail .pi.ph.team img{width:100%;height:100%;border-radius:0;border:0;box-shadow:none;object-position:50% 50%}
 .bd{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;font:800 14px/1 var(--ff,sans-serif);font-style:normal;color:#fff;letter-spacing:-.04em;box-shadow:0 1px 4px rgba(0,0,0,.25);flex:none}
 #prideRail .pi.ph .bd{position:absolute;left:8px;top:8px}
 .plg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;margin:2px 0 12px;color:var(--soft,#555)}
@@ -340,7 +342,7 @@ js = r'''
   var PR=__PRIDE_JSON__;
   ph2+='<a class="pc" href="pride/" target="_blank" rel="noopener"><span class="pi"><img loading="lazy" src="../beta/pride/img/2026h1_1.jpg" alt="7월 신문 광고"></span><span class="pt"><b>7월 신문 광고</b><small>2026 상반기</small><span>삼다일보·한라일보·제민일보 양면 광고</span><span class="art">전체 명단 보기</span></span></a>';
   PR.forEach(function(p){
-    var gi=p[1]?p[1]+"회":"",inner='<span class="pi ph"><img loading="lazy" src="../beta/pride/img/p'+("0"+p[5]).slice(-2)+'.jpg" alt="'+esc(p[2])+'"><i class="bd bd-'+esc(p[0])+'">'+esc(p[0])+'</i></span><span class="pt"><b>'+esc(p[2])+'</b><small>'+esc(gi)+'</small><span>'+esc(p[3])+'</span>'+(p[4]?'<span class="art">기사 보기</span>':'')+'</span>';
+    var gi=p[1]?p[1]+"회":"",inner='<span class="pi ph'+(p[2].indexOf("축구부")===0?" team":"")+'"><img loading="lazy" src="../beta/pride/img/p'+("0"+p[5]).slice(-2)+'.jpg" alt="'+esc(p[2])+'"><i class="bd bd-'+esc(p[0])+'">'+esc(p[0])+'</i></span><span class="pt"><b>'+esc(p[2])+'</b><small>'+esc(gi)+'</small><span>'+esc(p[3])+'</span>'+(p[4]?'<span class="art">기사 보기</span>':'')+'</span>';
     ph2+=p[4]?'<a class="pc" href="'+esc(p[4])+'" target="_blank" rel="noopener">'+inner+'</a>':'<button type="button" class="pc" data-no="1">'+inner+'</button>';
   });
   ph2+='<a class="pc more" href="pride/" target="_blank" rel="noopener"><b>7월 신문 광고<br>전체 명단 보기 ›</b><span>상반기 자랑스런 일고인 명단</span></a>';
