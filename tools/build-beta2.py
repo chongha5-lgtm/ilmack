@@ -227,7 +227,7 @@ a.pc,a.pc *{text-decoration:none!important}a.pc{color:inherit}
 .rail .pc.hc .pi img{object-position:center}
 .hintro{padding:12px 16px 18px;text-align:center}.hintro img{display:block;width:auto;max-width:min(300px,72vw);max-height:46vh;object-fit:contain;margin:0 auto;border-radius:6px}.hintro .aiq{margin:8px 0 0}#pop.intro .foot{display:none}#pop.intro .sheet{max-height:none}@media(max-width:700px){#pop.intro .sheet{border-radius:18px 18px 0 0}}.aiq{font-size:14px;color:var(--soft);margin:10px 0 0}.hintro .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}.hintro .row button{min-height:48px;padding:0 22px;font-size:18px;font-weight:700;border-radius:999px;border:0;cursor:pointer}.hintro .go{background:var(--red);color:#fff}.hintro .no{background:var(--card);color:var(--ink);border:1px solid var(--line)!important}
 .rail .pc.hc .hn{font:800 40px/1 "Nanum Myeongjo",serif}
-.rail .pc.hc.soon{cursor:default;opacity:.85}
+.rail .pc.hc.soon{cursor:default}.rail .pc.hc.soon .pi{aspect-ratio:16/9}.rail .pc.hc.soon .pi img{width:100%;height:100%}
 .rail .pc .vb.soonb{background:rgba(0,0,0,.45);box-shadow:none}
 @media(max-width:700px){
 .mast .wrap{padding-top:8px;padding-bottom:6px;gap:2px 12px}
@@ -367,7 +367,7 @@ js = r'''
   var list26=[];
   PICK26.forEach(function(k){
     if(k==="FOOT1"){list26.push({t:"2026 一脈 발자취\n① 총동문회 활동",d:"2026 한 해",len:"영상",img:"footstep1",yt:"ous1xpTeyPs",wide:1,txt:"함께 걸어온 한 해, 하나로 이어지는 길"});return}
-    if(k==="FOOT3"){list26.push({soon:true,t:"2026 一脈 발자취\n③ 영상 준비 중",d:"졸업식 이후 업로드 예정",len:"준비 중",txt:""});return}
+    if(k==="FOOT3"){list26.push({soon:true,t:"2026 一脈 발자취\n③ 모교와 함께 장학과 나눔",d:"졸업식 이후 업로드 예정",len:"영상 준비 중",img:"footstep3",txt:""});return}
     if(k==="FOOT4"){list26.push({t:"2026 一脈 발자취\n④ 졸업기념과 기수별 행사",d:"2026 한 해",len:"영상",img:"footstep4",yt:"8MR-jNLE3RM",wide:1,txt:"다시 만난 동창들. 졸업 60주년부터 관악산까지"});return}
     if(k==="BAEKHO"){list26.push({t:"백호기, 세대를 잇는 응원",d:"4. 9.~12.",len:"영상",img:"baekho",yt:"_UpxXsDKTFI",txt:"출정식과 OB축구단 격려, 결승 응원까지. 모교 축구부가 백호기 정상에 서기까지 선후배가 한 목소리로 응원했습니다."});return}
     if(k==="FEST"){list26.push({fest:true,t:"2026 一脈 발자취\n② 일고인 축제의 날",d:"5. 17.",len:"영상",img:"footstep2",yt:"0qNOIAB_uYk",wide:1,go:"#festival",txt:"다시, 우리는 일고인. 모교 운동장에서 열린 제45회 일고인 축제의 날"});return}
@@ -378,7 +378,7 @@ js = r'''
   function showYear(y){
     yb.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.y===y)});
     rg.innerHTML=REP[y].map(function(r,k){
-      if(r.soon)return '<button type="button" class="pc hc soon" data-k="'+k+'" aria-disabled="true"><span class="pi wide" style="aspect-ratio:16/9;flex-direction:column;gap:6px;background:#0f1d3d;font-size:20px"><span>③ 준비 중</span><span style="font:700 15px/1.4 sans-serif;opacity:.9">졸업식 이후 올라와요</span></span><span class="pt"><small>'+esc(r.d)+'</small><b class="rt">'+esc(r.t)+'</b></span></button>';
+      if(r.soon)return '<button type="button" class="pc hc soon" data-k="'+k+'" aria-disabled="true"><span class="pi wide" style="aspect-ratio:16/9;background:#07131c;display:block;padding:0"><img loading="lazy" style="object-fit:contain" src="../beta/img/'+r.img+'.jpg" alt="'+esc(r.t)+'"><span class="vb soonb" style="pointer-events:none;background:#c0272d;color:#fff;font-weight:800">'+esc(r.len)+'</span></span><span class="pt"><small>'+esc(r.d)+'</small><b class="rt">'+esc(r.t)+'</b></span></button>';
       var im=r.poster?"../beta/vid/"+r.poster+".jpg":"../beta/img/"+r.img+".jpg";
       return '<button type="button" class="pc" data-k="'+k+'"><span class="pi'+(r.wide?' wide':'')+'"><img loading="lazy" src="'+im+'" alt="'+esc(r.t)+'"><span class="vb" style="pointer-events:none">▶ '+esc(r.len)+'</span></span><span class="pt"><small>'+esc(r.d)+'</small><b class="rt">'+esc(r.t)+'</b></span></button>';
     }).join("");
