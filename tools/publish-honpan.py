@@ -42,6 +42,7 @@ for bad in ("beta", "연습판"):
 shutil.copy(R / "beta/img/footstep1.jpg", R / "img/footstep1.jpg")
 shutil.copy(R / "beta/img/footstep2.jpg", R / "img/footstep2.jpg")
 shutil.copy(R / "beta/img/footstep4.jpg", R / "img/footstep4.jpg")
+shutil.copy(R / "beta/img/footstep3.jpg", R / "img/footstep3.jpg")
 (R / "index.html").write_text(idx, encoding="utf-8")
 (R / "archive").mkdir(exist_ok=True)
 (R / "archive/index.html").write_text(arc, encoding="utf-8")
