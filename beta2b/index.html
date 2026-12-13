@@ -242,7 +242,8 @@ a.pc,a.pc *{text-decoration:none!important}a.pc{color:inherit}
 .rail .pc.hc .pi img{object-position:center}
 .hintro{padding:12px 16px 18px;text-align:center}.hintro img{display:block;width:auto;max-width:min(300px,72vw);max-height:46vh;object-fit:contain;margin:0 auto;border-radius:6px}.hintro .aiq{margin:8px 0 0}#pop.intro .foot{display:none}#pop.intro .sheet{max-height:none}@media(max-width:700px){#pop.intro .sheet{border-radius:18px 18px 0 0}}.aiq{font-size:14px;color:var(--soft);margin:10px 0 0}.hintro .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}.hintro .row button{min-height:48px;padding:0 22px;font-size:18px;font-weight:700;border-radius:999px;border:0;cursor:pointer}.hintro .go{background:var(--red);color:#fff}.hintro .no{background:var(--card);color:var(--ink);border:1px solid var(--line)!important}
 .rail .pc.hc .hn{font:800 40px/1 "Nanum Myeongjo",serif}
-.rail .pc.hc.soon{cursor:default}.rail .pc.hc.soon .pi{aspect-ratio:16/9}.rail .pc.hc.soon .pi img{width:100%;height:100%}
+.rail .pc.hc.soon{cursor:default;opacity:.85}
+.rail .pc.fsoon{cursor:default}.rail .pc.fsoon .pi{aspect-ratio:16/9}.rail .pc.fsoon .pi img{width:100%;height:100%}
 .rail .pc .vb.soonb{background:rgba(0,0,0,.45);box-shadow:none}
 @media(max-width:700px){
 .mast .wrap{padding-top:8px;padding-bottom:6px;gap:2px 12px}
@@ -705,7 +706,7 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
   function showYear(y){
     yb.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.y===y)});
     rg.innerHTML=REP[y].map(function(r,k){
-      if(r.soon)return '<button type="button" class="pc hc soon" data-k="'+k+'" aria-disabled="true"><span class="pi wide" style="aspect-ratio:16/9;background:#07131c;display:block;padding:0"><img loading="lazy" style="object-fit:contain" src="../beta/img/'+r.img+'.jpg" alt="'+esc(r.t)+'"><span class="vb soonb" style="pointer-events:none;background:#c0272d;color:#fff;font-weight:800">'+esc(r.len)+'</span></span><span class="pt"><small>'+esc(r.d)+'</small><b class="rt">'+esc(r.t)+'</b></span></button>';
+      if(r.soon)return '<button type="button" class="pc fsoon" data-k="'+k+'" aria-disabled="true"><span class="pi wide" style="aspect-ratio:16/9;background:#07131c;display:block;padding:0"><img loading="lazy" style="object-fit:contain" src="../beta/img/'+r.img+'.jpg" alt="'+esc(r.t)+'"><span class="vb soonb" style="pointer-events:none;background:#c0272d;color:#fff;font-weight:800">'+esc(r.len)+'</span></span><span class="pt"><small>'+esc(r.d)+'</small><b class="rt">'+esc(r.t)+'</b></span></button>';
       var im=r.poster?"../beta/vid/"+r.poster+".jpg":"../beta/img/"+r.img+".jpg";
       return '<button type="button" class="pc" data-k="'+k+'"><span class="pi'+(r.wide?' wide':'')+'"><img loading="lazy" src="'+im+'" alt="'+esc(r.t)+'"><span class="vb" style="pointer-events:none">▶ '+esc(r.len)+'</span></span><span class="pt"><small>'+esc(r.d)+'</small><b class="rt">'+esc(r.t)+'</b></span></button>';
     }).join("");
