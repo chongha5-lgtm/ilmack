@@ -151,7 +151,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 <section>
 <h2>어느 기수가 많이 참여했을까</h2>
 <p class="lead">2026년 기부자를 기수대별로 모았습니다.</p>
-<div class="chart big" id="g1"></div>
+<div class="chart big" id="dn1"></div>
 <div class="top5" id="top5"></div>
 <div class="callout l2"><b>9회 선배님들은 졸업생 136명 중 61명(45%)</b>이 참여해 참여율이 가장 높습니다. 사람 수로는 34회가 84명으로 가장 많습니다.</div>
 <p class="note">기수 칸에 적힌 기부자는 706명입니다. 나머지(단체·기수 미표기 등)는 자료에 기수가 없습니다. 중복 기부 11명이 포함된 숫자입니다.</p>
@@ -278,9 +278,9 @@ function hb2(id,data,unit){
   el("text",{x:L+w+8,y:y0+rh/2+6,class:"val"},svg).textContent=fmt(d[1])+unit})
 }
 function draw2(){
- ["y1","g1","f1","f2"].forEach(i=>document.getElementById(i).innerHTML="");
+ ["y1","dn1","f1","f2"].forEach(i=>document.getElementById(i).innerHTML="");
  vb2("y1",[["2022",1120,"744명"],["2023",1100,"636명"],["2024",1200,"733명"],["2025",1500,"870명"],["2026",1358,"744명",1]],"만",true);
- hb2("g1",grp(DN),"명");
+ hb2("dn1",grp(DN),"명");
  vb2("f1",[["2023",12,"4명"],["2024",75,"25명"],["2025",893,"292명"],["2026",693,"231명",1]],"만",true);
  hb2("f2",grp(FE),"명");
  const t=document.getElementById("top5");t.innerHTML="";
