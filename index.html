@@ -34,6 +34,12 @@ h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.15;let
 .hero .cap{position:absolute;left:0;right:0;bottom:0;padding:120px 0 30px;background:linear-gradient(transparent,rgba(6,14,32,.88))}
 .hero h1{font-size:clamp(32px,5vw,54px);max-width:16em}
 .hero p{margin:12px 0 0;max-width:40em;font-size:17px;opacity:.92}
+.hall{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 16px}
+.hp{margin:0;text-align:center}.hp img{width:100%;aspect-ratio:177/230;object-fit:cover;border-radius:10px;background:var(--line)}
+.hp figcaption{margin-top:8px;line-height:1.35}.hp .tt{display:block;font-size:14px;color:var(--soft)}.hp b{font-size:20px;font-family:"Nanum Myeongjo",serif}.hp .go{font-size:15px;font-weight:400;margin-right:3px;color:var(--soft)}.hp .gi{font-size:14px;margin-left:3px;color:var(--soft)}.hp small{display:block;font-size:12.5px;color:var(--soft)}
+.hgrp{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;margin-top:30px}.hgrp figure{margin:0}.hgrp img{width:100%;border-radius:10px}.hgrp figcaption{margin-top:6px;font-size:14px;color:var(--soft);text-align:center}
+@media(max-width:820px){.hall{grid-template-columns:repeat(3,1fr);gap:18px 10px}.hp b{font-size:18px}.hgrp{grid-template-columns:1fr}}
+@media(max-width:480px){.hall{grid-template-columns:repeat(2,1fr)}}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
 nav a{flex:none;text-decoration:none;font-size:15px;padding:8px 14px;border-radius:999px;color:var(--soft)}
@@ -319,7 +325,7 @@ footer{border-top:0}
 </style></head>
 <body>
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제32대 · 2026년 송년호</span><div class="mmg"><a class="mm" href="manman/" target="_blank" rel="noopener">만만장학금 현황 보기 ›</a><a class="mm" href="pride/" target="_blank" rel="noopener">자랑스런 일고인 ›</a><button type="button" class="mm" id="y25b" data-f="y2025">2025년 자취 ›</button></div></div></header>
-<nav id="menu" aria-label="장 바로가기"><div class="wrap"><a href="#greet">인사말</a><a href="#rep">一脈 행사</a><a href="#hist">一脈 역사관</a><a href="#year">한 해 달력</a><a href="#org">총동문회</a><a href="#festival">축제</a><a href="#school">모교와 함께</a><a href="#give">장학과 나눔</a><a href="#grad">졸업기념</a><a href="#class">회별기념</a><a href="#people">기타</a><a href="#pride">자랑스런 일고인</a><a href="#heart">함께한 마음</a><a href="archive/">총동문회 자료실</a></div></nav>
+<nav id="menu" aria-label="장 바로가기"><div class="wrap"><a href="#greet">인사말</a><a href="#rep">一脈 행사</a><a href="#hist">一脈 역사관</a><a href="#year">한 해 달력</a><a href="#org">총동문회</a><a href="#festival">축제</a><a href="#school">모교와 함께</a><a href="#give">장학과 나눔</a><a href="#grad">졸업기념</a><a href="#class">회별기념</a><a href="#people">기타</a><a href="#pride">자랑스런 일고인</a><a href="#heart">함께한 마음</a><a href="#hall">역대 총동문회장</a><a href="archive/">총동문회 자료실</a></div></nav>
 
 <section class="hero">
 <img src="img/fest1.jpg" alt="제45회 일고인 축제의 날, 개척·단결·승리·청룡·일맥 깃발 아래 모인 동문들">
@@ -451,6 +457,45 @@ footer{border-top:0}
 </div>
 <div class="meter" aria-label="목표 1만 명 중 742명 참여"><div class="bar"><i style="width:7.42%"></i></div><div class="row"><span>목표 동문 <b>1만 명</b>까지</span><span><b>742명</b> · 7.4%</span></div></div>
 <p style="margin:18px 0 0"><a class="vbtn ghost-link" href="manman/" target="_blank" rel="noopener">만만장학금 현황 자세히 보기 ›</a></p>
+</div></section>
+
+<section class="band" id="hall" style="background:var(--card)"><div class="wrap">
+<div class="sec-h"><h2>역대 총동문회장</h2><p>선배님이 걸어오신 길이 곧 一脈의 역사입니다. 총동문회의 토대와 발전을 위해 헌신·노력하신 역대 총동문회장님들의 숭고한 정신을 기념하고, 그 고귀한 이름을 새깁니다. (초대 ~ 제31대)</p></div>
+<div class="hall">
+<figure class="hp"><img loading="lazy" src="img/hall/p01.jpg" alt="초대회장 고점상"><figcaption><span class="tt">초대회장</span><b><span class="go">故</span>고점상</b><span class="gi">(1회)</span><small>1960.01.11.~1964.06.27.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p02.jpg" alt="제2·3·5대회장 문천탁"><figcaption><span class="tt">제2·3·5대회장</span><b><span class="go">故</span>문천탁</b><span class="gi">(1회)</span><small>1964.06.28.~1976.01.24.</small><small>1976.01.25.~1979.02.17.</small><small>1982.02.28.~1985.05.15.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p03.jpg" alt="제4대회장 홍충기"><figcaption><span class="tt">제4대회장</span><b><span class="go">故</span>홍충기</b><span class="gi">(1회)</span><small>1979.02.18.~1982.02.27.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p04.jpg" alt="제6대·명예회장회장 윤한수"><figcaption><span class="tt">제6대·명예회장회장</span><b><span class="go">故</span>윤한수</b><span class="gi">(1회)</span><small>1985.05.16.~1988.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p05.jpg" alt="제7대회장 김하종"><figcaption><span class="tt">제7대회장</span><b>김하종</b><span class="gi">(1회)</span><small>1988.09.01.~1991.10.18.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p06.jpg" alt="제8대회장 문승배"><figcaption><span class="tt">제8대회장</span><b><span class="go">故</span>문승배</b><span class="gi">(2회)</span><small>1991.10.19.~1994.10.21.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p07.jpg" alt="제9대회장 고상린"><figcaption><span class="tt">제9대회장</span><b><span class="go">故</span>고상린</b><span class="gi">(2회)</span><small>1994.10.22.~1996.05.10.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p08.jpg" alt="제10대회장 이용희"><figcaption><span class="tt">제10대회장</span><b>이용희</b><span class="gi">(2회)</span><small>1996.05.11.~2000.01.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p09.jpg" alt="제11대회장 고영섭"><figcaption><span class="tt">제11대회장</span><b>고영섭</b><span class="gi">(6회)</span><small>2000.02.~2003.01.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p10.jpg" alt="제12대회장 현승탁"><figcaption><span class="tt">제12대회장</span><b>현승탁</b><span class="gi">(7회)</span><small>2003.02.11.~2005.01.26.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p11.jpg" alt="제13대회장 한경훈"><figcaption><span class="tt">제13대회장</span><b>한경훈</b><span class="gi">(8회)</span><small>2005.01.27.~2008.01.25.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p12.jpg" alt="제14대회장 김만순"><figcaption><span class="tt">제14대회장</span><b><span class="go">故</span>김만순</b><span class="gi">(9회)</span><small>2008.01.26.~2009.01.16.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p13.jpg" alt="제15대회장 문영찬"><figcaption><span class="tt">제15대회장</span><b><span class="go">故</span>문영찬</b><span class="gi">(11회)</span><small>2009.01.17.~2010.01.22.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p14.jpg" alt="제16대회장 강택상"><figcaption><span class="tt">제16대회장</span><b><span class="go">故</span>강택상</b><span class="gi">(12회)</span><small>2010.01.23.~2011.01.07.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p15.jpg" alt="제17·18대회장 부평국"><figcaption><span class="tt">제17·18대회장</span><b>부평국</b><span class="gi">(13회)</span><small>2011.01.08.~2012.01.06.</small><small>2012.01.07.~2013.01.18.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p19.jpg" alt="제19대회장 조한신"><figcaption><span class="tt">제19대회장</span><b>조한신</b><span class="gi">(14회)</span><small>2013.01.19.~2014.01.10.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p20.jpg" alt="제20대회장 이상윤"><figcaption><span class="tt">제20대회장</span><b>이상윤</b><span class="gi">(15회)</span><small>2014.01.11.~2015.01.30.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p21.jpg" alt="제21대회장 현성우"><figcaption><span class="tt">제21대회장</span><b><span class="go">故</span>현성우</b><span class="gi">(16회)</span><small>2015.01.31.~2016.01.08.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p22.jpg" alt="제22대회장 강관보"><figcaption><span class="tt">제22대회장</span><b>강관보</b><span class="gi">(17회)</span><small>2016.01.09.~2017.01.13.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p23.jpg" alt="제23대회장 이연봉"><figcaption><span class="tt">제23대회장</span><b>이연봉</b><span class="gi">(18회)</span><small>2017.01.14.~2018.01.12.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p24.jpg" alt="제24대회장 현용행"><figcaption><span class="tt">제24대회장</span><b>현용행</b><span class="gi">(19회)</span><small>2018.01.13.~2019.01.11.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p25.jpg" alt="제25대회장 우용구"><figcaption><span class="tt">제25대회장</span><b>우용구</b><span class="gi">(20회)</span><small>2019.01.12.~2020.01.10.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p26.jpg" alt="제26대회장 정승영"><figcaption><span class="tt">제26대회장</span><b>정승영</b><span class="gi">(21회)</span><small>2020.01.11.~2021.01.18.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p27.jpg" alt="제27대회장 이기창"><figcaption><span class="tt">제27대회장</span><b>이기창</b><span class="gi">(22회)</span><small>2021.01.19.~2022.01.25.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p28.jpg" alt="제28대회장 문성종"><figcaption><span class="tt">제28대회장</span><b>문성종</b><span class="gi">(23회)</span><small>2022.01.26.~2023.01.13.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p29.jpg" alt="제29대회장 양경필"><figcaption><span class="tt">제29대회장</span><b>양경필</b><span class="gi">(24회)</span><small>2023.01.14.~2024.01.11.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p30.jpg" alt="제30대회장 김양근"><figcaption><span class="tt">제30대회장</span><b>김양근</b><span class="gi">(25회)</span><small>2024.01.12.~2025.01.24.</small></figcaption></figure>
+<figure class="hp"><img loading="lazy" src="img/hall/p31.jpg" alt="제31대회장 강지윤"><figcaption><span class="tt">제31대회장</span><b>강지윤</b><span class="gi">(26회)</span><small>2025.01.25.~2026.01.23.</small></figcaption></figure>
+</div>
+<div class="hgrp">
+<figure><img loading="lazy" src="img/hall/g1.jpg" alt="2023년 2월 16일 역대 동문회장과의 모임"><figcaption>2023. 2. 16(목) 역대 동문회장과의 모임</figcaption></figure>
+<figure><img loading="lazy" src="img/hall/g2.jpg" alt="2024년 12월 16일 역대 총동문회장과의 간담회, 천둥소리"><figcaption>2024. 12. 16(월) 역대 총동문회장과의 간담회 (천둥소리)</figcaption></figure>
+</div>
+<p class="note">故는 고인이 되신 분입니다. 괄호 안은 졸업 회수입니다. (출처: 2026 일고인 축제의 날 책자 6~7쪽)</p>
 </div></section>
 
 <section class="band close" id="end"><div class="wrap">
