@@ -6,7 +6,7 @@
 import re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-src = (ROOT / "beta" / "index.html").read_text(encoding="utf-8")
+src = (ROOT / "src" / "index.html").read_text(encoding="utf-8")
 h = src
 
 # 1) 사진·영상·보조 페이지 길을 ../beta/ 로
@@ -39,9 +39,9 @@ nav_new = ('<nav id="menu" aria-label="장 바로가기"><div class="wrap">'
            '</div></nav>')
 h = h.replace("</header>", "</header>\n" + nav_new, 1)
 
-# 4-1) 맨 위 버튼: 만만장학금은 총동문회 자료실에 합쳐 빼고, '2025년 자취' 자리에 연도 버튼(2026 | 2025). 내년엔 2027 을 더하면 됨.
+# 4-1) 맨 위 버튼: 만만장학금 버튼은 '총동문회 자료실' 버튼으로 바꾸고, '2025년 자취' 자리에 연도 버튼(2026 | 2025). 내년엔 2027 을 더하면 됨.
 #      2025 영상 팝업(y25b)은 '一脈 행사' 카드가 쓰므로 숨김 단추로 남김
-h = re.sub(r'<a class="mm"[^>]*href="manman/"[^>]*>[^<]*</a>', "", h, count=1)
+h = re.sub(r'<a class="mm"[^>]*href="manman/"[^>]*>[^<]*</a>', '<a class="mm" href="archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a>', h, count=1)
 _yb = re.search(r'<button type="button" class="mm" id="y25b" data-f="y2025">2025년 자취 ›</button>', h)
 assert _yb, "2025년 자취 단추를 찾지 못함"
 h = h.replace(_yb.group(0), '<span class="yrs" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2026</a><a href="2025/">2025</a></span>'
@@ -273,7 +273,7 @@ h = h.replace("</head>", css + "</head>", 1)
 
 # 8) 스크립트 (맨 끝, 영상 재생 스크립트 뒤)
 import json as _json, re as _re2
-_pp = (ROOT / "beta/pride/index.html").read_text(encoding="utf-8")
+_pp = (ROOT / "src/pride/index.html").read_text(encoding="utf-8")
 _rows = _re2.findall(r'^\["([^"]*)",(\d+),"([^"]*)","([^"]*)"(?:,"([^"]*)")?\]', _pp, _re2.M)
 assert len(_rows) >= 30, len(_rows)
 PRIDE_JSON = _json.dumps([[t, int(g) or "", n, c, u, i + 1] for i, (t, g, n, c, u) in enumerate(_rows)], ensure_ascii=False)
@@ -489,8 +489,8 @@ js = js.replace("__PRIDE_JSON__", PRIDE_JSON)
 h = h.replace("<!--BETA--><style>#beta-badge", js + "<!--BETA--><style>#beta-badge", 1)
 
 
-out = ROOT / "beta2"
-out.mkdir(exist_ok=True)
+out = ROOT / "_gen" / "beta2"
+out.mkdir(parents=True, exist_ok=True)
 (out / "index.html").write_text(h.replace('<a href="2025/">2025</a>', "", 1), encoding="utf-8")  # 2025판은 2안(beta2b)에만 있음
 print("beta2/index.html", len(h))
 
@@ -588,11 +588,11 @@ for name,(label,css) in THEMES.items():
     t = t.replace("<title>2026 一脈 소식지 · 연습판2</title>", "<title>2026 一脈 소식지 · 연습판2 " + label.split(' ')[0] + "</title>")
     if name != "beta2b":
         t = t.replace('<a href="2025/">2025</a>', "", 1)
-    d = ROOT / name
-    d.mkdir(exist_ok=True)
+    d = ROOT / "_gen" / name
+    d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(t, encoding="utf-8")
     print(name + "/index.html", len(t))
 
 import runpy
-runpy.run_path(str(ROOT / "tools" / "build-archive.py"))
+# (자료실·만만장학금은 이제 본판 파일을 바탕으로 tools/publish-beta.py 가 만듦. build-archive.py 는 더 쓰지 않음)
 runpy.run_path(str(ROOT / "tools" / "build-pride.py"))

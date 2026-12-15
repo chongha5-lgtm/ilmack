@@ -113,10 +113,10 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.meet{grid-template-columns:repeat(2,minmax(0,1fr))}.ad{grid-template-columns:minmax(0,1fr)}.ads{max-width:340px}.hero img{height:62vh}.months{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){.card.flash{animation:fl 1.6s ease}@keyframes fl{0%,40%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}}
 #y25{position:fixed;inset:0;z-index:100;background:rgba(6,14,32,.92);display:flex;align-items:center;justify-content:center;padding:16px}#y25[hidden]{display:none}#y25 .in{width:min(1100px,100%);color:#fff}#y25 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}#y25 h3{margin:0;font-size:clamp(16px,2.4vw,22px)}#y25 h3 small{display:block;font-size:.7em;font-weight:400;opacity:.8;margin-top:2px}#y25 .x{background:var(--gold);color:var(--deep);border:0;border-radius:999px;font:inherit;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap}#y25 video{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;display:block}
-</style>
+.yrs{display:flex;gap:6px;align-self:center;order:-1}.yrs a{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:800;font-size:15px}.yrs a[aria-current=page]{background:var(--blue);color:#fff}.yrs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}</style>
 
 <style id="beta2-css">
-/* ===== 맨 위 고정 메뉴 ===== */
+/* ===== 연습판2: 맨 위 고정 메뉴 ===== */
 html{scroll-padding-top:70px}
 nav#menu{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--blue);box-shadow:0 2px 6px rgba(0,0,0,.06)}
 nav#menu .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -344,7 +344,7 @@ footer{border-top:0}
 <body>
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제31대 · 2025년</span><div class="mmg">
 <div class="yrs" role="navigation" aria-label="연도 고르기"><a href="../">2026</a><a href="./" aria-current="page">2025</a></div>
-<a class="mm" href="../pride/" target="_blank" rel="noopener">자랑스런 일고인 ›</a><a class="mm" href="../../beta2b/archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></header>
+<a class="mm" href="../pride/" target="_blank" rel="noopener">자랑스런 일고인 ›</a><a class="mm" href="../archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></header>
 <nav id="menu" aria-label="월 바로가기"><div class="wrap"><a href="#greet">소개</a><a href="#year">한 해 달력</a><a href="#m1">1월</a><a href="#m2">2월</a><a href="#m3">3월</a><a href="#m4">4월</a><a href="#m5">5월</a><a href="#m6">6월</a><a href="#m7">7월</a><a href="#m8">8월</a><a href="#m9">9월</a><a href="#m10">10월</a><a href="#m11">11월</a><a href="#m12">12월</a></div></nav>
 
 <section class="h25"><div class="wrap"><div>
