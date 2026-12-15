@@ -2,7 +2,7 @@
 # 만만장학금 현황 페이지(beta/manman)를 그대로 가져와 그 위에 '졸업생 수'와 '역대 회장' 장을 얹는다.
 import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-src = (ROOT / "beta/manman/index.html").read_text(encoding="utf-8")
+src = (ROOT / "src/manman/index.html").read_text(encoding="utf-8")
 
 # '표로 보기 (현황 25회)' 접기 단추를 맨 밑에서 '한눈에 보기' 바로 아래로 올린다
 import re as _re
@@ -162,7 +162,7 @@ for name, label, themed in (("beta2", "검토용", False), ("beta2b", "2안", Tr
     if themed:
         t = t.replace("</head>", FONT_LINK + FONT_CSS + "</head>", 1)
     t = t.replace("연습판<small>검토용</small>", "연습판2<small>자료실 " + ("" if not themed else label) + "</small>")
-    d = ROOT / name / "archive"
+    d = ROOT / "_gen" / name / "archive"
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(t, encoding="utf-8")
     print(name + "/archive/index.html", len(t))
@@ -190,7 +190,7 @@ for name, label, themed in (("beta2", "검토용", False), ("beta2b", "2안", Tr
     if themed:
         t = t.replace("</head>", FONT_LINK + FONT_CSS + "</head>", 1)
     t = t.replace("연습판<small>검토용</small>", "연습판2<small>만만장학금 " + ("" if not themed else label) + "</small>")
-    d = ROOT / name / "manman"
+    d = ROOT / "_gen" / name / "manman"
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(t, encoding="utf-8")
     print(name + "/manman/index.html", len(t))

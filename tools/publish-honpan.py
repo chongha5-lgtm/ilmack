@@ -1,9 +1,9 @@
-# 연습판2 2안(beta2b)을 본판(루트)에 반영한다. 맛집은 제외, 방문 통계는 본판 것을 유지.
-# 사용: python3 tools/build-beta2.py && python3 tools/publish-honpan.py
-# 이전 본판은 old-2026-12-10/ 에 보관되어 있고.
+# 연습판(beta/)을 본판(루트)에 반영한다. 맛집은 제외, 방문 통계는 본판 것을 유지. "본판 반영"이라고 할 때만 실행.
+# 사용: python3 -I tools/build-beta2.py && python3 -I tools/publish-beta.py && python3 -I tools/build-2025.py && python3 -I tools/publish-honpan.py
+# 이전 본판 내용은 git 기록에 남아 있다.
 import re, pathlib, shutil
 R = pathlib.Path(__file__).resolve().parent.parent
-old = (R / "old-2026-12-10/index.html").read_text(encoding="utf-8")
+old = (R / "index.html").read_text(encoding="utf-8")   # 지금 본판에서 방문 통계 블록을 가져옴
 m = re.search(r"<!--STATS-->.*?<!--/STATS-->", old, re.S)
 assert m, "방문 통계 블록을 찾지 못함"
 stats = m.group(0)
@@ -19,19 +19,19 @@ def honpan(h, title, with_stats):
     h = h[:i] + (stats + "\n" if with_stats else "") + h[j:]
     return h
 
-idx = honpan((R / "beta2b/index.html").read_text(encoding="utf-8"), "2026 一脈 소식지", True)
-arc = honpan((R / "beta2b/archive/index.html").read_text(encoding="utf-8"), "총동문회 자료실 · 제주제일고등학교 총동문회", False)
+idx = honpan((R / "beta/index.html").read_text(encoding="utf-8"), "2026 一脈 소식지", True)
+arc = honpan((R / "beta/archive/index.html").read_text(encoding="utf-8"), "총동문회 자료실 · 제주제일고등학교 총동문회", False)
 for bad in ("matjip", "beta", "연습판"):
     for name, t in (("index", idx), ("archive", arc)):
         if bad in t:
             print("경고:", name, "에 '%s' 남음:" % bad, [t[max(0, k.start()-30):k.end()+30] for k in re.finditer(bad, t)][:3])
-mmp = honpan((R / "beta2b/manman/index.html").read_text(encoding="utf-8"), "만만장학금 · 제주제일고등학교 총동문회", False)
+mmp = honpan((R / "beta/manman/index.html").read_text(encoding="utf-8"), "만만장학금 · 제주제일고등학교 총동문회", False)
 for bad in ("matjip", "beta", "연습판"):
     if bad in mmp:
         print("경고: manman 에 '%s' 남음" % bad)
 (R / "manman").mkdir(exist_ok=True)
 (R / "manman/index.html").write_text(mmp, encoding="utf-8")
-pr = (R / "beta2b/pride/index.html").read_text(encoding="utf-8")
+pr = (R / "beta/pride/index.html").read_text(encoding="utf-8")
 pr = re.sub(r'<!--BETA-->.*?<!--/BETA-->', '', pr, flags=re.S)
 pr = pr.replace('<base href="../../beta/pride/">', '').replace('href="../../beta2b/"', 'href="../"')
 for bad in ("beta", "연습판"):
@@ -46,5 +46,7 @@ shutil.copy(R / "beta/img/footstep3.jpg", R / "img/footstep3.jpg")
 (R / "index.html").write_text(idx, encoding="utf-8")
 (R / "archive").mkdir(exist_ok=True)
 (R / "archive/index.html").write_text(arc, encoding="utf-8")
-shutil.copytree(R / "beta2/hist", R / "hist", dirs_exist_ok=True)
+shutil.copytree(R / "beta/hist", R / "hist", dirs_exist_ok=True)
+import subprocess, sys
+subprocess.run([sys.executable, "-I", str(R / "tools/build-2025.py"), "--honpan"], check=True)   # 2025판도 본판에 함께
 print("index.html", len(idx), "archive/index.html", len(arc))

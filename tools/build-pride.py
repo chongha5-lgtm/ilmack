@@ -3,7 +3,7 @@
 #  - 본판 루트 pride/index.html 은 tools/publish-honpan.py 가 이 결과를 가져가 만든다.
 import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-src = (ROOT / "beta/pride/index.html").read_text(encoding="utf-8")
+src = (ROOT / "src/pride/index.html").read_text(encoding="utf-8")
 
 FONT_LINK = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">'
 FONT_CSS = ('<style id="theme">:root{--ff:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif}'
@@ -19,7 +19,7 @@ base = themed(src)
 for name in ("beta2", "beta2b", "beta2c"):
     t = base.replace("<head>", '<head><base href="../../beta/pride/">', 1)
     t = t.replace('href="../"', 'href="../../%s/"' % name, 1)
-    d = ROOT / name / "pride"
+    d = ROOT / "_gen" / name / "pride"
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(t, encoding="utf-8")
     print(name + "/pride/index.html", len(t))
