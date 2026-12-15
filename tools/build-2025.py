@@ -6,6 +6,7 @@
 
 사용:
   python3 -I tools/build-2025.py            # 연습판  beta/2025/   (주소 .../ilmack/beta/2025/)
+  python3 -I tools/build-2025.py --beta2b   # 연습판2-2 beta2b/2025/ (주소 .../ilmack/beta2b/2025/)
   python3 -I tools/build-2025.py --honpan   # 본판    2025/        (기범이 "본판 반영"이라고 할 때만)
 
 원고 출처: 「제45회 일고인 축제의 날」 책자 26~29쪽 「2025년 31대 총동문회 소사」
@@ -20,7 +21,9 @@ import sys
 
 R = pathlib.Path(__file__).resolve().parent.parent
 HONPAN = "--honpan" in sys.argv
-OUT = R / ("2025" if HONPAN else "beta/2025")
+B2B = "--beta2b" in sys.argv
+OUT = R / ("2025" if HONPAN else "beta2b/2025" if B2B else "beta/2025")
+VID = "../vid/" if HONPAN else "../../beta/vid/" if B2B else "../vid/"
 SRC_IMG = R / "beta/2025/img"
 
 # 분류(달력 점 색): org 총동문회 · fest 축제·행사 · school 모교 · give 장학 · grad 졸업기념 · etc 모임·기타 · people 동정
@@ -96,7 +99,7 @@ def build_events():
     return out
 
 
-src = (R / "index.html").read_text(encoding="utf-8")
+src = (R / ("beta2b/index.html" if B2B else "index.html")).read_text(encoding="utf-8")
 
 # ── 본판에서 가져오는 부분 ──────────────────────────────────────────
 css_i = src.index("<style>")
@@ -148,7 +151,7 @@ for m in range(1, 13):
 
 meet = "".join('<div><b>%s</b><span>%s</span></div>' % (a, b) for a, b in MEET)
 
-archive_href = "../archive/" if HONPAN else "../../beta2b/archive/"
+archive_href = "../archive/" if (HONPAN or B2B) else "../../beta2b/archive/"
 pride_href = "../pride/"
 back_href = "../"
 
@@ -191,8 +194,8 @@ body = f"""<body>
 
 <footer><div class="wrap"><span>발행 제주제일고등학교 총동문회 (제31대) · 2025년 기록</span><span>출처 「제45회 일고인 축제의 날」 책자 26~29쪽 · 사진은 책자 화면에서 옮긴 것으로 더 선명한 사진으로 바꿀 예정입니다</span></div></footer>
 
-<div id="y25" hidden role="dialog" aria-modal="true" aria-label="2025 一脈 영상집"><div class="in"><div class="hd"><h3>2025 一脈 영상집 · 사진으로 돌아보는 한 해<small>2025.01 ~ 2025.12 · 7분 35초</small></h3><button type="button" class="x" id="y25x">닫기 ✕</button></div><video controls playsinline preload="none" poster="../vid/y2025.jpg"></video></div></div>
-<script>(()=>{{const m=document.getElementById("y25"),v=m.querySelector("video"),c=()=>{{v.pause();m.hidden=true}};document.getElementById("y25b").addEventListener("click",()=>{{m.hidden=false;if(!v.src)v.src="../vid/y2025.mp4";v.play().catch(()=>{{}})}});document.getElementById("y25x").addEventListener("click",c);m.addEventListener("click",e=>{{if(e.target===m)c()}});document.addEventListener("keydown",e=>{{if(e.key==="Escape"&&!m.hidden)c()}})}})();</script>
+<div id="y25" hidden role="dialog" aria-modal="true" aria-label="2025 一脈 영상집"><div class="in"><div class="hd"><h3>2025 一脈 영상집 · 사진으로 돌아보는 한 해<small>2025.01 ~ 2025.12 · 7분 35초</small></h3><button type="button" class="x" id="y25x">닫기 ✕</button></div><video controls playsinline preload="none" poster="{VID}y2025.jpg"></video></div></div>
+<script>(()=>{{const m=document.getElementById("y25"),v=m.querySelector("video"),c=()=>{{v.pause();m.hidden=true}};document.getElementById("y25b").addEventListener("click",()=>{{m.hidden=false;if(!v.src)v.src="{VID}y2025.mp4";v.play().catch(()=>{{}})}});document.getElementById("y25x").addEventListener("click",c);m.addEventListener("click",e=>{{if(e.target===m)c()}});document.addEventListener("keydown",e=>{{if(e.key==="Escape"&&!m.hidden)c()}})}})();</script>
 
 <script>
 {{
@@ -228,7 +231,7 @@ head = f"""<!DOCTYPE html>
 
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "img").mkdir(exist_ok=True)
-if OUT != SRC_IMG.parent:
+if OUT.resolve() != SRC_IMG.parent.resolve():
     for f in SRC_IMG.glob("*.jpg"):
         (OUT / "img" / f.name).write_bytes(f.read_bytes())
 (OUT / "index.html").write_text(head + body, encoding="utf-8")
