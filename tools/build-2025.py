@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""2025 一脈 소식지를 본판(루트 index.html)과 같은 디자인으로 만듭니다.
+
+디자인(CSS)·팝업 스크립트는 루트 index.html 에서 그대로 가져오므로, 본판 디자인이 바뀌면
+이 스크립트를 다시 돌리면 2025판도 같이 맞춰집니다.
+
+사용:
+  python3 -I tools/build-2025.py            # 연습판  beta/2025/   (주소 .../ilmack/beta/2025/)
+  python3 -I tools/build-2025.py --honpan   # 본판    2025/        (기범이 "본판 반영"이라고 할 때만)
+
+원고 출처: 「제45회 일고인 축제의 날」 책자 26~29쪽 「2025년 31대 총동문회 소사」
+"""
+import datetime
+import html
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+R = pathlib.Path(__file__).resolve().parent.parent
+HONPAN = "--honpan" in sys.argv
+OUT = R / ("2025" if HONPAN else "beta/2025")
+SRC_IMG = R / "beta/2025/img"
+
+# 분류(달력 점 색): org 총동문회 · fest 축제·행사 · school 모교 · give 장학 · grad 졸업기념 · etc 모임·기타 · people 동정
+# (월, 일, 끝날짜 또는 None, 제목, 설명, 사진, 분류)
+EV = [
+ (1, 15, None, "31대 총동문회 회장단 상견례", "영월가든 18:30", None, "org"),
+ (1, 25, None, "이사회 정기총회 · 회장 이·취임식 · 신년하례회", "메종글래드호텔 컨벤션홀. 30대 김양근(25) 회장 이임, 31대 강지윤(26) 회장 취임. 한라일보·제주일보·뉴제주일보·제민일보 전면광고와 노형오거리 옥외 영상으로 일고인 유공동문 홍보. 만만장학금(2024년도 2차분) 700만원 기탁(누적 3,420만원). 17회 축구부 기금 200만원, 26회 동문회관건립 기금 1,000만원, 27회 졸업40주년 장학금 200만원 기탁.", "0125", "org"),
+ (2, 13, None, "31대 회장단회의(1차)", "총동문회 사무실 19시 · 13명 · 2025 주요 사업계획과 5월 18일 축제의 날 개최 논의", "0213", "org"),
+ (2, 14, None, "31대 각 부 임원 모임 시작", "만부정 18:30 · 장학부(고동완31)·봉사부(김기한37) 합동 모임부터 4월 21일 지역부(송기택35) 모임까지", None, "org"),
+ (2, 19, None, "양경필(24) 29대 회장 · 오승훈(24) 동문 장학금 기탁", "모교사랑 장학금 700만원(양경필 300만, 한대삼·오승훈·한재익·김윤홍 각 100만). 양경필 동문은 2002년부터 24년간 누적 7,170만원, 한대삼 동문은 2012년부터 누적 2,100만원을 기부해 왔습니다.", None, "give"),
+ (2, 28, None, "제44회 일고인 축제의 날 준비 사전 간담회", "총동문회 사무실 · 7명 · 슬로건과 기념품, 행사 진행 방향 논의", None, "fest"),
+ (3, 4, None, "71회 모교 입학식 축하 화분 발송", "", None, "school"),
+ (3, 4, None, "28회 동창회(회장 이성일) 모교사랑 장학금 300만원", "졸업 40주년을 맞아 고동현 교장(28회) 부임을 축하하며 입학식에 맞춰 기탁", "0304", "give"),
+ (3, 7, None, "38회 변동진·임진우·조주명 축구부 장학금", "각 100만원. 한 번이 아니라 10년을 목표로 이어가겠다는 약속", "0307", "give"),
+ (3, 10, None, "31대 회장단회의(2차)", "13명 · 축제의 날 기념품 선정", None, "org"),
+ (3, 14, None, "37회 김기한·정재호·한정호 후배사랑 장학금", "각 100만원. 고1 독일어 은사이신 교장 선생님과의 인연으로 기탁", "0314", "give"),
+ (3, 22, None, "일맥대학생 연합회 신입생 환영회 후원", "회장 김태선(64) · 천둥소리 19시", None, "etc"),
+ (3, 31, None, "축제의 날 임원 · 기수별 회장(총무) 준비회의", "천둥소리 19시 · 100명 · 슬로건 「70년 일맥의 기상, 제일로 빛나라」 발표, 기수별 분납금 책정", "0331", "fest"),
+ (4, 4, 5, "백호기 청소년 축구대회 모교 축구부 격려", "종합경기장 주경기장 · 강지윤 회장 격려금 전달, 축구부 동문회 격려", None, "school"),
+ (4, 9, None, "31대 회장단회의(3차)", "10명", None, "org"),
+ (4, 16, None, "역대 총동문회장과의 모임(1차)", "서원 토종닭 · 70주년 축제의 날 도움 방안 논의", None, "org"),
+ (4, 26, None, "8회 동창회 졸업 60주년 기념 행사", "아젠토피오레 15시", "0426", "grad"),
+ (5, 14, None, "31대 회장단회의(4차)", "축제의 날 최종 점검", None, "org"),
+ (5, 17, None, "18회 동창회(회장 한석도) 졸업 50주년", "오리엔탈호텔 한라홀 17시", "0517a", "grad"),
+ (5, 17, None, "28회 동창회(회장 이성일) 졸업 40주년", "가파도", "0517b", "grad"),
+ (5, 18, None, "개교 70주년 제44회 일고인 축제의 날", "「70년 일맥의 기상, 제일로 빛나라」", None, "fest"),
+ (6, 23, None, "역대 총동문회장과의 모임(2차)", "서원 토종닭", None, "org"),
+ (6, 30, None, "31대 회장단회의(5차)", "축제의 날 결산 보고 사전 회의", None, "org"),
+ (7, 19, None, "제33회 백록기 전국 고교축구대회", "8월 2일까지 · 서귀포 강창학구장 일원 · 모교 축구부(감독 허제정39) 참가", None, "school"),
+ (7, 22, None, "일맥골프회 JIBS 고교동문 골프최강전 격려", "회장 정승영(21) · 선수단 문석환26, 김상영29, 김창홍30, 신상훈32", None, "etc"),
+ (7, 29, None, "제24회 일맥 음악부동문회 정기연주회", "회장 김창준(35) · 문예회관 대극장", None, "etc"),
+ (8, 10, None, "제주시 배드민턴 원우회 회장(강택주22) 취임 축하 화환", "중앙초 체육관 14시", None, "etc"),
+ (8, 13, None, "일맥골프회 정기총회", "비원 19시", None, "etc"),
+ (8, 22, None, "총동문회 회장단 · 모교 교장 간담회", "", None, "school"),
+ (8, 25, None, "31대 회장단회의(6차)", "총동문회 사무실 19시", None, "org"),
+ (9, 4, None, "재대전 제주일고총동문회 모임", "회장 정영준(25) · 대전 삼오식당 · 24명 · “뭉치고 모이면 오래갑니다”", None, "etc"),
+ (9, 14, None, "31대 전체 임원단 모임", "서호건설 이앤씨 16시 · 고동현 교장(28), 운영위원 등 참석", "0914", "org"),
+ (10, 19, None, "일맥야구단 격려 방문", "전도 고교동문 생활체육 야구대회 · 단장 김희복(22), 감독 이훈(41) · 한림읍 금악근장", None, "etc"),
+ (10, 23, None, "2026학년도 수능 응원 현수막 게시", "“일맥69기! 파이팅. 더 화창하게 빛날 앞날을 응원합니다”", None, "school"),
+ (10, 24, None, "31대 회장단회의(7차)", "", None, "org"),
+ (10, 29, None, "제21대 현성우(16회) 전 총동문회장 별세", "재임 2015.1.31~2016.1.8 · 총동문회의 토대와 발전을 위해 헌신", None, "people"),
+ (11, 7, None, "일맥대학연합회 모교사랑 장학금 100만원", "회장 김태선(64) 등", "1107", "give"),
+ (11, 15, None, "38회 동창회 졸업 30주년 「제일의 인연, 30년의 감사」", "회장 변성환 · 화목원 · 150여 명 · 회관건립기금 전달(기수분담금 완납), 모교 축구부 후원금 300만원", "1115", "grad"),
+ (11, 17, None, "31대 회장단회의(8차)", "", None, "org"),
+ (11, 25, None, "37회 고덕훈·김한상·윤형준 학교발전기금 600만원", "", "1125", "give"),
+ (11, 27, None, "재대전 제주일고총동문회 모임", "대전 선사 동천흥", None, "etc"),
+ (12, 3, None, "용맥회 · 청맥회 합동 송년모임", "천둥소리 19시 · 34명 · 20~29회 · 30~39회 기수 회장단", "1203", "etc"),
+ (12, 5, None, "제36회 일고인의 밤", "서울 양재역 엘타워 7층 18:30", None, "fest"),
+ (12, 15, None, "역대 총동문회장과의 모임", "천둥소리 19시 · 차기 회장 후보자(강희석27) 검증, 31대 회장단 마무리", None, "org"),
+ (12, 8, None, "제69회 졸업식 참석 (2026. 1. 8.)", "총동문회 화환, 총동문회장상 수여", None, "school"),
+]
+MEET = [("1차", "2. 13."), ("2차", "3. 10."), ("3차", "4. 9."), ("4차", "5. 14."),
+        ("5차", "6. 30."), ("6차", "8. 25."), ("7차", "10. 24."), ("8차", "11. 17.")]
+WD = "월화수목금토일"
+
+
+def wd(m, d, y=2025):
+    return WD[datetime.date(y, m, d).weekday()]
+
+
+def build_events():
+    out = []
+    for m, d, d2, t, p, img, s in EV:
+        if t.endswith("(2026. 1. 8.)"):  # 졸업식은 2026년
+            dt = "2026. 1. 8.(%s)" % wd(1, 8, 2026)
+            t = t.replace(" (2026. 1. 8.)", "")
+        elif d2:
+            dt = "%d. %d.(%s)~%d.(%s)" % (m, d, wd(m, d), d2, wd(m, d2))
+        else:
+            dt = "%d. %d.(%s)" % (m, d, wd(m, d))
+        out.append({"m": m, "s": s, "d": dt, "t": t, "p": p, "img": img})
+    # 달력 순서: 월 → 일. 2026.1.8 졸업식은 12월 끝에 둔다
+    return out
+
+
+src = (R / "index.html").read_text(encoding="utf-8")
+
+# ── 본판에서 가져오는 부분 ──────────────────────────────────────────
+css_i = src.index("<style>")
+css_j = src.index("</head>")
+css = src[css_i:css_j]
+# 본판 2025 영상 모달·방문 통계 등은 필요 없음. 연도 칸 스타일만 따로 더함
+pop_html = re.search(r'<div id="pop" hidden.*?</div></div></div>', src, re.S).group(0)
+pj = src.index("<script>\n(function(){\n  var E=window.__E||[];")
+pj_end = src.index("/* 올해의 자랑 */", pj)
+pop_js = src[pj:pj_end] + "})();\n</script>"
+
+EXTRA_CSS = """<style>
+/* ===== 2025판 전용 ===== */
+.yrs{display:flex;gap:6px;align-self:center}
+.yrs a{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:800;font-size:15px}
+.yrs a[aria-current=page]{background:var(--blue);color:#fff}
+.yrs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.h25{margin:14px max(3vw,10px);border-radius:26px;overflow:hidden;background:var(--deep);color:#fff}
+.h25 .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,6vw,72px)}
+.h25 h1{font-size:clamp(30px,4.6vw,50px);max-width:14em}
+.h25 p{margin:14px 0 0;max-width:36em;opacity:.93;font-size:17px}
+.h25 .q{font-family:"Nanum Myeongjo",serif!important;color:#f0d68a;font-size:19px;margin-top:18px}
+.h25 .pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.h25 .pics img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+.h25 .pics img:first-child{grid-column:1/-1;aspect-ratio:2/1}
+.h25 .vbtn{margin-top:20px;background:#fff;color:var(--deep);border:0;cursor:pointer;font-family:inherit}
+.h25 .vbtn::before{border-left-color:var(--deep)}
+.meet8{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(max-width:980px){.meet8{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.h25 .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.meet8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mon .sec-h h2 small{font-size:.55em;font-weight:700;color:var(--soft);margin-left:10px}
+.src25{margin-top:22px}
+</style>"""
+
+ev = build_events()
+months = {}
+for i, e in enumerate(ev):
+    months.setdefault(e["m"], []).append(i)
+js_data = json.dumps(ev, ensure_ascii=False)
+
+menu = "".join('<a href="#m%d">%d월</a>' % (m, m) for m in range(1, 13))
+secs = []
+for m in range(1, 13):
+    bg = ' style="background:var(--card)"' if m % 2 == 0 else ""
+    secs.append(
+        '<section class="band mon" id="m%d"%s><div class="wrap"><div class="sec-h"><h2>%d월<small>%d건</small></h2></div>'
+        '<div class="grid" data-m="%d"></div></div></section>' % (m, bg, m, len(months.get(m, [])), m))
+
+meet = "".join('<div><b>%s</b><span>%s</span></div>' % (a, b) for a, b in MEET)
+
+archive_href = "../archive/" if HONPAN else "../../beta2b/archive/"
+pride_href = "../pride/"
+back_href = "../"
+
+body = f"""<body>
+<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제31대 · 2025년</span><div class="mmg">
+<div class="yrs" role="navigation" aria-label="연도 고르기"><a href="{back_href}">2026</a><a href="./" aria-current="page">2025</a></div>
+<a class="mm" href="{pride_href}" target="_blank" rel="noopener">자랑스런 일고인 ›</a><a class="mm" href="{archive_href}" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></header>
+<nav id="menu" aria-label="월 바로가기"><div class="wrap"><a href="#greet">소개</a><a href="#year">한 해 달력</a>{menu}</div></nav>
+
+<section class="h25"><div class="wrap"><div>
+<h1>2025년, 31대 총동문회가 걸어온 한 해</h1>
+<p>강지윤(26) 회장 취임부터 개교 70주년 제44회 일고인 축제의 날, 제36회 일고인의 밤까지. <b id="nEv"></b>건의 기록을 달마다 모았습니다.</p>
+<p class="q">기록하지 않으면, 기억되지 않는다.</p>
+<button type="button" class="vbtn" id="y25b">2025 一脈 영상집 보기 (7분 35초)</button></div>
+<div class="pics"><img src="img/0517a.jpg" alt="18회 졸업 50주년 기념행사" ><img src="img/0125.jpg" alt="2025 신년하례회 단체사진"><img src="img/1203.jpg" alt="용맥회·청맥회 합동 송년모임"></div>
+</div></section>
+
+<section class="band" id="greet"><div class="wrap lead"><div>
+<h2>2025년 31대 총동문회 소사</h2>
+<p>2025년 1월 25일 강지윤(26) 회장이 취임하며 31대 총동문회가 문을 열었습니다. 회장단회의는 모두 여덟 차례, 각 부 임원 모임과 역대 총동문회장과의 모임으로 한 해 살림을 꾸렸습니다.</p>
+<p>5월 18일 개교 70주년을 맞아 「70년 일맥의 기상, 제일로 빛나라」를 내걸고 제44회 일고인 축제의 날을 열었고, 장학기금 기탁과 기수별 졸업기념 행사, 12월 용맥회·청맥회 합동 송년모임과 제36회 일고인의 밤으로 한 해를 마무리했습니다.</p>
+<p class="sign">출처 · 「제45회 일고인 축제의 날」 책자 26~29쪽 「2025년 31대 총동문회 소사」</p>
+</div>
+<div class="nums" aria-label="숫자로 보는 2025년"><div><b id="nEv2"></b><span>한 해 기록 (건)</span></div><div><b>8</b><span>31대 회장단회의 (차)</span></div><div><b>70주년</b><span>개교 · 제44회 축제의 날</span></div><div><b>31</b><span>제31대 총동문회</span></div></div>
+</div></section>
+
+<section class="band cal" id="year"><div class="wrap">
+<h2>2025년 한 해 달력</h2>
+<p class="sub">점 하나가 소식 하나입니다. 점을 누르면 해당 소식으로 이동합니다.</p>
+<div class="months" id="months"></div>
+<div class="legend"><span><i class="c-org"></i>총동문회 활동</span><span><i class="c-fest"></i>축제·행사</span><span><i class="c-school"></i>모교와 함께</span><span><i class="c-give"></i>장학과 나눔</span><span><i class="c-grad"></i>졸업기념</span><span><i class="c-etc"></i>모임·기타</span><span><i class="c-people"></i>동문 동정</span></div>
+</div></section>
+
+<section class="band" id="meet"><div class="wrap">
+<div class="sec-h"><h2>회장단회의</h2><p>31대는 한 해 동안 여덟 차례 회장단회의를 열었습니다.</p></div>
+<div class="meet meet8" aria-label="2025년 회장단 회의">{meet}</div>
+</div></section>
+
+{''.join(secs)}
+
+<footer><div class="wrap"><span>발행 제주제일고등학교 총동문회 (제31대) · 2025년 기록</span><span>출처 「제45회 일고인 축제의 날」 책자 26~29쪽 · 사진은 책자 화면에서 옮긴 것으로 더 선명한 사진으로 바꿀 예정입니다</span></div></footer>
+
+<div id="y25" hidden role="dialog" aria-modal="true" aria-label="2025 一脈 영상집"><div class="in"><div class="hd"><h3>2025 一脈 영상집 · 사진으로 돌아보는 한 해<small>2025.01 ~ 2025.12 · 7분 35초</small></h3><button type="button" class="x" id="y25x">닫기 ✕</button></div><video controls playsinline preload="none" poster="../vid/y2025.jpg"></video></div></div>
+<script>(()=>{{const m=document.getElementById("y25"),v=m.querySelector("video"),c=()=>{{v.pause();m.hidden=true}};document.getElementById("y25b").addEventListener("click",()=>{{m.hidden=false;if(!v.src)v.src="../vid/y2025.mp4";v.play().catch(()=>{{}})}});document.getElementById("y25x").addEventListener("click",c);m.addEventListener("click",e=>{{if(e.target===m)c()}});document.addEventListener("keydown",e=>{{if(e.key==="Escape"&&!m.hidden)c()}})}})();</script>
+
+<script>
+{{
+const E=window.__E={js_data};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}})[c]);
+const card=(e,i)=>`<article class="card" id="e${{i}}">${{e.img?`<div class="ph"><img loading="lazy" src="img/${{e.img}}.jpg" alt="${{esc(e.t)}}"></div>`:`<div class="noph">${{esc(e.t)}}</div>`}}<div class="bd"><span class="date">${{esc(e.d)}}</span>${{e.img?`<h3>${{esc(e.t)}}</h3>`:""}}${{e.p?`<p>${{esc(e.p)}}</p>`:""}}</div></article>`;
+for(const g of document.querySelectorAll(".grid[data-m]")){{const m=+g.dataset.m;g.innerHTML=E.map((e,i)=>e.m===m?card(e,i):"").join("")}}
+const mo=document.getElementById("months");let h="";
+for(let m=1;m<=12;m++){{const L=E.map((e,i)=>({{...e,i}})).filter(x=>x.m===m);h+=`<div class="mo${{L.length>=6?" hot":""}}"><h4>${{m}}월</h4><div class="dots">${{L.map(x=>`<button class="dot c-${{x.s}}" title="${{esc(x.t)}}" aria-label="${{m}}월 ${{esc(x.t)}}" data-i="${{x.i}}"></button>`).join("")}}</div><small>${{L.length}}건</small></div>`}}
+mo.innerHTML=h;
+mo.addEventListener("click",ev=>{{const b=ev.target.closest(".dot");if(!b)return;const el=document.getElementById("e"+b.dataset.i);el.scrollIntoView({{behavior:"smooth",block:"start"}});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}});
+document.getElementById("nEv").textContent=E.length;document.getElementById("nEv2").textContent=E.length;
+}}
+</script>
+{pop_html}
+{pop_js}
+</body></html>
+"""
+
+head = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2025 一脈 소식지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+{css}
+{EXTRA_CSS}
+</head>
+"""
+
+OUT.mkdir(parents=True, exist_ok=True)
+(OUT / "img").mkdir(exist_ok=True)
+if OUT != SRC_IMG.parent:
+    for f in SRC_IMG.glob("*.jpg"):
+        (OUT / "img" / f.name).write_bytes(f.read_bytes())
+(OUT / "index.html").write_text(head + body, encoding="utf-8")
+if not HONPAN:
+    subprocess.run([sys.executable, "-I", str(R / "tools/beta-mark.py"), "add", str(OUT / "index.html")], check=True)
+print("만듦:", OUT / "index.html", len(ev), "건")
