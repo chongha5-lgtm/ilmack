@@ -339,6 +339,10 @@ footer{border-top:0}
 @media(max-width:600px){.meet8{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mon .sec-h h2 small{font-size:.55em;font-weight:700;color:var(--soft);margin-left:10px}
 .src25{margin-top:22px}
+/* 단체사진은 잘리지 않게: 카드 사진을 16:9 칸에 통째로 넣는다(가로로 긴 사진이라 양옆이 잘리던 문제) */
+.card:not(.in-modal) .ph{aspect-ratio:16/9!important;background:var(--line)}
+.card:not(.in-modal) .ph img{object-fit:contain!important;object-position:center!important}
+.card:not(.in-modal) .noph{aspect-ratio:16/9}
 </style>
 </head>
 <body>
