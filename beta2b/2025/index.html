@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><!--BETA--><meta name="robots" content="noindex,nofollow"><!--/BETA-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2025 一脈 소식지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: 총동문회가 동문에게 보내는 연말 소식지, 따뜻하고 단정하게
+   IDEA 모교 교기의 청색과 축제 깃발(청룡 청색, 일맥 적색)을 두른 동문회보 한 부
+   PICTURE 축제의날 단체사진 전면 + 1~12월 행사 달력 띠(월별 점 = 행사)
+   COLOUR 흰 바탕, 교기 청색 #1747a6 지배, 일맥 적색 #c42a2f 강조, 금색은 선 하나
+   TYPE Nanum Myeongjo 800 제목 + Noto Sans KR 본문
+   LAYOUT 제호 띠 → 전면 사진 위 표제 → 달력 띠 → 꼭지별 카드 그리드, 폰에서는 1단 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1120);--ink:light-dark(#141a26,#e9eef8);--soft:light-dark(#5a6475,#a7b2c6);--line:light-dark(#dfe4ee,#222c42);--card:light-dark(#f4f6fb,#121a2d);--blue:light-dark(#1747a6,#6f9bff);--deep:light-dark(#0f2f73,#0e1d40);--red:light-dark(#c42a2f,#ff6b6f);--gold:#b8902f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.mast{background:var(--deep);color:#fff;border-bottom:4px solid var(--gold)}
+.mast .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;padding-top:14px;padding-bottom:12px}
+.mast b{font-family:"Nanum Myeongjo",serif;font-size:26px;letter-spacing:-.01em}
+.mast span{font-size:14px;opacity:.85}
+.mast .mmg{display:flex;flex-wrap:wrap;gap:8px;align-self:center}.mast button.mm{border:0;cursor:pointer;font-family:inherit}.mast .mm{align-self:center;display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;background:var(--gold);color:var(--deep);font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;white-space:nowrap}
+.hero{position:relative;background:#0d1a33;color:#fff}
+.hero img{width:100%;height:min(72vh,640px);object-fit:cover;object-position:center 40%}
+.hero .cap{position:absolute;left:0;right:0;bottom:0;padding:120px 0 30px;background:linear-gradient(transparent,rgba(6,14,32,.88))}
+.hero h1{font-size:clamp(32px,5vw,54px);max-width:16em}
+.hero p{margin:12px 0 0;max-width:40em;font-size:17px;opacity:.92}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-size:15px;padding:8px 14px;border-radius:999px;color:var(--soft)}
+nav a:hover,nav a:focus-visible{background:var(--card);color:var(--ink);outline:none}
+.band{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px)}
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lead h2{font-size:clamp(28px,3.4vw,40px)}
+.lead p{margin:14px 0 0}
+.sign{margin-top:18px;color:var(--soft);font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.nums div{background:var(--bg);padding:18px 20px}
+.nums b{display:block;font:800 clamp(34px,4vw,46px)/1 "Nanum Myeongjo",serif;color:var(--blue)}
+.nums span{font-size:15px;color:var(--soft)}
+.cal{background:var(--deep);color:#fff}
+.cal h2{font-size:clamp(26px,3vw,34px)}
+.cal .sub{margin:6px 0 22px;opacity:.85}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.mo{background:rgba(255,255,255,.07);border-top:3px solid rgba(255,255,255,.25);padding:10px 6px 12px;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.mo.hot{border-top-color:var(--gold)}
+.mo h4{margin:0;font:700 15px/1 "Noto Sans KR",sans-serif}
+.dots{display:flex;flex-wrap:wrap;gap:5px}
+.dot{width:14px;height:14px;border-radius:50%;border:0;padding:0;cursor:pointer}
+.mo small{margin-top:auto;font-size:13px;opacity:.8}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.c-fest{background:#f2c14e}.c-school{background:#5fa8ff}.c-give{background:#ff7a7f}.c-org{background:#ffffff}.c-class{background:#8fd694}.c-people{background:#c9a7ff}.c-grad{background:#4fd1c5}.c-etc{background:#ffa94d}.subh{font-size:19px;margin:4px 0 14px;font-family:"Nanum Myeongjo",serif}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:26px}
+.sec-h h2{font-size:clamp(28px,3.4vw,40px)}
+.sec-h p{margin:0;color:var(--soft);max-width:34em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--card);display:flex;flex-direction:column;scroll-margin-top:72px}
+.card .ph{aspect-ratio:16/10;background:var(--line);overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .noph{aspect-ratio:16/10;display:flex;align-items:flex-end;padding:18px;background:var(--blue);color:#fff;font:800 26px/1.15 "Nanum Myeongjo",serif}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.date{font-size:14px;font-weight:700;color:var(--red);white-space:nowrap}
+.card h3{font-size:21px}
+.card p{margin:0;font-size:15.5px}
+.vids{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.vbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;background:var(--red);color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;border-radius:4px}
+.vtog{border:0;cursor:pointer;font-family:inherit}.vtog[aria-expanded=true]::before{border:0;width:10px;height:10px;background:#fff}.vplay{display:block;margin-top:10px;position:relative}.vplay[hidden]{display:none}.vlink{background:none;border:0;padding:0;color:var(--red);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}.vplay video{width:100%;aspect-ratio:16/9;background:#000;border-radius:4px;display:block}.vplay a{display:inline-block;margin-top:6px;font-size:13px;color:var(--red)}
+.vbtn:hover{filter:brightness(1.08)}
+.vbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.vbtn::before{content:"";width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.vbtn.ghost{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.vbtn.ghost::before{border-left-color:var(--red)}
+.feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px}
+.feat .big img{width:100%;aspect-ratio:auto;object-fit:cover}
+.feat .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.feat .pair img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.feat h3{font-size:clamp(24px,2.6vw,30px)}
+.feat p{margin:12px 0 0}
+.steps{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.steps .date{padding-top:1px}
+.steps a{font-weight:700;color:var(--red);white-space:nowrap}
+.ad{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:center;margin-top:22px;padding:18px;background:var(--card)}
+.ad img{border:1px solid var(--line)}.ads{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ads figure{margin:0}.ads img{width:100%;aspect-ratio:800/1147;object-fit:cover;display:block}.ads figcaption{font-size:12px;line-height:1.35;margin-top:4px;color:var(--muted,#667)}
+.meet{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);margin-bottom:22px}
+.meet div{background:var(--bg);padding:14px 12px}
+.meet b{display:block;font:800 22px/1 "Nanum Myeongjo",serif;color:var(--blue)}
+.meet span{font-size:14px;color:var(--soft);white-space:nowrap}
+.note{margin-top:14px;font-size:15px;color:var(--soft)}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--line)}
+.people li{list-style:none;display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.card .gph{margin:12px 0 0}.card .gph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block}.card .gph figcaption{font-size:13px;color:#666;margin-top:4px}.card .pfh{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}.card .pfh h3{margin-top:6px}.card .pf{flex:none;width:84px;height:100px;object-fit:cover;object-position:top;border-radius:6px}.card .src{color:var(--red);font-weight:700;white-space:nowrap}.people .pd{display:block;margin-top:5px;font-size:.88em;line-height:1.6;color:#555}.people .pd a{color:var(--red);font-weight:700;white-space:nowrap}.people ul{margin:0;padding:0;display:contents}
+.close{background:var(--blue);color:#fff}
+.close .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center}
+.close h2{font-size:clamp(28px,3.4vw,40px)}
+.close p{margin:12px 0 0;opacity:.95}
+.close .vbtn{background:#fff;color:var(--deep)}
+.close .vbtn::before{border-left-color:var(--deep)}
+footer{border-top:4px solid var(--gold);background:var(--deep);color:#fff;font-size:14px}
+footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;opacity:.9}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.meet{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.lead,.feat,.close .wrap{grid-template-columns:minmax(0,1fr)}.months{grid-template-columns:repeat(6,minmax(0,1fr))}.mo{min-height:110px}.people{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.meet{grid-template-columns:repeat(2,minmax(0,1fr))}.ad{grid-template-columns:minmax(0,1fr)}.ads{max-width:340px}.hero img{height:62vh}.months{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.card.flash{animation:fl 1.6s ease}@keyframes fl{0%,40%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}}
+#y25{position:fixed;inset:0;z-index:100;background:rgba(6,14,32,.92);display:flex;align-items:center;justify-content:center;padding:16px}#y25[hidden]{display:none}#y25 .in{width:min(1100px,100%);color:#fff}#y25 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}#y25 h3{margin:0;font-size:clamp(16px,2.4vw,22px)}#y25 h3 small{display:block;font-size:.7em;font-weight:400;opacity:.8;margin-top:2px}#y25 .x{background:var(--gold);color:var(--deep);border:0;border-radius:999px;font:inherit;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap}#y25 video{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;display:block}
+</style>
+
+<style id="beta2-css">
+/* ===== 연습판2: 맨 위 고정 메뉴 ===== */
+html{scroll-padding-top:70px}
+nav#menu{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--blue);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+nav#menu .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav#menu .wrap::-webkit-scrollbar{display:none}
+nav#menu a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;font-size:17px;font-weight:700;color:var(--ink);background:var(--card);border-radius:999px;text-decoration:none;white-space:nowrap}
+nav#menu a[aria-current=true]{background:var(--blue);color:#fff}
+nav#menu a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* ===== 짧은 카드 (폰 2열 / PC 3열) ===== */
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.card{position:relative}
+.card:not(.in-modal){cursor:pointer;border-radius:6px;overflow:hidden;transition:transform .12s}
+.card:not(.in-modal):hover{transform:translateY(-2px)}
+.card:not(.in-modal):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card:not(.in-modal) .ph{aspect-ratio:4/3!important;position:relative}
+.card:not(.in-modal) .ph img{object-position:center 30%}
+.card:not(.in-modal) .ph.txt{background:#e9edf5}
+.card:not(.in-modal) .ph.txt img{object-fit:contain}
+.card:not(.in-modal) .noph{aspect-ratio:4/3;font-size:17px;line-height:1.3;padding:12px;position:relative;overflow:hidden}
+.card:not(.in-modal) .bd{padding:10px 12px 14px;gap:4px}
+.card:not(.in-modal) .bd>*:not(.date):not(h3):not(.pfh){display:none!important}
+.card:not(.in-modal) h3{font-size:17px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card:not(.in-modal) .pfh h3{margin-top:0}
+.card:not(.in-modal) .pf{width:56px;height:68px}
+.card:not(.in-modal) .pfh{position:relative}
+@media(min-width:701px){.card:not(.in-modal) h3{font-size:19px}}
+.date{font-size:15px}
+.vb{position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:4px 16px;border:0;border-radius:999px;background:rgba(196,42,47,.95);color:#fff;font:700 16px/1 "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.vb:focus-visible{outline:3px solid var(--gold)}
+.vb[hidden]{display:none!important}
+.vb.inline{position:static;display:inline-flex;margin-top:8px;box-shadow:none}
+.pfh .vb{bottom:0}
+/* ===== 팝업 (폰은 아래에서 올라오는 창) ===== */
+#pop{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,14,32,.72)}
+#pop[hidden]{display:none}
+#pop .sheet{width:min(760px,100%);max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;background:var(--bg);border-radius:18px 18px 0 0;overflow:hidden;animation:up .22s ease-out}
+@media(min-width:701px){#pop{align-items:center;padding:24px}#pop .sheet{border-radius:14px;max-height:90vh}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#pop .sheet{animation:none}}
+#pop .bar{flex:none;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+#pop .bar button{min-height:48px;padding:0 18px;border:0;border-radius:999px;font:700 17px/1 "Noto Sans KR",sans-serif;cursor:pointer}
+#pop .back{background:var(--card);color:var(--ink);width:100%;min-height:52px}
+#pop .foot{flex:none;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+#pop .foot button{border:0;border-radius:999px;font:700 17px/1 "Noto Sans KR",sans-serif;cursor:pointer}
+#pop .xx{background:var(--blue);color:#fff}
+#pop .body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#pop .body>.card{background:transparent}
+.card.in-modal{display:flex;flex-direction:column}
+.card.in-modal .bd{display:contents}
+.card.in-modal .ph{order:1;aspect-ratio:auto!important}
+.card.in-modal .ph img{height:auto;object-fit:contain}
+.card.in-modal .noph{order:1}
+.card.in-modal .vplay,.card.in-modal .ytplay{order:0;margin:0}
+.card.in-modal .vplay video{border-radius:0}
+.card.in-modal .ytplay .ytbox{border-radius:0}
+.card.in-modal .ytplay>a,.card.in-modal .vplay>a{margin:6px 18px}
+.card.in-modal .bd>*:not(.vplay):not(.ytplay){margin-left:18px;margin-right:18px}
+.card.in-modal .date{order:2;margin-top:16px;font-size:16px}
+.card.in-modal h3{order:3;font-size:clamp(22px,4.6vw,28px);margin-top:4px}
+.card.in-modal .pfh{order:2;margin-top:16px}
+.card.in-modal .vids{order:4;margin-top:12px;padding-top:0}
+.card.in-modal p{order:5;font-size:18px;line-height:1.75;margin-top:12px}
+.card.in-modal .gph{order:6}
+.card.in-modal .bd>*:last-child{margin-bottom:28px}
+body.pop-open{overflow:hidden}
+.vbtn,.vlink{font-size:16px}
+.vbtn{min-height:48px}
+/* ===== 올해의 자랑 (옆으로 넘기는 카드) ===== */
+#repGrid .rt{white-space:pre-line}
+a.pc,a.pc *{text-decoration:none!important}a.pc{color:inherit}
+#prideRail .pi.ph{position:relative;display:flex;align-items:flex-end;justify-content:center;background:#e9eefb;overflow:hidden}
+#prideRail .pi.ph{align-items:center}
+#prideRail .pi.ph img{width:132px;height:132px;max-width:none;border-radius:50%;object-fit:cover;object-position:50% 18%;border:4px solid #fff;box-shadow:0 0 0 5px #c9d6f5,0 4px 10px rgba(30,60,140,.18)}
+#prideRail .pi.ph.team img{width:100%;height:100%;border-radius:0;border:0;box-shadow:none;object-position:50% 50%}
+.pbd{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;font:800 14px/1 var(--ff,sans-serif);font-style:normal;color:#fff;letter-spacing:-.04em;box-shadow:0 1px 4px rgba(0,0,0,.25);flex:none}
+#prideRail .pi.ph .pbd{position:absolute;left:8px;top:8px}
+.plg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;margin:2px 0 12px;color:var(--soft,#555)}
+.plg .pbd{width:30px;height:30px;font-size:11px;box-shadow:none}
+.pbd-취임{background:#1f4aa8}.pbd-수상{background:#c9282d}.pbd-수훈{background:#7a3fc0}.pbd-기여{background:#1c8a4e}.pbd-승진{background:#d9731a}.pbd-합격,.pbd-취득{background:#0f8f94}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
+.rail .pc{flex:none;width:min(240px,64vw);scroll-snap-align:start;background:var(--bg);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;border:1px solid var(--line);text-align:left;font:inherit;color:inherit;padding:0}
+.rail .pc:focus-visible{outline:3px solid var(--gold)}
+.rail .pc .pi{position:relative;aspect-ratio:4/3;background:var(--blue);overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font:800 22px/1.2 "Nanum Myeongjo",serif;padding:10px;text-align:center}
+.rail .pc .pi img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.rail .pc .pi.wide{background:#07131c}.rail .pc .pi.wide img{object-fit:contain;object-position:center}
+.rail .pc .pt{padding:10px 12px 14px;display:flex;flex-direction:column;gap:3px}
+.rail .pc b{font:800 19px/1.3 "Nanum Myeongjo",serif}
+.rail .pc small{color:var(--red);font-weight:700;font-size:15px}
+.rail .pc span{font-size:15.5px;line-height:1.45}
+.rail .pc .art{margin-top:6px;font-size:15px;font-weight:700;color:var(--blue);text-decoration:underline}
+.rail .pc.more{background:var(--deep);color:#fff;justify-content:center;align-items:center;text-align:center;padding:20px;gap:8px;text-decoration:none}
+.rail .pc.more b{font-size:22px}
+/* ===== 대표행사 ===== */
+.years{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.years button{min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);font:800 19px/1 "Nanum Myeongjo",serif;cursor:pointer}
+.years button[aria-selected=true]{background:var(--blue);color:#fff}
+.rep-grid .rc{background:var(--card);border-radius:6px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;border:0;padding:0;text-align:left;font:inherit;color:inherit;position:relative}
+.rep-grid .rc:focus-visible{outline:3px solid var(--gold)}
+.rep-grid .rc .pi{aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--line)}
+.rep-grid .rc .pi img{width:100%;height:100%;object-fit:cover}
+.rep-grid .rc .pt{padding:10px 12px 14px;display:flex;flex-direction:column;gap:4px}
+.rep-grid .rc .kind{font-size:14px;font-weight:700;color:var(--red)}
+.rep-grid .rc b{font:800 19px/1.35 "Nanum Myeongjo",serif}
+/* ===== 2차 손질: 사진 크기 고정 · 아래 글자 한 단계 작게 ===== */
+.card:not(.in-modal) h3{font-size:16px}
+.card:not(.in-modal) .date{font-size:14px}
+@media(min-width:701px){.card:not(.in-modal) h3{font-size:18px}}
+.card:not(.in-modal) .noph{font-size:16px}
+.card:not(.in-modal) .pfh{display:flex;flex-direction:column-reverse;gap:0;margin:-10px -12px 0}
+.card:not(.in-modal) .pfh>div{padding:10px 12px 0}
+.card:not(.in-modal) .pf{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center;background:#e9edf5;border-radius:0}
+.card:not(.in-modal) .pfh .vb{bottom:auto;top:8px}
+.card.in-modal .ph{aspect-ratio:4/3!important;background:#111827}
+.card.in-modal .ph img{width:100%;height:100%;object-fit:contain}
+.rail .pc b{font-size:17px}
+.rail .pc small{font-size:14px}
+.rail .pc span{font-size:14.5px}
+.rail .pc .art{font-size:14px}
+.rail .pc .rt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rail .pc .vb{bottom:8px;right:8px}
+.rail .pc.hc .pi{display:flex;align-items:center;justify-content:center;background:#0f1d3d;color:#fff;aspect-ratio:3/4;padding:0}
+.rail .pc.hc .pi img{object-position:center}
+.hintro{padding:12px 16px 18px;text-align:center}.hintro img{display:block;width:auto;max-width:min(300px,72vw);max-height:46vh;object-fit:contain;margin:0 auto;border-radius:6px}.hintro .aiq{margin:8px 0 0}#pop.intro .foot{display:none}#pop.intro .sheet{max-height:none}@media(max-width:700px){#pop.intro .sheet{border-radius:18px 18px 0 0}}.aiq{font-size:14px;color:var(--soft);margin:10px 0 0}.hintro .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}.hintro .row button{min-height:48px;padding:0 22px;font-size:18px;font-weight:700;border-radius:999px;border:0;cursor:pointer}.hintro .go{background:var(--red);color:#fff}.hintro .no{background:var(--card);color:var(--ink);border:1px solid var(--line)!important}
+.rail .pc.hc .hn{font:800 40px/1 "Nanum Myeongjo",serif}
+.rail .pc.hc.soon{cursor:default;opacity:.85}
+.rail .pc.fsoon{cursor:default}.rail .pc.fsoon .pi{aspect-ratio:16/9}.rail .pc.fsoon .pi img{width:100%;height:100%}
+.rail .pc .vb.soonb{background:rgba(0,0,0,.45);box-shadow:none}
+@media(max-width:700px){
+.mast .wrap{padding-top:8px;padding-bottom:6px;gap:2px 12px}
+.mast b{font-size:22px}
+.mast span{font-size:12.5px}
+.mast .mmg{flex-wrap:nowrap;overflow-x:auto;gap:6px;width:100%;padding-bottom:2px;scrollbar-width:none}
+.mast .mmg::-webkit-scrollbar{display:none}
+.mast .mm{min-height:36px;padding:4px 12px;font-size:13.5px}
+nav#menu .wrap{padding-top:6px;padding-bottom:6px}
+nav#menu a{min-height:40px}
+}
+.rail,nav#menu .wrap{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+.rail.at-end,nav#menu .wrap.at-end{-webkit-mask-image:none;mask-image:none}
+.steps .vlink{display:inline-flex;align-items:center;min-height:40px;margin-left:8px;padding:0 14px;border-radius:999px;background:var(--red);color:#fff!important;text-decoration:none!important;font-weight:700;font-size:15px;white-space:nowrap;vertical-align:middle}
+.steps .vlink::before{content:"\25b6";font-size:11px;margin-right:6px}
+@media(prefers-color-scheme:dark){nav#menu a[aria-current=true],.years button[aria-selected=true],#pop .xx,.ghost-link{color:#0b1120!important}}
+/* 동문 동정 목록: 제목과 기사 보기만 (설명 줄은 숨김) */
+.people .pd{display:block;font-size:0;line-height:0;margin:0}
+.people .pd a{display:inline-flex;align-items:center;min-height:40px;margin-top:4px;font-size:15px;line-height:1.4;font-weight:700;color:var(--red)}
+/* ===== 함께한 마음 ===== */
+.heart-nums{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){.heart-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.heart-nums b{font-size:clamp(24px,3.4vw,38px)}
+.meter{margin-top:16px}
+.meter .bar{height:16px;background:var(--line);border-radius:8px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--blue);border-radius:8px}
+.meter .row{display:flex;justify-content:space-between;font-size:15px;color:var(--soft);margin-top:6px}
+.ghost-link{background:var(--blue)!important;color:#fff!important}
+.ghost-link::before{display:none!important}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style id='theme'>
+:root{--ff:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif}
+html *{font-family:var(--ff)!important}
+body{font-weight:400;letter-spacing:-.01em}
+h1,h2,h3,.rail .pc b,.heart-nums b,.nums b,.meet b,.years button,.noph{font-weight:800!important;letter-spacing:-.03em}
+.card h3{font-weight:700!important}
+.date,.vbtn,.vlink,.vb,.plist-btn,nav#menu a,.mm,.pc small,.rt{font-weight:700}
+.rail .pc b,.card:not(.in-modal) h3{line-height:1.35}
+.nums b,.meet b,.heart-nums b{font-weight:800!important}
+
+:root{--bg:light-dark(#ffffff,#0b1120);--card:light-dark(#f5f7fb,#121a2d);--line:light-dark(#e6eaf2,#222c42);--soft:light-dark(#5d6678,#a7b2c6)}
+.mast{background:var(--bg)!important;color:var(--blue)!important;border-bottom:1px solid var(--line)!important}
+.mast b{font-weight:800}.mast span{color:var(--soft);opacity:1}
+.mast .mm,.mast button.mm{background:var(--card)!important;color:var(--blue)!important}
+nav#menu{border-bottom:1px solid var(--line);box-shadow:none}
+nav#menu a{background:transparent;color:var(--soft)}
+nav#menu a[aria-current=true]{background:var(--blue);color:#fff}
+.hero{margin:14px max(3vw,10px);border-radius:26px;overflow:hidden}
+.hero .cap{padding-top:140px}
+.band{padding-top:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7vw,88px)}
+.sec-h{border-bottom:0;margin-bottom:28px}
+.sec-h h2{font-size:clamp(28px,3.6vw,42px)}
+.sec-h h2::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--red);margin-bottom:12px}
+.card:not(.in-modal){background:var(--bg);border-radius:20px;box-shadow:0 2px 16px rgba(16,24,40,.09)}
+#org .card:not(.in-modal),#class .card:not(.in-modal),#give .card:not(.in-modal){background:var(--bg)}
+.cal{background:var(--card)!important;color:var(--ink)!important}
+.cal .sub{opacity:1;color:var(--soft)}
+.mo{background:var(--bg);border-top:3px solid var(--line);border-radius:12px}
+.mo.hot{border-top-color:var(--blue)}
+.dot.c-org{box-shadow:inset 0 0 0 1.5px #aab4c8}
+.legend{color:var(--ink)}
+.nums{background:transparent;border:0;gap:12px}
+.nums div{background:var(--card);border-radius:18px;padding:20px 22px}
+.rail .pc{border:0;border-radius:20px;box-shadow:0 2px 16px rgba(16,24,40,.1)}
+.rail .pc .pi{background:var(--card);padding:0}
+.rail .pc .pi img{border-radius:0}
+.years button{border-width:1px}
+.vbtn{border-radius:999px}
+footer{border-top:0}
+.mast{border-bottom:1px solid var(--line)}
+#pop .sheet{border-radius:26px 26px 0 0}
+#heart,#pride,#rep{background:var(--card)!important}
+</style>
+<style>
+/* ===== 2025판 전용 ===== */
+.yrs{display:flex;gap:6px;align-self:center}
+.yrs a{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:800;font-size:15px}
+.yrs a[aria-current=page]{background:var(--blue);color:#fff}
+.yrs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.h25{margin:14px max(3vw,10px);border-radius:26px;overflow:hidden;background:var(--deep);color:#fff}
+.h25 .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,6vw,72px)}
+.h25 h1{font-size:clamp(30px,4.6vw,50px);max-width:14em}
+.h25 p{margin:14px 0 0;max-width:36em;opacity:.93;font-size:17px}
+.h25 .q{font-family:"Nanum Myeongjo",serif!important;color:#f0d68a;font-size:19px;margin-top:18px}
+.h25 .pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.h25 .pics img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+.h25 .pics img:first-child{grid-column:1/-1;aspect-ratio:2/1}
+.h25 .vbtn{margin-top:20px;background:#fff;color:var(--deep);border:0;cursor:pointer;font-family:inherit}
+.h25 .vbtn::before{border-left-color:var(--deep)}
+.meet8{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(max-width:980px){.meet8{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.h25 .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.meet8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mon .sec-h h2 small{font-size:.55em;font-weight:700;color:var(--soft);margin-left:10px}
+.src25{margin-top:22px}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제31대 · 2025년</span><div class="mmg">
+<div class="yrs" role="navigation" aria-label="연도 고르기"><a href="../">2026</a><a href="./" aria-current="page">2025</a></div>
+<a class="mm" href="../pride/" target="_blank" rel="noopener">자랑스런 일고인 ›</a><a class="mm" href="../archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></header>
+<nav id="menu" aria-label="월 바로가기"><div class="wrap"><a href="#greet">소개</a><a href="#year">한 해 달력</a><a href="#m1">1월</a><a href="#m2">2월</a><a href="#m3">3월</a><a href="#m4">4월</a><a href="#m5">5월</a><a href="#m6">6월</a><a href="#m7">7월</a><a href="#m8">8월</a><a href="#m9">9월</a><a href="#m10">10월</a><a href="#m11">11월</a><a href="#m12">12월</a></div></nav>
+
+<section class="h25"><div class="wrap"><div>
+<h1>2025년, 31대 총동문회가 걸어온 한 해</h1>
+<p>강지윤(26) 회장 취임부터 개교 70주년 제44회 일고인 축제의 날, 제36회 일고인의 밤까지. <b id="nEv"></b>건의 기록을 달마다 모았습니다.</p>
+<p class="q">기록하지 않으면, 기억되지 않는다.</p>
+<button type="button" class="vbtn" id="y25b">2025 一脈 영상집 보기 (7분 35초)</button></div>
+<div class="pics"><img src="img/0517a.jpg" alt="18회 졸업 50주년 기념행사" ><img src="img/0125.jpg" alt="2025 신년하례회 단체사진"><img src="img/1203.jpg" alt="용맥회·청맥회 합동 송년모임"></div>
+</div></section>
+
+<section class="band" id="greet"><div class="wrap lead"><div>
+<h2>2025년 31대 총동문회 소사</h2>
+<p>2025년 1월 25일 강지윤(26) 회장이 취임하며 31대 총동문회가 문을 열었습니다. 회장단회의는 모두 여덟 차례, 각 부 임원 모임과 역대 총동문회장과의 모임으로 한 해 살림을 꾸렸습니다.</p>
+<p>5월 18일 개교 70주년을 맞아 「70년 일맥의 기상, 제일로 빛나라」를 내걸고 제44회 일고인 축제의 날을 열었고, 장학기금 기탁과 기수별 졸업기념 행사, 12월 용맥회·청맥회 합동 송년모임과 제36회 일고인의 밤으로 한 해를 마무리했습니다.</p>
+<p class="sign">출처 · 「제45회 일고인 축제의 날」 책자 26~29쪽 「2025년 31대 총동문회 소사」</p>
+</div>
+<div class="nums" aria-label="숫자로 보는 2025년"><div><b id="nEv2"></b><span>한 해 기록 (건)</span></div><div><b>8</b><span>31대 회장단회의 (차)</span></div><div><b>70주년</b><span>개교 · 제44회 축제의 날</span></div><div><b>31</b><span>제31대 총동문회</span></div></div>
+</div></section>
+
+<section class="band cal" id="year"><div class="wrap">
+<h2>2025년 한 해 달력</h2>
+<p class="sub">점 하나가 소식 하나입니다. 점을 누르면 해당 소식으로 이동합니다.</p>
+<div class="months" id="months"></div>
+<div class="legend"><span><i class="c-org"></i>총동문회 활동</span><span><i class="c-fest"></i>축제·행사</span><span><i class="c-school"></i>모교와 함께</span><span><i class="c-give"></i>장학과 나눔</span><span><i class="c-grad"></i>졸업기념</span><span><i class="c-etc"></i>모임·기타</span><span><i class="c-people"></i>동문 동정</span></div>
+</div></section>
+
+<section class="band" id="meet"><div class="wrap">
+<div class="sec-h"><h2>회장단회의</h2><p>31대는 한 해 동안 여덟 차례 회장단회의를 열었습니다.</p></div>
+<div class="meet meet8" aria-label="2025년 회장단 회의"><div><b>1차</b><span>2. 13.</span></div><div><b>2차</b><span>3. 10.</span></div><div><b>3차</b><span>4. 9.</span></div><div><b>4차</b><span>5. 14.</span></div><div><b>5차</b><span>6. 30.</span></div><div><b>6차</b><span>8. 25.</span></div><div><b>7차</b><span>10. 24.</span></div><div><b>8차</b><span>11. 17.</span></div></div>
+</div></section>
+
+<section class="band mon" id="m1"><div class="wrap"><div class="sec-h"><h2>1월<small>2건</small></h2></div><div class="grid" data-m="1"></div></div></section><section class="band mon" id="m2" style="background:var(--card)"><div class="wrap"><div class="sec-h"><h2>2월<small>4건</small></h2></div><div class="grid" data-m="2"></div></div></section><section class="band mon" id="m3"><div class="wrap"><div class="sec-h"><h2>3월<small>7건</small></h2></div><div class="grid" data-m="3"></div></div></section><section class="band mon" id="m4" style="background:var(--card)"><div class="wrap"><div class="sec-h"><h2>4월<small>4건</small></h2></div><div class="grid" data-m="4"></div></div></section><section class="band mon" id="m5"><div class="wrap"><div class="sec-h"><h2>5월<small>4건</small></h2></div><div class="grid" data-m="5"></div></div></section><section class="band mon" id="m6" style="background:var(--card)"><div class="wrap"><div class="sec-h"><h2>6월<small>2건</small></h2></div><div class="grid" data-m="6"></div></div></section><section class="band mon" id="m7"><div class="wrap"><div class="sec-h"><h2>7월<small>3건</small></h2></div><div class="grid" data-m="7"></div></div></section><section class="band mon" id="m8" style="background:var(--card)"><div class="wrap"><div class="sec-h"><h2>8월<small>4건</small></h2></div><div class="grid" data-m="8"></div></div></section><section class="band mon" id="m9"><div class="wrap"><div class="sec-h"><h2>9월<small>2건</small></h2></div><div class="grid" data-m="9"></div></div></section><section class="band mon" id="m10" style="background:var(--card)"><div class="wrap"><div class="sec-h"><h2>10월<small>4건</small></h2></div><div class="grid" data-m="10"></div></div></section><section class="band mon" id="m11"><div class="wrap"><div class="sec-h"><h2>11월<small>5건</small></h2></div><div class="grid" data-m="11"></div></div></section><section class="band mon" id="m12" style="background:var(--card)"><div class="wrap"><div class="sec-h"><h2>12월<small>4건</small></h2></div><div class="grid" data-m="12"></div></div></section>
+
+<footer><div class="wrap"><span>발행 제주제일고등학교 총동문회 (제31대) · 2025년 기록</span><span>출처 「제45회 일고인 축제의 날」 책자 26~29쪽 · 사진은 책자 화면에서 옮긴 것으로 더 선명한 사진으로 바꿀 예정입니다</span></div></footer>
+
+<div id="y25" hidden role="dialog" aria-modal="true" aria-label="2025 一脈 영상집"><div class="in"><div class="hd"><h3>2025 一脈 영상집 · 사진으로 돌아보는 한 해<small>2025.01 ~ 2025.12 · 7분 35초</small></h3><button type="button" class="x" id="y25x">닫기 ✕</button></div><video controls playsinline preload="none" poster="../../beta/vid/y2025.jpg"></video></div></div>
+<script>(()=>{const m=document.getElementById("y25"),v=m.querySelector("video"),c=()=>{v.pause();m.hidden=true};document.getElementById("y25b").addEventListener("click",()=>{m.hidden=false;if(!v.src)v.src="../../beta/vid/y2025.mp4";v.play().catch(()=>{})});document.getElementById("y25x").addEventListener("click",c);m.addEventListener("click",e=>{if(e.target===m)c()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden)c()})})();</script>
+
+<script>
+{
+const E=window.__E=[{"m": 1, "s": "org", "d": "1. 15.(수)", "t": "31대 총동문회 회장단 상견례", "p": "영월가든 18:30", "img": null}, {"m": 1, "s": "org", "d": "1. 25.(토)", "t": "이사회 정기총회 · 회장 이·취임식 · 신년하례회", "p": "메종글래드호텔 컨벤션홀. 30대 김양근(25) 회장 이임, 31대 강지윤(26) 회장 취임. 한라일보·제주일보·뉴제주일보·제민일보 전면광고와 노형오거리 옥외 영상으로 일고인 유공동문 홍보. 만만장학금(2024년도 2차분) 700만원 기탁(누적 3,420만원). 17회 축구부 기금 200만원, 26회 동문회관건립 기금 1,000만원, 27회 졸업40주년 장학금 200만원 기탁.", "img": "0125"}, {"m": 2, "s": "org", "d": "2. 13.(목)", "t": "31대 회장단회의(1차)", "p": "총동문회 사무실 19시 · 13명 · 2025 주요 사업계획과 5월 18일 축제의 날 개최 논의", "img": "0213"}, {"m": 2, "s": "org", "d": "2. 14.(금)", "t": "31대 각 부 임원 모임 시작", "p": "만부정 18:30 · 장학부(고동완31)·봉사부(김기한37) 합동 모임부터 4월 21일 지역부(송기택35) 모임까지", "img": null}, {"m": 2, "s": "give", "d": "2. 19.(수)", "t": "양경필(24) 29대 회장 · 오승훈(24) 동문 장학금 기탁", "p": "모교사랑 장학금 700만원(양경필 300만, 한대삼·오승훈·한재익·김윤홍 각 100만). 양경필 동문은 2002년부터 24년간 누적 7,170만원, 한대삼 동문은 2012년부터 누적 2,100만원을 기부해 왔습니다.", "img": null}, {"m": 2, "s": "fest", "d": "2. 28.(금)", "t": "제44회 일고인 축제의 날 준비 사전 간담회", "p": "총동문회 사무실 · 7명 · 슬로건과 기념품, 행사 진행 방향 논의", "img": null}, {"m": 3, "s": "school", "d": "3. 4.(화)", "t": "71회 모교 입학식 축하 화분 발송", "p": "", "img": null}, {"m": 3, "s": "give", "d": "3. 4.(화)", "t": "28회 동창회(회장 이성일) 모교사랑 장학금 300만원", "p": "졸업 40주년을 맞아 고동현 교장(28회) 부임을 축하하며 입학식에 맞춰 기탁", "img": "0304"}, {"m": 3, "s": "give", "d": "3. 7.(금)", "t": "38회 변동진·임진우·조주명 축구부 장학금", "p": "각 100만원. 한 번이 아니라 10년을 목표로 이어가겠다는 약속", "img": "0307"}, {"m": 3, "s": "org", "d": "3. 10.(월)", "t": "31대 회장단회의(2차)", "p": "13명 · 축제의 날 기념품 선정", "img": null}, {"m": 3, "s": "give", "d": "3. 14.(금)", "t": "37회 김기한·정재호·한정호 후배사랑 장학금", "p": "각 100만원. 고1 독일어 은사이신 교장 선생님과의 인연으로 기탁", "img": "0314"}, {"m": 3, "s": "etc", "d": "3. 22.(토)", "t": "일맥대학생 연합회 신입생 환영회 후원", "p": "회장 김태선(64) · 천둥소리 19시", "img": null}, {"m": 3, "s": "fest", "d": "3. 31.(월)", "t": "축제의 날 임원 · 기수별 회장(총무) 준비회의", "p": "천둥소리 19시 · 100명 · 슬로건 「70년 일맥의 기상, 제일로 빛나라」 발표, 기수별 분납금 책정", "img": "0331"}, {"m": 4, "s": "school", "d": "4. 4.(금)~5.(토)", "t": "백호기 청소년 축구대회 모교 축구부 격려", "p": "종합경기장 주경기장 · 강지윤 회장 격려금 전달, 축구부 동문회 격려", "img": null}, {"m": 4, "s": "org", "d": "4. 9.(수)", "t": "31대 회장단회의(3차)", "p": "10명", "img": null}, {"m": 4, "s": "org", "d": "4. 16.(수)", "t": "역대 총동문회장과의 모임(1차)", "p": "서원 토종닭 · 70주년 축제의 날 도움 방안 논의", "img": null}, {"m": 4, "s": "grad", "d": "4. 26.(토)", "t": "8회 동창회 졸업 60주년 기념 행사", "p": "아젠토피오레 15시", "img": "0426"}, {"m": 5, "s": "org", "d": "5. 14.(수)", "t": "31대 회장단회의(4차)", "p": "축제의 날 최종 점검", "img": null}, {"m": 5, "s": "grad", "d": "5. 17.(토)", "t": "18회 동창회(회장 한석도) 졸업 50주년", "p": "오리엔탈호텔 한라홀 17시", "img": "0517a"}, {"m": 5, "s": "grad", "d": "5. 17.(토)", "t": "28회 동창회(회장 이성일) 졸업 40주년", "p": "가파도", "img": "0517b"}, {"m": 5, "s": "fest", "d": "5. 18.(일)", "t": "개교 70주년 제44회 일고인 축제의 날", "p": "「70년 일맥의 기상, 제일로 빛나라」", "img": null}, {"m": 6, "s": "org", "d": "6. 23.(월)", "t": "역대 총동문회장과의 모임(2차)", "p": "서원 토종닭", "img": null}, {"m": 6, "s": "org", "d": "6. 30.(월)", "t": "31대 회장단회의(5차)", "p": "축제의 날 결산 보고 사전 회의", "img": null}, {"m": 7, "s": "school", "d": "7. 19.(토)", "t": "제33회 백록기 전국 고교축구대회", "p": "8월 2일까지 · 서귀포 강창학구장 일원 · 모교 축구부(감독 허제정39) 참가", "img": null}, {"m": 7, "s": "etc", "d": "7. 22.(화)", "t": "일맥골프회 JIBS 고교동문 골프최강전 격려", "p": "회장 정승영(21) · 선수단 문석환26, 김상영29, 김창홍30, 신상훈32", "img": null}, {"m": 7, "s": "etc", "d": "7. 29.(화)", "t": "제24회 일맥 음악부동문회 정기연주회", "p": "회장 김창준(35) · 문예회관 대극장", "img": null}, {"m": 8, "s": "etc", "d": "8. 10.(일)", "t": "제주시 배드민턴 원우회 회장(강택주22) 취임 축하 화환", "p": "중앙초 체육관 14시", "img": null}, {"m": 8, "s": "etc", "d": "8. 13.(수)", "t": "일맥골프회 정기총회", "p": "비원 19시", "img": null}, {"m": 8, "s": "school", "d": "8. 22.(금)", "t": "총동문회 회장단 · 모교 교장 간담회", "p": "", "img": null}, {"m": 8, "s": "org", "d": "8. 25.(월)", "t": "31대 회장단회의(6차)", "p": "총동문회 사무실 19시", "img": null}, {"m": 9, "s": "etc", "d": "9. 4.(목)", "t": "재대전 제주일고총동문회 모임", "p": "회장 정영준(25) · 대전 삼오식당 · 24명 · “뭉치고 모이면 오래갑니다”", "img": null}, {"m": 9, "s": "org", "d": "9. 14.(일)", "t": "31대 전체 임원단 모임", "p": "서호건설 이앤씨 16시 · 고동현 교장(28), 운영위원 등 참석", "img": "0914"}, {"m": 10, "s": "etc", "d": "10. 19.(일)", "t": "일맥야구단 격려 방문", "p": "전도 고교동문 생활체육 야구대회 · 단장 김희복(22), 감독 이훈(41) · 한림읍 금악근장", "img": null}, {"m": 10, "s": "school", "d": "10. 23.(목)", "t": "2026학년도 수능 응원 현수막 게시", "p": "“일맥69기! 파이팅. 더 화창하게 빛날 앞날을 응원합니다”", "img": null}, {"m": 10, "s": "org", "d": "10. 24.(금)", "t": "31대 회장단회의(7차)", "p": "", "img": null}, {"m": 10, "s": "people", "d": "10. 29.(수)", "t": "제21대 현성우(16회) 전 총동문회장 별세", "p": "재임 2015.1.31~2016.1.8 · 총동문회의 토대와 발전을 위해 헌신", "img": null}, {"m": 11, "s": "give", "d": "11. 7.(금)", "t": "일맥대학연합회 모교사랑 장학금 100만원", "p": "회장 김태선(64) 등", "img": "1107"}, {"m": 11, "s": "grad", "d": "11. 15.(토)", "t": "38회 동창회 졸업 30주년 「제일의 인연, 30년의 감사」", "p": "회장 변성환 · 화목원 · 150여 명 · 회관건립기금 전달(기수분담금 완납), 모교 축구부 후원금 300만원", "img": "1115"}, {"m": 11, "s": "org", "d": "11. 17.(월)", "t": "31대 회장단회의(8차)", "p": "", "img": null}, {"m": 11, "s": "give", "d": "11. 25.(화)", "t": "37회 고덕훈·김한상·윤형준 학교발전기금 600만원", "p": "", "img": "1125"}, {"m": 11, "s": "etc", "d": "11. 27.(목)", "t": "재대전 제주일고총동문회 모임", "p": "대전 선사 동천흥", "img": null}, {"m": 12, "s": "etc", "d": "12. 3.(수)", "t": "용맥회 · 청맥회 합동 송년모임", "p": "천둥소리 19시 · 34명 · 20~29회 · 30~39회 기수 회장단", "img": "1203"}, {"m": 12, "s": "fest", "d": "12. 5.(금)", "t": "제36회 일고인의 밤", "p": "서울 양재역 엘타워 7층 18:30", "img": null}, {"m": 12, "s": "org", "d": "12. 15.(월)", "t": "역대 총동문회장과의 모임", "p": "천둥소리 19시 · 차기 회장 후보자(강희석27) 검증, 31대 회장단 마무리", "img": null}, {"m": 12, "s": "school", "d": "2026. 1. 8.(목)", "t": "제69회 졸업식 참석", "p": "총동문회 화환, 총동문회장상 수여", "img": null}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const card=(e,i)=>`<article class="card" id="e${i}">${e.img?`<div class="ph"><img loading="lazy" src="img/${e.img}.jpg" alt="${esc(e.t)}"></div>`:`<div class="noph">${esc(e.t)}</div>`}<div class="bd"><span class="date">${esc(e.d)}</span>${e.img?`<h3>${esc(e.t)}</h3>`:""}${e.p?`<p>${esc(e.p)}</p>`:""}</div></article>`;
+for(const g of document.querySelectorAll(".grid[data-m]")){const m=+g.dataset.m;g.innerHTML=E.map((e,i)=>e.m===m?card(e,i):"").join("")}
+const mo=document.getElementById("months");let h="";
+for(let m=1;m<=12;m++){const L=E.map((e,i)=>({...e,i})).filter(x=>x.m===m);h+=`<div class="mo${L.length>=6?" hot":""}"><h4>${m}월</h4><div class="dots">${L.map(x=>`<button class="dot c-${x.s}" title="${esc(x.t)}" aria-label="${m}월 ${esc(x.t)}" data-i="${x.i}"></button>`).join("")}</div><small>${L.length}건</small></div>`}
+mo.innerHTML=h;
+mo.addEventListener("click",ev=>{const b=ev.target.closest(".dot");if(!b)return;const el=document.getElementById("e"+b.dataset.i);el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")});
+document.getElementById("nEv").textContent=E.length;document.getElementById("nEv2").textContent=E.length;
+}
+</script>
+<div id="pop" hidden role="dialog" aria-modal="true" aria-label="소식 자세히 보기"><div class="sheet"><div class="bar"><button type="button" class="xx" aria-label="닫기">✕ 닫기</button></div><div class="body" id="popBody"></div><div class="foot"><button type="button" class="back">← 목록으로</button></div></div></div>
+<script>
+(function(){
+  var E=window.__E||[];
+  var pop=document.getElementById("pop"),body=document.getElementById("popBody"),cur=null,ph=null,lastFocus=null,custom=false;
+  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]})};
+  function stopMedia(root){
+    root.querySelectorAll('[aria-expanded="true"]').forEach(function(b){b.click()});
+    root.querySelectorAll("video").forEach(function(v){v.pause()});
+    root.querySelectorAll(".ytbox").forEach(function(b){b.innerHTML=""});
+  }
+  function open(card,autoplay){
+    if(!card)return;
+    close(true);
+    lastFocus=document.activeElement;
+    ph=document.createElement("div");ph.style.height=card.offsetHeight+"px";ph.className="card-ph";
+    card.parentNode.insertBefore(ph,card);
+    card.classList.add("in-modal");card.removeAttribute("tabindex");card.removeAttribute("role");
+    var b=card.querySelector(".vb");if(b)b.hidden=true;
+    body.appendChild(card);cur=card;custom=false;
+    pop.hidden=false;document.body.classList.add("pop-open");body.scrollTop=0;
+    if(autoplay){var t=card.querySelector(".vids .vtog,.vids .ytog");if(t&&!t.dataset.dr&&t.getAttribute("aria-expanded")!=="true")t.click()}
+    pop.querySelector(".xx").focus();
+  }
+  function openHTML(html){
+    close(true);lastFocus=document.activeElement;
+    body.innerHTML=html;custom=true;cur=null;
+    pop.hidden=false;document.body.classList.add("pop-open");body.scrollTop=0;
+    pop.querySelector(".xx").focus();
+  }
+  function close(quiet){
+    pop.classList.remove("intro");
+    if(pop.hidden&&!cur&&!custom)return;
+    if(cur){
+      stopMedia(cur);
+      cur.classList.remove("in-modal");cur.setAttribute("tabindex","0");cur.setAttribute("role","button");
+      var b=cur.querySelector(".vb");if(b)b.hidden=false;
+      if(ph&&ph.parentNode){ph.parentNode.insertBefore(cur,ph);ph.remove()}
+      cur=null;ph=null;
+    }
+    if(custom){body.innerHTML="";custom=false}
+    pop.hidden=true;document.body.classList.remove("pop-open");
+    if(!quiet&&lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}
+  }
+  window.__openCard=function(i,autoplay){open(document.getElementById("e"+i),autoplay)};
+  pop.querySelector(".back").addEventListener("click",function(){close()});
+  pop.querySelector(".xx").addEventListener("click",function(){close()});
+  pop.addEventListener("click",function(e){if(e.target===pop)close()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pop.hidden)close()});
+
+  /* 카드를 짧게: 영상 표시(▶)와 누르면 팝업 */
+  document.querySelectorAll(".grid .card").forEach(function(card){
+    var h3=card.querySelector("h3"),noph=card.querySelector(".noph"),title=(h3?h3.textContent:noph?noph.textContent:"");
+    card.setAttribute("tabindex","0");card.setAttribute("role","button");card.setAttribute("aria-label",title+" 자세히 보기");
+    var ph=card.querySelector(".ph");if(ph&&ph.style.aspectRatio)ph.classList.add("txt");
+    var vb=card.querySelector(".vids .vbtn,.vids .vlink");
+    if(vb){
+      var m=vb.textContent.match(/\((\d+분\s*\d+초|\d+분|\d+초)\)/);
+      var btn=document.createElement("button");btn.type="button";btn.className="vb";btn.textContent="▶ "+(m?m[1]:"영상");btn.setAttribute("aria-label",title+" 영상 바로 보기");
+      var host=ph||noph;if(host){if(getComputedStyle(host).position==="static")host.style.position="relative";host.appendChild(btn)}else{var pt=card.querySelector(".pfh>div");if(pt){btn.classList.add("inline");pt.appendChild(btn)}}
+    }
+  });
+  document.addEventListener("click",function(e){
+    var card=e.target.closest(".grid .card");if(!card||card.classList.contains("in-modal"))return;
+    var vb=e.target.closest(".vb");
+    open(card,!!vb);
+  });
+  document.addEventListener("keydown",function(e){
+    if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")&&!e.target.classList.contains("in-modal")){e.preventDefault();open(e.target,false)}
+  });
+
+  })();
+</script>
+<!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;pointer-events:auto;cursor:default}#beta-badge small{font-weight:500;opacity:.85;margin-left:4px}@media print{#beta-badge{display:none}}</style>
+<span id="beta-badge" title="연습판입니다. 확인 후 본판 반영하면 본판 주소에 올라갑니다.">연습판<small>검토용</small></span><!--/BETA--></body></html>
