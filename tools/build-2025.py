@@ -190,7 +190,7 @@ body = f"""<body>
 
 {''.join(secs)}
 
-<footer><div class="wrap"><span>발행 제주제일고등학교 총동문회 (제31대) · 2025년 기록</span><span>출처 「제45회 일고인 축제의 날」 책자 26~29쪽 · 사진은 책자 화면에서 옮긴 것으로 더 선명한 사진으로 바꿀 예정입니다</span></div></footer>
+<footer><div class="wrap"><span>발행 제주제일고등학교 총동문회 (제31대) · 2025년 기록</span><span>출처 「제45회 일고인 축제의 날」 책자 26~29쪽 (사진도 책자에서 옮김)</span></div></footer>
 
 <div id="y25" hidden role="dialog" aria-modal="true" aria-label="2025 一脈 영상집"><div class="in"><div class="hd"><h3>2025 一脈 영상집 · 사진으로 돌아보는 한 해<small>2025.01 ~ 2025.12 · 7분 35초</small></h3><button type="button" class="x" id="y25x">닫기 ✕</button></div><video controls playsinline preload="none" poster="{VID}y2025.jpg"></video></div></div>
 <script>(()=>{{const m=document.getElementById("y25"),v=m.querySelector("video"),c=()=>{{v.pause();m.hidden=true}};document.getElementById("y25b").addEventListener("click",()=>{{m.hidden=false;if(!v.src)v.src="{VID}y2025.mp4";v.play().catch(()=>{{}})}});document.getElementById("y25x").addEventListener("click",c);m.addEventListener("click",e=>{{if(e.target===m)c()}});document.addEventListener("keydown",e=>{{if(e.key==="Escape"&&!m.hidden)c()}})}})();</script>
