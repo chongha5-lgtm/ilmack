@@ -71,7 +71,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 """
 
 nav = ('<nav class="sub" aria-label="자료실 바로가기"><div class="wrap">'
-       '<a class="back" href="../">← 소식지</a><a href="#grad">졸업생 수</a><a href="#pres">역대 회장</a><a href="#manman">만만장학금</a></div></nav>')
+       '<a class="back" href="../">← 소식지</a><a href="#grad">졸업생 수</a><a href="#pres">역대 회장</a><a href="#dues">연회비</a><a href="#manman">만만장학금</a></div></nav>')
 
 top = '''
 <section id="grad">
@@ -149,6 +149,14 @@ FONT_CSS = ('<style id="theme">:root{--ff:"Pretendard Variable",Pretendard,"Noto
             '.mast{background:var(--bg)!important;color:var(--blue)!important;border-bottom:1px solid var(--line)!important}'
             '.mast small,.mast p{color:var(--soft)!important;opacity:1!important}.mast b.k{color:var(--red)!important}'
             '.mast a.back{color:var(--soft)!important}</style>')
+# 연회비는 만만장학금과 성격이 달라 자료실 메뉴에서 따로 둔다: '연회비' 장을 만만장학금 앞으로 옮김
+_d = _re.search(r'<section class="sec2">.*?</section>\n?', h, _re.S)
+assert _d, "연회비 칸을 찾지 못함"
+h = h.replace(_d.group(0), "", 1)
+_dues = '<section id="dues" style="padding-top:26px">\n<h2 class="part">연회비</h2>\n' + _d.group(0).replace('<section class="sec2">', '<div>', 1).rsplit('</section>', 1)[0].replace('<h2>2026년 연회비', '<h2 style="font-size:21px">2026년 연회비', 1) + '</div>\n</section>\n\n'
+_k = '<h2 class="part" id="manman"'
+assert _k in h
+h = h.replace(_k, _dues + _k, 1)
 for name, label, themed in (("beta2", "검토용", False), ("beta2b", "2안", True), ("beta2c", "3안", True)):
     t = h
     if themed:

@@ -39,6 +39,15 @@ nav_new = ('<nav id="menu" aria-label="장 바로가기"><div class="wrap">'
            '</div></nav>')
 h = h.replace("</header>", "</header>\n" + nav_new, 1)
 
+# 4-1) 맨 위 버튼: 만만장학금은 총동문회 자료실에 합쳐 빼고, '2025년 자취' 자리에 연도 버튼(2026 | 2025). 내년엔 2027 을 더하면 됨.
+#      2025 영상 팝업(y25b)은 '一脈 행사' 카드가 쓰므로 숨김 단추로 남김
+h = re.sub(r'<a class="mm"[^>]*href="manman/"[^>]*>[^<]*</a>', "", h, count=1)
+_yb = re.search(r'<button type="button" class="mm" id="y25b" data-f="y2025">2025년 자취 ›</button>', h)
+assert _yb, "2025년 자취 단추를 찾지 못함"
+h = h.replace(_yb.group(0), '<span class="yrs" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2026</a><a href="2025/">2025</a></span>'
+              '<button type="button" id="y25b" data-f="y2025" hidden></button>', 1)
+h = h.replace("</style>\n</head>", ".yrs{display:flex;gap:6px;align-self:center;order:-1}.yrs a{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:800;font-size:15px}.yrs a[aria-current=page]{background:var(--blue);color:#fff}.yrs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}</style>\n</head>", 1)
+
 # 4-2) 숫자로 보는 2026년 → 총동문회 자료실 숫자 4칸 (+자료실 링크). nEv/nVid 는 스크립트가 찾으므로 숨겨서 남김
 nums_old = re.search(r'<div class="nums" aria-label="숫자로 보는 2026년">.*?</div>\n</div>', h, re.S).group(0)
 nums_new = ('<div class="nums" aria-label="숫자로 보는 총동문회">'
@@ -482,7 +491,7 @@ h = h.replace("<!--BETA--><style>#beta-badge", js + "<!--BETA--><style>#beta-bad
 
 out = ROOT / "beta2"
 out.mkdir(exist_ok=True)
-(out / "index.html").write_text(h, encoding="utf-8")
+(out / "index.html").write_text(h.replace('<a href="2025/">2025</a>', "", 1), encoding="utf-8")  # 2025판은 2안(beta2b)에만 있음
 print("beta2/index.html", len(h))
 
 # ===== 디자인 2안·3안: 같은 내용에 글씨체 한 가지(프리텐다드)와 새 옷만 입힘 =====
@@ -577,6 +586,8 @@ for name,(label,css) in THEMES.items():
     t = h.replace("</head>", FONT_LINK + "<style id='theme'>" + COMMON + css + "</style></head>", 1)
     t = t.replace("연습판2<small>검토용</small>", "연습판2<small>" + label + "</small>")
     t = t.replace("<title>2026 一脈 소식지 · 연습판2</title>", "<title>2026 一脈 소식지 · 연습판2 " + label.split(' ')[0] + "</title>")
+    if name != "beta2b":
+        t = t.replace('<a href="2025/">2025</a>', "", 1)
     d = ROOT / name
     d.mkdir(exist_ok=True)
     (d / "index.html").write_text(t, encoding="utf-8")
