@@ -115,6 +115,7 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 #y25{position:fixed;inset:0;z-index:100;background:rgba(6,14,32,.92);display:flex;align-items:center;justify-content:center;padding:16px}#y25[hidden]{display:none}#y25 .in{width:min(1100px,100%);color:#fff}#y25 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}#y25 h3{margin:0;font-size:clamp(16px,2.4vw,22px)}#y25 h3 small{display:block;font-size:.7em;font-weight:400;opacity:.8;margin-top:2px}#y25 .x{background:var(--gold);color:var(--deep);border:0;border-radius:999px;font:inherit;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap}#y25 video{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;display:block}
 .yrs{display:flex;gap:6px;align-self:center;order:-1}.yrs a{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:800;font-size:15px}.yrs a[aria-current=page]{background:var(--blue);color:#fff}.yrs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}</style>
 
+<style id="meetline">.meetline{margin:0 0 22px;padding:14px 18px;background:var(--card);border-radius:10px;font-size:16px;line-height:1.8}.meetline b{color:var(--blue)}</style>
 <style id="beta2-css">
 /* ===== 연습판2: 맨 위 고정 메뉴 ===== */
 html{scroll-padding-top:70px}
@@ -387,9 +388,7 @@ footer{border-top:0}
 
 <section class="band" id="org"><div class="wrap">
 <div class="sec-h"><h2>총동문회 이렇게 일했습니다</h2><p>일곱 번의 회장단 회의와 부서별 간담회로 한 해 살림을 꾸렸습니다.</p></div>
-<div class="meet" aria-label="2026년 회장단 회의">
-<div><b>1차</b><span>3월 5일</span></div><div><b>2차</b><span>4월 8일</span></div><div><b>3차</b><span>5월 7일</span></div><div><b>4차</b><span>6월 16일</span></div><div><b>5차</b><span>7월 29일</span></div><div><b>6차</b><span>9월 28일</span></div><div><b>7차</b><span>11월 4일</span></div>
-</div>
+<p class="meetline" aria-label="2026년 회장단 회의"><b>일곱 차례</b> · 3월 5일 · 4월 8일 · 5월 7일 · 6월 16일 · 7월 29일 · 9월 28일 · 11월 4일</p>
 <div class="grid" data-sec="org"></div>
 <p class="note">11월 4일 제7차 회의에서는 12월 26일 만기인 평생회비를 내년 초 재예치하면서 800만 원을 일반회계로 옮기고, 기수·직능별 협조로 연회비 납부율을 높여 재정을 안정시키기로 의결했습니다.</p>
 </div></section>
@@ -720,7 +719,7 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
     var i=E.findIndex(function(e){return e.img===k});if(i<0)return;var e=E[i];
     list26.push({card:i,t:e.t,d:e.d,len:fmt(secOf(e.v[0][1])),img:e.pf||e.img});
   });
-  var REP={"2026":list26,"2025":[{t:"2025 一脈 영상집",d:"2025년 1월~12월",poster:"y2025",len:"7분 35초",y25:true}]};
+  var REP={"2026":list26,"2025":[{t:"2025 一脈 영상집",d:"2025년 1월~12월 · 제작 17회 고종익",poster:"y2025",len:"7분 35초",y25:true}]};
   function showYear(y){
     yb.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.y===y)});
     rg.innerHTML=REP[y].map(function(r,k){

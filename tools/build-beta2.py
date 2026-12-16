@@ -64,6 +64,13 @@ _m = re.search(r"제2차 축제 점검과 제3차 회장단 회의\..*?다짐했
 assert _m, "축제 5.7. 문구를 찾지 못함"
 h = h.replace(_m.group(0), "제2차 축제 점검과 제3차 회장단 회의. 책자 412쪽에 광고가 늘고, 푸짐한 경품과 Clean 축제를 준비했습니다.", 1)
 
+
+# 4-4) 회장단회의 칸 → 한 줄 (연습판 2026)
+_mm = re.search(r'<div class="meet" aria-label="2026년 회장단 회의">\n((?:<div><b>.*?</div>)+)\n</div>', h, re.S)
+assert _mm, "회장단회의 칸을 찾지 못함"
+_ds = re.findall(r"<span>(.*?)</span>", _mm.group(1))
+h = h.replace(_mm.group(0), '<p class="meetline" aria-label="2026년 회장단 회의"><b>%s</b>%s</p>' % ("일곱 차례", "".join(" · " + x for x in _ds)), 1)
+
 # 5) 올해의 자랑 (여는 글 아래)
 pride = '''
 <section class="band" id="pride" style="background:var(--card)"><div class="wrap">
@@ -109,6 +116,7 @@ h = h.replace('<section class="band close" id="end">', pride + '\n' + heart_html
 
 # 7) CSS
 css = r'''
+<style id="meetline">.meetline{margin:0 0 22px;padding:14px 18px;background:var(--card);border-radius:10px;font-size:16px;line-height:1.8}.meetline b{color:var(--blue)}</style>
 <style id="beta2-css">
 /* ===== 연습판2: 맨 위 고정 메뉴 ===== */
 html{scroll-padding-top:70px}
@@ -384,7 +392,7 @@ js = r'''
     var i=E.findIndex(function(e){return e.img===k});if(i<0)return;var e=E[i];
     list26.push({card:i,t:e.t,d:e.d,len:fmt(secOf(e.v[0][1])),img:e.pf||e.img});
   });
-  var REP={"2026":list26,"2025":[{t:"2025 一脈 영상집",d:"2025년 1월~12월",poster:"y2025",len:"7분 35초",y25:true}]};
+  var REP={"2026":list26,"2025":[{t:"2025 一脈 영상집",d:"2025년 1월~12월 · 제작 17회 고종익",poster:"y2025",len:"7분 35초",y25:true}]};
   function showYear(y){
     yb.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.y===y)});
     rg.innerHTML=REP[y].map(function(r,k){

@@ -76,6 +76,8 @@ EV = [
 MEET = [("1차", "2. 13."), ("2차", "3. 10."), ("3차", "4. 9."), ("4차", "5. 14."),
         ("5차", "6. 30."), ("6차", "8. 25."), ("7차", "10. 24."), ("8차", "11. 17.")]
 WD = "월화수목금토일"
+# 영상 연결: (월, 일) -> (주소, 이름, 제작)
+VID = {(5, 18): ("https://youtu.be/ss5mudQzeVs", "개회식 영상", "17회 고종익")}
 
 
 # 사진첩: tools/album-2025.json  {"월-일-제목앞6글자": ["g/0426/1.jpg", ...]}
@@ -101,6 +103,8 @@ def build_events():
         alb = next((v for k, v in ALB.items() if k.startswith("%d-%d-" % (m, d)) and t.startswith(k.split("-", 2)[2])), None)
         if alb:
             o["alb"] = alb
+        if (m, d) in VID and "축제의 날" in t:
+            o["v"] = list(VID[(m, d)])
         out.append(o)
     # 달력 순서: 월 → 일. 2026.1.8 졸업식은 12월 끝에 둔다
     return out
@@ -119,6 +123,11 @@ pj_end = src.index("/* 올해의 자랑 */", pj)
 pop_js = src[pj:pj_end] + "})();\n</script>"
 
 EXTRA_CSS = """<style>
+.meetline{margin:0;padding:14px 18px;background:var(--card);border-radius:10px;font-size:16px;line-height:1.8;color:var(--ink)}
+.meetline b{color:var(--blue);margin-right:2px}
+.vcred{display:block;margin:8px 4px 0;font-size:14px;color:rgba(255,255,255,.85)}
+.vl{order:9;align-self:flex-start;display:inline-flex;flex-direction:column;margin-top:10px;padding:9px 14px;border-radius:10px;background:var(--blue);color:#fff!important;font-weight:700;text-decoration:none;font-size:15px}
+.vl small{font-weight:500;font-size:12.5px;opacity:.85}
 /* ===== 2025판 전용 ===== */
 .yrs{display:flex;gap:6px;align-self:center}
 .yrs a{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:800;font-size:15px}
@@ -173,7 +182,7 @@ for k, (cid, keys, nm) in enumerate(CATS):
         '<section class="band mon" id="%s"%s><div class="wrap"><div class="sec-h"><h2>%s<small>%d건</small></h2></div>'
         '<div class="grid" data-c="%s"></div></div></section>' % (cid, bg, nm, n, ",".join(keys)))
 
-meet = "".join('<div><b>%s</b><span>%s</span></div>' % (a, b) for a, b in MEET)
+meet = "".join(" · " + b for a, b in MEET)
 
 archive_href = "../archive/" if HONPAN else "../archive/2025/"
 pride_href = "../pride/"
@@ -189,12 +198,12 @@ body = f"""<body>
 <h1>2025년, 31대 총동문회가 걸어온 한 해</h1>
 <p>강지윤(26) 회장 취임부터 개교 70주년 제44회 일고인 축제의 날, 제36회 일고인의 밤까지. <b id="nEv"></b>건의 기록을 모았습니다.</p>
 <p class="q">기록하지 않으면, 기억되지 않는다.</p>
-<button type="button" class="vbtn" id="y25b">2025 一脈 영상집 보기 (7분 35초)</button></div>
+<button type="button" class="vbtn" id="y25b">2025 一脈 영상집 보기 (7분 35초)</button><span class="vcred">제작 17회 고종익</span></div>
 <div class="pics"><img src="img/0517a.jpg" alt="18회 졸업 50주년 기념행사" ><img src="img/0125.jpg" alt="2025 신년하례회 단체사진"><img src="img/1203.jpg" alt="용맥회·청맥회 합동 송년모임"></div>
 </div></section>
 
 <section class="band" id="greet"><div class="wrap lead"><div>
-<h2>2025년 31대 총동문회 소사</h2>
+<h2>31대 총동문회, 이렇게 일했습니다</h2>
 <p>2025년 1월 25일 강지윤(26) 회장이 취임하며 31대 총동문회가 문을 열었습니다. 회장단회의는 모두 여덟 차례, 각 부 임원 모임과 역대 총동문회장과의 모임으로 한 해 살림을 꾸렸습니다.</p>
 <p>5월 18일 개교 70주년을 맞아 「70년 일맥의 기상, 제일로 빛나라」를 내걸고 제44회 일고인 축제의 날을 열었고, 장학기금 기탁과 기수별 졸업기념 행사, 12월 용맥회·청맥회 합동 송년모임과 제36회 일고인의 밤으로 한 해를 마무리했습니다.</p>
 <p class="sign">출처 · 「제45회 일고인 축제의 날」 책자 26~29쪽 「2025년 31대 총동문회 소사」</p>
@@ -210,8 +219,8 @@ body = f"""<body>
 </div></section>
 
 <section class="band" id="meet"><div class="wrap">
-<div class="sec-h"><h2>회장단회의</h2><p>31대는 한 해 동안 여덟 차례 회장단회의를 열었습니다.</p></div>
-<div class="meet meet8" aria-label="2025년 회장단 회의">{meet}</div>
+<div class="sec-h"><h2>회장단회의</h2></div>
+<p class="meetline" aria-label="2025년 회장단 회의"><b>여덟 차례</b>{meet}</p>
 </div></section>
 
 {''.join(secs)}
@@ -226,9 +235,9 @@ body = f"""<body>
 const E=window.__E={js_data};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}})[c]);
 const alb=e=>e.alb&&e.alb.length>1?`<div class="alb" tabindex="0" aria-label="${{esc(e.t)}} 사진첩">${{e.alb.map((f,k)=>`<img loading="lazy" src="img/${{f}}" alt="${{esc(e.t)}} 사진 ${{k+1}}">`).join("")}}</div><div class="albn"><button type="button" data-d="-1" aria-label="앞 사진">‹</button><span><b>1</b> / ${{e.alb.length}}</span><button type="button" data-d="1" aria-label="다음 사진">›</button></div>`:"";
-const card=(e,i)=>{{const cv=e.img?`img/${{e.img}}.jpg`:(e.alb?`img/${{e.alb[0]}}`:null);return `<article class="card${{e.alb&&e.alb.length>1?" has-alb":""}}" id="e${{i}}">${{alb(e)}}${{cv?`<div class="ph"><img loading="lazy" src="${{cv}}" alt="${{esc(e.t)}}">${{e.alb&&e.alb.length>1?`<span class="cnt">사진 ${{e.alb.length}}장</span>`:""}}</div>`:`<div class="noph">${{esc(e.t)}}</div>`}}<div class="bd"><span class="date">${{esc(e.d)}}</span>${{cv?`<h3>${{esc(e.t)}}</h3>`:""}}${{e.p?`<p>${{esc(e.p)}}</p>`:""}}</div></article>`}};
+const card=(e,i)=>{{const cv=e.img?`img/${{e.img}}.jpg`:(e.alb?`img/${{e.alb[0]}}`:null);return `<article class="card${{e.alb&&e.alb.length>1?" has-alb":""}}" id="e${{i}}">${{alb(e)}}${{cv?`<div class="ph"><img loading="lazy" src="${{cv}}" alt="${{esc(e.t)}}">${{e.alb&&e.alb.length>1?`<span class="cnt">사진 ${{e.alb.length}}장</span>`:""}}</div>`:`<div class="noph">${{esc(e.t)}}</div>`}}<div class="bd"><span class="date">${{esc(e.d)}}</span>${{cv?`<h3>${{esc(e.t)}}</h3>`:""}}${{e.p?`<p>${{esc(e.p)}}</p>`:""}}${{e.v?`<a class="vl" href="${{esc(e.v[0])}}" target="_blank" rel="noopener">▶ ${{esc(e.v[1])}} 보기<small>제작 ${{esc(e.v[2])}}</small></a>`:""}}</div></article>`}};
 for(const g of document.querySelectorAll(".grid[data-c]")){{const ks=g.dataset.c.split(",");g.innerHTML=E.map((e,i)=>ks.includes(e.s)?card(e,i):"").join("")}}
-document.addEventListener("click",ev=>{{const b=ev.target.closest(".albn button");if(!b)return;ev.stopPropagation();const a=b.closest(".card").querySelector(".alb");a.scrollBy({{left:(b.dataset.d==="1"?1:-1)*a.clientWidth,behavior:"smooth"}})}},true);
+document.addEventListener("click",ev=>{{if(ev.target.closest(".vl")){{ev.stopPropagation();return}}const b=ev.target.closest(".albn button");if(!b)return;ev.stopPropagation();const a=b.closest(".card").querySelector(".alb");a.scrollBy({{left:(b.dataset.d==="1"?1:-1)*a.clientWidth,behavior:"smooth"}})}},true);
 document.addEventListener("scroll",ev=>{{const a=ev.target;if(!a.classList||!a.classList.contains("alb"))return;const n=Math.round(a.scrollLeft/a.clientWidth)+1;a.parentNode.querySelector(".albn b").textContent=n}},true);
 const mo=document.getElementById("months");let h="";
 for(let m=1;m<=12;m++){{const L=E.map((e,i)=>({{...e,i}})).filter(x=>x.m===m);h+=`<div class="mo${{L.length>=6?" hot":""}}"><h4>${{m}}월</h4><div class="dots">${{L.map(x=>`<button class="dot c-${{x.s}}" title="${{esc(x.t)}}" aria-label="${{m}}월 ${{esc(x.t)}}" data-i="${{x.i}}"></button>`).join("")}}</div><small>${{L.length}}건</small></div>`}}
