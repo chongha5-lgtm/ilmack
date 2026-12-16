@@ -199,7 +199,7 @@ body = f"""<body>
 <p>5월 18일 개교 70주년을 맞아 「70년 일맥의 기상, 제일로 빛나라」를 내걸고 제44회 일고인 축제의 날을 열었고, 장학기금 기탁과 기수별 졸업기념 행사, 12월 용맥회·청맥회 합동 송년모임과 제36회 일고인의 밤으로 한 해를 마무리했습니다.</p>
 <p class="sign">출처 · 「제45회 일고인 축제의 날」 책자 26~29쪽 「2025년 31대 총동문회 소사」</p>
 </div>
-<div class="nums" aria-label="숫자로 보는 2025년"><div><b id="nEv2"></b><span>한 해 기록 (건)</span></div><div><b>8</b><span>31대 회장단회의 (차)</span></div><div><b>70주년</b><span>개교 · 제44회 축제의 날</span></div><div><b>31</b><span>제31대 총동문회</span></div></div>
+<div class="nums" aria-label="숫자로 보는 2025년"><div><b>25,287</b><span>동문 (명, 1~68회)</span></div><div><b>31대</b><span>총동문회장 강지윤</span></div><div><b>870</b><span>만만장학금 (명)</span></div><div><b>70주년</b><span>개교 · 제44회 축제의 날</span></div></div>
 </div></section>
 
 <section class="band cal" id="year"><div class="wrap">
@@ -234,7 +234,7 @@ const mo=document.getElementById("months");let h="";
 for(let m=1;m<=12;m++){{const L=E.map((e,i)=>({{...e,i}})).filter(x=>x.m===m);h+=`<div class="mo${{L.length>=6?" hot":""}}"><h4>${{m}}월</h4><div class="dots">${{L.map(x=>`<button class="dot c-${{x.s}}" title="${{esc(x.t)}}" aria-label="${{m}}월 ${{esc(x.t)}}" data-i="${{x.i}}"></button>`).join("")}}</div><small>${{L.length}}건</small></div>`}}
 mo.innerHTML=h;
 mo.addEventListener("click",ev=>{{const b=ev.target.closest(".dot");if(!b)return;const el=document.getElementById("e"+b.dataset.i);el.scrollIntoView({{behavior:"smooth",block:"start"}});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}});
-document.getElementById("nEv").textContent=E.length;document.getElementById("nEv2").textContent=E.length;
+document.getElementById("nEv").textContent=E.length;
 }}
 </script>
 {pop_html}
