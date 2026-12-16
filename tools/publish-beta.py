@@ -155,4 +155,6 @@ for sub in ("", "archive", "manman", "pride"):
             assert bad not in t, (sub, bad, t[t.index(bad) - 40: t.index(bad) + 40])
         t = t.replace("</head>", (R / "tools/modal-fit.css").read_text(encoding="utf-8") + "</head>", 1)
         out.write_text(t, encoding="utf-8")
+        subprocess.run([sys.executable, "-I", str(R / "tools/beta-mark.py"), "add", str(out)], check=True)  # 연습판 표시 + 📊 방문 통계 버튼(연습판 전용)
+        t = out.read_text(encoding="utf-8")
     print("beta/%s/index.html" % sub, len(t))
