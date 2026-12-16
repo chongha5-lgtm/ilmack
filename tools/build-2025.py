@@ -153,7 +153,7 @@ for m in range(1, 13):
 
 meet = "".join('<div><b>%s</b><span>%s</span></div>' % (a, b) for a, b in MEET)
 
-archive_href = "../archive/"
+archive_href = "../archive/" if HONPAN else "../archive/2025/"
 pride_href = "../pride/"
 back_href = "../"
 
