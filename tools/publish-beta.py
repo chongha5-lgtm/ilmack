@@ -117,7 +117,8 @@ def archive_2025(h):
     i, j = h.index(a), h.index(b)
     h = h[:i] + '<div hidden>' + h[i:j] + '</div>\n<div class="pend">달마다·금액대별·기수별 2025년 자료는 정리 중입니다.</div>\n\n' + h[j:]
     h = need(h, " 옅은 막대(2026)는 11월 30일까지입니다.", "")
-    h = need(h, ',["2026",1358,"744명",1]],"만",true)', '],"만",true)')
+    h, _n = _re.subn(r',\["2026",\d+,"\d+명",1\]\],"만",true\)', '],"만",true)', h, count=1)  # 2026 막대(숫자가 바뀌어도 동작)
+    assert _n == 1, "2026 막대를 찾지 못함"
     c = _re.search(r'<div class="callout l2">2022~2025년.*?</div>', h, _re.S)
     h = h.replace(c.group(0), '<div class="callout l2">2022~2025년 <b>4년 합계 2,983명 · 4,920만 원</b>입니다.</div>', 1)
     h = _re.sub(r'<p class="note">올해 금액에는 지난해 이월액.*?</p>\n?', "", h, count=1, flags=_re.S)
