@@ -98,7 +98,7 @@ def build_events():
         else:
             dt = "%d. %d.(%s)" % (m, d, wd(m, d))
         o = {"m": m, "s": s, "d": dt, "t": t, "p": p, "img": img}
-        alb = ALB.get("%d-%d-%s" % (m, d, t[:6]))
+        alb = next((v for k, v in ALB.items() if k.startswith("%d-%d-" % (m, d)) and t.startswith(k.split("-", 2)[2])), None)
         if alb:
             o["alb"] = alb
         out.append(o)
@@ -225,8 +225,8 @@ body = f"""<body>
 {{
 const E=window.__E={js_data};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}})[c]);
-const alb=e=>e.alb?`<div class="alb" tabindex="0" aria-label="${{esc(e.t)}} 사진첩">${{e.alb.map((f,k)=>`<img loading="lazy" src="img/${{f}}" alt="${{esc(e.t)}} 사진 ${{k+1}}">`).join("")}}</div><div class="albn"><button type="button" data-d="-1" aria-label="앞 사진">‹</button><span><b>1</b> / ${{e.alb.length}}</span><button type="button" data-d="1" aria-label="다음 사진">›</button></div>`:"";
-const card=(e,i)=>`<article class="card${{e.alb?" has-alb":""}}" id="e${{i}}">${{alb(e)}}${{e.img?`<div class="ph"><img loading="lazy" src="img/${{e.img}}.jpg" alt="${{esc(e.t)}}">${{e.alb?`<span class="cnt">사진 ${{e.alb.length}}장</span>`:""}}</div>`:`<div class="noph">${{esc(e.t)}}</div>`}}<div class="bd"><span class="date">${{esc(e.d)}}</span>${{e.img?`<h3>${{esc(e.t)}}</h3>`:""}}${{e.p?`<p>${{esc(e.p)}}</p>`:""}}</div></article>`;
+const alb=e=>e.alb&&e.alb.length>1?`<div class="alb" tabindex="0" aria-label="${{esc(e.t)}} 사진첩">${{e.alb.map((f,k)=>`<img loading="lazy" src="img/${{f}}" alt="${{esc(e.t)}} 사진 ${{k+1}}">`).join("")}}</div><div class="albn"><button type="button" data-d="-1" aria-label="앞 사진">‹</button><span><b>1</b> / ${{e.alb.length}}</span><button type="button" data-d="1" aria-label="다음 사진">›</button></div>`:"";
+const card=(e,i)=>{{const cv=e.img?`img/${{e.img}}.jpg`:(e.alb?`img/${{e.alb[0]}}`:null);return `<article class="card${{e.alb&&e.alb.length>1?" has-alb":""}}" id="e${{i}}">${{alb(e)}}${{cv?`<div class="ph"><img loading="lazy" src="${{cv}}" alt="${{esc(e.t)}}">${{e.alb&&e.alb.length>1?`<span class="cnt">사진 ${{e.alb.length}}장</span>`:""}}</div>`:`<div class="noph">${{esc(e.t)}}</div>`}}<div class="bd"><span class="date">${{esc(e.d)}}</span>${{cv?`<h3>${{esc(e.t)}}</h3>`:""}}${{e.p?`<p>${{esc(e.p)}}</p>`:""}}</div></article>`}};
 for(const g of document.querySelectorAll(".grid[data-c]")){{const ks=g.dataset.c.split(",");g.innerHTML=E.map((e,i)=>ks.includes(e.s)?card(e,i):"").join("")}}
 document.addEventListener("click",ev=>{{const b=ev.target.closest(".albn button");if(!b)return;ev.stopPropagation();const a=b.closest(".card").querySelector(".alb");a.scrollBy({{left:(b.dataset.d==="1"?1:-1)*a.clientWidth,behavior:"smooth"}})}},true);
 document.addEventListener("scroll",ev=>{{const a=ev.target;if(!a.classList||!a.classList.contains("alb"))return;const n=Math.round(a.scrollLeft/a.clientWidth)+1;a.parentNode.querySelector(".albn b").textContent=n}},true);

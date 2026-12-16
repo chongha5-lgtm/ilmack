@@ -140,7 +140,7 @@ for sub in ("", "archive", "manman", "pride"):
         t = (R / sub / "index.html").read_text(encoding="utf-8")
         if sub == "archive":
             t = dues_split(t)
-            t25 = archive_2025(t)
+            t25 = archive_2025(t).replace('src="../img/', 'src="../../img/')
             t = archive_2026(t)
             o25 = d / "2025" / "index.html"
             o25.parent.mkdir(exist_ok=True)
