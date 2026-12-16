@@ -153,5 +153,6 @@ for sub in ("", "archive", "manman", "pride"):
         t = fix((G / sub / "index.html").read_text(encoding="utf-8"))
         for bad in ("../beta", "beta2/", "beta2b/", "beta2c/"):
             assert bad not in t, (sub, bad, t[t.index(bad) - 40: t.index(bad) + 40])
+        t = t.replace("</head>", (R / "tools/modal-fit.css").read_text(encoding="utf-8") + "</head>", 1)
         out.write_text(t, encoding="utf-8")
     print("beta/%s/index.html" % sub, len(t))

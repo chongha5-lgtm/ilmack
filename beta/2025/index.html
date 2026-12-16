@@ -316,7 +316,25 @@ footer{border-top:0}
 .mast{border-bottom:1px solid var(--line)}
 #pop .sheet{border-radius:26px 26px 0 0}
 #heart,#pride,#rep{background:var(--card)!important}
+</style><style id="modal-fit">
+/* 카드를 눌렀을 때: 사진을 줄이고 검은 띠를 없애, 사진+날짜+제목+기본 설명이 한 화면에 보이게 */
+.card.in-modal{--pf:min(40vh,420px)}
+.card.in-modal .ph{aspect-ratio:auto!important;background:transparent!important;display:flex;justify-content:center;align-items:center;max-height:var(--pf)}
+.card.in-modal .ph img{width:auto!important;height:auto!important;max-width:100%;max-height:var(--pf);object-fit:contain!important;margin:0 auto}
+.card.in-modal .date{margin-top:10px!important;font-size:15px!important}
+.card.in-modal h3{margin-top:2px!important;font-size:clamp(20px,3.6vw,26px)!important}
+.card.in-modal p{margin-top:8px!important;font-size:17px!important;line-height:1.6!important}
+/* 사진첩: 사진 위 양옆의 큰 ‹ › 버튼, 사진 아래쪽에 번호 */
+.card.in-modal.has-alb{position:relative}
+.card.in-modal .alb{height:var(--pf);background:#f3f5fa!important;border-radius:0!important}
+.card.in-modal .alb img{flex:0 0 100%;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:contain!important}
+.card.in-modal .albn{display:contents!important}
+.card.in-modal .albn button{position:absolute;z-index:3;top:calc(var(--pf)/2 - 30px);width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--blue,#1747a6);font-size:34px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
+.card.in-modal .albn button[data-d="-1"]{left:10px}
+.card.in-modal .albn button[data-d="1"]{right:10px}
+.card.in-modal .albn span{position:absolute;z-index:3;top:calc(var(--pf) - 40px);left:50%;transform:translateX(-50%);background:rgba(0,0,0,.68);color:#fff;padding:4px 14px;border-radius:999px;font-size:16px;font-weight:700}
 </style>
+
 <style>
 /* ===== 2025판 전용 ===== */
 .yrs{display:flex;gap:6px;align-self:center}
@@ -353,6 +371,25 @@ footer{border-top:0}
 .card.in-modal .albn{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0 4px;font-weight:700}
 .card.in-modal .albn button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--blue);background:#fff;color:var(--blue);font-size:24px;line-height:1;cursor:pointer}
 </style>
+<style id="modal-fit">
+/* 카드를 눌렀을 때: 사진을 줄이고 검은 띠를 없애, 사진+날짜+제목+기본 설명이 한 화면에 보이게 */
+.card.in-modal{--pf:min(40vh,420px)}
+.card.in-modal .ph{aspect-ratio:auto!important;background:transparent!important;display:flex;justify-content:center;align-items:center;max-height:var(--pf)}
+.card.in-modal .ph img{width:auto!important;height:auto!important;max-width:100%;max-height:var(--pf);object-fit:contain!important;margin:0 auto}
+.card.in-modal .date{margin-top:10px!important;font-size:15px!important}
+.card.in-modal h3{margin-top:2px!important;font-size:clamp(20px,3.6vw,26px)!important}
+.card.in-modal p{margin-top:8px!important;font-size:17px!important;line-height:1.6!important}
+/* 사진첩: 사진 위 양옆의 큰 ‹ › 버튼, 사진 아래쪽에 번호 */
+.card.in-modal.has-alb{position:relative}
+.card.in-modal .alb{height:var(--pf);background:#f3f5fa!important;border-radius:0!important}
+.card.in-modal .alb img{flex:0 0 100%;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:contain!important}
+.card.in-modal .albn{display:contents!important}
+.card.in-modal .albn button{position:absolute;z-index:3;top:calc(var(--pf)/2 - 30px);width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--blue,#1747a6);font-size:34px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
+.card.in-modal .albn button[data-d="-1"]{left:10px}
+.card.in-modal .albn button[data-d="1"]{right:10px}
+.card.in-modal .albn span{position:absolute;z-index:3;top:calc(var(--pf) - 40px);left:50%;transform:translateX(-50%);background:rgba(0,0,0,.68);color:#fff;padding:4px 14px;border-radius:999px;font-size:16px;font-weight:700}
+</style>
+
 </head>
 <body>
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제31대 · 2025년</span><div class="mmg">
