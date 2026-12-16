@@ -78,6 +78,11 @@ MEET = [("1차", "2. 13."), ("2차", "3. 10."), ("3차", "4. 9."), ("4차", "5. 
 WD = "월화수목금토일"
 
 
+# 사진첩: tools/album-2025.json  {"월-일-제목앞6글자": ["g/0426/1.jpg", ...]}
+_albp = R / "tools/album-2025.json"
+ALB = json.loads(_albp.read_text(encoding="utf-8")) if _albp.exists() else {}
+
+
 def wd(m, d, y=2025):
     return WD[datetime.date(y, m, d).weekday()]
 
@@ -92,7 +97,11 @@ def build_events():
             dt = "%d. %d.(%s)~%d.(%s)" % (m, d, wd(m, d), d2, wd(m, d2))
         else:
             dt = "%d. %d.(%s)" % (m, d, wd(m, d))
-        out.append({"m": m, "s": s, "d": dt, "t": t, "p": p, "img": img})
+        o = {"m": m, "s": s, "d": dt, "t": t, "p": p, "img": img}
+        alb = ALB.get("%d-%d-%s" % (m, d, t[:6]))
+        if alb:
+            o["alb"] = alb
+        out.append(o)
     # 달력 순서: 월 → 일. 2026.1.8 졸업식은 12월 끝에 둔다
     return out
 
@@ -135,6 +144,15 @@ EXTRA_CSS = """<style>
 .card:not(.in-modal) .ph{aspect-ratio:16/9!important;background:var(--line)}
 .card:not(.in-modal) .ph img{object-fit:contain!important;object-position:center!important}
 .card:not(.in-modal) .noph{aspect-ratio:16/9}
+/* 사진첩: 카드에서는 대표 사진 한 장, 눌러서 열면 옆으로 넘겨 봄 */
+.card .ph{position:relative}
+.card .cnt{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.62);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.card .alb,.card .albn{display:none}
+.card.in-modal.has-alb .ph{display:none}
+.card.in-modal .alb{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#111;border-radius:14px;-webkit-overflow-scrolling:touch}
+.card.in-modal .alb img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:contain;scroll-snap-align:center}
+.card.in-modal .albn{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0 4px;font-weight:700}
+.card.in-modal .albn button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--blue);background:#fff;color:var(--blue);font-size:24px;line-height:1;cursor:pointer}
 </style>"""
 
 ev = build_events()
@@ -143,13 +161,17 @@ for i, e in enumerate(ev):
     months.setdefault(e["m"], []).append(i)
 js_data = json.dumps(ev, ensure_ascii=False)
 
-menu = "".join('<a href="#m%d">%d월</a>' % (m, m) for m in range(1, 13))
+# 2026판과 같은 메뉴: 총동문회 · 축제 · 모교와 함께 · 장학과 나눔 · 졸업기념 · 기타
+CATS = [("org", ["org"], "총동문회"), ("festival", ["fest"], "축제"), ("school", ["school"], "모교와 함께"),
+        ("give", ["give"], "장학과 나눔"), ("grad", ["grad"], "졸업기념"), ("people", ["etc", "people"], "기타")]
+menu = "".join('<a href="#%s">%s</a>' % (cid, nm) for cid, _, nm in CATS)
 secs = []
-for m in range(1, 13):
-    bg = ' style="background:var(--card)"' if m % 2 == 0 else ""
+for k, (cid, keys, nm) in enumerate(CATS):
+    bg = ' style="background:var(--card)"' if k % 2 else ""
+    n = sum(1 for e in ev if e["s"] in keys)
     secs.append(
-        '<section class="band mon" id="m%d"%s><div class="wrap"><div class="sec-h"><h2>%d월<small>%d건</small></h2></div>'
-        '<div class="grid" data-m="%d"></div></div></section>' % (m, bg, m, len(months.get(m, [])), m))
+        '<section class="band mon" id="%s"%s><div class="wrap"><div class="sec-h"><h2>%s<small>%d건</small></h2></div>'
+        '<div class="grid" data-c="%s"></div></div></section>' % (cid, bg, nm, n, ",".join(keys)))
 
 meet = "".join('<div><b>%s</b><span>%s</span></div>' % (a, b) for a, b in MEET)
 
@@ -161,11 +183,11 @@ body = f"""<body>
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제31대 · 2025년</span><div class="mmg">
 <div class="yrs" role="navigation" aria-label="연도 고르기"><a href="{back_href}">2026</a><a href="./" aria-current="page">2025</a></div>
 <a class="mm" href="{pride_href}" target="_blank" rel="noopener">자랑스런 일고인 ›</a><a class="mm" href="{archive_href}" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></header>
-<nav id="menu" aria-label="월 바로가기"><div class="wrap"><a href="#greet">소개</a><a href="#year">한 해 달력</a>{menu}</div></nav>
+<nav id="menu" aria-label="장 바로가기"><div class="wrap"><a href="#greet">소개</a><a href="#year">한 해 달력</a><a href="#meet">회장단회의</a>{menu}<a href="{archive_href}">총동문회 자료실</a></div></nav>
 
 <section class="h25"><div class="wrap"><div>
 <h1>2025년, 31대 총동문회가 걸어온 한 해</h1>
-<p>강지윤(26) 회장 취임부터 개교 70주년 제44회 일고인 축제의 날, 제36회 일고인의 밤까지. <b id="nEv"></b>건의 기록을 달마다 모았습니다.</p>
+<p>강지윤(26) 회장 취임부터 개교 70주년 제44회 일고인 축제의 날, 제36회 일고인의 밤까지. <b id="nEv"></b>건의 기록을 모았습니다.</p>
 <p class="q">기록하지 않으면, 기억되지 않는다.</p>
 <button type="button" class="vbtn" id="y25b">2025 一脈 영상집 보기 (7분 35초)</button></div>
 <div class="pics"><img src="img/0517a.jpg" alt="18회 졸업 50주년 기념행사" ><img src="img/0125.jpg" alt="2025 신년하례회 단체사진"><img src="img/1203.jpg" alt="용맥회·청맥회 합동 송년모임"></div>
@@ -203,8 +225,11 @@ body = f"""<body>
 {{
 const E=window.__E={js_data};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}})[c]);
-const card=(e,i)=>`<article class="card" id="e${{i}}">${{e.img?`<div class="ph"><img loading="lazy" src="img/${{e.img}}.jpg" alt="${{esc(e.t)}}"></div>`:`<div class="noph">${{esc(e.t)}}</div>`}}<div class="bd"><span class="date">${{esc(e.d)}}</span>${{e.img?`<h3>${{esc(e.t)}}</h3>`:""}}${{e.p?`<p>${{esc(e.p)}}</p>`:""}}</div></article>`;
-for(const g of document.querySelectorAll(".grid[data-m]")){{const m=+g.dataset.m;g.innerHTML=E.map((e,i)=>e.m===m?card(e,i):"").join("")}}
+const alb=e=>e.alb?`<div class="alb" tabindex="0" aria-label="${{esc(e.t)}} 사진첩">${{e.alb.map((f,k)=>`<img loading="lazy" src="img/${{f}}" alt="${{esc(e.t)}} 사진 ${{k+1}}">`).join("")}}</div><div class="albn"><button type="button" data-d="-1" aria-label="앞 사진">‹</button><span><b>1</b> / ${{e.alb.length}}</span><button type="button" data-d="1" aria-label="다음 사진">›</button></div>`:"";
+const card=(e,i)=>`<article class="card${{e.alb?" has-alb":""}}" id="e${{i}}">${{alb(e)}}${{e.img?`<div class="ph"><img loading="lazy" src="img/${{e.img}}.jpg" alt="${{esc(e.t)}}">${{e.alb?`<span class="cnt">사진 ${{e.alb.length}}장</span>`:""}}</div>`:`<div class="noph">${{esc(e.t)}}</div>`}}<div class="bd"><span class="date">${{esc(e.d)}}</span>${{e.img?`<h3>${{esc(e.t)}}</h3>`:""}}${{e.p?`<p>${{esc(e.p)}}</p>`:""}}</div></article>`;
+for(const g of document.querySelectorAll(".grid[data-c]")){{const ks=g.dataset.c.split(",");g.innerHTML=E.map((e,i)=>ks.includes(e.s)?card(e,i):"").join("")}}
+document.addEventListener("click",ev=>{{const b=ev.target.closest(".albn button");if(!b)return;ev.stopPropagation();const a=b.closest(".card").querySelector(".alb");a.scrollBy({{left:(b.dataset.d==="1"?1:-1)*a.clientWidth,behavior:"smooth"}})}},true);
+document.addEventListener("scroll",ev=>{{const a=ev.target;if(!a.classList||!a.classList.contains("alb"))return;const n=Math.round(a.scrollLeft/a.clientWidth)+1;a.parentNode.querySelector(".albn b").textContent=n}},true);
 const mo=document.getElementById("months");let h="";
 for(let m=1;m<=12;m++){{const L=E.map((e,i)=>({{...e,i}})).filter(x=>x.m===m);h+=`<div class="mo${{L.length>=6?" hot":""}}"><h4>${{m}}월</h4><div class="dots">${{L.map(x=>`<button class="dot c-${{x.s}}" title="${{esc(x.t)}}" aria-label="${{m}}월 ${{esc(x.t)}}" data-i="${{x.i}}"></button>`).join("")}}</div><small>${{L.length}}건</small></div>`}}
 mo.innerHTML=h;
