@@ -61,23 +61,45 @@ EV = [
  (8, 10, None, "제주시 배드민턴 원우회 회장(강택주22) 취임 축하 화환", "중앙초 체육관 14시", None, "etc"),
  (8, 13, None, "일맥골프회 정기총회", "비원 19시", None, "etc"),
  (8, 22, None, "총동문회 회장단 · 모교 교장 간담회", "", None, "school"),
- (8, 25, None, "31대 회장단회의(6차)", "총동문회 사무실 19시", None, "org"),
  (9, 4, None, "재대전 제주일고총동문회 모임", "회장 정영준(25) · 대전 삼오식당 · 24명 · “뭉치고 모이면 오래갑니다”", None, "etc"),
  (9, 14, None, "31대 전체 임원단 모임", "서호건설 이앤씨 16시 · 고동현 교장(28), 운영위원 등 참석", "0914", "org"),
  (10, 19, None, "일맥야구단 격려 방문", "전도 고교동문 생활체육 야구대회 · 단장 김희복(22), 감독 이훈(41) · 한림읍 금악근장", None, "etc"),
  (10, 23, None, "2026학년도 수능 응원 현수막 게시", "“일맥69기! 파이팅. 더 화창하게 빛날 앞날을 응원합니다”", None, "school"),
- (10, 24, None, "31대 회장단회의(7차)", "", None, "org"),
  (10, 29, None, "제21대 현성우(16회) 전 총동문회장 별세", "재임 2015.1.31~2016.1.8 · 총동문회의 토대와 발전을 위해 헌신", None, "people"),
  (11, 7, None, "일맥대학연합회 모교사랑 장학금 100만원", "회장 김태선(64) 등", "1107", "give"),
  (11, 15, None, "38회 동창회 졸업 30주년 「제일의 인연, 30년의 감사」", "회장 변성환 · 화목원 · 150여 명 · 회관건립기금 전달(기수분담금 완납), 모교 축구부 후원금 300만원", "1115", "grad"),
- (11, 17, None, "31대 회장단회의(8차)", "", None, "org"),
  (11, 25, None, "37회 고덕훈·김한상·윤형준 학교발전기금 600만원", "", "1125", "give"),
  (11, 24, None, "고동완(31) 한국전기공사협회 제주도회 신사옥 착공식", "11시 · 제주시 연삼로 336 · 총동문회 장학부 회장이기도 한 고동완 동문이 도회장으로 있는 협회의 신사옥 착공식입니다. 쌀화환으로 보내 독거노인 등 이웃을 돕는 데 썼습니다.", None, "people"),
  (11, 27, None, "재대전 제주일고총동문회 모임", "대전 선사 동천흥", None, "etc"),
  (12, 3, None, "용맥회 · 청맥회 합동 송년모임", "천둥소리 19시 · 34명(용맥회 19, 청맥회 14, 모교 교장) · 박종길(20) 용맥회 회장, 장은식(30) 청맥회 회장 인사 · 올해 환갑을 맞은 강희석(27) 동문에게 피규어 전달 · 양문석(20) 동문 민주평통 제주 부의장 임명 소식 · 송년 모임 정례화 예정", "1203", "etc"),
- (12, 5, None, "제36회 일고인의 밤", "서울 양재역 엘타워 그랜드홀 18:30 · 재경총동문회(회장 유병규26) 주관 · 총동문회 강지윤 회장, 강희석 수석부회장, 강석반(28) 총무부 회장 등 임원 다수 참석", None, "fest"),
+ (12, 5, None, "제36회 일고인의 밤", "서울 양재역 엘타워 그랜드홀 18:30 · 재경총동문회(회장 유병규26) 주관 · 총동문회 강지윤 회장, 강희석 수석부회장, 강석반(28) 총무부 회장 등 임원 다수 참석", None, "org"),
  (12, 15, None, "역대 총동문회장과의 모임(4차)", "천둥소리 19시 · 21명(역대 회장 7, 현 회장단 9, 총무부 3, 모교 2) · 차기 회장 후보자(강희석27) 자격 검증, 31대 회장단 마무리 · 2026 정기총회·신년하례회 1월 24일 안내", None, "org"),
  (12, 8, None, "제69회 졸업식 참석 (2026. 1. 8.)", "총동문회 화환, 총동문회장상 수여", None, "school"),
+ (3, 14, None, "제44회 동창회 모임", "3월 14일 제44회 동창회가 모임을 가졌습니다. (영상집 자막 기준)", None, "etc"),
+ (3, 26, 29, "백호기 4연패 기원 · 39회 제빙기, 46회 동창회 격려", "백호기 4연패를 기원하며 39회 동창회가 제빙기와 격려금을 전했고(3월 26일), 장창용(34) 동문과 46회 동창회도 응원을 보탰습니다(3월 26·29일). (영상집 자막 기준)", None, "school"),
+ (6, 4, None, "재대전 제주일고동문회 2차 모임", "6월 4일 대전에서 모였습니다. (영상집 자막 기준)", None, "etc"),
+ (11, 18, None, "용맥회 모교사랑 장학금 기부", "11월 18일 용맥회가 모교에 모교사랑 장학금을 기부했습니다.", None, "give"),
+ (12, 18, None, "한석만 동문 모교사랑 장학금 500만원", "12월 18일 모교사랑 장학금 500만원을 기부했습니다. (영상집 자막 기준)", None, "give"),
+ (12, 26, None, "2025학년도 학교발전기금 장학증서 수여식", "12월 26일 모교에서 학교발전기금 장학증서 수여식이 열렸습니다.", None, "give"),
+ (12, 30, None, "34회 모교사랑 장학금 기부", "12월 30일 34회 골프동호회가 장학금을 후원했습니다. (신문 기사·영상집 자막 기준)", None, "give"),
+]
+# 부서별 활동 (영상집 자막 기준): (부서, [(월, 일, 표시)], 함께한 부서, 영상 장면 번호, 덧붙임)
+DEPT = [
+    ("장학부", [(2, 14, "")], "봉사부", [13], "부장 고동완(31) · 만부정 18:30"),
+    ("봉사부", [(2, 14, "")], "장학부", [13], "부장 김기한(37) · 만부정 18:30"),
+    ("기획부", [(3, 5, "")], "홍보부", [22], ""),
+    ("홍보부", [(3, 5, "")], "기획부", [22], ""),
+    ("의전부", [(3, 7, "")], "회관건립부", [24], ""),
+    ("회관건립부", [(3, 7, "")], "의전부", [24], ""),
+    ("조직부", [(3, 12, "")], "사업부", [25, 26], ""),
+    ("사업부", [(3, 12, "")], "조직부", [25, 26], ""),
+    ("총무부", [(3, 14, "")], "재정부·직능부", [30, 31], ""),
+    ("재정부", [(3, 14, "")], "총무부·직능부", [30, 31], ""),
+    ("직능부", [(3, 14, "")], "총무부·재정부", [30, 31], ""),
+    ("문화부", [(3, 17, "")], "체육부·뉴미디어부", [32, 33], ""),
+    ("체육부", [(3, 17, "")], "문화부·뉴미디어부", [32, 33], ""),
+    ("뉴미디어부", [(3, 17, "")], "문화부·체육부", [32, 33], ""),
+    ("청년부", [(2, 25, "1차"), (4, 14, "2차")], "", [15, 56, 57], "임원 모임"),
 ]
 MEET = [("1차", "2. 13."), ("2차", "3. 10."), ("3차", "4. 9."), ("4차", "5. 14."),
         ("5차", "6. 30."), ("6차", "8. 25."), ("7차", "10. 24."), ("8차", "11. 17.")]
@@ -102,7 +124,7 @@ def wd(m, d, y=2025):
 
 def build_events():
     out = []
-    for m, d, d2, t, p, img, s in EV:
+    for m, d, d2, t, p, img, s in sorted(EV, key=lambda x: (13, 1) if x[3].endswith("(2026. 1. 8.)") else (x[0], x[1])):
         if t.endswith("(2026. 1. 8.)"):  # 졸업식은 2026년
             dt = "2026. 1. 8.(%s)" % wd(1, 8, 2026)
             t = t.replace(" (2026. 1. 8.)", "")
@@ -119,8 +141,20 @@ def build_events():
         for lm, ld, w, ls in LINKS:
             if (m, d) == (lm, ld) and w in t:
                 o["v"] = ls
+        if t.startswith("개교 70주년 제44회"):
+            o["main"] = 1
         out.append(o)
-    # 달력 순서: 월 → 일. 2026.1.8 졸업식은 12월 끝에 둔다
+    # 부서별 활동: 부서마다 카드 1장 (모임 날짜 + 사진)
+    for name, meets, with_, frames, extra in DEPT:
+        ds = " · ".join("%d. %d.(%s)%s" % (mm, dd, wd(mm, dd), (" " + lab) if lab else "") for mm, dd, lab in meets)
+        m0 = meets[0][0]
+        txt = "%s 모임: %s" % (name, ", ".join("%d월 %d일%s" % (mm, dd, (" " + lab) if lab else "") for mm, dd, lab in meets))
+        if with_:
+            txt += " · %s와 합동 모임" % with_
+        if extra:
+            txt += " · " + extra
+        o = {"m": m0, "s": "dept", "d": ds, "t": name, "p": txt, "img": None, "alb": ["g/v/%03d.jpg" % f for f in frames], "vc": 1}
+        out.append(o)
     return out
 
 
@@ -137,8 +171,13 @@ pj_end = src.index("/* 올해의 자랑 */", pj)
 pop_js = src[pj:pj_end] + "})();\n</script>"
 
 EXTRA_CSS = """<style>
-.meetline{margin:0;padding:14px 18px;background:var(--card);border-radius:10px;font-size:16px;line-height:1.8;color:var(--ink)}
-.meetline b{color:var(--blue);margin-right:2px}
+.meetline{margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.meetline b{color:var(--blue);margin-right:6px;font-size:17px}
+.meetline span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
+.meetline span i{font-style:normal;color:var(--blue);font-weight:800;margin-right:6px}
+.card .noph{align-items:center;justify-content:center;padding:0;background:var(--deep);color:#f0d68a;font:800 clamp(40px,9vw,64px)/1 "Nanum Myeongjo",serif;letter-spacing:.12em}
+.subh{margin:34px 0 14px;font-size:20px}
+.feat .vcr{margin-top:10px}
 .vcred{display:block;margin:8px 4px 0;font-size:14px;color:rgba(255,255,255,.85)}
 .vl{order:9;align-self:flex-start;display:inline-flex;flex-direction:column;margin-top:10px;padding:9px 14px;border-radius:10px;background:var(--blue);color:#fff!important;font-weight:700;text-decoration:none;font-size:15px}
 .vcr{font-size:12.5px;color:#667;margin-top:8px}
@@ -186,18 +225,39 @@ for i, e in enumerate(ev):
 js_data = json.dumps(ev, ensure_ascii=False)
 
 # 2026판과 같은 메뉴: 총동문회 · 축제 · 모교와 함께 · 장학과 나눔 · 졸업기념 · 기타
-CATS = [("org", ["org"], "총동문회"), ("festival", ["fest"], "축제"), ("school", ["school"], "모교와 함께"),
+CATS = [("org", ["org"], "총동문회"), ("dept", ["dept"], "부서별 활동"), ("festival", ["fest"], "축제"), ("school", ["school"], "모교와 함께"),
         ("give", ["give"], "장학과 나눔"), ("grad", ["grad"], "졸업기념"), ("people", ["etc", "people"], "기타")]
 menu = "".join('<a href="#%s">%s</a>' % (cid, nm) for cid, _, nm in CATS)
+TITLE = {"org": ("총동문회 이렇게 일했습니다", "여덟 번의 회장단회의와 역대 회장단 모임, 일고인의 밤으로 한 해 살림을 꾸렸습니다."),
+         "dept": ("부서별 활동", "31대 각 부 임원 모임을 부서별로 모았습니다. 같은 날 합동으로 모인 부서는 같은 사진을 함께 씁니다.")}
+fi = next(i for i, e in enumerate(ev) if e.get("main"))
+FEST = """<span id="e%d"></span>
+<div class="feat"><div>
+<div class="big"><img src="img/g/v/069.jpg" alt="2025 제44회 일고인 축제의 날 안내 포스터"></div>
+<div class="pair"><img src="img/g/v/070.jpg" alt="축제의 날 책자와 현수막 사진 모음"><img src="img/0331.jpg" alt="축제의 날 준비회의 단체사진"></div>
+</div><div>
+<span class="date">2025. 5. 18.(일)</span>
+<h3>「70년 일맥의 기상, 제일로 빛나라」</h3>
+<p>개교 70주년을 맞은 5월 18일(일), 제44회 일고인 축제의 날이 열렸습니다. 오전 9시에 행사가 시작되고 10시에 개회식을 가졌습니다.</p>
+<p>2월 28일 사전 간담회와 3월 31일 100명 준비회의, 4월 16일 모교 협의를 거쳐 주관기수 32회와 총동문회가 함께 준비했습니다. 준비 과정은 아래 카드로 모았습니다.</p>
+<div class="vids"><a class="vbtn" href="https://youtu.be/ss5mudQzeVs" target="_blank" rel="noopener">개회식 영상 보기</a></div>
+<p class="vcr">영상 제작 17회 고종익 · 사진 일부 17회 고종익</p>
+</div></div>
+<h3 class="subh">축제를 준비한 과정</h3>""" % fi
 secs = []
 for k, (cid, keys, nm) in enumerate(CATS):
     bg = ' style="background:var(--card)"' if k % 2 else ""
     n = sum(1 for e in ev if e["s"] in keys)
+    ttl, sub = TITLE.get(cid, (nm, ""))
+    if cid == "festival":
+        ttl, sub = "특집 · 개교 70주년 제44회 일고인 축제의 날", ""
+    subp = "<p>%s</p>" % sub if sub else ""
+    pre = FEST if cid == "festival" else ""
     secs.append(
-        '<section class="band mon" id="%s"%s><div class="wrap"><div class="sec-h"><h2>%s<small>%d건</small></h2></div>'
-        '<div class="grid" data-c="%s"></div></div></section>' % (cid, bg, nm, n, ",".join(keys)))
+        '<section class="band mon" id="%s"%s><div class="wrap"><div class="sec-h"><h2>%s<small>%d건</small></h2>%s</div>%s'
+        '<div class="grid" data-c="%s"></div></div></section>' % (cid, bg, ttl, n - (1 if cid == "festival" else 0), subp, pre, ",".join(keys)))
 
-meet = "".join(" · " + b for a, b in MEET)
+meet = "".join("<span><i>%s</i>%s</span>" % (a, b) for a, b in MEET)
 
 archive_href = "../archive/" if HONPAN else "../archive/2025/"
 pride_href = "../pride/"
@@ -250,15 +310,15 @@ body = f"""<body>
 const E=window.__E={js_data};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}})[c]);
 const alb=e=>e.alb&&e.alb.length>1?`<div class="alb" tabindex="0" aria-label="${{esc(e.t)}} 사진첩">${{e.alb.map((f,k)=>`<img loading="lazy" src="img/${{f}}" alt="${{esc(e.t)}} 사진 ${{k+1}}">`).join("")}}</div><div class="albn"><button type="button" data-d="-1" aria-label="앞 사진">‹</button><span><b>1</b> / ${{e.alb.length}}</span><button type="button" data-d="1" aria-label="다음 사진">›</button></div>`:"";
-const card=(e,i)=>{{const cv=e.img?`img/${{e.img}}.jpg`:(e.alb?`img/${{e.alb[0]}}`:null);return `<article class="card${{e.alb&&e.alb.length>1?" has-alb":""}}" id="e${{i}}">${{alb(e)}}${{cv?`<div class="ph"><img loading="lazy" src="${{cv}}" alt="${{esc(e.t)}}">${{e.alb&&e.alb.length>1?`<span class="cnt">사진 ${{e.alb.length}}장</span>`:""}}</div>`:`<div class="noph">${{esc(e.t)}}</div>`}}<div class="bd"><span class="date">${{esc(e.d)}}</span>${{cv?`<h3>${{esc(e.t)}}</h3>`:""}}${{e.p?`<p>${{esc(e.p)}}</p>`:""}}${{e.vc?`<p class="vcr">사진 일부: 17회 고종익</p>`:""}}${{(e.v||[]).map(v=>`<a class="vl" href="${{esc(v[0])}}" target="_blank" rel="noopener">▶ ${{esc(v[1])}}${{v[2]?`<small>제작 ${{esc(v[2])}}</small>`:""}}</a>`).join("")}}</div></article>`}};
-for(const g of document.querySelectorAll(".grid[data-c]")){{const ks=g.dataset.c.split(",");g.innerHTML=E.map((e,i)=>ks.includes(e.s)?card(e,i):"").join("")}}
+const card=(e,i)=>{{const cv=e.img?`img/${{e.img}}.jpg`:(e.alb?`img/${{e.alb[0]}}`:null);return `<article class="card${{e.alb&&e.alb.length>1?" has-alb":""}}" id="e${{i}}">${{alb(e)}}${{cv?`<div class="ph"><img loading="lazy" src="${{cv}}" alt="${{esc(e.t)}}">${{e.alb&&e.alb.length>1?`<span class="cnt">사진 ${{e.alb.length}}장</span>`:""}}</div>`:`<div class="noph" aria-hidden="true">一脈</div>`}}<div class="bd"><span class="date">${{esc(e.d)}}</span><h3>${{esc(e.t)}}</h3>${{e.p?`<p>${{esc(e.p)}}</p>`:""}}${{e.vc?`<p class="vcr">사진 일부: 17회 고종익</p>`:""}}${{(e.v||[]).map(v=>`<a class="vl" href="${{esc(v[0])}}" target="_blank" rel="noopener">▶ ${{esc(v[1])}}${{v[2]?`<small>제작 ${{esc(v[2])}}</small>`:""}}</a>`).join("")}}</div></article>`}};
+for(const g of document.querySelectorAll(".grid[data-c]")){{const ks=g.dataset.c.split(",");g.innerHTML=E.map((e,i)=>ks.includes(e.s)&&!e.main?card(e,i):"").join("")}}
 document.addEventListener("click",ev=>{{if(ev.target.closest(".vl")){{ev.stopPropagation();return}}const b=ev.target.closest(".albn button");if(!b)return;ev.stopPropagation();const a=b.closest(".card").querySelector(".alb");a.scrollBy({{left:(b.dataset.d==="1"?1:-1)*a.clientWidth,behavior:"smooth"}})}},true);
 document.addEventListener("scroll",ev=>{{const a=ev.target;if(!a.classList||!a.classList.contains("alb"))return;const n=Math.round(a.scrollLeft/a.clientWidth)+1;a.parentNode.querySelector(".albn b").textContent=n}},true);
 const mo=document.getElementById("months");let h="";
-for(let m=1;m<=12;m++){{const L=E.map((e,i)=>({{...e,i}})).filter(x=>x.m===m);h+=`<div class="mo${{L.length>=6?" hot":""}}"><h4>${{m}}월</h4><div class="dots">${{L.map(x=>`<button class="dot c-${{x.s}}" title="${{esc(x.t)}}" aria-label="${{m}}월 ${{esc(x.t)}}" data-i="${{x.i}}"></button>`).join("")}}</div><small>${{L.length}}건</small></div>`}}
+for(let m=1;m<=12;m++){{const L=E.map((e,i)=>({{...e,i}})).filter(x=>x.m===m&&x.s!=="dept");h+=`<div class="mo${{L.length>=6?" hot":""}}"><h4>${{m}}월</h4><div class="dots">${{L.map(x=>`<button class="dot c-${{x.s}}" title="${{esc(x.t)}}" aria-label="${{m}}월 ${{esc(x.t)}}" data-i="${{x.i}}"></button>`).join("")}}</div><small>${{L.length}}건</small></div>`}}
 mo.innerHTML=h;
 mo.addEventListener("click",ev=>{{const b=ev.target.closest(".dot");if(!b)return;const el=document.getElementById("e"+b.dataset.i);el.scrollIntoView({{behavior:"smooth",block:"start"}});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}});
-document.getElementById("nEv").textContent=E.length;
+document.getElementById("nEv").textContent=E.filter(e=>e.s!=="dept").length;
 }}
 </script>
 {pop_html}
