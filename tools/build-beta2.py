@@ -69,7 +69,17 @@ h = h.replace(_m.group(0), "제2차 축제 점검과 제3차 회장단 회의. �
 _mm = re.search(r'<div class="meet" aria-label="2026년 회장단 회의">\n((?:<div><b>.*?</div>)+)\n</div>', h, re.S)
 assert _mm, "회장단회의 칸을 찾지 못함"
 _ds = re.findall(r"<span>(.*?)</span>", _mm.group(1))
-h = h.replace(_mm.group(0), '<p class="meetline" aria-label="2026년 회장단 회의"><b>%s</b>%s</p>' % ("일곱 차례", "".join(" · " + x for x in _ds)), 1)
+h = h.replace(_mm.group(0), '<p class="meetline" aria-label="2026년 회장단 회의"><b>%s</b>%s</p>' % ("일곱 차례", "".join("<span><i>%d차</i>%s</span>" % (k + 1, x) for k, x in enumerate(_ds))), 1)
+
+# 4-5) 부서별 활동 칸 (연습판 2026): 부서 모임 카드 2장을 총동문회 칸에서 옮겨 온다
+h = h.replace('{s:"org",m:3,d:"3. 27.",', '{s:"org",dp:1,m:3,d:"3. 27.",', 1)
+h = h.replace('{s:"org",m:5,d:"5. 14.",', '{s:"org",dp:1,m:5,d:"5. 14.",', 1)
+h = h.replace('e.s===g.dataset.sec?card(e,i):""', '(g.dataset.sec==="dept"?e.dp:(e.s===g.dataset.sec&&!e.dp))?card(e,i):""', 1)
+assert 'g.dataset.sec==="dept"' in h
+h = h.replace('<a href="#org">총동문회</a>', '<a href="#org">총동문회</a><a href="#dept">부서별 활동</a>', 1)
+_dept = ('<section class="band" id="dept"><div class="wrap"><div class="sec-h"><h2>부서별 활동</h2>'
+         '<p>각 부 임원들이 함께 모여 한 해 일을 의논했습니다.</p></div><div class="grid" data-sec="dept"></div></div></section>\n\n')
+h = h.replace('<section class="band" id="festival">', _dept + '<section class="band" id="festival">', 1)
 
 # 5) 올해의 자랑 (여는 글 아래)
 pride = '''
@@ -116,7 +126,7 @@ h = h.replace('<section class="band close" id="end">', pride + '\n' + heart_html
 
 # 7) CSS
 css = r'''
-<style id="meetline">.meetline{margin:0 0 22px;padding:14px 18px;background:var(--card);border-radius:10px;font-size:16px;line-height:1.8}.meetline b{color:var(--blue)}</style>
+<style id="meetline">.meetline{margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.meetline b{color:var(--blue);margin-right:6px;font-size:17px}.meetline span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}.meetline span i{font-style:normal;color:var(--blue);font-weight:800;margin-right:6px}</style>
 <style id="beta2-css">
 /* ===== 연습판2: 맨 위 고정 메뉴 ===== */
 html{scroll-padding-top:70px}
