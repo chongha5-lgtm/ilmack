@@ -338,10 +338,22 @@ footer{border-top:0}
 .card.in-modal .albn button[data-d="1"]{right:10px}
 .card.in-modal .albn span{position:absolute;z-index:3;top:calc(var(--pf) - 40px);left:50%;transform:translateX(-50%);background:rgba(0,0,0,.68);color:#fff;padding:4px 14px;border-radius:999px;font-size:16px;font-weight:700}
 </style>
-</head>
+<style>
+/* 연습판2 전용: 5개 묶음 */
+nav#menu .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;overflow:visible;-webkit-mask-image:none;mask-image:none}
+nav#menu a{min-height:48px;padding:4px 2px;justify-content:center;text-align:center;font-size:15px;line-height:1.25;white-space:normal;border-radius:14px}
+.grp{background:var(--blue);color:#fff;padding:26px 0 24px;scroll-margin-top:64px}
+.grp .wrap{display:flex;gap:16px;align-items:flex-start}
+.grp .gn{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--blue);font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.grp small{display:block;font-size:15px;font-weight:700;opacity:.85}
+.grp h2{margin:2px 0 6px;font-size:30px;line-height:1.25;color:#fff}
+.grp p{margin:0;font-size:18px;line-height:1.6;color:#fff;opacity:.95}
+.grp .gb{display:inline-flex;align-items:center;min-height:44px;margin:12px 8px 0 0;padding:0 18px;border-radius:999px;background:#fff;color:var(--blue);font-weight:800;font-size:17px;text-decoration:none}
+#ourstory .noph{font-size:22px;line-height:1.3;padding:10px;text-align:center}
+</style></head>
 <body><div style="background:#fff3cd;color:#5c4400;text-align:center;padding:8px 12px;font-size:16px;font-weight:700">연습판2 · 메뉴 5개 시안입니다 (비교용)</div>
-<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제32대 · 2026년 송년호</span><div class="mmg"><a class="mm" href="archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a><a class="mm" data-beta-link="1" href="../pride/" target="_blank" rel="noopener">자랑스런 일고인 ›</a><a class="mm" data-beta-link="1" href="../matjip/" target="_blank" rel="noopener">동문 맛집 지도 ›</a><a class="mm hw" href="histwork/" target="_blank" rel="noopener">일맥역사관(작업중) ›</a><span class="yrs" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2026</a><a href="2025/">2025</a></span><button type="button" id="y25b" data-f="y2025" hidden></button></div></div></header>
-<nav id="menu" aria-label="장 바로가기"><div class="wrap"><a href="#greet">올해 소식</a><a href="#ourstory">영상·사진첩</a><a href="#pride">자랑스러운 일고인</a><a href="#class">기수·동문 소식</a><a href="#give">총동문회 안내</a></div></nav>
+<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제32대 · 2026년 송년호</span><div class="mmg"><span class="yrs" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2026</a><a href="2025/">2025</a></span><button type="button" id="y25b" data-f="y2025" hidden></button></div></div></header>
+<nav id="menu" aria-label="장 바로가기"><div class="wrap"><a href="#g1">올해 소식</a><a href="#g2">영상·사진첩</a><a href="#g3">자랑스러운 일고인</a><a href="#g4">기수·동문 소식</a><a href="#g5">총동문회 안내</a></div></nav>
 
 <section class="hero">
 <img src="img/fest1.jpg" alt="제45회 일고인 축제의 날, 개척·단결·승리·청룡·일맥 깃발 아래 모인 동문들">
@@ -352,6 +364,8 @@ footer{border-top:0}
 </section>
 
 
+
+<section class="grp" id="g1"><div class="wrap"><span class="gn" aria-hidden="true">1</span><div class="gt"><small>2026년 한 해</small><h2>올해 소식</h2><p>총동문회가 걸어온 길, 행사와 축제, 모교와 함께한 이야기입니다.</p></div></div></section>
 
 <section class="band" id="greet"><div class="wrap lead">
 <div>
@@ -420,8 +434,10 @@ footer{border-top:0}
 <div class="grid" data-sec="grad"></div>
 </div></section>
 
+<section class="grp" id="g2"><div class="wrap"><span class="gn" aria-hidden="true">2</span><div class="gt"><small>一脈의 사람들</small><h2>영상·사진첩</h2><p>영상과 사진으로 만나는 一脈의 이야기입니다.</p><a class="gb" href="histwork/" target="_blank" rel="noopener">일맥역사관(작업중) ›</a></div></div></section>
+
 <section class="band" id="ourstory" style="background:var(--card)"><div class="wrap">
-<div class="sec-h"><h2>一脈의 사람들</h2><p>그때의 우리, 오늘의 우리. 동문들의 역사와 추억을 기수별 사진 영상으로 만나 보세요. 공개되는 대로 영상 보기가 열립니다.</p></div>
+<div class="sec-h"><h2>우리들의 一脈 · 기수별 사진 4부작</h2><p>그때의 우리, 오늘의 우리. 동문들의 역사와 추억을 기수별 사진 영상으로 만나 보세요. 공개되는 대로 영상 보기가 열립니다.</p></div>
 <div class="grid"><article class="card"><div class="noph">제1부 · 1~19회</div><div class="bd"><h3>당신들이 있어 오늘의 우리가 있습니다</h3><p>一脈의 뿌리, 선배님께 드리는 헌정편</p><p><b>공개 예정 12월 18일(금)</b></p></div></article><article class="card"><div class="noph">제2부 · 20~29회</div><div class="bd"><h3>세월은 흘러도 우리는 친구다</h3><p>龍脈會 용맥회 · 우정과 추억</p><p><b>공개 예정 12월 22일(화)</b></p></div></article><article class="card"><div class="noph">제3부 · 30~39회</div><div class="bd"><h3>우리가 이어가는 一脈</h3><p>靑脈會 청맥회 · 화합과 책임</p><p><b>공개 예정 12월 25일(금)</b></p></div></article><article class="card"><div class="noph">제4부 · 40회 이후</div><div class="bd"><h3>후배들아, 너희의 내일을 응원한다</h3><p>一脈의 미래 · 격려와 희망</p><p><b>공개 예정 12월 29일(화)</b></p></div></article></div>
 </div></section>
 
@@ -438,11 +454,15 @@ footer{border-top:0}
 <p class="aiq">※ 일맥역사관은 제주제일고등학교 홈페이지 자료를 기반으로 제작되었습니다.<br>※ 포스터 그림은 AI가 만든 이미지입니다.</p>
 </div></section>
 
+<section class="grp" id="g3"><div class="wrap"><span class="gn" aria-hidden="true">3</span><div class="gt"><small>본받고 싶은 동문</small><h2>자랑스러운 일고인</h2><p>올해 자랑스런 일고인 소식과 연도별 명단입니다.</p><a class="gb" href="pride/" target="_blank" rel="noopener">연도별 자랑스런 일고인 ›</a></div></div></section>
+
 <section class="band" id="pride" style="background:var(--card)"><div class="wrap">
 <div class="sec-h"><h2>자랑스런 일고인</h2><p>7월 신문 광고에 실린 상반기 자랑스런 일고인 명단입니다. 옆으로 넘겨 보세요.</p></div>
 <p class="plg"><i class="pbd pbd-취임">취임</i> 취임 <i class="pbd pbd-수상">수상</i> 수상 <i class="pbd pbd-수훈">수훈</i> 훈장·포장 <i class="pbd pbd-기여">기여</i> 기여 <i class="pbd pbd-승진">승진</i> 승진·진급 <i class="pbd pbd-합격">합격</i> 합격·취득</p>
 <div class="rail" id="prideRail" tabindex="0" aria-label="올해의 자랑 카드 목록"></div>
 </div></section>
+
+<section class="grp" id="g4"><div class="wrap"><span class="gn" aria-hidden="true">4</span><div class="gt"><small>우리 기수, 우리 동문</small><h2>기수·동문 소식</h2><p>회별 기념 모임과 동호회, 동문 동정입니다.</p><a class="gb" href="matjip/" target="_blank" rel="noopener">동문 맛집 지도 ›</a></div></div></section>
 
 <section class="band" id="class" style="background:var(--card)"><div class="wrap">
 <div class="sec-h"><h2>회별기념</h2><p>훈련장으로, 여행지로, 환갑 잔치로. 기수마다 저마다의 방식으로 일맥을 이었습니다.</p></div>
@@ -458,8 +478,10 @@ footer{border-top:0}
 <ul class="people" id="plist"></ul>
 </div></section>
 
+<section class="grp" id="g5"><div class="wrap"><span class="gn" aria-hidden="true">5</span><div class="gt"><small>회비와 장학금</small><h2>총동문회 안내</h2><p>장학금과 회비, 총동문회 자료를 한곳에 모았습니다.</p><a class="gb" href="archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></section>
+
 <section class="band" id="give" style="background:var(--card)"><div class="wrap">
-<div class="sec-h"><h2>총동문회 안내 · 장학과 나눔</h2><p>선배들의 기탁은 후배들의 내일이 됩니다.</p></div>
+<div class="sec-h"><h2>장학과 나눔</h2><p>선배들의 기탁은 후배들의 내일이 됩니다.</p></div>
 <div class="grid" data-sec="give"></div>
 </div></section>
 
