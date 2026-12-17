@@ -81,6 +81,14 @@ _dept = ('<section class="band" id="dept"><div class="wrap"><div class="sec-h"><
          '<p>각 부 임원들이 함께 모여 한 해 일을 의논했습니다.</p></div><div class="grid" data-sec="dept"></div></div></section>\n\n')
 h = h.replace('<section class="band" id="festival">', _dept + '<section class="band" id="festival">', 1)
 
+
+# 4-6) 사진 없는 카드: 학교 색 바탕에 큰 一脈 (제목은 아래 글자로)
+h = h.replace('<div class="noph">${esc(e.t)}</div>', '<div class="noph" aria-hidden="true">一脈</div>', 1)
+h = h.replace('${e.img?`<h3>${esc(e.t)}</h3>`:""}', '<h3>${esc(e.t)}</h3>', 1)
+assert 'aria-hidden="true">一脈' in h
+h = h.replace("</style>\n</head>", """.card:not(.in-modal),.card.in-modal{container-type:inline-size}
+.card .noph{align-items:center;justify-content:center;padding:0;background:var(--deep,#0d2a5c);color:#f0d68a;font:800 28cqw/1 "Nanum Myeongjo",serif!important;font-size:28cqw!important;line-height:1!important;letter-spacing:.06em!important;white-space:nowrap;aspect-ratio:16/10!important;padding:0!important}</style>\n</head>""", 1)
+
 # 5) 올해의 자랑 (여는 글 아래)
 pride = '''
 <section class="band" id="pride" style="background:var(--card)"><div class="wrap">

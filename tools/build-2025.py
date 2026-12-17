@@ -78,7 +78,7 @@ EV = [
  (3, 14, None, "제44회 동창회 모임", "3월 14일 제44회 동창회가 모임을 가졌습니다. (영상집 자막 기준)", None, "etc"),
  (3, 26, 29, "백호기 4연패 기원 · 39회 제빙기, 46회 동창회 격려", "백호기 4연패를 기원하며 39회 동창회가 제빙기와 격려금을 전했고(3월 26일), 장창용(34) 동문과 46회 동창회도 응원을 보탰습니다(3월 26·29일). (영상집 자막 기준)", None, "school"),
  (6, 4, None, "재대전 제주일고동문회 2차 모임", "6월 4일 대전에서 모였습니다. (영상집 자막 기준)", None, "etc"),
- (11, 18, None, "용맥회 모교사랑 장학금 기부", "11월 18일 용맥회가 모교에 모교사랑 장학금을 기부했습니다.", None, "give"),
+ (11, 18, None, "용맥회 모교사랑 장학금 기부", "11월 18일 용맥회가 모교에 모교사랑 장학금을 기부했습니다. 모교발전기금 200만 원(누적 1,800만 원)입니다.", None, "give"),
  (12, 18, None, "한석만 동문 모교사랑 장학금 500만원", "12월 18일 모교사랑 장학금 500만원을 기부했습니다. (영상집 자막 기준)", None, "give"),
  (12, 26, None, "2025학년도 학교발전기금 장학증서 수여식", "12월 26일 모교에서 학교발전기금 장학증서 수여식이 열렸습니다.", None, "give"),
  (11, 7, None, "31대 회장단회의(8차)", "11월 7일 · 영상집 기록", None, "org"),
@@ -176,7 +176,8 @@ EXTRA_CSS = """<style>
 .meetline b{color:var(--blue);margin-right:6px;font-size:17px}
 .meetline span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
 .meetline span i{font-style:normal;color:var(--blue);font-weight:800;margin-right:6px}
-.card .noph{align-items:center;justify-content:center;padding:0;background:var(--deep);color:#f0d68a;font:800 clamp(40px,9vw,64px)/1 "Nanum Myeongjo",serif;letter-spacing:.12em}
+.card:not(.in-modal),.card.in-modal{container-type:inline-size}
+.card .noph{align-items:center;justify-content:center;padding:0;background:var(--deep,#0d2a5c);color:#f0d68a;font:800 28cqw/1 "Nanum Myeongjo",serif!important;font-size:28cqw!important;line-height:1!important;letter-spacing:.06em!important;white-space:nowrap;aspect-ratio:16/10!important;padding:0!important}
 .subh{margin:34px 0 14px;font-size:20px}
 .feat .vcr{margin-top:10px}
 .vcred{display:block;margin:8px 4px 0;font-size:14px;color:rgba(255,255,255,.85)}
