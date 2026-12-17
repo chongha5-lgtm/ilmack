@@ -13,6 +13,7 @@ def honpan(h, title, with_stats):
     h = h.replace("../beta2/hist/", "hist/").replace("../beta/", "")
     h = h.replace(' data-beta-link="1"', "").replace("/* ===== 연습판2: ", "/* ===== ")
     h = re.sub(r'<a class="mm"[^>]*href="matjip/"[^>]*>[^<]*</a>', "", h)       # 맛집 지도 제외
+    h = re.sub(r'<a class="mm hw"[^>]*href="histwork/"[^>]*>[^<]*</a>', "", h)  # 일맥역사관(작업중) 제외
     h = re.sub(r"<title>[^<]*</title>", "<title>%s</title>" % title, h, count=1)
     i = h.index("<!--BETA--><style>#beta-badge")
     j = h.index("<!--/BETA-->", i) + len("<!--/BETA-->")
