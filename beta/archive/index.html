@@ -88,14 +88,22 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 .tblgo{font:inherit;font-size:15px;font-weight:800;margin-left:12px;padding:6px 14px;border-radius:999px;border:0;background:var(--blue)!important;color:#fff!important;cursor:pointer;vertical-align:middle;min-height:36px;letter-spacing:0}
 .ynew{background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;padding:26px 22px;margin:14px 0;text-align:center;font-size:18px;line-height:1.6}
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style id="theme">:root{--ff:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif}html *{font-family:var(--ff)!important}h1,h2{font-weight:800!important;letter-spacing:-.03em}.mast{background:var(--bg)!important;color:var(--blue)!important;border-bottom:1px solid var(--line)!important}.mast small,.mast p{color:var(--soft)!important;opacity:1!important}.mast b.k{color:var(--red)!important}.mast a.back{color:var(--soft)!important}</style><style>.yrbar{display:flex;gap:10px;margin:18px 0 6px}.yrbar a{font:inherit;font-size:18px;font-weight:800;padding:10px 22px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.yrbar a[aria-current=page]{background:var(--blue);color:#fff}.yrbar a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.pend{background:var(--card);border-radius:14px;padding:18px 20px;margin:14px 0;color:var(--soft)}</style></head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style id="theme">:root{--ff:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif}html *{font-family:var(--ff)!important}h1,h2{font-weight:800!important;letter-spacing:-.03em}.mast{background:var(--bg)!important;color:var(--blue)!important;border-bottom:1px solid var(--line)!important}.mast small,.mast p{color:var(--soft)!important;opacity:1!important}.mast b.k{color:var(--red)!important}.mast a.back{color:var(--soft)!important}</style><style>.yrbar{display:flex;gap:10px;margin:18px 0 6px}.yrbar a{font:inherit;font-size:18px;font-weight:800;padding:10px 22px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.yrbar a[aria-current=page]{background:var(--blue);color:#fff}.yrbar a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.pend{background:var(--card);border-radius:14px;padding:18px 20px;margin:14px 0;color:var(--soft)}</style><style>
+.lf-search{display:block;width:100%;font:inherit;font-size:19px;padding:12px 16px;border:2px solid var(--blue);border-radius:12px;background:var(--bg);color:var(--ink);margin:10px 0 6px}
+.lf-g{background:var(--card);border-radius:12px;padding:6px 16px;margin:10px 0}
+.lf-g summary{font-size:20px;font-weight:800;padding:10px 0;cursor:pointer}.lf-g summary small{font-weight:500;color:var(--soft);font-size:16px}
+.lf-row{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:18px;line-height:1.65}
+.lf-row b{flex:none;width:78px;color:var(--blue)}.lf-row b small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.lf-row span{flex:1}.lf-row mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 2px}
+.lf-row[hidden]{display:none}.lf-none{padding:12px 4px;color:var(--soft);font-size:17px}
+</style></head>
 <body>
 <header class="mast"><div class="wrap">
 <small>제주제일고등학교 총동문회 · 一脈</small>
 <h1>총동문회 자료실</h1>
-<p>졸업생 수, 역대 회장, 연회비, 만만장학금까지. 총동문회의 기록을 한곳에 모았습니다.</p>
+<p>졸업생 수, 역대 회장, 연회비, 평생회비, 만만장학금까지. 총동문회의 기록을 한곳에 모았습니다.</p>
 </div></header>
-<nav class="sub" aria-label="자료실 바로가기"><div class="wrap"><a class="back" href="../">← 소식지</a><a href="#grad">졸업생 수</a><a href="#pres">역대 회장</a><a href="#dues">연회비</a><a href="#manman">만만장학금</a></div></nav>
+<nav class="sub" aria-label="자료실 바로가기"><div class="wrap"><a class="back" href="../">← 소식지</a><a href="#grad">졸업생 수</a><a href="#pres">역대 회장</a><a href="#dues">연회비</a><a href="#life">평생회비</a><a href="#manman">만만장학금</a></div></nav>
 
 <main class="wrap">
 <div class="yrbar" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2026년</a><a href="2025/">2025년</a></div>
@@ -137,6 +145,73 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 <div class="callout l2">가장 많이 낸 기수는 <b>24회 32명</b>입니다. 20대 기수(21~30회)에서 가장 많이 참여했습니다.</div>
 <p class="note">2023~2025년은 자료실의 년도별 납부금 현황입니다. 올해 납부액은 인원에 3만 원을 곱한 계산값입니다.</p>
 </div>
+</section>
+
+<section id="life" style="padding-top:26px">
+<h2 class="part">평생회비</h2>
+<p class="lead">평생회비를 내 주신 동문 여러분, 고맙습니다. 일고인 축제의 날 내지 45·46쪽 자료이며 2026년 4월 30일 기준입니다.</p>
+<div class="tiles">
+ <div class="tile"><div class="l">평생회비 납부 동문</div><div class="v">314<small>명</small></div><div class="s">20만원 236명 · 30만원 39명 · 50만원 39명</div></div>
+ <div class="tile"><div class="l">현재 잔액</div><div class="v">4,949<small>만원</small></div><div class="s">정기예금 4,499만 + 보통예금 450만</div></div>
+ <div class="tile"><div class="l">회관 건립 기금</div><div class="v">1,000<small>만원</small></div><div class="s">2024년 12월 12일 전달</div></div>
+ <div class="tile"><div class="l">가장 많은 기수</div><div class="v">24회<small></small></div><div class="s">31명 · 그다음 29회 18명, 30회 17명</div></div>
+</div>
+<h2 style="margin-top:26px;font-size:21px">회비 단계별 납부 인원</h2>
+<p class="lead">평생회비는 2022년 30만 원, 2023년 1월 14일 이사회부터 50만 원으로 조정되었습니다.</p>
+<div class="chart big" id="lf1"></div>
+<h2 style="margin-top:26px;font-size:21px">기수대별 납부 인원 <small style="font-size:15px;font-weight:400;color:var(--soft)">(기수 확인 중 1명 제외)</small></h2>
+<div class="chart big" id="lf2"></div>
+<h2 style="margin-top:26px;font-size:21px">평생회비 잔액 흐름</h2>
+<div class="chart big" id="lf3"></div>
+<p class="note">20만 원 단계 마지막 잔액 2,392만 원, 2022년 말 3,575만 원, 2026년 4월 30일 4,949만 원(회관 건립 기금 1,000만 원을 낸 뒤)입니다. 이자가 포함된 금액입니다.</p>
+<h2 style="margin-top:26px;font-size:21px">납부해 주신 동문 명단</h2>
+<p class="lead">기수 순서이며, 같은 기수 안에서는 가나다 순입니다. 이름이나 기수(예: 24회)를 입력하면 찾아 줍니다.</p>
+<input class="lf-search" id="lfq" type="search" placeholder="이름 또는 기수로 찾기" aria-label="평생회비 납부 동문 찾기" autocomplete="off">
+<div id="lfl">
+<details class="lf-g" open><summary>1~19회 <small>69명</small></summary><div class="lf-row" data-t="1회 김상택"><b>1회<small>(1명)</small></b><span>김상택</span></div>
+<div class="lf-row" data-t="6회 김성두"><b>6회<small>(1명)</small></b><span>김성두</span></div>
+<div class="lf-row" data-t="7회 고영필"><b>7회<small>(1명)</small></b><span>고영필</span></div>
+<div class="lf-row" data-t="8회 강대원 강성진 고두승 양중익 한경훈 한근세"><b>8회<small>(6명)</small></b><span>강대원, 강성진, 고두승, 양중익, 한경훈, 한근세</span></div>
+<div class="lf-row" data-t="9회 김수영 손인석"><b>9회<small>(2명)</small></b><span>김수영, 손인석</span></div>
+<div class="lf-row" data-t="10회 김광익 김광진 김동백 김영규 김영보 김우식 오승언 한영섭"><b>10회<small>(8명)</small></b><span>김광익, 김광진, 김동백, 김영규, 김영보, 김우식, 오승언, 한영섭</span></div>
+<div class="lf-row" data-t="11회 강치우 양치규"><b>11회<small>(2명)</small></b><span>강치우, 양치규</span></div>
+<div class="lf-row" data-t="12회 강택상 고용승 김성문"><b>12회<small>(3명)</small></b><span>강택상, 고용승, 김성문</span></div>
+<div class="lf-row" data-t="13회 강경문 김경주 김광수 김홍익 홍성보"><b>13회<small>(5명)</small></b><span>강경문, 김경주, 김광수, 김홍익, 홍성보</span></div>
+<div class="lf-row" data-t="14회 강성찬 강영철 김대호 김병립 김태희 김형중 김홍림 박영보 양석훈 이기봉 허기호"><b>14회<small>(11명)</small></b><span>강성찬, 강영철, 김대호, 김병립, 김태희, 김형중, 김홍림, 박영보, 양석훈, 이기봉, 허기호</span></div>
+<div class="lf-row" data-t="15회 김성준 김태요 한섭 홍택용"><b>15회<small>(4명)</small></b><span>김성준, 김태요, 한섭, 홍택용</span></div>
+<div class="lf-row" data-t="16회 김대흥 김상혁 김윤 문영식 윤양섭 현동수"><b>16회<small>(6명)</small></b><span>김대흥, 김상혁, 김윤, 문영식, 윤양섭, 현동수</span></div>
+<div class="lf-row" data-t="17회 김성도 김행석 양길현 양성봉 양성호 장황택 현창희"><b>17회<small>(7명)</small></b><span>김성도, 김행석, 양길현, 양성봉, 양성호, 장황택, 현창희</span></div>
+<div class="lf-row" data-t="18회 고창수 김원하 오경수 이연봉 임문범 정덕수 진홍국"><b>18회<small>(7명)</small></b><span>고창수, 김원하, 오경수, 이연봉, 임문범, 정덕수, 진홍국</span></div>
+<div class="lf-row" data-t="19회 강규진 강대임 고상돈 정경원 현길호"><b>19회<small>(5명)</small></b><span>강규진, 강대임, 고상돈, 정경원, 현길호</span></div></details>
+<details class="lf-g" open><summary>20~29회 <small>158명</small></summary><div class="lf-row" data-t="20회 강경원 고태신 김기호 김대식 김은형 김희철 박종길 양문호 양종수 오남순 우용구 이덕륭 임근형"><b>20회<small>(13명)</small></b><span>강경원, 고태신, 김기호, 김대식, 김은형, 김희철, 박종길, 양문호, 양종수, 오남순, 우용구, 이덕륭, 임근형</span></div>
+<div class="lf-row" data-t="21회 강경택 김윤식 문영봉 박용석 양성윤 오영수 이명돈 이성호 전익주 한상엽 현동식 황용철"><b>21회<small>(12명)</small></b><span>강경택, 김윤식, 문영봉, 박용석, 양성윤, 오영수, 이명돈, 이성호, 전익주, 한상엽, 현동식, 황용철</span></div>
+<div class="lf-row" data-t="22회 강경돈 고동원 김종철 김창석 김한철 백명철 송재호 양진호 양창기 이규남 이기창 이용민 현병관"><b>22회<small>(13명)</small></b><span>강경돈, 고동원, 김종철, 김창석, 김한철, 백명철, 송재호, 양진호, 양창기, 이규남, 이기창, 이용민, 현병관</span></div>
+<div class="lf-row" data-t="23회 강봉균 곽경부 곽경부 김경천 김영균 임철식 최영현 현용주 홍성모"><b>23회<small>(9명)</small></b><span>강봉균, 곽경부, 곽경부, 김경천, 김영균, 임철식, 최영현, 현용주, 홍성모</span></div>
+<div class="lf-row" data-t="24회 강언식 강인수 고상범 고성필 김대익 김덕련 김동현 김봉철 김영주 김태성 문성환 문정환 박성준 박승남 박종국 박중후 변민수 변철환 양경필 양윤구 오성진 오승훈 오진안 윤권중 조승균 한대복 한재익 허석 현경훈 현승철 현윤종"><b>24회<small>(31명)</small></b><span>강언식, 강인수, 고상범, 고성필, 김대익, 김덕련, 김동현, 김봉철, 김영주, 김태성, 문성환, 문정환, 박성준, 박승남, 박종국, 박중후, 변민수, 변철환, 양경필, 양윤구, 오성진, 오승훈, 오진안, 윤권중, 조승균, 한대복, 한재익, 허석, 현경훈, 현승철, 현윤종</span></div>
+<div class="lf-row" data-t="25회 강우준 권태욱 김석훈 김신 김창남 김철우 부군필 부용출 오지만 윤철선 이차건 임부훈 조명호 최창욱 현광식 현권수"><b>25회<small>(16명)</small></b><span>강우준, 권태욱, 김석훈, 김신, 김창남, 김철우, 부군필, 부용출, 오지만, 윤철선, 이차건, 임부훈, 조명호, 최창욱, 현광식, 현권수</span></div>
+<div class="lf-row" data-t="26회 강경돈 강용고 강용원 고동준 고수철 김성환 김유룡 김정준 문봉준 문정환 박성복 백상철 송형관 이창학 임성종 정종수 홍성철"><b>26회<small>(17명)</small></b><span>강경돈, 강용고, 강용원, 고동준, 고수철, 김성환, 김유룡, 김정준, 문봉준, 문정환, 박성복, 백상철, 송형관, 이창학, 임성종, 정종수, 홍성철</span></div>
+<div class="lf-row" data-t="27회 강희석 김수오 김종익 박성필 박영지 박원배 원용필 임병식 임정홍 정우철 한유용 홍경우"><b>27회<small>(12명)</small></b><span>강희석, 김수오, 김종익, 박성필, 박영지, 박원배, 원용필, 임병식, 임정홍, 정우철, 한유용, 홍경우</span></div>
+<div class="lf-row" data-t="28회 강상염 고동현 고원국 김남현 김영범 김용범 김태영 문성만 백범진 양기봉 양승익 오진석 이동철 이승용 이우석 이종인 한홍권"><b>28회<small>(17명)</small></b><span>강상염, 고동현, 고원국, 김남현, 김영범, 김용범, 김태영, 문성만, 백범진, 양기봉, 양승익, 오진석, 이동철, 이승용, 이우석, 이종인, 한홍권</span></div>
+<div class="lf-row" data-t="29회 강기탁 고정용 김일범 김재훈 김창석 문영찬 박상준 박성익 부경훈 손찬익 양해용 이영언 임정만 정기훈 조훈 주영훈 허성우 현석한"><b>29회<small>(18명)</small></b><span>강기탁, 고정용, 김일범, 김재훈, 김창석, 문영찬, 박상준, 박성익, 부경훈, 손찬익, 양해용, 이영언, 임정만, 정기훈, 조훈, 주영훈, 허성우, 현석한</span></div></details>
+<details class="lf-g" open><summary>30회 이후 <small>86명</small></summary><div class="lf-row" data-t="30회 강경호 고경남 고경택 고흥범 김근홍 김대성 김동만 김봉주 김성종 송시경 양기철 이경수 이종협 장원영 장은식 정부 한종생"><b>30회<small>(17명)</small></b><span>강경호, 고경남, 고경택, 고흥범, 김근홍, 김대성, 김동만, 김봉주, 김성종, 송시경, 양기철, 이경수, 이종협, 장원영, 장은식, 정부, 한종생</span></div>
+<div class="lf-row" data-t="31회 강필규 고동완 고승우 김남형 김상림 김형근 김호영 백승태 송현우 양상우 오상욱 임재현 현승훈 현요안"><b>31회<small>(14명)</small></b><span>강필규, 고동완, 고승우, 김남형, 김상림, 김형근, 김호영, 백승태, 송현우, 양상우, 오상욱, 임재현, 현승훈, 현요안</span></div>
+<div class="lf-row" data-t="32회 고태호 김용우 김형남 백종학 송남진 신용운 이성훈 이용석 전창범 허민구"><b>32회<small>(10명)</small></b><span>고태호, 김용우, 김형남, 백종학, 송남진, 신용운, 이성훈, 이용석, 전창범, 허민구</span></div>
+<div class="lf-row" data-t="33회 고용호 고용호 박시옥 이상섭"><b>33회<small>(4명)</small></b><span>고용호, 고용호, 박시옥, 이상섭</span></div>
+<div class="lf-row" data-t="34회 권순현 김신권 김인식 문유철 문재식 문지환 박시범 부진택 손지효 손찬국 윤보식 이충식 장창용 정성학 홍경훈"><b>34회<small>(15명)</small></b><span>권순현, 김신권, 김인식, 문유철, 문재식, 문지환, 박시범, 부진택, 손지효, 손찬국, 윤보식, 이충식, 장창용, 정성학, 홍경훈</span></div>
+<div class="lf-row" data-t="35회 송기택 한승진"><b>35회<small>(2명)</small></b><span>송기택, 한승진</span></div>
+<div class="lf-row" data-t="36회 김용철 문호진 변성찬"><b>36회<small>(3명)</small></b><span>김용철, 문호진, 변성찬</span></div>
+<div class="lf-row" data-t="37회 고덕훈 김정태 김태호 장만근"><b>37회<small>(4명)</small></b><span>고덕훈, 김정태, 김태호, 장만근</span></div>
+<div class="lf-row" data-t="38회 변동진 이승훈 진상형"><b>38회<small>(3명)</small></b><span>변동진, 이승훈, 진상형</span></div>
+<div class="lf-row" data-t="39회 김은관 양윤철 오태경 허제정"><b>39회<small>(4명)</small></b><span>김은관, 양윤철, 오태경, 허제정</span></div>
+<div class="lf-row" data-t="42회 김동진 양문혁 장규방 지상원"><b>42회<small>(4명)</small></b><span>김동진, 양문혁, 장규방, 지상원</span></div>
+<div class="lf-row" data-t="43회 서영남 현준영"><b>43회<small>(2명)</small></b><span>서영남, 현준영</span></div>
+<div class="lf-row" data-t="48회 고동효 좌시훈"><b>48회<small>(2명)</small></b><span>고동효, 좌시훈</span></div>
+<div class="lf-row" data-t="50회 장준호"><b>50회<small>(1명)</small></b><span>장준호</span></div>
+<div class="lf-row" data-t="53회 윤종훈"><b>53회<small>(1명)</small></b><span>윤종훈</span></div></details>
+<details class="lf-g" open><summary>기수 확인 중 <small>1명</small></summary><div class="lf-row" data-t="기수 확인 중 김동균"><b>?<small>(1명)</small></b><span>김동균</span></div></details>
+<p class="lf-none" id="lfn" hidden>찾는 분이 없습니다. 내지에 빠졌거나 이름이 다르면 총동문회 사무국으로 알려 주세요.</p>
+</div>
+<p class="note">1996~2005년 20만 원 납부자는 일부 빠져 있어 자료를 모으는 중입니다. 이름·기수에 잘못이 있으면 총동문회 사무국으로 알려 주세요. 내지와 같은 자료입니다.</p>
 </section>
 
 <h2 class="part" id="manman" style="padding-top:26px">만만장학금<button type="button" class="tblgo">표로 보기</button></h2>
@@ -345,5 +420,24 @@ const gt=document.getElementById("gtbl");G.forEach((g,i)=>{const r=gt.insertRow(
 })();
 </script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;pointer-events:auto;cursor:default}#beta-badge small{font-weight:500;opacity:.85;margin-left:4px}@media print{#beta-badge{display:none}}</style>
-<span id="beta-badge" title="연습판입니다. 확인 후 본판 반영하면 본판 주소에 올라갑니다.">연습판<small>검토용</small></span><a id="gc-admin" href="https://ilmack38.goatcounter.com/" target="_blank" rel="noopener" title="본판 방문 통계 (로그인 필요, 연습판에서만 보임)" style="position:fixed;left:12px;bottom:46px;z-index:99999;background:#1d3557;color:#fff;font:700 13px/1 'Noto Sans KR',sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3);text-decoration:none">📊 방문 통계</a><!--/BETA--></body>
+<span id="beta-badge" title="연습판입니다. 확인 후 본판 반영하면 본판 주소에 올라갑니다.">연습판<small>검토용</small></span><a id="gc-admin" href="https://ilmack38.goatcounter.com/" target="_blank" rel="noopener" title="본판 방문 통계 (로그인 필요, 연습판에서만 보임)" style="position:fixed;left:12px;bottom:46px;z-index:99999;background:#1d3557;color:#fff;font:700 13px/1 'Noto Sans KR',sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3);text-decoration:none">📊 방문 통계</a><!--/BETA--><script>
+(function(){
+const DEC=[["1~10회", 19], ["11~20회", 63], ["21~30회", 162], ["31~40회", 59], ["41~50회", 9], ["51회 이후", 1]];
+function d(){["lf1","lf2","lf3"].forEach(i=>{const e=document.getElementById(i);if(e)e.innerHTML=""});
+ vb2("lf1",[["20만원",236,"2006~2021"],["30만원",39,"2022"],["50만원",39,"2023~",1]],"명",true);
+ hb2("lf2",DEC,"명");
+ vb2("lf3",[["20만원 단계",2392,"끝 무렵"],["2022년 말",3575,"30만원 단계"],["2026.4.30",4949,"지금",1]],"만",true)}
+d();let w=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-w)>40){w=innerWidth;d()}});
+const q=document.getElementById("lfq"),rows=[].slice.call(document.querySelectorAll(".lf-row")),none=document.getElementById("lfn");
+const orig=rows.map(r=>r.querySelector("span").textContent);
+q.addEventListener("input",()=>{const k=q.value.trim().replace(/\s+/g," ");let hit=0;
+ rows.forEach((r,i)=>{const sp=r.querySelector("span");let ok=!k;
+  if(k){const m=/^(\d+)\s*회?$/.exec(k);ok=m?r.dataset.t.indexOf(m[1]+"회 ")==0:r.dataset.t.indexOf(k)>=0}
+  r.hidden=!ok;if(ok)hit++;
+  sp.innerHTML=orig[i];if(k&&ok&&!/^\d+\s*회?$/.test(k)&&!/[<>&]/.test(k)){sp.innerHTML=orig[i].split(k).join("<mark>"+k+"</mark>")}});
+ document.querySelectorAll(".lf-g").forEach(g=>{g.hidden=k&&!g.querySelector(".lf-row:not([hidden])");if(k)g.open=true});
+ none.hidden=!k||hit>0});
+})();
+</script>
+</body>
 </html>

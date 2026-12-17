@@ -133,6 +133,10 @@ def archive_2025(h):
 
 # 소식지·자랑스런 일고인은 build-beta2.py 가 만든 2안에서, 자료실·만만장학금은 본판 파일(손으로 고친 숫자·사진이 들어 있음)에서 가져온다
 import subprocess, sys
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location("add_lifetime", R / "tools/add-lifetime.py")
+_m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m)
+_lifetime = _m.add_lifetime
 for sub in ("", "archive", "manman", "pride"):
     d = B / sub
     d.mkdir(parents=True, exist_ok=True)
@@ -143,6 +147,7 @@ for sub in ("", "archive", "manman", "pride"):
             t = dues_split(t)
             t25 = archive_2025(t).replace('src="../img/', 'src="../../img/')
             t = archive_2026(t)
+            t = _lifetime(t)  # 평생회비 칸은 2026 자료실에만
             o25 = d / "2025" / "index.html"
             o25.parent.mkdir(exist_ok=True)
             o25.write_text(t25, encoding="utf-8")
