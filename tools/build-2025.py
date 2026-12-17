@@ -114,6 +114,8 @@ def build_events():
         alb = next((v for k, v in ALB.items() if k.startswith("%d-%d-" % (m, d)) and t.startswith(k.split("-", 2)[2])), None)
         if alb:
             o["alb"] = alb
+            if any(f.startswith("g/v/") for f in alb):
+                o["vc"] = 1
         for lm, ld, w, ls in LINKS:
             if (m, d) == (lm, ld) and w in t:
                 o["v"] = ls
@@ -139,6 +141,7 @@ EXTRA_CSS = """<style>
 .meetline b{color:var(--blue);margin-right:2px}
 .vcred{display:block;margin:8px 4px 0;font-size:14px;color:rgba(255,255,255,.85)}
 .vl{order:9;align-self:flex-start;display:inline-flex;flex-direction:column;margin-top:10px;padding:9px 14px;border-radius:10px;background:var(--blue);color:#fff!important;font-weight:700;text-decoration:none;font-size:15px}
+.vcr{font-size:12.5px;color:#667;margin-top:8px}
 .vl small{font-weight:500;font-size:12.5px;opacity:.85}
 /* ===== 2025판 전용 ===== */
 .yrs{display:flex;gap:6px;align-self:center}
@@ -237,7 +240,7 @@ body = f"""<body>
 
 {''.join(secs)}
 
-<footer><div class="wrap"><span>발행 제주제일고등학교 총동문회 (제31대) · 2025년 기록</span><span>출처 「제45회 일고인 축제의 날」 책자 26~29쪽 (사진도 책자에서 옮김)</span></div></footer>
+<footer><div class="wrap"><span>발행 제주제일고등학교 총동문회 (제31대) · 2025년 기록</span><span>출처 「제45회 일고인 축제의 날」 책자 26~29쪽 (사진도 책자에서 옮김)</span><span>일부 사진·영상: 17회 고종익 동문 유튜브</span></div></footer>
 
 <div id="y25" hidden role="dialog" aria-modal="true" aria-label="2025 一脈 영상집"><div class="in"><div class="hd"><h3>2025 一脈 영상집 · 사진으로 돌아보는 한 해<small>2025.01 ~ 2025.12 · 7분 35초</small></h3><button type="button" class="x" id="y25x">닫기 ✕</button></div><video controls playsinline preload="none" poster="{VID}y2025.jpg"></video></div></div>
 <script>(()=>{{const m=document.getElementById("y25"),v=m.querySelector("video"),c=()=>{{v.pause();m.hidden=true}};document.getElementById("y25b").addEventListener("click",()=>{{m.hidden=false;if(!v.src)v.src="{VID}y2025.mp4";v.play().catch(()=>{{}})}});document.getElementById("y25x").addEventListener("click",c);m.addEventListener("click",e=>{{if(e.target===m)c()}});document.addEventListener("keydown",e=>{{if(e.key==="Escape"&&!m.hidden)c()}})}})();</script>
@@ -247,7 +250,7 @@ body = f"""<body>
 const E=window.__E={js_data};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}})[c]);
 const alb=e=>e.alb&&e.alb.length>1?`<div class="alb" tabindex="0" aria-label="${{esc(e.t)}} 사진첩">${{e.alb.map((f,k)=>`<img loading="lazy" src="img/${{f}}" alt="${{esc(e.t)}} 사진 ${{k+1}}">`).join("")}}</div><div class="albn"><button type="button" data-d="-1" aria-label="앞 사진">‹</button><span><b>1</b> / ${{e.alb.length}}</span><button type="button" data-d="1" aria-label="다음 사진">›</button></div>`:"";
-const card=(e,i)=>{{const cv=e.img?`img/${{e.img}}.jpg`:(e.alb?`img/${{e.alb[0]}}`:null);return `<article class="card${{e.alb&&e.alb.length>1?" has-alb":""}}" id="e${{i}}">${{alb(e)}}${{cv?`<div class="ph"><img loading="lazy" src="${{cv}}" alt="${{esc(e.t)}}">${{e.alb&&e.alb.length>1?`<span class="cnt">사진 ${{e.alb.length}}장</span>`:""}}</div>`:`<div class="noph">${{esc(e.t)}}</div>`}}<div class="bd"><span class="date">${{esc(e.d)}}</span>${{cv?`<h3>${{esc(e.t)}}</h3>`:""}}${{e.p?`<p>${{esc(e.p)}}</p>`:""}}${{(e.v||[]).map(v=>`<a class="vl" href="${{esc(v[0])}}" target="_blank" rel="noopener">▶ ${{esc(v[1])}}${{v[2]?`<small>제작 ${{esc(v[2])}}</small>`:""}}</a>`).join("")}}</div></article>`}};
+const card=(e,i)=>{{const cv=e.img?`img/${{e.img}}.jpg`:(e.alb?`img/${{e.alb[0]}}`:null);return `<article class="card${{e.alb&&e.alb.length>1?" has-alb":""}}" id="e${{i}}">${{alb(e)}}${{cv?`<div class="ph"><img loading="lazy" src="${{cv}}" alt="${{esc(e.t)}}">${{e.alb&&e.alb.length>1?`<span class="cnt">사진 ${{e.alb.length}}장</span>`:""}}</div>`:`<div class="noph">${{esc(e.t)}}</div>`}}<div class="bd"><span class="date">${{esc(e.d)}}</span>${{cv?`<h3>${{esc(e.t)}}</h3>`:""}}${{e.p?`<p>${{esc(e.p)}}</p>`:""}}${{e.vc?`<p class="vcr">사진 일부: 17회 고종익</p>`:""}}${{(e.v||[]).map(v=>`<a class="vl" href="${{esc(v[0])}}" target="_blank" rel="noopener">▶ ${{esc(v[1])}}${{v[2]?`<small>제작 ${{esc(v[2])}}</small>`:""}}</a>`).join("")}}</div></article>`}};
 for(const g of document.querySelectorAll(".grid[data-c]")){{const ks=g.dataset.c.split(",");g.innerHTML=E.map((e,i)=>ks.includes(e.s)?card(e,i):"").join("")}}
 document.addEventListener("click",ev=>{{if(ev.target.closest(".vl")){{ev.stopPropagation();return}}const b=ev.target.closest(".albn button");if(!b)return;ev.stopPropagation();const a=b.closest(".card").querySelector(".alb");a.scrollBy({{left:(b.dataset.d==="1"?1:-1)*a.clientWidth,behavior:"smooth"}})}},true);
 document.addEventListener("scroll",ev=>{{const a=ev.target;if(!a.classList||!a.classList.contains("alb"))return;const n=Math.round(a.scrollLeft/a.clientWidth)+1;a.parentNode.querySelector(".albn b").textContent=n}},true);
