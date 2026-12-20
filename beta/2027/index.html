@@ -493,4 +493,10 @@ document.addEventListener("click",e=>{
 });
 </script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px}</style><span id="beta-badge">연습판<small>검토용</small></span><!--/BETA-->
+<script>(function(){var ls=[].slice.call(document.querySelectorAll("#menu a[href^='#']")),tick=0;if(!ls.length)return;
+var secs=ls.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});
+function spy(){tick=0;var y=innerHeight*.35,cur=-1;secs.forEach(function(sc,i){if(sc&&sc.getBoundingClientRect().top<=y)cur=i});
+ls.forEach(function(a,i){a.setAttribute("aria-current",i===cur?"true":"false")});
+if(cur>=0){var on=ls[cur];on.parentNode.scrollTo({left:on.offsetLeft-16,behavior:"smooth"})}}
+addEventListener("scroll",function(){if(!tick){tick=1;requestAnimationFrame(spy)}},{passive:true});addEventListener("resize",spy);spy()})()</script>
 </body></html>
