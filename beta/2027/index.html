@@ -378,7 +378,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 .board .pn{padding:4px 8px 18px 6px}.board .pn .sum{background:var(--card);border-left:4px solid var(--gold);padding:10px 14px;margin:0 0 10px}.board .pn p{margin:8px 0}
 @media(max-width:700px){.board .row{grid-template-columns:1fr 24px;grid-template-areas:"d a" "t t"}.board .row .dd{grid-area:d}.board .row .tag{display:none}.board .row b{grid-area:t}.board .row .ar{grid-area:a}}
 
-.hero27{position:relative;min-height:min(72vh,560px);color:#fff;overflow:hidden;background:#0d1a33 url(hero/hero.jpg) center/cover;display:flex;align-items:flex-end}
+.hero27{position:relative;min-height:min(72vh,560px);color:#fff;overflow:hidden;background:#0d1a33 url(hero/c1.jpg) center/cover;display:flex;align-items:flex-end}
 .hero27 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero27:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,50,.35),rgba(8,20,50,.55) 45%,rgba(8,20,50,.9))}
 .hero27 .wrap{position:relative;z-index:2;width:100%;padding-top:80px;padding-bottom:40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
@@ -394,11 +394,16 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <div class="demo"><div class="wrap">※ 노란 "예시" 표시는 모양 확인용 가짜 소식입니다. 진짜 소식이 생기면 지웁니다.</div></div>
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 2027년 소식지 (준비중)</span><div class="mmg"><span class="yrs" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2027</a><a href="../">2026</a><a href="../2025/">2025</a></span><a class="mm" href="../archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></header>
 <nav id="menu" aria-label="장 바로가기"><div class="wrap" id="menuw"></div></nav>
-<section class="hero27" aria-label="2027 一脈 소식 첫 화면"><video id="hv" autoplay muted loop playsinline preload="metadata" poster="hero/hero.jpg"><source src="hero/hero.mp4" type="video/mp4"></video>
+<section class="hero27" aria-label="2027 一脈 소식 첫 화면"><video id="hv" autoplay muted playsinline preload="metadata" poster="hero/c1.jpg"></video>
 <a class="hl" href="video/" target="_blank" rel="noopener" aria-label="영상관 열기"></a>
 <div class="wrap"><div><span class="pill">● 2027 一脈 소식지 <span class="ex" style="margin-left:6px">시안</span></span><h1>동문 속으로,<br>다시 <em>하나로 잇는 一脈</em></h1><p>총동문회의 새 소식과 행사 안내를 이곳에서 가장 먼저 만나 보세요.</p><div class="bt"><a class="f" href="#top">다음 행사 보기 →</a><a href="video/" target="_blank" rel="noopener">🎬 영상관</a></div></div>
 <div class="ph3" aria-hidden="true"><img src="../img/fest4.jpg" alt=""><img src="../img/fest5.jpg" alt=""><img src="../img/fest6.jpg" alt=""></div></div></section>
-<script>(function(){var v=document.getElementById("hv"),c=navigator.connection||{};if(c.saveData||(c.effectiveType&&/2g|3g/.test(c.effectiveType))||matchMedia("(prefers-reduced-motion:reduce)").matches){v.remove();return}v.play&&v.play().catch(function(){})})()</script>
+<script>(function(){var v=document.getElementById("hv"),c=navigator.connection||{};
+if(c.saveData||(c.effectiveType&&/2g|3g/.test(c.effectiveType))||matchMedia("(prefers-reduced-motion:reduce)").matches){v.remove();return}
+/* 짧은 영상 5개를 차례로 틀고, 들어올 때마다 시작 영상이 달라집니다. 새 영상은 hero 폴더에 c6.mp4 식으로 넣고 숫자만 늘리면 됩니다 */
+var N=5,i=Math.floor(Math.random()*N);
+function go(){v.poster="hero/c"+(i+1)+".jpg";v.src="hero/c"+(i+1)+".mp4";v.play().catch(function(){})}
+v.addEventListener("ended",function(){i=(i+1)%N;go()});go()})()</script>
 <section class="band" id="greet"><div class="wrap lead">
 <div>
 <h2>사랑하는 일맥 동문 여러분께 <span class="ex">예시</span></h2>
