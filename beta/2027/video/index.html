@@ -117,7 +117,7 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 .card .noph{align-items:center;justify-content:center;padding:0;background:var(--deep,#0d2a5c);color:#f0d68a;font:800 28cqw/1 "Nanum Myeongjo",serif!important;font-size:28cqw!important;line-height:1!important;letter-spacing:.06em!important;white-space:nowrap;aspect-ratio:16/10!important;padding:0!important}.pcar{position:relative;max-width:560px;margin:0 auto 18px}.pcar .tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;border-radius:12px;background:var(--card)}.pcar .tr::-webkit-scrollbar{display:none}.pcar .tr img{flex:none;width:100%;aspect-ratio:1/1;object-fit:contain;scroll-snap-align:center}.pcar .nv{position:absolute;top:45%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:26px;cursor:pointer}.pcar .nv.l{left:8px}.pcar .nv.r{right:8px}.pcar .ct{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.65);color:#fff;font-weight:700;font-size:14px;padding:3px 12px;border-radius:999px}.pcar .hint{margin:6px 0 0;color:var(--soft);font-size:14px;text-align:center}.simbar{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.simbar a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid #c9a93b;border-radius:999px;color:#5a4300;text-decoration:none;font-weight:700;background:#fff}.simbar a.on{background:#b8902f;color:#fff}.sc{flex:0 0 min(44vw,170px);scroll-snap-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;padding:0;cursor:pointer;font:inherit;text-align:left;color:var(--ink)}
 .sc .pi{position:relative;display:block;aspect-ratio:9/16;background:#07131c}.sc .pi img{width:100%;height:100%;object-fit:cover}.sc .vb{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-weight:700;font-size:13px;padding:3px 9px;border-radius:99px}
 .sc .pt{display:block;padding:8px 12px 12px}.sc small{display:block;color:var(--soft);font-size:12.5px}.sc b{display:block;font-size:15px;line-height:1.35;margin-top:2px}
-#sd video{display:block;width:100%;max-height:82vh;background:#000}#sd{width:min(92vw,420px)}
+#sd video{display:block;width:100%;max-height:82vh;background:#000}#sd{width:min(92vw,420px)}#ld{width:min(96vw,980px)}
 .vm{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:8px 2px;background:var(--bg);border-bottom:2px solid var(--blue);scrollbar-width:none}.vm::-webkit-scrollbar{display:none}.vm a{flex:1 0 auto;justify-content:center;min-height:42px;display:inline-flex;align-items:center;padding:0 10px;font-size:15px;border-radius:99px;background:var(--card);font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}.vm a:active,.vm a:focus-visible{background:var(--blue);color:#fff}html{scroll-behavior:smooth}.vs{scroll-margin-top:64px}
 </style>
 <style>
@@ -149,16 +149,17 @@ dialog{border:0;border-radius:14px;padding:0;width:min(94vw,860px);background:#0
 <p style="margin:24px 0"><a href="../" style="font-weight:700">‹ 소식지로 돌아가기</a></p>
 </main>
 <dialog id="dg"><div class="yb" id="yb"></div><button class="cl" id="cl">닫기</button></dialog>
+<dialog id="ld"><video id="lv" controls playsinline style="display:block;width:100%;background:#000"></video><button class="cl" id="lcl">닫기</button></dialog>
 <dialog id="sd"><video id="sv" controls playsinline></video><button class="cl" id="scl">닫기</button></dialog>
 <script>
 const R="../../";
-const card=(c,i)=>c.soon||!c.yt?`<div class="vc ${c.big?'big':''} soon"><span class="pi">${c.img?`<img src="${R}${c.img}" alt="">`:`<span class="ph">${c.ph||'준비 중'}</span>`}<span class="vb s">${c.tag||'준비 중'}</span></span><span class="pt"><small>${c.d||''}</small><b>${c.t}</b></span></div>`
+const card=(c,i)=>c.m?`<button type="button" class="vc ${c.big?'big':''}" data-m="${c.m}"><span class="pi"><img src="${R}${c.img}" alt=""><span class="vb">▶ 보기</span></span><span class="pt"><small>${c.d||''}</small><b>${c.t}</b></span></button>`:c.soon||!c.yt?`<div class="vc ${c.big?'big':''} soon"><span class="pi">${c.img?`<img src="${R}${c.img}" alt="">`:`<span class="ph">${c.ph||'준비 중'}</span>`}<span class="vb s">${c.tag||'준비 중'}</span></span><span class="pt"><small>${c.d||''}</small><b>${c.t}</b></span></div>`
 :`<button type="button" class="vc ${c.big?'big':''}" data-y="${c.yt}"><span class="pi"><img src="${R}${c.img}" alt=""><span class="vb">▶ 보기</span></span><span class="pt"><small>${c.d||''}</small><b>${c.t}</b></span></button>`;
 const fill=(id,a)=>document.getElementById(id).innerHTML=a.map(card).join("");
-fill("r1",[{big:1,ph:"一脈 역사관",t:"一脈 역사관 (합본 1편)",d:"연말 공개 예정",tag:"준비 중"}]);
-fill("r2",[1,2,3,4].map(n=>({ph:n+"단계",t:"우리들의 一脈 "+n+"단계",d:"구상 중"})));
+fill("r1",[{big:1,m:"films/hist.mp4",img:"2027/films/hist.jpg",t:"一脈 역사관 통합 다큐멘터리",d:"약 3분 35초 · 감상용 V1 (연습판 시험)"}]);
+fill("r2",[{yt:"BjtchmhLby4",img:"2027/films/ours1.jpg",t:"우리들의 一脈 1",d:"1편 · 유튜브"}].concat([2,3,4].map(n=>({ph:n+"단계",t:"우리들의 一脈 "+n+"단계",d:"구상 중"}))));
 const Y=[
-{t:"2026 一脈 통합본",d:"2026년 1월~12월 · 통합본 준비 중",ph:"2026",soon:1,tag:"준비 중"},
+{m:"films/y2026.mp4",img:"2027/films/y2026.jpg",t:"2026 一脈 연간영상 (1차 검토본)",d:"2026년 1월~12월 · 약 7분 23초"},
 {t:"2025 一脈 영상집",d:"2025년 1월~12월 · 7분 35초",img:"vid/y2025.jpg",soon:1,tag:"소식지 2026에서 보기"},
 {t:"2024 一脈 영상",d:"자료 정리 후 올립니다",ph:"2024",soon:1}];
 fill("r3",Y);
@@ -171,4 +172,8 @@ document.getElementById("r4").innerHTML=SH.map(c=>`<button type="button" class="
 const sd=document.getElementById("sd"),sv=document.getElementById("sv");
 document.getElementById("r4").addEventListener("click",e=>{const b=e.target.closest(".sc");if(!b)return;sv.src="../shorts/"+b.dataset.f+".mp4";sd.showModal();sv.play().catch(()=>{})});
 const scl=()=>{sv.pause();sv.removeAttribute("src");sd.close()};document.getElementById("scl").onclick=scl;sd.addEventListener("click",e=>{if(e.target===sd)scl()});
+
+const ld=document.getElementById("ld"),lv=document.getElementById("lv");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b||b.tagName!=="BUTTON")return;lv.src="../"+b.dataset.m;ld.showModal();lv.play().catch(()=>{})});
+const lcl=()=>{lv.pause();lv.removeAttribute("src");ld.close()};document.getElementById("lcl").onclick=lcl;ld.addEventListener("click",e=>{if(e.target===ld)lcl()});
 </script></body></html>
