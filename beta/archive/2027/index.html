@@ -111,7 +111,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 
 <section id="grad">
 <h2 class="part">기수별 졸업생 수</h2>
-<p class="lead">1회부터 70회까지, 졸업생이 이렇게 이어져 왔습니다. (70회는 2027년 2월 졸업 예정이라 졸업 뒤에 더합니다.) 막대를 누르면 그 기수의 숫자가 나옵니다.</p>
+<p class="lead">1회부터 70회까지, 졸업생이 이렇게 이어져 왔습니다. 막대를 누르면 그 기수의 숫자가 나옵니다.</p>
 <div class="tiles">
  <div class="tile"><div class="l">총 졸업생</div><div class="v">25,668<small>명</small></div><div class="s">1회(1958)~69회(2026) · 70회는 졸업 뒤 더함</div></div>
  <div class="tile"><div class="l">가장 많은 기수</div><div class="v">29회<small></small></div><div class="s">566명 (1986년 졸업)</div></div>
@@ -419,7 +419,7 @@ function gdraw(){
 document.querySelectorAll(".tblgo").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelector('.ytabs button[data-y="2026"]');if(t)t.click();const x=document.getElementById("tblbox");x.open=true;x.scrollIntoView({behavior:"smooth",block:"start"})}));
 document.querySelectorAll(".ytabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".ytabs button").forEach(x=>x.setAttribute("aria-selected",x===b));["2026","2027"].forEach(y=>{document.getElementById("mm"+y).hidden=(y!==b.dataset.y)})}));
 gdraw();let rw=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-rw)>40){rw=innerWidth;gdraw()}});
-const gt=document.getElementById("gtbl");G.forEach((g,i)=>{const r=gt.insertRow();[(i+1)+"회",1958+i,g].forEach(v=>r.insertCell().textContent=v)});
+const gt=document.getElementById("gtbl");G.forEach((g,i)=>{const r=gt.insertRow();[(i+1)+"회",1958+i,g].forEach(v=>r.insertCell().textContent=v)});{const r=gt.insertRow();r.style.color="var(--soft)";["70회",2027,"졸업 후"].forEach(v=>r.insertCell().textContent=v)}
 })();
 </script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;pointer-events:auto;cursor:default}#beta-badge small{font-weight:500;opacity:.85;margin-left:4px}@media print{#beta-badge{display:none}}</style>
