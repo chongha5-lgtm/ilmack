@@ -413,7 +413,6 @@ body.fs .hero27{min-height:100svh;box-sizing:border-box}
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 2027년 소식지 (준비중)</span><div class="mmg"><span class="yrs" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2027</a><a href="../">2026</a><a href="../2025/">2025</a></span><a class="mm" href="../archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></header>
 <nav id="menu" aria-label="장 바로가기"><div class="wrap" id="menuw"></div></nav>
 <section class="hero27" aria-label="2027 一脈 소식 첫 화면"><video id="hv" autoplay muted playsinline preload="metadata" poster="hero/c1.jpg"></video>
-<a class="hl" href="video/" target="_blank" rel="noopener" aria-label="영상관 열기"></a>
 <div class="nowbar"><button type="button" id="snd" class="snd" aria-label="소리 켜기" aria-pressed="false">🔇 소리 켜기</button><div class="np"><i class="dot"></i><span id="ntt">영상 불러오는 중</span><button type="button" id="nxt">다음 ›</button><a href="video/" target="_blank" rel="noopener">전체 ↗</a><b class="pg"><u id="pgb"></u></b></div></div>
 <div class="wrap"><div><span class="pill">● 2027 一脈 소식지 <span class="ex" style="margin-left:6px">시안</span></span><h1>동문 속으로,<br>다시 <em>하나로 잇는 一脈</em></h1><p>총동문회의 새 소식과 행사 안내를 이곳에서 가장 먼저 만나 보세요.</p><div class="bt"><a class="f" href="#top">다음 행사 보기 →</a><a href="video/" target="_blank" rel="noopener">🎬 영상관</a></div></div>
 <div class="ph3" aria-hidden="true"><img src="../img/fest4.jpg" alt=""><img src="../img/fest5.jpg" alt=""><img src="../img/fest6.jpg" alt=""></div></div></section>
@@ -421,7 +420,7 @@ body.fs .hero27{min-height:100svh;box-sizing:border-box}
 if(c.saveData||(c.effectiveType&&/^2g|slow-2g/.test(c.effectiveType))){v.remove();var b0=document.querySelector(".nowbar");if(b0)b0.remove();return}
 /* 짧은 영상 6개를 차례로 틀고, 들어올 때마다 시작 영상이 달라집니다. 새 영상은 hero 폴더에 c6.mp4 식으로 넣고 숫자만 늘리면 됩니다 */
 var N=6,i=Math.floor(Math.random()*N);
-var T=["일맥역사관 · 일고의 역사는 이어집니다","일맥역사관 · 노형벌로 이전한 교사","일맥역사관 · 축구장에 울린 함성","백호기 앞둔 축구부 훈련","전국체전 성화봉송","제37회 일고인의 밤 · 차돌가"];
+var T=["2025 신년하례회 · 동문회기 전달","2025 조직부·사업부 합동모임","2025 일맥야구단 격려방문","백호기 앞둔 축구부 훈련","전국체전 성화봉송","제37회 일고인의 밤 · 차돌가"];
 function go(){document.getElementById("ntt").textContent=T[i];v.poster="hero/c"+(i+1)+".jpg";v.src="hero/c"+(i+1)+".mp4";v.muted=sb.textContent.indexOf("끄기")<0;var r=v.play();if(r&&r.catch)r.catch(function(){["click","touchstart","scroll","keydown"].forEach(function(e){addEventListener(e,function(){v.play().catch(function(){})},{once:true,passive:true})})})}
 var sb=document.getElementById("snd");sb.addEventListener("click",function(){v.muted=!v.muted;sb.textContent=v.muted?"🔇 소리 켜기":"🔊 소리 끄기";sb.classList.toggle("on",!v.muted);sb.setAttribute("aria-pressed",!v.muted);if(v.paused)v.play().catch(function(){})});
 document.getElementById("nxt").onclick=function(){i=(i+1)%N;go()};v.addEventListener("timeupdate",function(){if(v.duration)document.getElementById("pgb").style.width=(v.currentTime/v.duration*100)+"%"});
