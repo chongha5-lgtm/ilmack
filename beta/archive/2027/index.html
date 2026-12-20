@@ -96,7 +96,8 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 .lf-row b{flex:none;width:78px;color:var(--blue)}.lf-row b small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
 .lf-row span{flex:1}.lf-row mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 2px}
 .lf-row[hidden]{display:none}.lf-none{padding:12px 4px;color:var(--soft);font-size:17px}
-</style></head>
+</style><style>.yrs2{display:flex;gap:8px;margin:6px 0 14px}.yrs2 a{display:inline-flex;align-items:center;min-height:34px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:800;font-size:14px}.yrs2 a[aria-current=page]{background:var(--blue);color:#fff}</style>
+</head>
 <body>
 <header class="mast"><div class="wrap">
 <small>제주제일고등학교 총동문회 · 一脈</small>
@@ -106,12 +107,11 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 <nav class="sub" aria-label="자료실 바로가기"><div class="wrap"><a class="back" href="../../2027/">← 2027 소식지</a><a href="#grad">졸업생 수</a><a href="#pres">역대 회장</a><a href="#life">평생회비</a><a href="#dues">연회비</a><a href="#manman">만만장학금</a></div></nav>
 
 <main class="wrap">
-<div class="yrbar" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2027년</a><a href="../">2026년</a><a href="../2025/">2025년</a></div>
 <div class="ynew" style="font-size:15px;padding:14px 16px;text-align:left">※ <b>2027년 칸 시험용</b>입니다. 해마다 같이 쓰는 <b>고정 자료</b>는 졸업생 수 · 역대 회장 · 평생회비(누적 명단, 새로 납부하신 분만 더함)이고, <b>해마다 바뀌는 자료</b>는 올해 졸업(70회) · 연회비 · 만만장학금입니다. 아래 숫자는 우선 2026년 값을 그대로 둔 <b>예시</b>이며, 1월 졸업식 뒤 2027년 값으로 바꿉니다.</div>
 
 <section id="grad">
 <h2 class="part">기수별 졸업생 수</h2>
-<p class="lead">1회부터 70회까지, 졸업생이 이렇게 이어져 왔습니다. (70회는 2027년 2월 졸업 예정이라 졸업 뒤에 더합니다.) 막대를 누르면 그 기수의 숫자가 나옵니다.</p>
+<p class="lead">1회부터 70회까지, 졸업생이 이렇게 이어져 왔습니다. 막대를 누르면 그 기수의 숫자가 나옵니다.</p>
 <div class="tiles">
  <div class="tile"><div class="l">총 졸업생</div><div class="v">25,668<small>명</small></div><div class="s">1회(1958)~69회(2026) · 70회는 졸업 뒤 더함</div></div>
  <div class="tile"><div class="l">가장 많은 기수</div><div class="v">29회<small></small></div><div class="s">566명 (1986년 졸업)</div></div>
@@ -198,7 +198,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 </section>
 <hr class="sp">
 <section id="dues" style="padding-top:26px">
-<h2 class="part">연회비</h2>
+<h2 class="part">연회비</h2><div class="yrs2" role="navigation" aria-label="연도 고르기"><a href="#dues" aria-current="page">2027</a><a href="../?v=2#dues">2026</a><a href="../2025/?v=2#dues">2025</a></div>
 <div>
 <h2 style="font-size:21px">2026년 연회비(3만 원) 납부 현황</h2>
 <p class="lead">2026년 1월 1일부터 11월 30일까지, 평생회비는 제외한 숫자입니다.</p>
@@ -217,7 +217,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 
 
 
-<h2 class="part" id="manman" style="padding-top:26px">만만장학금<button type="button" class="tblgo">표로 보기</button></h2>
+<h2 class="part" id="manman" style="padding-top:26px">만만장학금<button type="button" class="tblgo">표로 보기</button></h2><div class="yrs2" role="navigation" aria-label="연도 고르기"><a href="#manman" aria-current="page">2027</a><a href="../?v=2#manman">2026</a><a href="../2025/?v=2#manman">2025</a></div>
 <p class="lead">만만장학금은 해마다 새로 시작합니다. 연도를 눌러 지난해 자료도 볼 수 있습니다.</p>
 <div class="ytabs" role="tablist" aria-label="만만장학금 연도 고르기"><button type="button" role="tab" data-y="2026" aria-selected="true">2026년</button><button type="button" role="tab" data-y="2027" aria-selected="false">2027년</button></div>
 <div id="mm2026">
@@ -419,7 +419,7 @@ function gdraw(){
 document.querySelectorAll(".tblgo").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelector('.ytabs button[data-y="2026"]');if(t)t.click();const x=document.getElementById("tblbox");x.open=true;x.scrollIntoView({behavior:"smooth",block:"start"})}));
 document.querySelectorAll(".ytabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".ytabs button").forEach(x=>x.setAttribute("aria-selected",x===b));["2026","2027"].forEach(y=>{document.getElementById("mm"+y).hidden=(y!==b.dataset.y)})}));
 gdraw();let rw=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-rw)>40){rw=innerWidth;gdraw()}});
-const gt=document.getElementById("gtbl");G.forEach((g,i)=>{const r=gt.insertRow();[(i+1)+"회",1958+i,g].forEach(v=>r.insertCell().textContent=v)});
+const gt=document.getElementById("gtbl");G.forEach((g,i)=>{const r=gt.insertRow();[(i+1)+"회",1958+i,g].forEach(v=>r.insertCell().textContent=v)});{const r=gt.insertRow();r.style.color="var(--soft)";["70회",2027,"졸업 후"].forEach(v=>r.insertCell().textContent=v)}
 })();
 </script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;pointer-events:auto;cursor:default}#beta-badge small{font-weight:500;opacity:.85;margin-left:4px}@media print{#beta-badge{display:none}}</style>
