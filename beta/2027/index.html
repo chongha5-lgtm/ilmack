@@ -410,10 +410,10 @@ body.fs .hero27{min-height:100svh}
 <div class="wrap"><div><span class="pill">● 2027 一脈 소식지 <span class="ex" style="margin-left:6px">시안</span></span><h1>동문 속으로,<br>다시 <em>하나로 잇는 一脈</em></h1><p>총동문회의 새 소식과 행사 안내를 이곳에서 가장 먼저 만나 보세요.</p><div class="bt"><a class="f" href="#top">다음 행사 보기 →</a><a href="video/" target="_blank" rel="noopener">🎬 영상관</a></div></div>
 <div class="ph3" aria-hidden="true"><img src="../img/fest4.jpg" alt=""><img src="../img/fest5.jpg" alt=""><img src="../img/fest6.jpg" alt=""></div></div></section>
 <script>(function(){var v=document.getElementById("hv"),c=navigator.connection||{};
-if(c.saveData||(c.effectiveType&&/2g|3g/.test(c.effectiveType))||matchMedia("(prefers-reduced-motion:reduce)").matches){v.remove();var b0=document.getElementById("snd");if(b0)b0.remove();return}
+if(c.saveData||(c.effectiveType&&/^2g|slow-2g/.test(c.effectiveType))){v.remove();var b0=document.getElementById("snd");if(b0)b0.remove();return}
 /* 짧은 영상 6개를 차례로 틀고, 들어올 때마다 시작 영상이 달라집니다. 새 영상은 hero 폴더에 c6.mp4 식으로 넣고 숫자만 늘리면 됩니다 */
 var N=6,i=Math.floor(Math.random()*N);
-function go(){v.poster="hero/c"+(i+1)+".jpg";v.src="hero/c"+(i+1)+".mp4";v.play().catch(function(){})}
+function go(){v.poster="hero/c"+(i+1)+".jpg";v.src="hero/c"+(i+1)+".mp4";v.muted=sb.textContent.indexOf("끄기")<0;var r=v.play();if(r&&r.catch)r.catch(function(){["click","touchstart","scroll","keydown"].forEach(function(e){addEventListener(e,function(){v.play().catch(function(){})},{once:true,passive:true})})})}
 var sb=document.getElementById("snd");sb.addEventListener("click",function(){v.muted=!v.muted;sb.textContent=v.muted?"🔇 소리 켜기":"🔊 소리 끄기";sb.setAttribute("aria-pressed",!v.muted);if(v.paused)v.play().catch(function(){})});
 v.addEventListener("ended",function(){i=(i+1)%N;go()});go()})()</script>
 <script>(function(){var m=document.querySelector(".mast"),n=document.getElementById("menu"),h=document.querySelector(".hero27"),d=document.querySelector(".demo"),b=document.body;
