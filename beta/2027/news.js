@@ -16,3 +16,5 @@ window.NEWS=[
 {ex:1,kind:"record",sec:"festival",cat:"축제",date:"2027-03-25",img:"img/fest5.jpg",photos:["img/fest5.jpg","img/fest6.jpg","img/fest4.jpg"],t:"축제 준비 1차 점검 (기록 예시)",place:"총동문회 사무국",sum:"축제 관련 소식(준비·당일·후기)을 한곳에 모읍니다.",body:"축제 준비 과정이 들어갑니다."},
 {ex:1,kind:"record",sec:"alumni",cat:"기수",of:"26회 동기회 신년 하례 및 정기 모임",date:"2027-01-16",img:"img/fest4.jpg",photos:["img/fest4.jpg","img/fest5.jpg","img/fest6.jpg","img/fest1.jpg"],t:"26회 동기회 신년 하례 및 정기 모임 (후기)",place:"제주시 (예시)",sum:"26회 동문들의 새해 첫 만남, 현장 사진입니다.",body:"행사가 끝나면 같은 행사가 기록 카드로 이어집니다. 사진 최대 4장과 짧은 후기가 들어갑니다."}
 ];
+
+try{if(localStorage.getItem("noex")==="1")window.NEWS=window.NEWS.filter(function(x){return !x.ex})}catch(e){}
