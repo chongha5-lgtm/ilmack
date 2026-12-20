@@ -115,10 +115,231 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 #y25{position:fixed;inset:0;z-index:100;background:rgba(6,14,32,.92);display:flex;align-items:center;justify-content:center;padding:16px}#y25[hidden]{display:none}#y25 .in{width:min(1100px,100%);color:#fff}#y25 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}#y25 h3{margin:0;font-size:clamp(16px,2.4vw,22px)}#y25 h3 small{display:block;font-size:.7em;font-weight:400;opacity:.8;margin-top:2px}#y25 .x{background:var(--gold);color:var(--deep);border:0;border-radius:999px;font:inherit;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap}#y25 video{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;display:block}
 .yrs{display:flex;gap:6px;align-self:center;order:-1}.yrs a{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:800;font-size:15px}.yrs a[aria-current=page]{background:var(--blue);color:#fff}.yrs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.card:not(.in-modal),.card.in-modal{container-type:inline-size}
 .card .noph{align-items:center;justify-content:center;padding:0;background:var(--deep,#0d2a5c);color:#f0d68a;font:800 28cqw/1 "Nanum Myeongjo",serif!important;font-size:28cqw!important;line-height:1!important;letter-spacing:.06em!important;white-space:nowrap;aspect-ratio:16/10!important;padding:0!important}</style>
-<style>.card .noph{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:var(--deep);color:#f0d68a;font:800 40px/1 "Nanum Myeongjo",serif;letter-spacing:.06em}.months27{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.empty-m{background:var(--card);border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:4px}.empty-m b{color:var(--blue);font-size:18px}.empty-m span{color:var(--soft);font-size:13px}.plan{background:var(--card);border-left:4px solid var(--gold);padding:14px 18px;margin:0 0 22px}.yrs a{margin-left:10px;color:#fff}@media(max-width:700px){.months27{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
+
+<style id="meetline">.meetline{margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.meetline b{color:var(--blue);margin-right:6px;font-size:17px}.meetline span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}.meetline span i{font-style:normal;color:var(--blue);font-weight:800;margin-right:6px}</style>
+<style id="beta2-css">
+/* ===== 연습판2: 맨 위 고정 메뉴 ===== */
+html{scroll-padding-top:70px}
+nav#menu{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--blue);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+nav#menu .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav#menu .wrap::-webkit-scrollbar{display:none}
+nav#menu a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;font-size:17px;font-weight:700;color:var(--ink);background:var(--card);border-radius:999px;text-decoration:none;white-space:nowrap}
+nav#menu a[aria-current=true]{background:var(--blue);color:#fff}
+nav#menu a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* ===== 짧은 카드 (폰 2열 / PC 3열) ===== */
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.card{position:relative}
+.card:not(.in-modal){cursor:pointer;border-radius:6px;overflow:hidden;transition:transform .12s}
+.card:not(.in-modal):hover{transform:translateY(-2px)}
+.card:not(.in-modal):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card:not(.in-modal) .ph{aspect-ratio:4/3!important;position:relative}
+.card:not(.in-modal) .ph img{object-position:center 30%}
+.card:not(.in-modal) .ph.txt{background:#e9edf5}
+.card:not(.in-modal) .ph.txt img{object-fit:contain}
+.card:not(.in-modal) .noph{aspect-ratio:4/3;font-size:17px;line-height:1.3;padding:12px;position:relative;overflow:hidden}
+.card:not(.in-modal) .bd{padding:10px 12px 14px;gap:4px}
+.card:not(.in-modal) .bd>*:not(.date):not(h3):not(.pfh){display:none!important}
+.card:not(.in-modal) h3{font-size:17px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card:not(.in-modal) .pfh h3{margin-top:0}
+.card:not(.in-modal) .pf{width:56px;height:68px}
+.card:not(.in-modal) .pfh{position:relative}
+@media(min-width:701px){.card:not(.in-modal) h3{font-size:19px}}
+.date{font-size:15px}
+.vb{position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:4px 16px;border:0;border-radius:999px;background:rgba(196,42,47,.95);color:#fff;font:700 16px/1 "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.vb:focus-visible{outline:3px solid var(--gold)}
+.vb[hidden]{display:none!important}
+.vb.inline{position:static;display:inline-flex;margin-top:8px;box-shadow:none}
+.pfh .vb{bottom:0}
+/* ===== 팝업 (폰은 아래에서 올라오는 창) ===== */
+#pop{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,14,32,.72)}
+#pop[hidden]{display:none}
+#pop .sheet{width:min(760px,100%);max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;background:var(--bg);border-radius:18px 18px 0 0;overflow:hidden;animation:up .22s ease-out}
+@media(min-width:701px){#pop{align-items:center;padding:24px}#pop .sheet{border-radius:14px;max-height:90vh}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#pop .sheet{animation:none}}
+#pop .bar{flex:none;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+#pop .bar button{min-height:48px;padding:0 18px;border:0;border-radius:999px;font:700 17px/1 "Noto Sans KR",sans-serif;cursor:pointer}
+#pop .back{background:var(--card);color:var(--ink);width:100%;min-height:52px}
+#pop .foot{flex:none;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+#pop .foot button{border:0;border-radius:999px;font:700 17px/1 "Noto Sans KR",sans-serif;cursor:pointer}
+#pop .xx{background:var(--blue);color:#fff}
+#pop .body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#pop .body>.card{background:transparent}
+.card.in-modal{display:flex;flex-direction:column}
+.card.in-modal .bd{display:contents}
+.card.in-modal .ph{order:1;aspect-ratio:auto!important}
+.card.in-modal .ph img{height:auto;object-fit:contain}
+.card.in-modal .noph{order:1}
+.card.in-modal .vplay,.card.in-modal .ytplay{order:0;margin:0}
+.card.in-modal .vplay video{border-radius:0}
+.card.in-modal .ytplay .ytbox{border-radius:0}
+.card.in-modal .ytplay>a,.card.in-modal .vplay>a{margin:6px 18px}
+.card.in-modal .bd>*:not(.vplay):not(.ytplay){margin-left:18px;margin-right:18px}
+.card.in-modal .date{order:2;margin-top:16px;font-size:16px}
+.card.in-modal h3{order:3;font-size:clamp(22px,4.6vw,28px);margin-top:4px}
+.card.in-modal .pfh{order:2;margin-top:16px}
+.card.in-modal .vids{order:4;margin-top:12px;padding-top:0}
+.card.in-modal p{order:5;font-size:18px;line-height:1.75;margin-top:12px}
+.card.in-modal .gph{order:6}
+.card.in-modal .bd>*:last-child{margin-bottom:28px}
+body.pop-open{overflow:hidden}
+.vbtn,.vlink{font-size:16px}
+.vbtn{min-height:48px}
+/* ===== 올해의 자랑 (옆으로 넘기는 카드) ===== */
+#repGrid .rt{white-space:pre-line}
+a.pc,a.pc *{text-decoration:none!important}a.pc{color:inherit}
+#prideRail .pi.ph{position:relative;display:flex;align-items:flex-end;justify-content:center;background:#e9eefb;overflow:hidden}
+#prideRail .pi.ph{align-items:center}
+#prideRail .pi.ph img{width:132px;height:132px;max-width:none;border-radius:50%;object-fit:cover;object-position:50% 18%;border:4px solid #fff;box-shadow:0 0 0 5px #c9d6f5,0 4px 10px rgba(30,60,140,.18)}
+#prideRail .pi.ph.team img{width:100%;height:100%;border-radius:0;border:0;box-shadow:none;object-position:50% 50%}
+.pbd{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;font:800 14px/1 var(--ff,sans-serif);font-style:normal;color:#fff;letter-spacing:-.04em;box-shadow:0 1px 4px rgba(0,0,0,.25);flex:none}
+#prideRail .pi.ph .pbd{position:absolute;left:8px;top:8px}
+.plg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;margin:2px 0 12px;color:var(--soft,#555)}
+.plg .pbd{width:30px;height:30px;font-size:11px;box-shadow:none}
+.pbd-취임{background:#1f4aa8}.pbd-수상{background:#c9282d}.pbd-수훈{background:#7a3fc0}.pbd-기여{background:#1c8a4e}.pbd-승진{background:#d9731a}.pbd-합격,.pbd-취득{background:#0f8f94}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
+.rail .pc{flex:none;width:min(240px,64vw);scroll-snap-align:start;background:var(--bg);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;border:1px solid var(--line);text-align:left;font:inherit;color:inherit;padding:0}
+.rail .pc:focus-visible{outline:3px solid var(--gold)}
+.rail .pc .pi{position:relative;aspect-ratio:4/3;background:var(--blue);overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font:800 22px/1.2 "Nanum Myeongjo",serif;padding:10px;text-align:center}
+.rail .pc .pi img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.rail .pc .pi.wide{background:#07131c}.rail .pc .pi.wide img{object-fit:contain;object-position:center}
+.rail .pc .pt{padding:10px 12px 14px;display:flex;flex-direction:column;gap:3px}
+.rail .pc b{font:800 19px/1.3 "Nanum Myeongjo",serif}
+.rail .pc small{color:var(--red);font-weight:700;font-size:15px}
+.rail .pc span{font-size:15.5px;line-height:1.45}
+.rail .pc .art{margin-top:6px;font-size:15px;font-weight:700;color:var(--blue);text-decoration:underline}
+.rail .pc.more{background:var(--deep);color:#fff;justify-content:center;align-items:center;text-align:center;padding:20px;gap:8px;text-decoration:none}
+.rail .pc.more b{font-size:22px}
+/* ===== 대표행사 ===== */
+.years{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.years button{min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);font:800 19px/1 "Nanum Myeongjo",serif;cursor:pointer}
+.years button[aria-selected=true]{background:var(--blue);color:#fff}
+.rep-grid .rc{background:var(--card);border-radius:6px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;border:0;padding:0;text-align:left;font:inherit;color:inherit;position:relative}
+.rep-grid .rc:focus-visible{outline:3px solid var(--gold)}
+.rep-grid .rc .pi{aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--line)}
+.rep-grid .rc .pi img{width:100%;height:100%;object-fit:cover}
+.rep-grid .rc .pt{padding:10px 12px 14px;display:flex;flex-direction:column;gap:4px}
+.rep-grid .rc .kind{font-size:14px;font-weight:700;color:var(--red)}
+.rep-grid .rc b{font:800 19px/1.35 "Nanum Myeongjo",serif}
+/* ===== 2차 손질: 사진 크기 고정 · 아래 글자 한 단계 작게 ===== */
+.card:not(.in-modal) h3{font-size:16px}
+.card:not(.in-modal) .date{font-size:14px}
+@media(min-width:701px){.card:not(.in-modal) h3{font-size:18px}}
+.card:not(.in-modal) .noph{font-size:16px}
+.card:not(.in-modal) .pfh{display:flex;flex-direction:column-reverse;gap:0;margin:-10px -12px 0}
+.card:not(.in-modal) .pfh>div{padding:10px 12px 0}
+.card:not(.in-modal) .pf{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center;background:#e9edf5;border-radius:0}
+.card:not(.in-modal) .pfh .vb{bottom:auto;top:8px}
+.card.in-modal .ph{aspect-ratio:4/3!important;background:#111827}
+.card.in-modal .ph img{width:100%;height:100%;object-fit:contain}
+.rail .pc b{font-size:17px}
+.rail .pc small{font-size:14px}
+.rail .pc span{font-size:14.5px}
+.rail .pc .art{font-size:14px}
+.rail .pc .rt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rail .pc .vb{bottom:8px;right:8px}
+.rail .pc.hc .pi{display:flex;align-items:center;justify-content:center;background:#0f1d3d;color:#fff;aspect-ratio:3/4;padding:0}
+.rail .pc.hc .pi img{object-position:center}
+.hintro{padding:12px 16px 18px;text-align:center}.hintro img{display:block;width:auto;max-width:min(300px,72vw);max-height:46vh;object-fit:contain;margin:0 auto;border-radius:6px}.hintro .aiq{margin:8px 0 0}#pop.intro .foot{display:none}#pop.intro .sheet{max-height:none}@media(max-width:700px){#pop.intro .sheet{border-radius:18px 18px 0 0}}.aiq{font-size:14px;color:var(--soft);margin:10px 0 0}.hintro .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}.hintro .row button{min-height:48px;padding:0 22px;font-size:18px;font-weight:700;border-radius:999px;border:0;cursor:pointer}.hintro .go{background:var(--red);color:#fff}.hintro .no{background:var(--card);color:var(--ink);border:1px solid var(--line)!important}
+.rail .pc.hc .hn{font:800 40px/1 "Nanum Myeongjo",serif}
+.rail .pc.hc.soon{cursor:default;opacity:.85}
+.rail .pc.fsoon{cursor:default}.rail .pc.fsoon .pi{aspect-ratio:16/9}.rail .pc.fsoon .pi img{width:100%;height:100%}
+.rail .pc .vb.soonb{background:rgba(0,0,0,.45);box-shadow:none}
+@media(max-width:700px){
+.mast .wrap{padding-top:8px;padding-bottom:6px;gap:2px 12px}
+.mast b{font-size:22px}
+.mast span{font-size:12.5px}
+.mast .mmg{flex-wrap:nowrap;overflow-x:auto;gap:6px;width:100%;padding-bottom:2px;scrollbar-width:none}
+.mast .mmg::-webkit-scrollbar{display:none}
+.mast .mm{min-height:36px;padding:4px 12px;font-size:13.5px}
+nav#menu .wrap{padding-top:6px;padding-bottom:6px}
+nav#menu a{min-height:40px}
+}
+.rail,nav#menu .wrap{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+.rail.at-end,nav#menu .wrap.at-end{-webkit-mask-image:none;mask-image:none}
+.steps .vlink{display:inline-flex;align-items:center;min-height:40px;margin-left:8px;padding:0 14px;border-radius:999px;background:var(--red);color:#fff!important;text-decoration:none!important;font-weight:700;font-size:15px;white-space:nowrap;vertical-align:middle}
+.steps .vlink::before{content:"\25b6";font-size:11px;margin-right:6px}
+@media(prefers-color-scheme:dark){nav#menu a[aria-current=true],.years button[aria-selected=true],#pop .xx,.ghost-link{color:#0b1120!important}}
+/* 동문 동정 목록: 제목과 기사 보기만 (설명 줄은 숨김) */
+.people .pd{display:block;font-size:0;line-height:0;margin:0}
+.people .pd a{display:inline-flex;align-items:center;min-height:40px;margin-top:4px;font-size:15px;line-height:1.4;font-weight:700;color:var(--red)}
+/* ===== 함께한 마음 ===== */
+.heart-nums{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){.heart-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.heart-nums b{font-size:clamp(24px,3.4vw,38px)}
+.meter{margin-top:16px}
+.meter .bar{height:16px;background:var(--line);border-radius:8px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--blue);border-radius:8px}
+.meter .row{display:flex;justify-content:space-between;font-size:15px;color:var(--soft);margin-top:6px}
+.ghost-link{background:var(--blue)!important;color:#fff!important}
+.ghost-link::before{display:none!important}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style id='theme'>
+:root{--ff:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif}
+html *{font-family:var(--ff)!important}
+body{font-weight:400;letter-spacing:-.01em}
+h1,h2,h3,.rail .pc b,.heart-nums b,.nums b,.meet b,.years button,.noph{font-weight:800!important;letter-spacing:-.03em}
+.card h3{font-weight:700!important}
+.date,.vbtn,.vlink,.vb,.plist-btn,nav#menu a,.mm,.pc small,.rt{font-weight:700}
+.rail .pc b,.card:not(.in-modal) h3{line-height:1.35}
+.nums b,.meet b,.heart-nums b{font-weight:800!important}
+
+:root{--bg:light-dark(#ffffff,#0b1120);--card:light-dark(#f5f7fb,#121a2d);--line:light-dark(#e6eaf2,#222c42);--soft:light-dark(#5d6678,#a7b2c6)}
+.mast{background:var(--bg)!important;color:var(--blue)!important;border-bottom:1px solid var(--line)!important}
+.mast b{font-weight:800}.mast span{color:var(--soft);opacity:1}
+.mast .mm,.mast button.mm{background:var(--card)!important;color:var(--blue)!important}
+nav#menu{border-bottom:1px solid var(--line);box-shadow:none}
+nav#menu a{background:transparent;color:var(--soft)}
+nav#menu a[aria-current=true]{background:var(--blue);color:#fff}
+.hero{margin:14px max(3vw,10px);border-radius:26px;overflow:hidden}
+.hero .cap{padding-top:140px}
+.band{padding-top:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7vw,88px)}
+.sec-h{border-bottom:0;margin-bottom:28px}
+.sec-h h2{font-size:clamp(28px,3.6vw,42px)}
+.sec-h h2::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--red);margin-bottom:12px}
+.card:not(.in-modal){background:var(--bg);border-radius:20px;box-shadow:0 2px 16px rgba(16,24,40,.09)}
+#org .card:not(.in-modal),#class .card:not(.in-modal),#give .card:not(.in-modal){background:var(--bg)}
+.cal{background:var(--card)!important;color:var(--ink)!important}
+.cal .sub{opacity:1;color:var(--soft)}
+.mo{background:var(--bg);border-top:3px solid var(--line);border-radius:12px}
+.mo.hot{border-top-color:var(--blue)}
+.dot.c-org{box-shadow:inset 0 0 0 1.5px #aab4c8}
+.legend{color:var(--ink)}
+.nums{background:transparent;border:0;gap:12px}
+.nums div{background:var(--card);border-radius:18px;padding:20px 22px}
+.rail .pc{border:0;border-radius:20px;box-shadow:0 2px 16px rgba(16,24,40,.1)}
+.rail .pc .pi{background:var(--card);padding:0}
+.rail .pc .pi img{border-radius:0}
+.years button{border-width:1px}
+.vbtn{border-radius:999px}
+footer{border-top:0}
+.mast{border-bottom:1px solid var(--line)}
+#pop .sheet{border-radius:26px 26px 0 0}
+#heart,#pride,#rep{background:var(--card)!important}
+</style><style id="modal-fit">
+/* 카드를 눌렀을 때: 사진을 줄이고 검은 띠를 없애, 사진+날짜+제목+기본 설명이 한 화면에 보이게 */
+.card.in-modal{--pf:min(40vh,420px)}
+.card.in-modal .ph{aspect-ratio:auto!important;background:transparent!important;display:flex;justify-content:center;align-items:center;max-height:var(--pf)}
+.card.in-modal .ph img{width:auto!important;height:auto!important;max-width:100%;max-height:var(--pf);object-fit:contain!important;margin:0 auto}
+.card.in-modal .date{margin-top:10px!important;font-size:15px!important}
+.card.in-modal h3{margin-top:2px!important;font-size:clamp(20px,3.6vw,26px)!important}
+.card.in-modal p{margin-top:8px!important;font-size:17px!important;line-height:1.6!important}
+/* 사진첩: 사진 위 양옆의 큰 ‹ › 버튼, 사진 아래쪽에 번호 */
+.card.in-modal.has-alb{position:relative}
+.card.in-modal .alb{height:var(--pf);background:#f3f5fa!important;border-radius:0!important}
+.card.in-modal .alb img{flex:0 0 100%;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:contain!important}
+.card.in-modal .albn{display:contents!important}
+.card.in-modal .albn button{position:absolute;z-index:3;top:calc(var(--pf)/2 - 30px);width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--blue,#1747a6);font-size:34px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
+.card.in-modal .albn button[data-d="-1"]{left:10px}
+.card.in-modal .albn button[data-d="1"]{right:10px}
+.card.in-modal .albn span{position:absolute;z-index:3;top:calc(var(--pf) - 40px);left:50%;transform:translateX(-50%);background:rgba(0,0,0,.68);color:#fff;padding:4px 14px;border-radius:999px;font-size:16px;font-weight:700}
+</style>
+<style>.card .noph{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:var(--deep);color:#f0d68a;font:800 40px/1 "Nanum Myeongjo",serif;letter-spacing:.06em}.months27{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.empty-m{background:var(--card);border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:4px}.empty-m b{color:var(--blue);font-size:18px}.empty-m span{color:var(--soft);font-size:13px}.plan{background:var(--card);border-left:4px solid var(--gold);padding:14px 18px;margin:0 0 22px}@media(max-width:700px){.months27{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
 </head>
 <body>
-<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 2027년 소식지 (준비중)</span><div class="mmg"><a class="mm" href="../" rel="noopener">2026 소식지 보기 ›</a><a class="mm" href="../2025/" rel="noopener">2025 ›</a></div></div></header>
+<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 2027년 소식지 (준비중)</span><div class="mmg"><span class="yrs" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2027</a><a href="../">2026</a><a href="../2025/">2025</a></span><a class="mm" href="../archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></header>
 <section class="band" style="background:var(--deep);color:#fff"><div class="wrap"><h1>2027 一脈 소식지</h1><p>1월부터 소식이 생길 때마다 한 칸씩 채워 갑니다. 지금은 빈 틀입니다.</p></div></section>
 <section class="band"><div class="wrap"><div class="plan"><b>채우는 방법</b><br>① 소식이 생기면 해당 꼭지에 카드 한 장을 추가합니다. ② 사진은 행사별 폴더 한 곳에 모읍니다. ③ 기사 링크는 '자랑스런 일고인'과 '동문 동정'에 함께 올리고 '기사 보기'로 연결합니다. ④ 동문께 공개할 만큼 채워지면 "본판 반영"으로 올립니다.</div>
 <div class="sec-h"><h2>2027년 한 해 달력</h2><p>행사가 생기면 달마다 표시합니다.</p></div><div class="months27"><div class="empty-m"><b>1월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>2월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>3월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>4월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>5월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>6월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>7월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>8월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>9월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>10월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>11월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>12월</b><span>아직 소식이 없습니다</span></div></div></div></section>
