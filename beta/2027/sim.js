@@ -8,7 +8,7 @@
   var h='<div class="simbar"><b>날짜 시뮬레이션</b> 오늘이 → ';
   days.forEach(function(d){var on=(d[1]===""&&!window.SIM)||d[1]===t;h+='<a href="'+(d[1]?'?today='+d[1]:location.pathname+(location.search.replace(/[?&]today=[^&]*/,"").replace(/^&/,"?")))+'"'+(on?' class="on"':"")+'>'+d[0]+'</a>';});
   var nx=false;try{nx=localStorage.getItem("noex")==="1"}catch(e){}
-  h+='<a href="#" id="noexb"'+(nx?' class="on"':"")+'>'+(nx?"예시 켜기":"예시 끄기")+'</a>';
+  h+='<a href="#" id="noexb"'+(nx?' class="on"':"")+'>'+(nx?"예시 표시 보기":"실제 모습 보기")+'</a>';
   h+=(window.SIM?' <span>(지금 보는 날짜: '+t+')</span>':"")+'</div>';
   bar.insertAdjacentHTML("beforeend",h);
   var nb=document.getElementById("noexb");if(nb)nb.addEventListener("click",function(e){e.preventDefault();try{localStorage.setItem("noex",nx?"0":"1")}catch(x){}location.reload()});
