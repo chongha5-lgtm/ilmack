@@ -96,7 +96,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 .lf-row b{flex:none;width:78px;color:var(--blue)}.lf-row b small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
 .lf-row span{flex:1}.lf-row mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 2px}
 .lf-row[hidden]{display:none}.lf-none{padding:12px 4px;color:var(--soft);font-size:17px}
-</style><style>.yrs2{display:flex;gap:8px;margin:6px 0 14px}.yrs2 a{display:inline-flex;align-items:center;min-height:34px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:800;font-size:14px}.yrs2 a[aria-current=page]{background:var(--blue);color:#fff}</style>
+</style><style>.yrs2{display:flex;gap:8px;margin:6px 0 14px}.yrs2 a{display:inline-flex;align-items:center;min-height:34px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:800;font-size:14px}.yrs2 a[aria-current=page]{background:var(--blue);color:#fff}.bigd>summary{list-style:none;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--blue);color:#fff;font-size:18px;font-weight:800;cursor:pointer;margin:6px 0}.bigd>summary::-webkit-details-marker{display:none}.bigd>summary:before{content:"▼ ";font-size:13px;margin-right:6px}.bigd[open]>summary:before{content:"▲ "}#gtbl td:not(:first-child),#gtbl th:not(:first-child){text-align:right}</style>
 </head>
 <body>
 <header class="mast"><div class="wrap">
@@ -120,7 +120,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 </div>
 <div class="gchart" id="g1" style="margin-top:14px"></div>
 <p class="note">졸업 연도는 기수에 1957을 더한 값입니다(1회=1958). 자료: 총동문회 사무국 기수별 졸업 내역(합계 25,668명).</p>
-<details><summary>표로 보기 (69개 기수 + 70회 예정)</summary><table id="gtbl"><tr><th>기수</th><th>졸업 연도</th><th>졸업생(명)</th></tr></table></details>
+<details class="bigd"><summary>표로 보기 (69개 기수 + 70회 예정)</summary><table id="gtbl"><tr><th>기수 (졸업 연도)</th><th>졸업생(명)</th><th>누적(명)</th></tr></table></details>
 </section>
 <hr class="sp">
 <section id="pres">
@@ -236,7 +236,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 </div>
 </section>
 
-<details id="tblbox"><summary>표로 보기 (현황 26회)</summary><table id="tbl"><tr><th>기준일</th><th>참여 인원</th><th>모금액(만원)</th></tr></table></details>
+<details id="tblbox" class="bigd"><summary>표로 보기 (현황 26회)</summary><table id="tbl"><tr><th>기준일</th><th>참여 인원</th><th>모금액(만원)</th></tr></table></details>
 
 <section>
 <h2>참여는 이렇게 늘었어요</h2>
@@ -419,7 +419,7 @@ function gdraw(){
 document.querySelectorAll(".tblgo").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelector('.ytabs button[data-y="2026"]');if(t)t.click();const x=document.getElementById("tblbox");x.open=true;x.scrollIntoView({behavior:"smooth",block:"start"})}));
 document.querySelectorAll(".ytabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".ytabs button").forEach(x=>x.setAttribute("aria-selected",x===b));["2026","2027"].forEach(y=>{document.getElementById("mm"+y).hidden=(y!==b.dataset.y)})}));
 gdraw();let rw=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-rw)>40){rw=innerWidth;gdraw()}});
-const gt=document.getElementById("gtbl");G.forEach((g,i)=>{const r=gt.insertRow();[(i+1)+"회",1958+i,g].forEach(v=>r.insertCell().textContent=v)});{const r=gt.insertRow();r.style.color="var(--soft)";["70회",2027,"졸업 후"].forEach(v=>r.insertCell().textContent=v)}
+const gt=document.getElementById("gtbl");let cum=0;G.forEach((g,i)=>{cum+=g;const r=gt.insertRow();[(i+1)+"회 ("+(1958+i)+")",g,cum].forEach(v=>r.insertCell().textContent=v)});{const r=gt.insertRow();r.style.color="var(--soft)";["70회 (2027)","졸업 후","졸업 후"].forEach(v=>r.insertCell().textContent=v)}
 })();
 </script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;pointer-events:auto;cursor:default}#beta-badge small{font-weight:500;opacity:.85;margin-left:4px}@media print{#beta-badge{display:none}}</style>
