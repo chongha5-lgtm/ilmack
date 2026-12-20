@@ -139,11 +139,11 @@ dialog{border:0;border-radius:14px;padding:0;width:min(94vw,860px);background:#0
 <header class="mast"><div class="wrap"><b>一脈 영상실</b><span>제주제일고등학교 총동문회 · 2027 (연습판 시안)</span></div></header>
 <main class="wrap">
 <div class="vh"><h1>🎬 일맥 영상실</h1><p>옆으로 밀어서 보세요. 누르면 영상이 나옵니다.</p></div>
+<section class="vs"><h2>一脈 캠페인</h2><p class="sub">개척이가 알려 주는 일맥 이야기 (세로 영상, 새 편이 맨 앞)</p><div class="rail" id="r4"></div></section>
+<hr style="border:0;height:3px;background:var(--gold);margin:22px 0 6px;border-radius:2px">
 <section class="vs"><h2>一脈 역사관</h2><p class="sub">우리 일고의 역사를 한 편에 담았습니다.</p><div class="rail" id="r1"></div></section>
 <section class="vs"><h2>우리들의 一脈</h2><p class="sub">동문들의 이야기 4편 (구상 중)</p><div class="rail" id="r2"></div></section>
-<section class="vs"><h2>一脈 캠페인</h2><p class="sub">개척이가 알려 주는 일맥 이야기 (세로 영상, 새 편이 맨 앞)</p><div class="rail" id="r4"></div></section>
-<section class="vs"><h2>연도별 영상</h2><p class="sub">한 해의 행사 영상을 모았습니다.</p><div class="ytabs" id="yt" role="tablist"></div><div class="rail" id="r3"></div>
-<p class="hint">※ 2027 행사 영상은 내년 소식 올리기의 유튜브 링크가 모이면 여기 쌓입니다.</p></section>
+<section class="vs"><h2>연도별 영상</h2><p class="sub">한 해의 영상을 통합본 한 편씩 모았습니다. 옆으로 넘겨 보세요.</p><div class="rail" id="r3"></div></section>
 <p style="margin:24px 0"><a href="../" style="font-weight:700">‹ 소식지로 돌아가기</a></p>
 </main>
 <dialog id="dg"><div class="yb" id="yb"></div><button class="cl" id="cl">닫기</button></dialog>
@@ -155,17 +155,11 @@ const card=(c,i)=>c.soon||!c.yt?`<div class="vc ${c.big?'big':''} soon"><span cl
 const fill=(id,a)=>document.getElementById(id).innerHTML=a.map(card).join("");
 fill("r1",[{big:1,ph:"一脈 역사관",t:"一脈 역사관 (합본 1편)",d:"연말 공개 예정",tag:"준비 중"}]);
 fill("r2",[1,2,3,4].map(n=>({ph:n+"단계",t:"우리들의 一脈 "+n+"단계",d:"구상 중"})));
-const Y={"2026":[
-{t:"2026 一脈 발자취 ① 총동문회 활동",d:"2026 한 해",img:"img/footstep1.jpg",yt:"ous1xpTeyPs"},
-{t:"2026 一脈 발자취 ② 일고인 축제의 날",d:"5. 17.",img:"img/footstep2.jpg",yt:"0qNOIAB_uYk"},
-{t:"2026 一脈 발자취 ③ 모교와 함께 장학과 나눔",d:"졸업식 이후 업로드 예정",img:"img/footstep3.jpg",soon:1,tag:"준비 중"},
-{t:"2026 一脈 발자취 ④ 졸업기념과 기수별 행사",d:"2026 한 해",img:"img/footstep4.jpg",yt:"8MR-jNLE3RM"},
-{t:"백호기, 세대를 잇는 응원",d:"4. 9.~12.",img:"img/baekho.jpg",yt:"_UpxXsDKTFI"}],
-"2025":[{t:"2025 一脈 영상집",d:"2025년 1월~12월 · 7분 35초",img:"vid/y2025.jpg",soon:1,tag:"소식지 본판에서 보기"}],
-"2024":[{t:"2024 영상",d:"자료 정리 후 올립니다",ph:"2024",soon:1}]};
-const yt=document.getElementById("yt");
-function sy(y){yt.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.y===y));fill("r3",Y[y]);document.getElementById("r3").scrollLeft=0}
-Object.keys(Y).sort().reverse().forEach(y=>{const b=document.createElement("button");b.dataset.y=y;b.textContent=y+"년";b.onclick=()=>sy(y);yt.appendChild(b)});sy("2026");
+const Y=[
+{t:"2026 一脈 통합본",d:"2026년 1월~12월 · 통합본 준비 중",ph:"2026",soon:1,tag:"준비 중"},
+{t:"2025 一脈 영상집",d:"2025년 1월~12월 · 7분 35초",img:"vid/y2025.jpg",soon:1,tag:"소식지 2026에서 보기"},
+{t:"2024 一脈 영상",d:"자료 정리 후 올립니다",ph:"2024",soon:1}];
+fill("r3",Y);
 const dg=document.getElementById("dg"),yb=document.getElementById("yb");
 document.addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(!b||b.tagName!=="BUTTON"||b.parentNode===yt)return;yb.innerHTML='<iframe src="https://www.youtube.com/embed/'+b.dataset.y+'?autoplay=1&playsinline=1&rel=0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>';dg.showModal()});
 const cl=()=>{yb.innerHTML="";dg.close()};document.getElementById("cl").onclick=cl;dg.addEventListener("close",()=>yb.innerHTML="");
