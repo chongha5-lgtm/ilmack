@@ -114,7 +114,7 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 @media(prefers-reduced-motion:no-preference){.card.flash{animation:fl 1.6s ease}@keyframes fl{0%,40%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}}
 #y25{position:fixed;inset:0;z-index:100;background:rgba(6,14,32,.92);display:flex;align-items:center;justify-content:center;padding:16px}#y25[hidden]{display:none}#y25 .in{width:min(1100px,100%);color:#fff}#y25 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}#y25 h3{margin:0;font-size:clamp(16px,2.4vw,22px)}#y25 h3 small{display:block;font-size:.7em;font-weight:400;opacity:.8;margin-top:2px}#y25 .x{background:var(--gold);color:var(--deep);border:0;border-radius:999px;font:inherit;font-weight:700;padding:8px 16px;cursor:pointer;white-space:nowrap}#y25 video{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;display:block}
 .yrs{display:flex;gap:6px;align-self:center;order:-1}.yrs a{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:800;font-size:15px}.yrs a[aria-current=page]{background:var(--blue);color:#fff}.yrs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.card:not(.in-modal),.card.in-modal{container-type:inline-size}
-.card .noph{align-items:center;justify-content:center;padding:0;background:var(--deep,#0d2a5c);color:#f0d68a;font:800 28cqw/1 "Nanum Myeongjo",serif!important;font-size:28cqw!important;line-height:1!important;letter-spacing:.06em!important;white-space:nowrap;aspect-ratio:16/10!important;padding:0!important}</style>
+.card .noph{align-items:center;justify-content:center;padding:0;background:var(--deep,#0d2a5c);color:#f0d68a;font:800 28cqw/1 "Nanum Myeongjo",serif!important;font-size:28cqw!important;line-height:1!important;letter-spacing:.06em!important;white-space:nowrap;aspect-ratio:16/10!important;padding:0!important}.guide{background:var(--card);border-left:6px solid var(--gold);padding:6px 18px;margin:12px 0 0;font-size:17px}.guide p{margin:12px 0}</style>
 
 <style id="meetline">.meetline{margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.meetline b{color:var(--blue);margin-right:6px;font-size:17px}.meetline span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}.meetline span i{font-style:normal;color:var(--blue);font-weight:800;margin-right:6px}</style>
 <style id="beta2-css">
@@ -398,28 +398,34 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 행사 올리기 (기수 임원용)</span><div class="mmg"><a class="mm" href="../">← 2027 소식지로</a></div></div></header>
 <section class="band"><div class="wrap fm">
 <h1 style="font-size:clamp(28px,4vw,38px)">행사 올리기 <span class="ex">미리보기</span></h1>
-<p style="font-size:18px;color:var(--soft)">행사 사진 몇 장과 짧은 글만 있으면 됩니다. 올리신 내용은 <b>사무국이 확인(승인)한 뒤</b> 소식지에 나옵니다. 공지(앞으로 있을 행사)는 사무국으로 연락 주세요.</p>
+<div class="guide"><p><b>📢 공지·홍보 요청</b><br>앞으로 있을 행사의 공지와 홍보는 사무국으로 연락해 주세요.<br>연락처: <span class="ex">사무국 번호 넣을 자리</span></p>
+<p><b>📷 행사 결과 올리기</b><br>① 행사 사진 몇 장(최대 4장)과 짧은 글만 있으면 됩니다.<br>② 올려 주신 내용은 사무국이 확인한 뒤 소식지에 실립니다.</p></div>
 <form id="f" novalidate>
+<h2>무엇을 올릴까요</h2>
+<div class="opts" role="group" aria-label="올릴 종류"><label><input type="radio" name="kind" value="review" checked>행사 후기 (끝난 행사)</label><label><input type="radio" name="kind" value="notice">공지 요청 (앞으로 있을 행사)</label></div>
+<p id="kh" style="color:var(--soft);margin:8px 0 0">끝난 행사의 사진과 짧은 후기를 올립니다. 승인 뒤 소식지 기록에 나옵니다.</p>
 <h2>1. 어디에 실을까요</h2>
 <div class="opts" role="group" aria-label="게재 위치"><label><input type="checkbox" name="where" value="총동문 소식지" checked>총동문 소식지</label><label><input type="checkbox" name="where" value="기수 소식지">기수 소식지</label></div>
 <label class="l" for="grp">기수 / 모임 이름 *</label><input id="grp" type="text" placeholder="예) 26회 동기회">
 <h2>2. 행사 내용</h2>
-<label class="l" for="dt">행사 날짜 *</label><input id="dt" type="date">
+<label class="l" for="dt" id="dtl">행사 날짜 *</label><input id="dt" type="date">
 <label class="l" for="pl">장소</label><input id="pl" type="text" placeholder="예) 제주시 ○○식당">
 <label class="l" for="tt">한 줄 제목 *</label><input id="tt" type="text" placeholder="예) 신년 하례 및 정기 모임">
-<label class="l" for="sm">한 줄 소감 <small>(1~2문장)</small></label><textarea id="sm" placeholder="예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다."></textarea>
-<h2>3. 사진 (최대 4장)</h2>
+<label class="l" for="sm" id="sml">한 줄 소감 <small>(1~2문장)</small></label><textarea id="sm" placeholder="예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다."></textarea>
+<h2 id="h3">3. 사진 (최대 4장)</h2>
 <label class="drop" id="drop"><b>여기를 눌러 사진 고르기</b><span>폰은 앨범이나 카메라, PC는 끌어다 놓기도 됩니다</span><span style="color:var(--soft);font-size:14px">가로로 찍은 원본이 가장 좋아요 · 글씨나 날짜가 없는 사진 권장 · 자동으로 크기를 줄여 올려요</span><input id="ph" type="file" accept="image/*" multiple></label>
 <div class="thumbs" id="th"></div><p id="cnt" style="color:var(--soft);margin:6px 0 0"></p>
 <label class="l" for="yt">유튜브 영상 주소 <small>(있으면, 선택)</small></label><input id="yt" type="url" placeholder="https://www.youtube.com/...">
 <p style="color:var(--soft);margin:6px 0 0">영상 파일은 올리지 못해요. 영상은 유튜브에 올린 뒤 주소만 적어 주세요.</p>
 <h2>4. 확인</h2>
-<label class="l" for="ct">연락처 <small>(사무국 확인용 · 소식지에는 나오지 않아요)</small></label><input id="ct" type="tel" placeholder="010-0000-0000">
+<label class="l" for="ct" id="ctl">연락처 <small>(사무국 확인용 · 소식지에는 나오지 않아요)</small></label><input id="ct" type="tel" placeholder="010-0000-0000">
 <label class="l" for="cd">올리기 코드 *</label><input id="cd" type="text" placeholder="사무국이 기수 임원께 알려 드린 코드" autocomplete="off">
-<label class="agree"><input type="checkbox" id="ag"><span><b>게재 동의 (필수)</b><br>사진 속 동문과 내용을 소식지와 SNS에 올리는 것에 대해 동의를 받았습니다.</span></label>
+<div class="agree" style="display:block"><b>✅ 동의 (모두 체크해 주세요)</b>
+<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="ag" style="width:26px;height:26px;flex:none;margin-top:2px"><span>사진 속 동문들께 소식지와 SNS에 싣는 것을 미리 알리고 동의를 받았습니다.</span></label>
+<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="ag2" style="width:26px;height:26px;flex:none;margin-top:2px"><span>올린 사진과 글은 총동문회의 기록과 홍보(소식지·영상·SNS 등)에 쓰일 수 있음에 동의합니다.</span></label></div>
 <button type="submit" class="go">올리기</button><p class="err" id="er" role="alert"></p>
 </form>
-<div class="res" id="rs" hidden><b>미리보기 결과</b> (실제로는 저장되지 않았어요)<ol><li>사진은 사무국 드라이브의 비공개 폴더에 모입니다.</li><li>사무국이 확인하고 <b>승인</b>하면 소식지에 올라갑니다.</li><li>승인 전에는 다른 사람에게 보이지 않습니다.</li></ol><p id="sum" style="margin:10px 0 0;color:var(--soft)"></p></div>
+<div class="res" id="rs" hidden><b>미리보기 결과</b> (실제로는 저장되지 않았어요)<ol id="rl"></ol><p id="sum" style="margin:10px 0 0;color:var(--soft)"></p></div>
 </div></section>
 <script>
 const MAX=4,files=[];const $=id=>document.getElementById(id);
@@ -429,11 +435,21 @@ function draw(){$("th").innerHTML=files.map((o,i)=>`<figure><img src="${o.url}" 
 $("ph").addEventListener("change",e=>{$("er").textContent="";add([...e.target.files]);e.target.value=""});
 $("th").addEventListener("click",e=>{const b=e.target.closest("button");if(b){files.splice(+b.dataset.i,1);draw()}});
 const dr=$("drop");["dragover","drop"].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();if(t==="drop")add([...e.dataTransfer.files])}));
+const isN=()=>document.querySelector('input[name=kind]:checked').value==="notice";
+function mode(){const n=isN();
+ $("kh").textContent=n?"앞으로 있을 행사의 안내를 요청합니다. 바로 게시되지 않고 사무국에 요청으로 들어가며, 사무국이 카드뉴스로 만들어 알림소식에 올립니다.":"끝난 행사의 사진과 짧은 후기를 올립니다. 승인 뒤 소식지 기록에 나옵니다.";
+ $("dtl").textContent=n?"행사 예정 날짜 *":"행사 날짜 *";
+ $("sml").innerHTML=n?'안내 내용 <small>(시간·대상·신청 방법·마감일 등)</small>':'한 줄 소감 <small>(1~2문장)</small>';
+ $("h3").textContent=n?"3. 참고 사진·포스터 (있으면, 최대 4장)":"3. 사진 (최대 4장)";
+ $("ctl").innerHTML=n?'문의·신청 연락처 * <small>(카드뉴스에 들어갈 수 있어요)</small>':'연락처 <small>(사무국 확인용 · 소식지에는 나오지 않아요)</small>';
+ $("sm").placeholder=n?"예) 1월 15일(금) 저녁 6시 30분, 전 기수 동문 및 가족, 신청은 1월 10일까지":"예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다.";
+ document.querySelectorAll('input[name=where]').forEach(i=>{i.closest("label").style.display=n?"none":""});}
+document.querySelectorAll('input[name=kind]').forEach(i=>i.addEventListener("change",mode));
 $("f").addEventListener("submit",e=>{e.preventDefault();$("rs").hidden=true;
- const miss=[];if(!$("grp").value.trim())miss.push("기수·모임 이름");if(!$("dt").value)miss.push("행사 날짜");if(!$("tt").value.trim())miss.push("한 줄 제목");if(!$("cd").value.trim())miss.push("올리기 코드");
+ const miss=[];if(!$("grp").value.trim())miss.push("기수·모임 이름");if(!$("dt").value)miss.push("행사 날짜");if(!$("tt").value.trim())miss.push("한 줄 제목");if(!$("cd").value.trim())miss.push("올리기 코드");if(isN()&&!$("ct").value.trim())miss.push("문의 연락처");if(isN()&&!$("sm").value.trim())miss.push("안내 내용");
  if(miss.length){$("er").textContent="먼저 채워 주세요: "+miss.join(", ");return}
- if(!$("ag").checked){$("er").textContent="게재 동의에 체크해 주세요.";return}
- $("er").textContent="";$("sum").textContent=`${$("grp").value} · ${$("dt").value} · ${$("tt").value} · 사진 ${files.length}장`+($("yt").value?" · 유튜브 링크 있음":"");$("rs").hidden=false;$("rs").scrollIntoView({behavior:"smooth",block:"center"});
+ if(!$("ag").checked||!$("ag2").checked){$("er").textContent="동의 두 가지를 모두 체크해 주세요.";return}
+ $("er").textContent="";$("sum").textContent=(isN()?"[공지 요청] ":"[행사 후기] ")+`${$("grp").value} · ${$("dt").value} · ${$("tt").value} · 사진 ${files.length}장`+($("yt").value?" · 유튜브 링크 있음":"");$("rl").innerHTML=isN()?"<li>공지 요청은 <b>바로 게시되지 않고</b> 사무국에 요청으로 들어갑니다.</li><li>사무국이 확인하고 <b>카드뉴스로 만들어</b> 알림소식에 올립니다.</li><li>필요하면 사무국이 연락처로 확인 전화를 드립니다.</li>":"<li>사진은 사무국 드라이브의 비공개 폴더에 모입니다.</li><li>사무국이 확인하고 <b>승인</b>하면 소식지에 올라갑니다.</li><li>승인 전에는 다른 사람에게 보이지 않습니다.</li>";$("rs").hidden=false;$("rs").scrollIntoView({behavior:"smooth",block:"center"});
 });
 </script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px}</style><span id="beta-badge">연습판<small>검토용</small></span><!--/BETA-->
