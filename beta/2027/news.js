@@ -2,6 +2,7 @@
 // kind: "notice"=앞으로 있을 일(알림소식, 날짜가 지나면 알림에서 빠짐) / "record"=끝난 일(기록)
 // cat: 총동문회 | 모교 | 기수 | 기타 | 축제   sec(기록 꼭지): alumni(동문회소식) school(모교소식) etc(기타소식) festival(축제)
 // img: 카드 대표 사진(가로 원본 그대로) / photos: 눌렀을 때 작은 창에 보이는 사진(최대 4장) / cn: 알림소식 카드뉴스 이미지 파일(새 창 맨 위에 보임)
+// of: 이 기록이 어떤 공지의 후기인지(공지 제목). 후기가 올라오면 지난 공지 옆에 "후기 있음"이 보입니다.
 // ex:true 는 "예시" 표시(모양 확인용). 진짜 소식에서는 지웁니다.
 window.NEWS=[
 {ex:1,kind:"notice",cat:"총동문회",date:"2027-01-15",t:"신년 하례회",place:"제주시 (장소 예시)",sum:"새해 첫 모임입니다. 신청 마감 1월 10일.",body:"일시, 장소, 참석 대상, 신청 방법, 약도 같은 긴 안내가 여기에 들어갑니다. 길어도 카드 목록은 짧게 유지됩니다."},
@@ -11,5 +12,6 @@ window.NEWS=[
 {ex:1,kind:"record",sec:"alumni",cat:"총동문회",date:"2027-01-08",img:"img/fest1.jpg",photos:["img/fest1.jpg","img/fest4.jpg","img/fest5.jpg","img/fest6.jpg"],t:"신년 첫 회장단 회의 (기록 예시)",place:"총동문회 사무국",sum:"끝난 행사는 사진과 후기로 기록합니다.",body:"행사 뒤 사진과 후기가 들어갑니다."},
 {ex:1,kind:"record",sec:"school",cat:"모교",date:"2027-03-02",img:"img/jan4p.jpg",photos:["img/jan4p.jpg","img/jan24.jpg"],t:"입학식 축하 현수막 (기록 예시)",place:"모교",sum:"모교 소식은 행사 뒤 기록으로 올립니다.",body:"사진과 후기가 들어갑니다."},
 {ex:1,kind:"record",sec:"etc",cat:"기타",date:"2027-04-10",img:"img/apr9.jpg",photos:["img/apr9.jpg"],t:"장학기금 기탁 (기록 예시)",place:"총동문회 사무국",sum:"장학과 나눔, 동문 동정, 동호회 모임 소식입니다.",body:"사진과 후기가 들어갑니다."},
-{ex:1,kind:"record",sec:"festival",cat:"축제",date:"2027-03-25",img:"img/fest5.jpg",photos:["img/fest5.jpg","img/fest6.jpg","img/fest4.jpg"],t:"축제 준비 1차 점검 (기록 예시)",place:"총동문회 사무국",sum:"축제 관련 소식(준비·당일·후기)을 한곳에 모읍니다.",body:"축제 준비 과정이 들어갑니다."}
+{ex:1,kind:"record",sec:"festival",cat:"축제",date:"2027-03-25",img:"img/fest5.jpg",photos:["img/fest5.jpg","img/fest6.jpg","img/fest4.jpg"],t:"축제 준비 1차 점검 (기록 예시)",place:"총동문회 사무국",sum:"축제 관련 소식(준비·당일·후기)을 한곳에 모읍니다.",body:"축제 준비 과정이 들어갑니다."},
+{ex:1,kind:"record",sec:"alumni",cat:"기수",of:"26회 동기회 신년 하례 및 정기 모임",date:"2027-01-16",img:"img/fest4.jpg",photos:["img/fest4.jpg","img/fest5.jpg","img/fest6.jpg","img/fest1.jpg"],t:"26회 동기회 신년 하례 및 정기 모임 (후기)",place:"제주시 (예시)",sum:"26회 동문들의 새해 첫 만남, 현장 사진입니다.",body:"행사가 끝나면 같은 행사가 기록 카드로 이어집니다. 사진 최대 4장과 짧은 후기가 들어갑니다."}
 ];

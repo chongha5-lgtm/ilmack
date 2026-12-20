@@ -343,6 +343,12 @@ footer{border-top:0}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:var(--blue)}
 .tag.t-모교{background:#2a7a4b}.tag.t-기수{background:#a8641c}.tag.t-총동문회{background:var(--blue)}.tag.t-축제{background:var(--red)}
 .more{margin-top:18px;text-align:center}.more button,.more a{min-height:44px;padding:0 22px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:700 16px "Noto Sans KR",sans-serif;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.simbar{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.simbar a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid #c9a93b;border-radius:999px;color:#5a4300;text-decoration:none;font-weight:700;background:#fff}.simbar a.on{background:#b8902f;color:#fff}
+.card .date{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;white-space:normal}
+#secs .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){#secs .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){#secs .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#notice .grid{grid-template-columns:minmax(0,1fr)}}
+.past{margin-top:26px;border-top:2px solid var(--ink)}.past summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font:700 18px "Noto Sans KR",sans-serif}.past .dd{color:var(--soft)!important}.end{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--soft);color:#fff;font-size:13px;font-weight:700}
 .hide{display:none!important}
 dialog{border:0;border-radius:14px;max-width:min(680px,94vw);width:100%;padding:0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.55)}
 dialog .dh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}dialog .dh button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
@@ -360,13 +366,17 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <header class="mast"><div class="wrap"><b>一脈 공지</b><span>제주제일고등학교 총동문회 · 2027 공지·행사 안내</span><div class="mmg"><a class="mm" href="../" >← 2027 소식지로</a></div></div></header>
 <section class="band"><div class="wrap"><div class="sec-h"><h2>공지·행사 안내</h2><p>가까운 행사부터 보입니다. 제목을 누르면 그 자리에서 펼쳐집니다.</p></div>
 <div class="chips" id="chips" role="group" aria-label="구분 고르기"></div>
-<ul class="board" id="board"></ul><p class="empty-note" id="none" hidden>이 구분에는 앞으로 있을 안내가 없습니다.</p></div></section>
+<ul class="board" id="board"></ul>
+<details class="past" id="pastbox" hidden><summary>지난 공지 <span id="pastn" style="margin-left:8px;color:var(--soft);font-weight:500"></span></summary><ul class="board" id="past" style="border-top:0"></ul></details><p class="empty-note" id="none" hidden>이 구분에는 앞으로 있을 안내가 없습니다.</p></div></section>
 <script src="../news.js"></script>
+<script src="../sim.js"></script>
 <script>
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const today=new Date().toISOString().slice(0,10);
+const today=window.TODAY;
 const items=window.NEWS.filter(n=>n.kind==="notice"&&n.date>=today).sort((a,b)=>a.date<b.date?-1:1);
 const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.`);
+const pastItems=window.NEWS.filter(n=>n.kind==="notice"&&n.date<today).sort((a,b)=>a.date<b.date?1:-1);
+const recOf=n=>window.NEWS.find(r=>r.kind==="record"&&r.of===n.t&&(!window.SIM||r.date<=today));
 const cats=["전체","총동문회","모교","기수","축제"];let cur="전체";
 function draw(){
  document.getElementById("chips").innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join("");
@@ -375,10 +385,15 @@ function draw(){
  document.getElementById("board").innerHTML=list.map((n,i)=>`<li><button type="button" class="row" aria-expanded="false" aria-controls="p${i}"><span class="dd">${fmt(n.date)}</span><span class="tag t-${n.cat}">${n.cat}</span><b>${esc(n.t)}${n.ex?'<span class="ex">예시</span>':""}</b><span class="ar">▾</span></button><div class="pn" id="p${i}" hidden><div class="sum">${n.place?"<b>장소</b> "+esc(n.place)+"<br>":""}${esc(n.sum)}</div><p>${esc(n.body)}</p><p><a class="vbtn" href="view/?id=${window.NEWS.indexOf(n)}">자세히 보기 (카드뉴스·전체 내용) ›</a></p></div></li>`).join("");
 }
 document.addEventListener("click",e=>{
- const c=e.target.closest("[data-c]");if(c){cur=c.dataset.c;draw();return}
+ const c=e.target.closest("[data-c]");if(c){cur=c.dataset.c;draw();drawPast();return}
  const r=e.target.closest(".row");if(r){const p=document.getElementById(r.getAttribute("aria-controls")),o=r.getAttribute("aria-expanded")==="true";r.setAttribute("aria-expanded",!o);p.hidden=o;}
 });
-draw();
+function drawPast(){
+ const list=pastItems.filter(n=>cur==="전체"||n.cat===cur);
+ document.getElementById("pastbox").hidden=!pastItems.length;document.getElementById("pastn").textContent=list.length+"건";
+ document.getElementById("past").innerHTML=list.map(n=>{const r=recOf(n);return `<li><a class="row" style="text-decoration:none" href="view/?id=${window.NEWS.indexOf(n)}"><span class="dd">${fmt(n.date)}</span><span class="tag t-${n.cat}">${n.cat}</span><b>${esc(n.t)} <span class="end">종료</span>${r?' <span class="end" style="background:var(--blue)">후기 있음</span>':""}${n.ex?'<span class="ex">예시</span>':""}</b><span class="ar">›</span></a>${r?`<div style="padding:0 6px 12px"><a class="vbtn" href="../#alumni">후기 사진 보러 가기 ›</a></div>`:""}</li>`}).join("");
+}
+draw();drawPast();
 </script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px}</style><span id="beta-badge">연습판<small>검토용</small></span><!--/BETA-->
 </body></html>
