@@ -337,21 +337,81 @@ footer{border-top:0}
 .card.in-modal .albn span{position:absolute;z-index:3;top:calc(var(--pf) - 40px);left:50%;transform:translateX(-50%);background:rgba(0,0,0,.68);color:#fff;padding:4px 14px;border-radius:999px;font-size:16px;font-weight:700}
 </style>
 <style>.card .noph{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:var(--deep);color:#f0d68a;font:800 40px/1 "Nanum Myeongjo",serif;letter-spacing:.06em}.months27{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.empty-m{background:var(--card);border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:4px}.empty-m b{color:var(--blue);font-size:18px}.empty-m span{color:var(--soft);font-size:13px}.plan{background:var(--card);border-left:4px solid var(--gold);padding:14px 18px;margin:0 0 22px}@media(max-width:700px){.months27{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
-</head>
+<style>
+.empty-note{margin:0;color:var(--soft)}
+.ex{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;vertical-align:middle}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:var(--blue)}
+.tag.t-모교{background:#2a7a4b}.tag.t-기수{background:#a8641c}.tag.t-총동문회{background:var(--blue)}.tag.t-축제{background:var(--red)}
+.more{margin-top:18px;text-align:center}.more button,.more a{min-height:44px;padding:0 22px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:700 16px "Noto Sans KR",sans-serif;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.hide{display:none!important}
+.th{font-size:clamp(24px,3vw,32px);margin:0 0 14px}.th small{font:500 15px "Noto Sans KR",sans-serif;color:var(--soft);margin-left:8px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;gap:6px;min-height:150px;padding:18px 20px;border-radius:14px;background:var(--card);border:2px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .12s,border-color .12s}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);border-color:var(--blue);outline:none}
+.tile .ic{font-size:34px;line-height:1}.tile b{font:800 24px "Nanum Myeongjo",serif}.tile .ds{font-size:15px;color:var(--soft)}.tile .nn{margin-top:auto;font-weight:700;color:var(--blue);font-size:15px}
+.tile.big{background:var(--blue);color:#fff;border-color:var(--blue)}.tile.big .ds,.tile.big .nn{color:#fff;opacity:.95}
+.nextb{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px 20px;margin:0 0 24px;border-radius:14px;background:var(--deep);color:#fff;cursor:pointer;border:0;width:100%;text-align:left;font:inherit}
+.nextb .dday{font:800 34px "Nanum Myeongjo",serif;color:#f0d68a}.nextb span.l{font-size:14px;opacity:.85;display:block}.nextb b{font-size:20px}
+@media(max-width:800px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:130px;padding:14px}.tile b{font-size:20px}}
+dialog{border:0;border-radius:14px;max-width:min(680px,94vw);width:100%;padding:0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}dialog .dh button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
+dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dialog .db .sum{background:var(--card);border-left:4px solid var(--gold);padding:10px 14px;margin:12px 0}
+.demo{background:#fff8e1;color:#5a4300;border-bottom:1px solid #e7d28a;font-size:14px}.demo .wrap{padding-top:8px;padding-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.chips button{min-height:44px;padding:0 18px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:700 16px "Noto Sans KR",sans-serif;border-radius:999px;cursor:pointer}.chips button[aria-pressed=true]{background:var(--blue);color:#fff}
+.board{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}.board li{border-bottom:1px solid var(--line)}
+.board .row{width:100%;display:grid;grid-template-columns:110px 84px 1fr 28px;gap:12px;align-items:center;min-height:56px;padding:8px 6px;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.board .row b{font-size:17px}.board .row .dd{font-weight:700;color:var(--red)}.board .row .ar{color:var(--soft);transition:transform .2s}.board .row[aria-expanded=true] .ar{transform:rotate(180deg)}
+.board .pn{padding:4px 8px 18px 6px}.board .pn .sum{background:var(--card);border-left:4px solid var(--gold);padding:10px 14px;margin:0 0 10px}.board .pn p{margin:8px 0}
+@media(max-width:700px){.board .row{grid-template-columns:1fr 24px;grid-template-areas:"d a" "t t"}.board .row .dd{grid-area:d}.board .row .tag{display:none}.board .row b{grid-area:t}.board .row .ar{grid-area:a}}
+</style></head>
 <body>
+<div class="demo"><div class="wrap">※ 노란 "예시" 표시는 모양 확인용 가짜 소식입니다. 진짜 소식이 생기면 지웁니다.</div></div>
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 2027년 소식지 (준비중)</span><div class="mmg"><span class="yrs" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2027</a><a href="../">2026</a><a href="../2025/">2025</a></span><a class="mm" href="../archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></header>
-<section class="band" style="background:var(--deep);color:#fff"><div class="wrap"><h1>2027 一脈 소식지</h1><p>1월부터 소식이 생길 때마다 한 칸씩 채워 갑니다. 지금은 빈 틀입니다.</p></div></section>
-<section class="band"><div class="wrap"><div class="plan"><b>채우는 방법</b><br>① 소식이 생기면 해당 꼭지에 카드 한 장을 추가합니다. ② 사진은 행사별 폴더 한 곳에 모읍니다. ③ 기사 링크는 '자랑스런 일고인'과 '동문 동정'에 함께 올리고 '기사 보기'로 연결합니다. ④ 동문께 공개할 만큼 채워지면 "본판 반영"으로 올립니다.</div>
-<div class="sec-h"><h2>2027년 한 해 달력</h2><p>행사가 생기면 달마다 표시합니다.</p></div><div class="months27"><div class="empty-m"><b>1월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>2월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>3월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>4월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>5월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>6월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>7월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>8월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>9월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>10월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>11월</b><span>아직 소식이 없습니다</span></div><div class="empty-m"><b>12월</b><span>아직 소식이 없습니다</span></div></div></div></section>
-<section class="band" id="greet"><div class="wrap"><div class="sec-h"><h2>인사말</h2><p>새 회장단의 인사말이 들어갈 자리입니다.</p></div><div class="grid"><article class="card"><div class="noph" aria-hidden="true">一脈</div><div class="bd"><span class="date">2027. . .</span><h3>(소식 제목)</h3><p>소식이 생기면 여기에 채웁니다.</p></div></article></div></div></section>
-<section class="band" id="rep" style="background:var(--card)"><div class="wrap"><div class="sec-h"><h2>一脈 행사</h2><p>올해의 대표 행사 영상과 소식이 들어갈 자리입니다.</p></div><div class="grid"><article class="card"><div class="noph" aria-hidden="true">一脈</div><div class="bd"><span class="date">2027. . .</span><h3>(소식 제목)</h3><p>소식이 생기면 여기에 채웁니다.</p></div></article></div></div></section>
-<section class="band" id="dept"><div class="wrap"><div class="sec-h"><h2>부서별 활동</h2><p>각 부 모임과 간담회 소식이 들어갈 자리입니다.</p></div><div class="grid"><article class="card"><div class="noph" aria-hidden="true">一脈</div><div class="bd"><span class="date">2027. . .</span><h3>(소식 제목)</h3><p>소식이 생기면 여기에 채웁니다.</p></div></article></div></div></section>
-<section class="band" id="school" style="background:var(--card)"><div class="wrap"><div class="sec-h"><h2>모교와 함께</h2><p>입학식·수능 응원 등 후배 곁의 소식이 들어갈 자리입니다.</p></div><div class="grid"><article class="card"><div class="noph" aria-hidden="true">一脈</div><div class="bd"><span class="date">2027. . .</span><h3>(소식 제목)</h3><p>소식이 생기면 여기에 채웁니다.</p></div></article></div></div></section>
-<section class="band" id="give"><div class="wrap"><div class="sec-h"><h2>장학과 나눔</h2><p>장학기금 기탁과 나눔 소식이 들어갈 자리입니다.</p></div><div class="grid"><article class="card"><div class="noph" aria-hidden="true">一脈</div><div class="bd"><span class="date">2027. . .</span><h3>(소식 제목)</h3><p>소식이 생기면 여기에 채웁니다.</p></div></article></div></div></section>
-<section class="band" id="class" style="background:var(--card)"><div class="wrap"><div class="sec-h"><h2>기수·회별 소식</h2><p>졸업기념과 회별 모임 소식이 들어갈 자리입니다.</p></div><div class="grid"><article class="card"><div class="noph" aria-hidden="true">一脈</div><div class="bd"><span class="date">2027. . .</span><h3>(소식 제목)</h3><p>소식이 생기면 여기에 채웁니다.</p></div></article></div></div></section>
-<section class="band" id="pride"><div class="wrap"><div class="sec-h"><h2>자랑스런 일고인</h2><p>기사 링크와 함께 자랑스러운 동문 소식이 들어갈 자리입니다.</p></div><div class="grid"><article class="card"><div class="noph" aria-hidden="true">一脈</div><div class="bd"><span class="date">2027. . .</span><h3>(소식 제목)</h3><p>소식이 생기면 여기에 채웁니다.</p></div></article></div></div></section>
-<section class="band" id="people" style="background:var(--card)"><div class="wrap"><div class="sec-h"><h2>동문 동정</h2><p>동호회·모임과 동문 소식이 들어갈 자리입니다.</p></div><div class="grid"><article class="card"><div class="noph" aria-hidden="true">一脈</div><div class="bd"><span class="date">2027. . .</span><h3>(소식 제목)</h3><p>소식이 생기면 여기에 채웁니다.</p></div></article></div></div></section>
-<section class="band close" id="end"><div class="wrap"><div><h2>마무리 인사</h2><p>연말에 한 해를 정리하는 글이 들어갈 자리입니다.</p></div></div></section>
+<nav id="menu" aria-label="장 바로가기"><div class="wrap" id="menuw"></div></nav>
+<section class="band" id="top"><div class="wrap"><div id="next"></div><h2 class="th">무엇을 볼까요? <small>누르면 그 소식으로 갑니다</small></h2><div class="tiles" id="tiles"></div><p class="plan" style="margin-top:20px"><b>보는 순서</b> 앞으로 있을 일은 <b>알림소식</b>에서 보고, 행사가 끝나면 사진과 후기가 나머지 칸에 기록으로 남습니다.</p></div></section>
+<main id="secs"></main>
 <footer><div class="wrap"><span>발행 제주제일고등학교 총동문회 · 2027년</span></div></footer>
+<dialog id="dlg"><div class="dh"><b>자세히 보기</b><button type="button" id="dx">닫기 ✕</button></div><div class="db" id="dbody"></div></dialog>
+<script src="news.js"></script>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today=new Date().toISOString().slice(0,10);
+const N=window.NEWS;
+const up=N.filter(n=>n.kind==="notice"&&n.date>=today).sort((a,b)=>a.date<b.date?-1:1);
+const rec=sec=>N.filter(n=>n.kind==="record"&&n.sec===sec).sort((a,b)=>a.date<b.date?1:-1);
+const ex=n=>n.ex?'<span class="ex">예시</span>':"";
+const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.`);
+const card=(n,i)=>`<article class="card" tabindex="0" role="button" data-id="${N.indexOf(n)}" aria-label="${esc(n.t)} 자세히 보기"><div class="noph" aria-hidden="true">一脈</div><div class="bd"><span class="date">${fmt(n.date)} <span class="tag t-${n.cat}">${n.cat}</span>${ex(n)}</span><h3>${esc(n.t)}</h3></div></article>`;
+const SECS=[
+ {id:"notice",t:"알림소식",d:"앞으로 있을 행사와 공지 · 가까운 날짜순",items:up,notice:1},
+ {id:"alumni",t:"동문회소식",d:"총동문회와 기수 행사 기록(졸업기념·기수행사)",items:rec("alumni")},
+ {id:"school",t:"모교소식",d:"모교와 함께한 소식",items:rec("school")},
+ {id:"etc",t:"기타소식",d:"장학과 나눔 · 동문 동정 · 동호회 모임",items:rec("etc")},
+ {id:"festival",t:"축제",d:"일고인 축제의 날 준비부터 후기까지 한곳에",items:rec("festival").concat(up.filter(n=>n.cat==="축제"))}
+];
+let html="",menu="";
+for(const s of SECS){
+  if(!s.items.length) continue;               // 소식이 없는 메뉴는 숨김
+  menu+=`<a href="#${s.id}">${s.t}</a>`;
+  const shown=s.items.slice(0,s.notice?4:4),rest=s.items.slice(4);
+  html+=`<section class="band" id="${s.id}"${s.id==="alumni"||s.id==="etc"?' style="background:var(--card)"':''}><div class="wrap"><div class="sec-h"><h2>${s.t}</h2><p>${s.d}</p></div><div class="grid">${shown.map(card).join("")}</div>${rest.length?`<div class="grid hide" id="${s.id}-more" style="margin-top:22px">${rest.map(card).join("")}</div><div class="more"><button type="button" data-more="${s.id}">더 보기 (${rest.length})</button></div>`:""}${s.notice?'<div class="more"><a href="notice/" target="_blank" rel="noopener">공지 게시판 전체 보기 (새 창) ›</a></div>':""}</div></section>`;
+}
+menu+='<a href="../archive/" target="_blank" rel="noopener">자료실 ›</a>';
+document.getElementById("secs").innerHTML=html;document.getElementById("menuw").innerHTML=menu;
+const T={notice:["📢","앞으로 있을 행사와 공지를 한눈에"],alumni:["🏛️","총동문회·기수 행사 기록"],school:["🏫","모교와 함께한 소식"],etc:["🤝","장학·동문 동정·동호회"],festival:["🎏","일고인 축제의 날 모음"]};
+let tl="";for(const s of SECS){if(!s.items.length)continue;const t=T[s.id];tl+=`<a class="tile${s.id==="notice"?" big":""}" href="#${s.id}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${s.t}</b><span class="ds">${t[1]}</span><span class="nn">${s.items.length}건 ›</span></a>`;}
+tl+='<a class="tile" href="../archive/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂️</span><b>자료실</b><span class="ds">총동문회 자료 · 영상 모음 (새 창)</span><span class="nn">열기 ›</span></a>';
+document.getElementById("tiles").innerHTML=tl;
+if(up[0]){const n=up[0],d=Math.round((new Date(n.date)-new Date(today))/864e5);document.getElementById("next").innerHTML=`<button type="button" class="nextb" data-id="${N.indexOf(n)}"><span><span class="l">다음 행사</span><span class="dday">${d===0?"오늘":"D-"+d}</span></span><span><span class="l">${fmt(n.date)} · ${n.cat}</span><b>${esc(n.t)}</b></span></button>`;}
+const dlg=document.getElementById("dlg");
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".card[data-id]")){e.preventDefault();e.target.click();}});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-id]");
+ if(b){const n=N[+b.dataset.id];document.getElementById("dbody").innerHTML=`<span class="tag t-${n.cat}">${n.cat}</span>${ex(n)}<h3>${esc(n.t)}</h3><div class="sum"><b>${fmt(n.date)}</b>${n.place?" · "+esc(n.place):""}<br>${esc(n.sum)}</div><p>${esc(n.body)}</p>`;dlg.showModal();}
+ const m=e.target.closest("[data-more]");
+ if(m){document.getElementById(m.dataset.more+"-more").classList.remove("hide");m.remove();}
+ if(e.target.id==="dx"||e.target===dlg)dlg.close();
+});
+</script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px}</style><span id="beta-badge">연습판<small>검토용</small></span><!--/BETA-->
 </body></html>
