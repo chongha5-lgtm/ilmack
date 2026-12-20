@@ -406,7 +406,7 @@ body.fs .hero27{min-height:100svh;box-sizing:border-box}
 .hero27 .np .pg{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.2)}.hero27 .np .pg u{display:block;height:100%;width:0;background:#f3c969;text-decoration:none}
 .hero27 .np span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(40vw,420px)}
 @media(max-width:800px){.hero27 .nowbar{left:14px;right:14px;justify-content:flex-start}.hero27 .np span{max-width:34vw}.hero27 .wrap{padding-bottom:84px}}
-.hero27 .snd.on{background:#fff;color:#0d2a5c}
+.hero27 .snd.on{background:#fff;color:#0d2a5c}.hero27 .np .snd{min-height:34px;padding:0 12px;font-size:14px;border-width:1.5px;box-shadow:none;flex:none}
 
 /* 폰: 모든 칸을 옆으로 넘기기 */
 .hero27 .lk{margin:16px 0 0;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.hero27 .lk a{color:#fff;text-decoration:underline;text-underline-offset:4px;opacity:.95;padding:6px 0}.hero27 .lk i{opacity:.5;font-style:normal}
@@ -428,8 +428,8 @@ body.noex .ex{display:none!important}
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 2027년 소식지 (준비중)</span><div class="mmg"><span class="yrs" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2027</a><a href="../">2026</a><a href="../2025/">2025</a></span></div></div></header>
 <nav id="menu" aria-label="장 바로가기"><div class="wrap" id="menuw"></div></nav>
 <section class="hero27" aria-label="2027 一脈 소식 첫 화면"><video id="hv" autoplay muted playsinline preload="metadata" poster="hero/k1.jpg"></video>
-<div class="nowbar"><button type="button" id="snd" class="snd" aria-label="소리 켜기" aria-pressed="false">🔇 소리 켜기</button><div class="np"><i class="dot"></i><span id="ntt">영상 불러오는 중</span><button type="button" id="nxt">다음 ›</button><a href="video/" target="_blank" rel="noopener">전체 ↗</a><b class="pg"><u id="pgb"></u></b></div></div>
-<div class="wrap"><div><span class="pill">● 2027 一脈 소식지 <span class="ex" style="margin-left:6px">시안</span></span><h1>동문 속으로,<br>다시 <em>하나로 잇는 一脈</em></h1><p>총동문회의 새 소식과 행사 안내를 이곳에서 가장 먼저 만나 보세요.</p><p class="lk"><a href="post/" target="_blank" rel="noopener">📷 행사 올리기</a><i>·</i><a href="../archive/" target="_blank" rel="noopener">🗂️ 총동문회 자료실</a><i>·</i><a href="video/" target="_blank" rel="noopener">🎬 일맥 영상실</a></p></div>
+<div class="nowbar"><div class="np"><i class="dot"></i><span id="ntt">영상 불러오는 중</span><button type="button" id="snd" class="snd" aria-label="소리 켜기" aria-pressed="false">🔇 소리 켜기</button><b class="pg"><u id="pgb"></u></b></div></div>
+<div class="wrap"><div><h1>동문 속으로,<br>다시 <em>하나로 잇는 一脈</em></h1><p>총동문회의 새 소식과 행사 안내를 이곳에서 가장 먼저 만나 보세요.</p><p class="lk"><a href="post/" target="_blank" rel="noopener">📷 행사 올리기</a><i>·</i><a href="../archive/" target="_blank" rel="noopener">🗂️ 총동문회 자료실</a><i>·</i><a href="video/" target="_blank" rel="noopener">🎬 일맥 영상실</a></p></div>
 </div></section>
 <script>(function(){var v=document.getElementById("hv"),c=navigator.connection||{};
 if(c.saveData||(c.effectiveType&&/^2g|slow-2g/.test(c.effectiveType))){v.remove();var b0=document.querySelector(".nowbar");if(b0)b0.remove();return}
@@ -438,7 +438,7 @@ var N=12,i=0,F=[1,2,3,4,5,6,7,8,9,10,11,12];v.volume=.7;
 var T=["제37회 일고인의 밤 · 차돌가 합창","一脈 역사관 · 우리가 기록한 오늘","2025 신년하례회 · 동문회기 전달","38회 관악산 원보훈련 · 축문","백호기 2026 · 세대를 잇는 응원","2026 제45회 일고인 축제의 날","용맥회·청맥회 합동 송년회","축구부 송년회 · 한목소리 자랑가","우리들의 一脈 · 제1부","28회 환갑잔치 · 청춘의 환갑","39회 졸업 30주년 · 후배 사랑","44회 졸업 25주년 · 함께 더한 25년"];
 function go(){var n=F[i];document.getElementById("ntt").textContent=T[n-1];v.poster="hero/k"+n+".jpg";v.src="hero/k"+n+".mp4";v.muted=sb.textContent.indexOf("끄기")<0;var r=v.play();if(r&&r.catch)r.catch(function(){["click","touchstart","scroll","keydown"].forEach(function(e){addEventListener(e,function(){v.play().catch(function(){})},{once:true,passive:true})})})}
 var sb=document.getElementById("snd");sb.addEventListener("click",function(){v.muted=!v.muted;sb.textContent=v.muted?"🔇 소리 켜기":"🔊 소리 끄기";sb.classList.toggle("on",!v.muted);sb.setAttribute("aria-pressed",!v.muted);if(v.paused)v.play().catch(function(){})});
-document.getElementById("nxt").onclick=function(){i=(i+1)%N;go()};v.addEventListener("timeupdate",function(){if(v.duration)document.getElementById("pgb").style.width=(v.currentTime/v.duration*100)+"%"});
+v.addEventListener("timeupdate",function(){if(v.duration)document.getElementById("pgb").style.width=(v.currentTime/v.duration*100)+"%"});
 v.addEventListener("ended",function(){i=(i+1)%N;go()});
 var away=0;function stop(){if(!v.paused){away=1;v.pause()}}function back(){if(away&&!document.hidden){away=0;v.play().catch(function(){})}}
 document.addEventListener("visibilitychange",function(){document.hidden?stop():back()});addEventListener("blur",stop);addEventListener("focus",back);addEventListener("pagehide",stop);
