@@ -381,7 +381,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 .hero27{position:relative;min-height:min(72vh,560px);color:#fff;overflow:hidden;background:#0d1a33 url(hero/c1.jpg) center/cover;display:flex;align-items:flex-end}
 .hero27 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero27:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,50,.35),rgba(8,20,50,.55) 45%,rgba(8,20,50,.9))}
-.hero27 .wrap{position:relative;z-index:2;width:100%;padding-top:80px;padding-bottom:40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero27 .wrap{position:relative;z-index:2;width:100%;padding-top:80px;padding-bottom:76px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
 .hero27 .hl{position:absolute;inset:0;z-index:1}.hero27 .wrap{pointer-events:none}.hero27 .wrap a,.hero27 .wrap button{pointer-events:auto}.hero27 .snd{position:absolute;z-index:3;right:14px;bottom:14px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.5);color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}.hero27 .pill{display:inline-block;padding:5px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);font-size:14px;font-weight:700}
 .hero27 h1{font-size:clamp(34px,5.6vw,64px);line-height:1.12;margin:14px 0 0}.hero27 h1 em{font-style:normal;background:linear-gradient(90deg,#8fb4ff,#f3c969);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero27 p{margin:14px 0 0;font-size:17px;opacity:.95;max-width:30em}
@@ -398,28 +398,38 @@ body.fs .yrs a{color:#fff;border-color:rgba(255,255,255,.8)}body.fs .yrs a[aria-
 body.fs nav#menu{background:transparent;border-bottom:0;box-shadow:none;transition:background .25s}
 body.fs nav#menu a{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(4px)}body.fs nav#menu a[aria-current=true]{background:var(--blue)}
 body.fs.sc nav#menu{background:var(--bg);border-bottom:2px solid var(--blue);box-shadow:0 2px 6px rgba(0,0,0,.06)}body.fs.sc nav#menu a{background:var(--card);color:var(--ink);backdrop-filter:none}body.fs.sc nav#menu a[aria-current=true]{background:var(--blue);color:#fff}
-body.fs .hero27{min-height:100svh}
+body.fs .hero27{min-height:100svh;box-sizing:border-box}
+.hero27 .nowbar{position:absolute;z-index:3;right:max(3vw,14px);bottom:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 28px)}
+.hero27 .snd{position:static;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid #fff;background:var(--blue);color:#fff;font:800 15px inherit;font-family:inherit;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.hero27 .np{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:99px;background:rgba(8,20,50,.7);border:1px solid rgba(255,255,255,.35);font-size:14px;font-weight:700;overflow:hidden;backdrop-filter:blur(6px)}
+.hero27 .np .dot{width:8px;height:8px;border-radius:50%;background:#ff4f7a;flex:none}.hero27 .np button,.hero27 .np a{border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:99px;padding:3px 10px;font:700 13px inherit;font-family:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
+.hero27 .np .pg{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.2)}.hero27 .np .pg u{display:block;height:100%;width:0;background:#f3c969;text-decoration:none}
+.hero27 .np span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(40vw,420px)}
+@media(max-width:800px){.hero27 .nowbar{left:14px;right:14px;justify-content:flex-start}.hero27 .np span{max-width:34vw}.hero27 .wrap{padding-bottom:84px}}
+.hero27 .snd.on{background:#fff;color:#0d2a5c}
 </style></head>
 <body class="fs">
 <div class="demo"><div class="wrap">※ 노란 "예시" 표시는 모양 확인용 가짜 소식입니다. 진짜 소식이 생기면 지웁니다.</div></div>
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 2027년 소식지 (준비중)</span><div class="mmg"><span class="yrs" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2027</a><a href="../">2026</a><a href="../2025/">2025</a></span><a class="mm" href="../archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></header>
 <nav id="menu" aria-label="장 바로가기"><div class="wrap" id="menuw"></div></nav>
 <section class="hero27" aria-label="2027 一脈 소식 첫 화면"><video id="hv" autoplay muted playsinline preload="metadata" poster="hero/c1.jpg"></video>
-<button type="button" id="snd" class="snd" aria-label="소리 켜기" aria-pressed="false">🔇 소리 켜기</button>
 <a class="hl" href="video/" target="_blank" rel="noopener" aria-label="영상관 열기"></a>
+<div class="nowbar"><button type="button" id="snd" class="snd" aria-label="소리 켜기" aria-pressed="false">🔇 소리 켜기</button><div class="np"><i class="dot"></i><span id="ntt">영상 불러오는 중</span><button type="button" id="nxt">다음 ›</button><a href="video/" target="_blank" rel="noopener">전체 ↗</a><b class="pg"><u id="pgb"></u></b></div></div>
 <div class="wrap"><div><span class="pill">● 2027 一脈 소식지 <span class="ex" style="margin-left:6px">시안</span></span><h1>동문 속으로,<br>다시 <em>하나로 잇는 一脈</em></h1><p>총동문회의 새 소식과 행사 안내를 이곳에서 가장 먼저 만나 보세요.</p><div class="bt"><a class="f" href="#top">다음 행사 보기 →</a><a href="video/" target="_blank" rel="noopener">🎬 영상관</a></div></div>
 <div class="ph3" aria-hidden="true"><img src="../img/fest4.jpg" alt=""><img src="../img/fest5.jpg" alt=""><img src="../img/fest6.jpg" alt=""></div></div></section>
 <script>(function(){var v=document.getElementById("hv"),c=navigator.connection||{};
-if(c.saveData||(c.effectiveType&&/^2g|slow-2g/.test(c.effectiveType))){v.remove();var b0=document.getElementById("snd");if(b0)b0.remove();return}
+if(c.saveData||(c.effectiveType&&/^2g|slow-2g/.test(c.effectiveType))){v.remove();var b0=document.querySelector(".nowbar");if(b0)b0.remove();return}
 /* 짧은 영상 6개를 차례로 틀고, 들어올 때마다 시작 영상이 달라집니다. 새 영상은 hero 폴더에 c6.mp4 식으로 넣고 숫자만 늘리면 됩니다 */
 var N=6,i=Math.floor(Math.random()*N);
-function go(){v.poster="hero/c"+(i+1)+".jpg";v.src="hero/c"+(i+1)+".mp4";v.muted=sb.textContent.indexOf("끄기")<0;var r=v.play();if(r&&r.catch)r.catch(function(){["click","touchstart","scroll","keydown"].forEach(function(e){addEventListener(e,function(){v.play().catch(function(){})},{once:true,passive:true})})})}
-var sb=document.getElementById("snd");sb.addEventListener("click",function(){v.muted=!v.muted;sb.textContent=v.muted?"🔇 소리 켜기":"🔊 소리 끄기";sb.setAttribute("aria-pressed",!v.muted);if(v.paused)v.play().catch(function(){})});
+var T=["일맥역사관 · 일고의 역사는 이어집니다","일맥역사관 · 노형벌로 이전한 교사","일맥역사관 · 축구장에 울린 함성","백호기 앞둔 축구부 훈련","전국체전 성화봉송","제37회 일고인의 밤 · 차돌가"];
+function go(){document.getElementById("ntt").textContent=T[i];v.poster="hero/c"+(i+1)+".jpg";v.src="hero/c"+(i+1)+".mp4";v.muted=sb.textContent.indexOf("끄기")<0;var r=v.play();if(r&&r.catch)r.catch(function(){["click","touchstart","scroll","keydown"].forEach(function(e){addEventListener(e,function(){v.play().catch(function(){})},{once:true,passive:true})})})}
+var sb=document.getElementById("snd");sb.addEventListener("click",function(){v.muted=!v.muted;sb.textContent=v.muted?"🔇 소리 켜기":"🔊 소리 끄기";sb.classList.toggle("on",!v.muted);sb.setAttribute("aria-pressed",!v.muted);if(v.paused)v.play().catch(function(){})});
+document.getElementById("nxt").onclick=function(){i=(i+1)%N;go()};v.addEventListener("timeupdate",function(){if(v.duration)document.getElementById("pgb").style.width=(v.currentTime/v.duration*100)+"%"});
 v.addEventListener("ended",function(){i=(i+1)%N;go()});go()})()</script>
 <script>(function(){var m=document.querySelector(".mast"),n=document.getElementById("menu"),h=document.querySelector(".hero27"),d=document.querySelector(".demo"),b=document.body;
 function fit(){var dh=d?d.offsetHeight:0;h.style.marginTop=-(m.offsetHeight+n.offsetHeight)+"px";h.style.minHeight=(innerHeight-dh)+"px";h.style.paddingTop=(m.offsetHeight+n.offsetHeight)+"px"}
 function sc(){b.classList.toggle("sc",scrollY>h.offsetHeight-n.offsetHeight-60)}
-fit();sc();addEventListener("resize",fit);addEventListener("scroll",sc,{passive:true})})()</script>
+fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);if(window.ResizeObserver){var ro=new ResizeObserver(fit);ro.observe(m);ro.observe(n);if(d)ro.observe(d)}addEventListener("scroll",sc,{passive:true})})()</script>
 <section class="band" id="greet"><div class="wrap lead">
 <div>
 <h2>사랑하는 일맥 동문 여러분께 <span class="ex">예시</span></h2>
