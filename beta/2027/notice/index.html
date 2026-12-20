@@ -372,7 +372,7 @@ function draw(){
  document.getElementById("chips").innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join("");
  const list=items.filter(n=>cur==="전체"||n.cat===cur);
  document.getElementById("none").hidden=list.length>0;
- document.getElementById("board").innerHTML=list.map((n,i)=>`<li><button type="button" class="row" aria-expanded="false" aria-controls="p${i}"><span class="dd">${fmt(n.date)}</span><span class="tag t-${n.cat}">${n.cat}</span><b>${esc(n.t)}${n.ex?'<span class="ex">예시</span>':""}</b><span class="ar">▾</span></button><div class="pn" id="p${i}" hidden><div class="sum">${n.place?"<b>장소</b> "+esc(n.place)+"<br>":""}${esc(n.sum)}</div><p>${esc(n.body)}</p>${n.page?`<p><a class="vbtn" href="${n.page}">자세히 보기 (행사 한 페이지) ›</a></p>`:""}</div></li>`).join("");
+ document.getElementById("board").innerHTML=list.map((n,i)=>`<li><button type="button" class="row" aria-expanded="false" aria-controls="p${i}"><span class="dd">${fmt(n.date)}</span><span class="tag t-${n.cat}">${n.cat}</span><b>${esc(n.t)}${n.ex?'<span class="ex">예시</span>':""}</b><span class="ar">▾</span></button><div class="pn" id="p${i}" hidden><div class="sum">${n.place?"<b>장소</b> "+esc(n.place)+"<br>":""}${esc(n.sum)}</div><p>${esc(n.body)}</p><p><a class="vbtn" href="view/?id=${window.NEWS.indexOf(n)}">자세히 보기 (카드뉴스·전체 내용) ›</a></p></div></li>`).join("");
 }
 document.addEventListener("click",e=>{
  const c=e.target.closest("[data-c]");if(c){cur=c.dataset.c;draw();return}
