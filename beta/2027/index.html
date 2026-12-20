@@ -387,6 +387,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <h2>사랑하는 일맥 동문 여러분께 <span class="ex">예시</span></h2>
 <p>2027년을 맞아 총동문회의 새해 인사말이 들어갈 자리입니다. 올해 다짐과 주요 일정, 동문 여러분께 드리는 당부를 짧게 적습니다.</p>
 <p>소식이 생길 때마다 이 소식지에 한 칸씩 채워 갑니다. 행사 안내는 <b>알림소식</b>에서 먼저 보시고, 끝난 행사는 사진과 영상으로 <b>기록</b>에서 다시 보세요.</p>
+<figure style="display:flex;align-items:center;gap:14px;margin:18px 0 0"><span style="flex:0 0 96px;width:96px;height:96px;border-radius:50%;border:3px dashed var(--gold);display:grid;place-items:center;text-align:center;font-size:13px;color:var(--soft);line-height:1.3">사진<br>자리</span><figcaption style="line-height:1.5"><b>제33대 총동문회장 강반석</b><br><span style="color:var(--soft);font-size:14px">사진을 받으면 이 자리에 넣습니다</span></figcaption></figure>
 <p class="sign">2027년 1월, 제주제일고등학교 총동문회</p>
 </div>
 <div class="nums" aria-label="숫자로 보는 총동문회"><div><b>25,668</b><span>총 졸업생 (명) · 2027 기준으로 갱신</span></div><div><b>32</b><span>역대 총동문회장 · 제32대까지</span></div><div><b>2,000+</b><span>일고인 축제의 날 참석 (명) · 2027 값으로 갱신</span></div><div><b>765</b><span>만만장학금 후원 동문 (명) · 2027 값으로 갱신</span></div></div>
@@ -429,6 +430,7 @@ document.getElementById("secs").innerHTML=html;document.getElementById("menuw").
 const T={notice:["📢","앞으로 있을 행사와 공지를 한눈에"],alumni:["🏛️","총동문회·기수 행사 기록"],school:["🏫","모교와 함께한 소식"],etc:["🤝","장학·동문 동정·동호회"],festival:["🎏","일고인 축제의 날 모음"]};
 let tl="";for(const s of SECS){if(!s.items.length)continue;const t=T[s.id];tl+=`<a class="tile${s.id==="notice"?" big":""}" href="#${s.id}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${s.t}</b><span class="ds">${t[1]}</span><span class="nn">${s.items.length}건 ›</span></a>`;}
 tl+='<a class="tile" href="../archive/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂️</span><b>자료실</b><span class="ds">총동문회 자료 · 영상 모음 (새 창)</span><span class="nn">열기 ›</span></a>';
+tl+='<a class="tile" href="video/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎬</span><b>영상관</b><span class="ds">일맥역사관 · 우리들의 一脈 · 연도별 영상 (새 창)</span><span class="nn">열기 ›</span></a>';
 tl+='<a class="tile" href="post/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📷</span><b>一脈 소식 올리기</b><span class="ds">기수 임원용 · 사진과 글 올리기 (새 창)</span><span class="nn">올리기 ›</span></a>';
 document.getElementById("tiles").innerHTML=tl;
 if(up[0]){const n=up[0],d=Math.round((new Date(n.date)-new Date(today))/864e5);document.getElementById("next").innerHTML=`<a class="nextb" href="notice/view/?id=${N.indexOf(n)}" target="_blank" rel="noopener" style="text-decoration:none"><span><span class="l">다음 행사</span><span class="dday">${d===0?"오늘":"D-"+d}</span></span><span><span class="l">${fmt(n.date)} · ${n.cat}</span><b>${esc(n.t)}</b></span></a>`;}
