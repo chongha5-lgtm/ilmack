@@ -462,8 +462,7 @@ const meta=n=>`<div class="bd"><span class="date">${fmt(n.date)} <span class="ta
 const card=n=>false?`<a class="card" href="notice/view/?id=${N.indexOf(n)}" target="_blank" rel="noopener" aria-label="${esc(n.t)} (새 창에서 열림)">${nImg(n)}${meta(n)}</a>`:`<article class="card" tabindex="0" role="button" data-id="${N.indexOf(n)}" aria-label="${esc(n.t)} 사진 보기">${nImg(n)}${meta(n)}</article>`;
 const SECS=[
  {id:"notice",t:"알림소식",d:"앞으로 있을 행사와 공지 · 가까운 날짜순",items:up,notice:1},
- {id:"alumni",t:"기수소식",d:"동기 모임과 행사 이야기",items:rec("alumni")},
- {id:"school",t:"행사 사진",d:"대표 사진 4장까지만 올려요. 사진이 많으면 구글드라이브 동문회 2027년 기수 폴더에 올려 주세요.",items:rec("school")},
+ {id:"alumni",t:"기수소식",d:"동기 모임과 행사 이야기 · 사진은 카드마다 4장까지, 많으면 구글드라이브 동문회 2027년 기수 폴더에 올려 주세요.",items:rec("alumni")},
  {id:"etc",t:"동기 영상",d:"동기들이 담은 영상",items:rec("etc")}
 ];
 let html="",menu="";
@@ -476,7 +475,7 @@ for(const s of SECS){
 if(menu)menu+='<a href="../../2027/">총동문 소식지로 ›</a>';
 document.getElementById("secs").innerHTML=html;
 document.getElementById("menuw").innerHTML=menu;
-const T={notice:["📢","앞으로 있을 모임과 공지"],alumni:["👥","동기 모임과 행사 이야기"],school:["📷","동기들과 함께한 장면"],etc:["🎬","동기들이 담은 영상"]};
+const T={notice:["📢","앞으로 있을 모임과 공지"],alumni:["👥","동기 모임과 행사 이야기"],etc:["🎬","동기들이 담은 영상"]};
 let tl="";for(const s of SECS){if(!s.items.length)continue;const t=T[s.id];tl+=`<a class="tile${s.id==="notice"?" big":""}" href="#${s.id}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${s.t}</b><span class="ds">${t[1]}</span><span class="nn">${s.items.length}건 ›</span></a>`;}
 tl+='<a class="tile" href="../../2027/"><span class="ic" aria-hidden="true">🏛️</span><b>총동문 소식지로</b><span class="ds">총동문회 전체 소식</span><span class="nn">가기 ›</span></a>';
 document.getElementById("tiles").innerHTML=tl;
