@@ -1,7 +1,7 @@
 // 연습판 시뮬레이션: 주소 끝에 ?today=2027-02-01 을 붙이면 "그날이 오늘"인 것처럼 보여줍니다.
 (function(){
  var q=new URLSearchParams(location.search),t=q.get("today"),real=new Date().toISOString().slice(0,10);
-try{if(localStorage.getItem("noex")==="1"){var st=document.createElement("style");st.textContent=".ex{display:none!important}";document.head.appendChild(st)}}catch(e){}
+try{if(localStorage.getItem("noex")==="1"){var st=document.createElement("style");st.textContent=".ex{display:none!important}.demo{display:none!important;position:fixed!important;top:0;left:0;right:0;z-index:99999;box-shadow:0 6px 20px rgba(0,0,0,.35)}.demo.open{display:block!important}#devb{position:fixed;right:10px;bottom:84px;z-index:99998;border:0;border-radius:999px;padding:8px 12px;background:rgba(60,60,60,.72);color:#fff;font:700 12px/1 inherit;cursor:pointer}";document.head.appendChild(st)}}catch(e){}
  window.addEventListener("load",function(){try{if(localStorage.getItem("noex")!=="1")return;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())if(/\s*\((기록 )?예시\)/.test(n.textContent))L.push(n);L.forEach(function(x){x.textContent=x.textContent.replace(/\s*\((기록 )?예시\)/g,"")})}catch(e){}});
  window.SIM=/^\d{4}-\d{2}-\d{2}$/.test(t||"");window.TODAY=window.SIM?t:real;
  document.addEventListener("DOMContentLoaded",function(){
@@ -14,7 +14,7 @@ try{if(localStorage.getItem("noex")==="1"){var st=document.createElement("style"
   h+=(window.SIM?' <span>(지금 보는 날짜: '+t+')</span>':"")+'</div>';
   bar.insertAdjacentHTML("beforeend",h);
   var nb=document.getElementById("noexb");if(nb)nb.addEventListener("click",function(e){e.preventDefault();try{localStorage.setItem("noex",nx?"0":"1")}catch(x){}location.reload()});
-  if(nx)document.body.classList.add("noex");
+  if(nx){document.body.classList.add("noex");var dm=document.querySelector(".demo"),bt=document.createElement("button");bt.id="devb";bt.type="button";bt.textContent="⚙ 연습판 도구";bt.onclick=function(){var o=dm.classList.toggle("open");bt.textContent=o?"✕ 닫기":"⚙ 연습판 도구"};document.body.appendChild(bt)}
  });
  window.addEventListener("load",function(){
   if(!window.SIM)return;
