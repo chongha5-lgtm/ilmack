@@ -413,7 +413,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <label class="l" for="tt">한 줄 제목 *</label><input id="tt" type="text" placeholder="예) 신년 하례 및 정기 모임">
 <label class="l" for="sm" id="sml">한 줄 소감 <small>(1~2문장)</small></label><textarea id="sm" placeholder="예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다."></textarea>
 <h2 id="h3">3. 사진 (최대 4장)</h2>
-<label class="drop" id="drop"><b>여기를 눌러 사진 고르기</b><span>폰은 앨범이나 카메라, PC는 끌어다 놓기도 됩니다</span><span style="color:var(--soft);font-size:14px">가로로 찍은 원본이 가장 좋아요 · 글씨나 날짜가 없는 사진 권장 · 자동으로 크기를 줄여 올려요</span><input id="ph" type="file" accept="image/*" multiple></label>
+<label class="drop" id="drop"><b id="dz">여기를 눌러 사진 고르기</b><span>폰은 앨범이나 카메라, PC는 끌어다 놓기도 됩니다</span><span style="color:var(--soft);font-size:14px">가로로 찍은 원본이 가장 좋아요 · 글씨나 날짜가 없는 사진 권장 · 자동으로 크기를 줄여 올려요</span><input id="ph" type="file" accept="image/*" multiple></label>
 <div class="thumbs" id="th"></div><p id="cnt" style="color:var(--soft);margin:6px 0 0"></p>
 <label class="l" for="yt">유튜브 영상 주소 <small>(있으면, 선택)</small></label><input id="yt" type="url" placeholder="https://www.youtube.com/...">
 <p style="color:var(--soft);margin:6px 0 0">영상 파일은 올리지 못해요. 영상은 유튜브에 올린 뒤 주소만 적어 주세요.</p>
@@ -448,7 +448,7 @@ function mode(){const n=isN();
  $("kh").textContent=n?"앞으로 있을 행사의 안내를 요청합니다. 바로 게시되지 않고 사무국에 요청으로 들어가며, 사무국이 카드뉴스로 만들어 알림소식에 올립니다.":"끝난 행사의 사진과 짧은 후기를 올립니다. 승인 뒤 소식지 기록에 나옵니다.";
  $("dtl").textContent=n?"행사 예정 날짜 *":"행사 날짜 *";
  $("sml").innerHTML=n?'안내 내용 <small>(시간·대상·신청 방법·마감일 등)</small>':'한 줄 소감 <small>(1~2문장)</small>';
- $("h3").textContent=n?"3. 참고 사진·포스터 (있으면, 최대 4장)":"3. 사진 (최대 4장)";
+ $("h3").textContent=n?"3. 카드뉴스·포스터 (있으면, 최대 4장)":"3. 사진 (최대 4장)";$("dz").textContent=n?"여기를 눌러 카드뉴스·포스터 고르기":"여기를 눌러 사진 고르기";
  $("ctl").innerHTML=n?'문의·신청 연락처 * <small>(카드뉴스에 들어갈 수 있어요)</small>':'연락처 <small>(사무국 확인용 · 소식지에는 나오지 않아요)</small>';
  $("sm").placeholder=n?"예) 1월 15일(금) 저녁 6시 30분, 전 기수 동문 및 가족, 신청은 1월 10일까지":"예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다.";
  document.querySelectorAll('input[name=where]').forEach(i=>{i.closest("label").style.display=n?"none":""});}
