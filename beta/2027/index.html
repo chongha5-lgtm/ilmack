@@ -382,15 +382,25 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 .hero27 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero27:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,50,.35),rgba(8,20,50,.55) 45%,rgba(8,20,50,.9))}
 .hero27 .wrap{position:relative;z-index:2;width:100%;padding-top:80px;padding-bottom:40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
-.hero27 .hl{position:absolute;inset:0;z-index:1}.hero27 .wrap{pointer-events:none}.hero27 .wrap a,.hero27 .wrap button{pointer-events:auto}.hero27 .snd{position:absolute;z-index:3;right:14px;top:14px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.5);color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}.hero27 .pill{display:inline-block;padding:5px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);font-size:14px;font-weight:700}
+.hero27 .hl{position:absolute;inset:0;z-index:1}.hero27 .wrap{pointer-events:none}.hero27 .wrap a,.hero27 .wrap button{pointer-events:auto}.hero27 .snd{position:absolute;z-index:3;right:14px;bottom:14px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.5);color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}.hero27 .pill{display:inline-block;padding:5px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);font-size:14px;font-weight:700}
 .hero27 h1{font-size:clamp(34px,5.6vw,64px);line-height:1.12;margin:14px 0 0}.hero27 h1 em{font-style:normal;background:linear-gradient(90deg,#8fb4ff,#f3c969);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero27 p{margin:14px 0 0;font-size:17px;opacity:.95;max-width:30em}
 .hero27 .bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.hero27 .bt a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;font-weight:700;text-decoration:none;color:#fff;border:2px solid rgba(255,255,255,.7)}.hero27 .bt a.f{background:var(--blue);border-color:var(--blue)}
 .hero27 .ph3{position:relative;height:280px}.hero27 .ph3 img{position:absolute;width:62%;aspect-ratio:3/2;object-fit:cover;border:4px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .hero27 .ph3 img:nth-child(1){right:0;top:0;transform:rotate(3deg)}.hero27 .ph3 img:nth-child(2){left:0;top:80px;transform:rotate(-4deg)}.hero27 .ph3 img:nth-child(3){right:6%;top:150px;transform:rotate(2deg);width:50%}
 @media(max-width:800px){.hero27{min-height:560px}.hero27 .wrap{grid-template-columns:minmax(0,1fr)}.hero27 .ph3{height:190px}.hero27 .ph3 img{width:46%}.hero27 .ph3 img:nth-child(2){top:50px}.hero27 .ph3 img:nth-child(3){top:100px;width:40%}}
+
+/* 첫 화면 전체 높이 + 메뉴가 영상 위에 겹침 (협회 사이트 방식) */
+body.fs .mast{position:relative;z-index:30;background:linear-gradient(rgba(6,14,32,.75),rgba(6,14,32,0))!important;border-bottom:0!important;color:#fff!important}
+body.fs .mast .mm,body.fs .mast button.mm{background:rgba(255,255,255,.18)!important;color:#fff!important}
+body.fs .mast b,body.fs .mast span{color:#fff!important}
+body.fs .yrs a{color:#fff;border-color:rgba(255,255,255,.8)}body.fs .yrs a[aria-current=page]{background:#fff;color:#0d2a5c;border-color:#fff}
+body.fs nav#menu{background:transparent;border-bottom:0;box-shadow:none;transition:background .25s}
+body.fs nav#menu a{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(4px)}body.fs nav#menu a[aria-current=true]{background:var(--blue)}
+body.fs.sc nav#menu{background:var(--bg);border-bottom:2px solid var(--blue);box-shadow:0 2px 6px rgba(0,0,0,.06)}body.fs.sc nav#menu a{background:var(--card);color:var(--ink);backdrop-filter:none}body.fs.sc nav#menu a[aria-current=true]{background:var(--blue);color:#fff}
+body.fs .hero27{min-height:100svh}
 </style></head>
-<body>
+<body class="fs">
 <div class="demo"><div class="wrap">※ 노란 "예시" 표시는 모양 확인용 가짜 소식입니다. 진짜 소식이 생기면 지웁니다.</div></div>
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 2027년 소식지 (준비중)</span><div class="mmg"><span class="yrs" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2027</a><a href="../">2026</a><a href="../2025/">2025</a></span><a class="mm" href="../archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></header>
 <nav id="menu" aria-label="장 바로가기"><div class="wrap" id="menuw"></div></nav>
@@ -406,6 +416,10 @@ var N=6,i=Math.floor(Math.random()*N);
 function go(){v.poster="hero/c"+(i+1)+".jpg";v.src="hero/c"+(i+1)+".mp4";v.play().catch(function(){})}
 var sb=document.getElementById("snd");sb.addEventListener("click",function(){v.muted=!v.muted;sb.textContent=v.muted?"🔇 소리 켜기":"🔊 소리 끄기";sb.setAttribute("aria-pressed",!v.muted);if(v.paused)v.play().catch(function(){})});
 v.addEventListener("ended",function(){i=(i+1)%N;go()});go()})()</script>
+<script>(function(){var m=document.querySelector(".mast"),n=document.getElementById("menu"),h=document.querySelector(".hero27"),d=document.querySelector(".demo"),b=document.body;
+function fit(){var dh=d?d.offsetHeight:0;h.style.marginTop=-(m.offsetHeight+n.offsetHeight)+"px";h.style.minHeight=(innerHeight-dh)+"px";h.style.paddingTop=(m.offsetHeight+n.offsetHeight)+"px"}
+function sc(){b.classList.toggle("sc",scrollY>h.offsetHeight-n.offsetHeight-60)}
+fit();sc();addEventListener("resize",fit);addEventListener("scroll",sc,{passive:true})})()</script>
 <section class="band" id="greet"><div class="wrap lead">
 <div>
 <h2>사랑하는 일맥 동문 여러분께 <span class="ex">예시</span></h2>
