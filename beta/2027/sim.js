@@ -1,6 +1,7 @@
 // 연습판 시뮬레이션: 주소 끝에 ?today=2027-02-01 을 붙이면 "그날이 오늘"인 것처럼 보여줍니다.
 (function(){
  var q=new URLSearchParams(location.search),t=q.get("today"),real=new Date().toISOString().slice(0,10);
+try{if(localStorage.getItem("noex")==="1"){var st=document.createElement("style");st.textContent=".ex{display:none!important}";document.head.appendChild(st)}}catch(e){}
  window.SIM=/^\d{4}-\d{2}-\d{2}$/.test(t||"");window.TODAY=window.SIM?t:real;
  document.addEventListener("DOMContentLoaded",function(){
   var bar=document.querySelector(".demo .wrap");if(!bar)return;
