@@ -413,6 +413,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <label class="l" for="pl">장소</label><input id="pl" type="text" placeholder="예) 제주시 ○○식당">
 <label class="l" for="tt">한 줄 제목 *</label><input id="tt" type="text" placeholder="예) 신년 하례 및 정기 모임">
 <label class="l" for="sm" id="sml">한 줄 소감 <small>(1~2문장)</small></label><textarea id="sm" placeholder="예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다."></textarea>
+<div id="rcBox"><label class="l" for="rc">기록 <small>(선택 · 대회라면 우승·메달리스트·니어·롱기 등)</small></label><textarea id="rc" placeholder="예) 우승 ○○○, 메달리스트 ○○○, 니어 ○○○, 롱기 ○○○"></textarea></div>
 <div id="photoBox"><h2 id="h3">3. 사진 (최대 4장)</h2>
 <label class="drop" id="drop"><b id="dz">여기를 눌러 사진 고르기</b><span>폰은 앨범이나 카메라, PC는 끌어다 놓기도 됩니다</span><span style="color:var(--soft);font-size:14px">가로로 찍은 원본이 가장 좋아요 · 글씨나 날짜가 없는 사진 권장 · 자동으로 크기를 줄여 올려요</span><input id="ph" type="file" accept="image/*" multiple></label>
 <div class="thumbs" id="th"></div><p id="cnt" style="color:var(--soft);margin:6px 0 0"></p>
@@ -450,7 +451,7 @@ const dr=$("drop");["dragover","drop"].forEach(t=>dr.addEventListener(t,e=>{e.pr
 const isN=()=>document.querySelector('input[name=kind]:checked').value==="notice";
 const isF=()=>document.querySelector('input[name=kind]:checked').value==="family";
 function mode(){const n=isN();
- const fm=isF();$("photoBox").hidden=fm;$("famBox").hidden=!fm;$("agt").textContent=fm?"당사자·유족께 소식지에 싣는 것을 알리고 동의를 받았습니다.":"사진 속 동문들께 소식지와 SNS에 싣는 것을 미리 알리고 동의를 받았습니다.";
+ const fm=isF();$("rcBox").hidden=n||fm;$("photoBox").hidden=fm;$("famBox").hidden=!fm;$("agt").textContent=fm?"당사자·유족께 소식지에 싣는 것을 알리고 동의를 받았습니다.":"사진 속 동문들께 소식지와 SNS에 싣는 것을 미리 알리고 동의를 받았습니다.";
  $("kh").textContent=fm?"기수 동문의 경사(결혼 등)와 조사(부고)를 알립니다. 사무국 확인 뒤 알림소식에 올라가고, 날짜가 지나면 저절로 내려갑니다.":n?"앞으로 있을 행사의 안내를 요청합니다. 바로 게시되지 않고 사무국에 요청으로 들어가며, 사무국이 카드뉴스로 만들어 알림소식에 올립니다.":"끝난 행사의 사진과 짧은 후기를 올립니다. 승인 뒤 소식지 기록에 나옵니다.";
  $("dtl").textContent=fm?"날짜 (결혼식·발인 등) *":n?"행사 예정 날짜 *":"행사 날짜 *";$("tt").placeholder=fm?"예) ○○○ 동문 자녀 결혼 / ○○○ 동문 별세":"예) 신년 하례 및 정기 모임";
  $("sml").innerHTML=fm?'한 줄 안내 <small>(선택 · 이름·날짜·장소 외에는 적지 않아요)</small>':n?'안내 내용 <small>(시간·대상·신청 방법·마감일 등)</small>':'한 줄 소감 <small>(1~2문장)</small>';
@@ -463,7 +464,7 @@ $("f").addEventListener("submit",e=>{e.preventDefault();$("rs").hidden=true;
  const miss=[];if(!$("grp").value.trim())miss.push("기수·모임 이름");if(!$("dt").value)miss.push("행사 날짜");if(!$("tt").value.trim())miss.push("한 줄 제목");if(!$("cd").value.trim())miss.push("올리기 코드");if(isN()&&!$("ct").value.trim())miss.push("문의 연락처");if(isN()&&!isF()&&!$("sm").value.trim())miss.push("안내 내용");
  if(miss.length){$("er").textContent="먼저 채워 주세요: "+miss.join(", ");return}
  if(!$("ag").checked||!$("ag2").checked){$("er").textContent="동의 두 가지를 모두 체크해 주세요.";return}
- $("er").textContent="";$("sum").textContent=isF()?`[경조사] ${$("grp").value} · ${$("dt").value} · ${$("tt").value}`+($("on").value?" · 온라인 경조 주소 있음":""):(isN()?"[공지 요청] ":"[행사 후기] ")+`${$("grp").value} · ${$("dt").value} · ${$("tt").value} · 사진 ${files.length}장`+($("yt").value?" · 영상 링크 있음":"");$("rl").innerHTML=isF()?"<li>경조사는 <b>사무국이 확인</b>한 뒤 알림소식에 올라갑니다.</li><li>이름·날짜·장소와 <b>온라인 경조 주소</b>만 나오고, 계좌·전화번호는 나오지 않아요.</li><li>날짜가 지나면 소식지에서 저절로 내려갑니다.</li>":isN()?"<li>공지 요청은 <b>바로 게시되지 않고</b> 사무국에 요청으로 들어갑니다.</li><li>사무국이 확인하고 <b>카드뉴스로 만들어</b> 알림소식에 올립니다.</li><li>필요하면 사무국이 연락처로 확인 전화를 드립니다.</li>":"<li>사진은 사무국 드라이브의 비공개 폴더에 모입니다.</li><li>사무국이 확인하고 <b>승인</b>하면 소식지에 올라갑니다.</li><li>승인 전에는 다른 사람에게 보이지 않습니다.</li>";$("rs").hidden=false;$("rs").scrollIntoView({behavior:"smooth",block:"center"});
+ $("er").textContent="";$("sum").textContent=isF()?`[경조사] ${$("grp").value} · ${$("dt").value} · ${$("tt").value}`+($("on").value?" · 온라인 경조 주소 있음":""):(isN()?"[공지 요청] ":"[행사 후기] ")+`${$("grp").value} · ${$("dt").value} · ${$("tt").value} · 사진 ${files.length}장`+($("yt").value?" · 영상 링크 있음":"")+($("rc").value.trim()?" · 기록 있음":"");$("rl").innerHTML=isF()?"<li>경조사는 <b>사무국이 확인</b>한 뒤 알림소식에 올라갑니다.</li><li>이름·날짜·장소와 <b>온라인 경조 주소</b>만 나오고, 계좌·전화번호는 나오지 않아요.</li><li>날짜가 지나면 소식지에서 저절로 내려갑니다.</li>":isN()?"<li>공지 요청은 <b>바로 게시되지 않고</b> 사무국에 요청으로 들어갑니다.</li><li>사무국이 확인하고 <b>카드뉴스로 만들어</b> 알림소식에 올립니다.</li><li>필요하면 사무국이 연락처로 확인 전화를 드립니다.</li>":"<li>사진은 사무국 드라이브의 비공개 폴더에 모입니다.</li><li>사무국이 확인하고 <b>승인</b>하면 소식지에 올라갑니다.</li><li>승인 전에는 다른 사람에게 보이지 않습니다.</li>";$("rs").hidden=false;$("rs").scrollIntoView({behavior:"smooth",block:"center"});
 });
 </script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px}</style><span id="beta-badge">연습판<small>검토용</small></span><!--/BETA-->
