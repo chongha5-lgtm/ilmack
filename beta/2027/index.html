@@ -344,6 +344,11 @@ footer{border-top:0}
 .tag.t-모교{background:#2a7a4b}.tag.t-기수{background:#a8641c}.tag.t-총동문회{background:var(--blue)}.tag.t-축제{background:var(--red)}
 .more{margin-top:18px;text-align:center}.more button,.more a{min-height:44px;padding:0 22px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:700 16px "Noto Sans KR",sans-serif;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .hide{display:none!important}
+.ph27{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--line)}.ph27 img{width:100%;height:100%;object-fit:cover;display:block}
+.ph27.sq{aspect-ratio:1/1}#secs .grid{align-items:start}.ph27 .cnt{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.card .noph{aspect-ratio:16/9!important}a.card{text-decoration:none;color:inherit}
+.bd-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;font-size:16px}
+.pgrid{align-items:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.pgrid img{width:100%;border-radius:6px;display:block}
 .th{font-size:clamp(24px,3vw,32px);margin:0 0 14px}.th small{font:500 15px "Noto Sans KR",sans-serif;color:var(--soft);margin-left:8px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tile{display:flex;flex-direction:column;gap:6px;min-height:150px;padding:18px 20px;border-radius:14px;background:var(--card);border:2px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .12s,border-color .12s}
@@ -382,6 +387,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <main id="secs"></main>
 <footer><div class="wrap"><span>발행 제주제일고등학교 총동문회 · 2027년</span></div></footer>
 <dialog id="dlg"><div class="dh"><b>자세히 보기</b><button type="button" id="dx">닫기 ✕</button></div><div class="db" id="dbody"></div></dialog>
+<script>window.ROOT="../";</script>
 <script src="news.js"></script>
 <script>
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -391,7 +397,9 @@ const up=N.filter(n=>n.kind==="notice"&&n.date>=today).sort((a,b)=>a.date<b.date
 const rec=sec=>N.filter(n=>n.kind==="record"&&n.sec===sec).sort((a,b)=>a.date<b.date?1:-1);
 const ex=n=>n.ex?'<span class="ex">예시</span>':"";
 const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.`);
-const card=(n,i)=>`<article class="card" tabindex="0" role="button" data-id="${N.indexOf(n)}" aria-label="${esc(n.t)} 자세히 보기"><div class="noph" aria-hidden="true">一脈</div><div class="bd"><span class="date">${fmt(n.date)} <span class="tag t-${n.cat}">${n.cat}</span>${ex(n)}</span><h3>${esc(n.t)}</h3></div></article>`;
+const nImg=n=>n.cn?`<div class="ph27 sq"><img loading="lazy" src="${ROOT}${n.cn}" alt=""></div>`:n.img?`<div class="ph27"><img loading="lazy" src="${ROOT}${n.img}" alt="">${n.photos&&n.photos.length>1?`<span class="cnt">사진 ${Math.min(n.photos.length,4)}장</span>`:""}</div>`:`<div class="noph" aria-hidden="true">一脈</div>`;
+const meta=n=>`<div class="bd"><span class="date">${fmt(n.date)} <span class="tag t-${n.cat}">${n.cat}</span>${ex(n)}</span><h3>${esc(n.t)}</h3></div>`;
+const card=n=>n.kind==="notice"?`<a class="card" href="notice/view/?id=${N.indexOf(n)}" target="_blank" rel="noopener" aria-label="${esc(n.t)} (새 창에서 열림)">${nImg(n)}${meta(n)}</a>`:`<article class="card" tabindex="0" role="button" data-id="${N.indexOf(n)}" aria-label="${esc(n.t)} 사진 보기">${nImg(n)}${meta(n)}</article>`;
 const SECS=[
  {id:"notice",t:"알림소식",d:"앞으로 있을 행사와 공지 · 가까운 날짜순",items:up,notice:1},
  {id:"alumni",t:"동문회소식",d:"총동문회와 기수 행사 기록(졸업기념·기수행사)",items:rec("alumni")},
@@ -404,7 +412,7 @@ for(const s of SECS){
   if(!s.items.length) continue;               // 소식이 없는 메뉴는 숨김
   menu+=`<a href="#${s.id}">${s.t}</a>`;
   const shown=s.items.slice(0,s.notice?4:4),rest=s.items.slice(4);
-  html+=`<section class="band" id="${s.id}"${s.id==="alumni"||s.id==="etc"?' style="background:var(--card)"':''}><div class="wrap"><div class="sec-h"><h2>${s.t}</h2><p>${s.d}</p></div><div class="grid">${shown.map(card).join("")}</div>${rest.length?`<div class="grid hide" id="${s.id}-more" style="margin-top:22px">${rest.map(card).join("")}</div><div class="more"><button type="button" data-more="${s.id}">더 보기 (${rest.length})</button></div>`:""}${s.notice?'<div class="more"><a href="notice/" target="_blank" rel="noopener">공지 게시판 전체 보기 (새 창) ›</a></div>':""}</div></section>`;
+  html+=`<section class="band" id="${s.id}"${s.id==="alumni"||s.id==="etc"?' style="background:var(--card)"':''}><div class="wrap"><div class="sec-h"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><h2>${s.t}</h2>${s.notice?'<a class="bd-btn" href="notice/" target="_blank" rel="noopener">공지 게시판 ›</a>':""}</div><p>${s.d}</p></div><div class="grid">${shown.map(card).join("")}</div>${rest.length?`<div class="grid hide" id="${s.id}-more" style="margin-top:22px">${rest.map(card).join("")}</div><div class="more"><button type="button" data-more="${s.id}">더 보기 (${rest.length})</button></div>`:""}</div></section>`;
 }
 menu+='<a href="../archive/" target="_blank" rel="noopener">자료실 ›</a>';
 document.getElementById("secs").innerHTML=html;document.getElementById("menuw").innerHTML=menu;
@@ -412,12 +420,12 @@ const T={notice:["📢","앞으로 있을 행사와 공지를 한눈에"],alumni
 let tl="";for(const s of SECS){if(!s.items.length)continue;const t=T[s.id];tl+=`<a class="tile${s.id==="notice"?" big":""}" href="#${s.id}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${s.t}</b><span class="ds">${t[1]}</span><span class="nn">${s.items.length}건 ›</span></a>`;}
 tl+='<a class="tile" href="../archive/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂️</span><b>자료실</b><span class="ds">총동문회 자료 · 영상 모음 (새 창)</span><span class="nn">열기 ›</span></a>';
 document.getElementById("tiles").innerHTML=tl;
-if(up[0]){const n=up[0],d=Math.round((new Date(n.date)-new Date(today))/864e5);document.getElementById("next").innerHTML=`<button type="button" class="nextb" data-id="${N.indexOf(n)}"><span><span class="l">다음 행사</span><span class="dday">${d===0?"오늘":"D-"+d}</span></span><span><span class="l">${fmt(n.date)} · ${n.cat}</span><b>${esc(n.t)}</b></span></button>`;}
+if(up[0]){const n=up[0],d=Math.round((new Date(n.date)-new Date(today))/864e5);document.getElementById("next").innerHTML=`<a class="nextb" href="notice/view/?id=${N.indexOf(n)}" target="_blank" rel="noopener" style="text-decoration:none"><span><span class="l">다음 행사</span><span class="dday">${d===0?"오늘":"D-"+d}</span></span><span><span class="l">${fmt(n.date)} · ${n.cat}</span><b>${esc(n.t)}</b></span></a>`;}
 const dlg=document.getElementById("dlg");
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".card[data-id]")){e.preventDefault();e.target.click();}});
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-id]");
- if(b){const n=N[+b.dataset.id];document.getElementById("dbody").innerHTML=`<span class="tag t-${n.cat}">${n.cat}</span>${ex(n)}<h3>${esc(n.t)}</h3><div class="sum"><b>${fmt(n.date)}</b>${n.place?" · "+esc(n.place):""}<br>${esc(n.sum)}</div><p>${esc(n.body)}</p>`;dlg.showModal();}
+ if(b){const n=N[+b.dataset.id];document.getElementById("dbody").innerHTML=`<span class="tag t-${n.cat}">${n.cat}</span>${ex(n)}<h3>${esc(n.t)}</h3><div class="sum"><b>${fmt(n.date)}</b>${n.place?" · "+esc(n.place):""}<br>${esc(n.sum)}</div><p>${esc(n.body)}</p>${n.photos?`<div class="pgrid">${n.photos.slice(0,4).map(p=>`<img loading="lazy" src="${ROOT}${p}" alt="">`).join("")}</div>`:""}`;dlg.showModal();}
  const m=e.target.closest("[data-more]");
  if(m){document.getElementById(m.dataset.more+"-more").classList.remove("hide");m.remove();}
  if(e.target.id==="dx"||e.target===dlg)dlg.close();
