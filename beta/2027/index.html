@@ -429,7 +429,7 @@ body.noex .ex{display:none!important}
 <nav id="menu" aria-label="장 바로가기"><div class="wrap" id="menuw"></div></nav>
 <section class="hero27" aria-label="2027 一脈 소식 첫 화면"><video id="hv" autoplay muted playsinline preload="metadata" poster="hero/k1.jpg"></video>
 <div class="nowbar"><div class="np"><i class="dot"></i><span id="ntt">영상 불러오는 중</span><button type="button" id="snd" class="snd" aria-label="소리 켜기" aria-pressed="false">🔇 소리 켜기</button><b class="pg"><u id="pgb"></u></b></div></div>
-<div class="wrap"><div><h1>동문 속으로,<br>다시 <em>하나로 잇는 一脈</em></h1><p>총동문회의 새 소식과 행사 안내를 이곳에서 가장 먼저 만나 보세요.</p><p class="lk"><a href="post/" target="_blank" rel="noopener">📷 행사 올리기</a><i>·</i><a href="../archive/2027/" target="_blank" rel="noopener">🗂️ 총동문회 자료실</a><i>·</i><a href="video/" target="_blank" rel="noopener">🎬 일맥 영상실</a></p></div>
+<div class="wrap"><div><h1>동문 속으로,<br>다시 <em>하나로 잇는 一脈</em></h1><p>총동문회의 새 소식과 행사 안내를 이곳에서 가장 먼저 만나 보세요.</p><p class="lk"><a href="post/" target="_blank" rel="noopener">📷 행사 올리기</a><i>·</i><a href="../archive/2027/?v=2" target="_blank" rel="noopener">🗂️ 총동문회 자료실</a><i>·</i><a href="video/" target="_blank" rel="noopener">🎬 일맥 영상실</a></p></div>
 </div></section>
 <script>(function(){var v=document.getElementById("hv"),c=navigator.connection||{};
 if(c.saveData||(c.effectiveType&&/^2g|slow-2g/.test(c.effectiveType))){v.remove();var b0=document.querySelector(".nowbar");if(b0)b0.remove();return}
@@ -456,7 +456,7 @@ fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(docume
 
 </div>
 <div class="nums" aria-label="숫자로 보는 총동문회"><div><b>25,668</b><span>총 졸업생 (명)<span class="exn"> · 2027 기준으로 갱신</span></span></div><div><b>33</b><span>역대 총동문회장 · 제33대까지</span></div><div><b>2,000+</b><span>일고인 축제의 날 참석 (명)<span class="exn"> · 2027 값으로 갱신</span></span></div><div><b>765</b><span>만만장학금 후원 동문 (명)<span class="exn"> · 2027 값으로 갱신</span></span></div></div>
-<p style="margin:14px 0 0"><a class="ghost-link" href="../archive/2027/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none">총동문회 자료실 보기 →</a></p>
+<p style="margin:14px 0 0"><a class="ghost-link" href="../archive/2027/?v=2" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none">총동문회 자료실 보기 →</a></p>
 </div></section>
 <section class="band" id="top"><div class="wrap"><div id="next"></div><h2 class="th">무엇을 볼까요? <small>누르면 그 소식으로 갑니다</small></h2><div class="tiles" id="tiles"></div><p class="plan" style="margin-top:20px"><b>보는 순서</b> 앞으로 있을 일은 <b>알림소식</b>에서 보고, 행사가 끝나면 사진과 후기가 나머지 칸에 기록으로 남습니다.</p></div></section>
 <main id="secs"></main>
@@ -490,12 +490,12 @@ for(const s of SECS){
   const shown=s.items.slice(0,s.notice?4:4),rest=s.items.slice(4);
   html+=`<section class="band" id="${s.id}"${s.id==="alumni"||s.id==="etc"?' style="background:var(--card)"':''}><div class="wrap"><div class="sec-h"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><h2>${s.t}</h2>${s.notice?'<a class="bd-btn" href="notice/" target="_blank" rel="noopener">공지 게시판 ›</a>':""}</div><p>${s.d}</p></div><div class="grid">${shown.map(card).join("")}${s.notice?'<a class="allc" href="notice/" target="_blank" rel="noopener"><b>전체 보기</b><span>공지 게시판 ›</span></a>':(rest.length?`<button type="button" class="allc" data-more="${s.id}"><b>전체 보기</b><span>${rest.length}건 더 ›</span></button>`:"")}</div>${rest.length?`<div class="grid hide" id="${s.id}-more" style="margin-top:22px">${rest.map(card).join("")}</div><div class="more"><button type="button" data-more="${s.id}">더 보기 (${rest.length})</button></div>`:""}</div></section>`;
 }
-if(menu)menu+='<a href="../archive/2027/" target="_blank" rel="noopener">총동문회 자료실 ›</a>';
+if(menu)menu+='<a href="../archive/2027/?v=2" target="_blank" rel="noopener">총동문회 자료실 ›</a>';
 document.getElementById("secs").innerHTML=html;
-if(menu===""){var ya=document.querySelector(".yrs");if(ya)ya.style.flexWrap="wrap";ya.insertAdjacentHTML("beforeend",'<a href="../archive/2027/" target="_blank" rel="noopener" style="white-space:nowrap;font-size:14px;padding:6px 13px">총동문회 자료실 ›</a>');document.getElementById("menu").style.display="none"}else{document.getElementById("menuw").innerHTML=menu}
+if(menu===""){var ya=document.querySelector(".yrs");if(ya)ya.style.flexWrap="wrap";ya.insertAdjacentHTML("beforeend",'<a href="../archive/2027/?v=2" target="_blank" rel="noopener" style="white-space:nowrap;font-size:14px;padding:6px 13px">총동문회 자료실 ›</a>');document.getElementById("menu").style.display="none"}else{document.getElementById("menuw").innerHTML=menu}
 const T={notice:["📢","앞으로 있을 행사와 공지를 한눈에"],alumni:["🏛️","총동문회·기수 행사 기록"],school:["🏫","모교와 함께한 소식"],etc:["🤝","장학·동문 동정·동호회"],festival:["🎏","일고인 축제의 날 모음"]};
 let tl="";for(const s of SECS){if(!s.items.length)continue;const t=T[s.id];tl+=`<a class="tile${s.id==="notice"?" big":""}" href="#${s.id}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${s.t}</b><span class="ds">${t[1]}</span><span class="nn">${s.items.length}건 ›</span></a>`;}
-tl+='<a class="tile" href="../archive/2027/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂️</span><b>총동문회 자료실</b><span class="ds">총동문회 자료 · 영상 모음 (새 창)</span><span class="nn">열기 ›</span></a>';
+tl+='<a class="tile" href="../archive/2027/?v=2" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂️</span><b>총동문회 자료실</b><span class="ds">총동문회 자료 · 영상 모음 (새 창)</span><span class="nn">열기 ›</span></a>';
 tl+='<a class="tile" href="video/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎬</span><b>일맥 영상실</b><span class="ds">일맥역사관 · 우리들의 一脈 · 연도별 영상 (새 창)</span><span class="nn">열기 ›</span></a>';
 tl+='<a class="tile" href="post/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📷</span><b>一脈 소식 올리기</b><span class="ds">기수 임원용 · 사진과 글 올리기 (새 창)</span><span class="nn">올리기 ›</span></a>';
 document.getElementById("tiles").innerHTML=tl;
