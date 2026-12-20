@@ -118,6 +118,7 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 .sc .pi{position:relative;display:block;aspect-ratio:9/16;background:#07131c}.sc .pi img{width:100%;height:100%;object-fit:cover}.sc .vb{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-weight:700;font-size:13px;padding:3px 9px;border-radius:99px}
 .sc .pt{display:block;padding:8px 12px 12px}.sc small{display:block;color:var(--soft);font-size:12.5px}.sc b{display:block;font-size:15px;line-height:1.35;margin-top:2px}
 #sd video{display:block;width:100%;max-height:82vh;background:#000}#sd{width:min(92vw,420px)}
+.vm{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:8px 2px;background:var(--bg);border-bottom:2px solid var(--blue);scrollbar-width:none}.vm::-webkit-scrollbar{display:none}.vm a{flex:1 0 auto;justify-content:center;min-height:42px;display:inline-flex;align-items:center;padding:0 10px;font-size:15px;border-radius:99px;background:var(--card);font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}.vm a:active,.vm a:focus-visible{background:var(--blue);color:#fff}html{scroll-behavior:smooth}.vs{scroll-margin-top:64px}
 </style>
 <style>
 .vh{padding:22px 0 6px}.vh h1{font-size:30px}.vh p{color:var(--soft);margin:6px 0 0}
@@ -138,12 +139,13 @@ dialog{border:0;border-radius:14px;padding:0;width:min(94vw,860px);background:#0
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style id="theme">:root{--ff:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif}html *{font-family:var(--ff)!important}body{font-weight:400;letter-spacing:-.01em}h1,h2,h3{font-weight:800!important;letter-spacing:-.03em}.mast{background:var(--bg)!important;color:var(--blue)!important;border-bottom:1px solid var(--line)!important}.mast b{font-weight:800}.mast span{color:var(--soft);opacity:1}</style></head><body>
 <header class="mast"><div class="wrap"><b>一脈 영상실</b><span>제주제일고등학교 총동문회 · 2027 (연습판 시안)</span></div></header>
 <main class="wrap">
+<nav class="vm" aria-label="칸 바로가기"><a href="#c">一脈 캠페인</a><a href="#h">일맥역사관</a><a href="#o">우리들의 一脈</a><a href="#y">연도별 영상</a></nav>
 <div class="vh"><h1>🎬 일맥 영상실</h1><p>옆으로 밀어서 보세요. 누르면 영상이 나옵니다.</p></div>
-<section class="vs"><h2>一脈 캠페인</h2><p class="sub">개척이가 알려 주는 일맥 이야기 (세로 영상, 새 편이 맨 앞)</p><div class="rail" id="r4"></div></section>
+<section class="vs" id="c"><h2>一脈 캠페인</h2><p class="sub">개척이가 알려 주는 일맥 이야기 (세로 영상, 새 편이 맨 앞)</p><div class="rail" id="r4"></div></section>
 <hr style="border:0;height:3px;background:var(--gold);margin:22px 0 6px;border-radius:2px">
-<section class="vs"><h2>一脈 역사관</h2><p class="sub">우리 일고의 역사를 한 편에 담았습니다.</p><div class="rail" id="r1"></div></section>
-<section class="vs"><h2>우리들의 一脈</h2><p class="sub">동문들의 이야기 4편 (구상 중)</p><div class="rail" id="r2"></div></section>
-<section class="vs"><h2>연도별 영상</h2><p class="sub">한 해의 영상을 통합본 한 편씩 모았습니다. 옆으로 넘겨 보세요.</p><div class="rail" id="r3"></div></section>
+<section class="vs" id="h"><h2>一脈 역사관</h2><p class="sub">우리 일고의 역사를 한 편에 담았습니다.</p><div class="rail" id="r1"></div></section>
+<section class="vs" id="o"><h2>우리들의 一脈</h2><p class="sub">동문들의 이야기 4편 (구상 중)</p><div class="rail" id="r2"></div></section>
+<section class="vs" id="y"><h2>연도별 영상</h2><p class="sub">한 해의 영상을 통합본 한 편씩 모았습니다. 옆으로 넘겨 보세요.</p><div class="rail" id="r3"></div></section>
 <p style="margin:24px 0"><a href="../" style="font-weight:700">‹ 소식지로 돌아가기</a></p>
 </main>
 <dialog id="dg"><div class="yb" id="yb"></div><button class="cl" id="cl">닫기</button></dialog>
