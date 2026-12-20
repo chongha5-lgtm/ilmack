@@ -3,11 +3,12 @@
 .box{position:relative;aspect-ratio:16/9;background:#0d1a33;border-radius:14px;overflow:hidden;color:#fff}.box video,.box iframe,.box #yt{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .box .ov{position:absolute;inset:0;z-index:2;background:linear-gradient(transparent,rgba(8,20,50,.85));display:flex;align-items:flex-end;padding:18px;font:800 clamp(20px,4vw,34px) "Nanum Myeongjo",serif;pointer-events:none}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}td,th{padding:10px 12px;border-bottom:1px solid #e3e7f0;text-align:left;vertical-align:top;font-size:15px}th{background:#1747a6;color:#fff}
-.rec{background:#fff6d6;border-left:5px solid #d4a017;padding:12px 16px;border-radius:8px;margin-top:18px}small{color:#5a6475}</style></head><body><div class="w">
+.rec{background:#fff6d6;border-left:5px solid #d4a017;padding:12px 16px;border-radius:8px;margin-top:18px}.snd{position:absolute;z-index:3;right:10px;top:10px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #fff;background:rgba(0,0,0,.55);color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}small{color:#5a6475}</style></head><body><div class="w">
 <h1>메인 배경 영상 비교 시안</h1><p>같은 자리에 두 방식을 놓았어요. 폰에서도 열어 보세요. (연습판 확인용)</p>
-<h2>A. 우리 짧은 클립 (파일 5개 순환)</h2><div class="box"><video id="a" autoplay muted playsinline poster="../hero/c1.jpg"></video><div class="ov">동문 속으로, 다시 하나로 잇는 一脈</div></div><small id="an"></small>
-<h2>B. 유튜브 영상을 구간별로 재생 (채널 영상 4개, 각 10초)</h2><div class="box"><div id="yt"></div><div class="ov">동문 속으로, 다시 하나로 잇는 一脈</div></div><small id="bn">유튜브 불러오는 중…</small>
+<h2>A. 우리 짧은 클립 (파일 6개 순환, 소리 켜기 가능)</h2><div class="box"><button class="snd" data-t="a">🔇 소리 켜기</button><video id="a" autoplay muted playsinline poster="../hero/c1.jpg"></video><div class="ov">동문 속으로, 다시 하나로 잇는 一脈</div></div><small id="an"></small>
+<h2>B. 유튜브 영상을 구간별로 재생 (채널 영상 4개, 각 10초)</h2><div class="box"><button class="snd" data-t="b">🔇 소리 켜기</button><div id="yt"></div><div class="ov">동문 속으로, 다시 하나로 잇는 一脈</div></div><small id="bn">유튜브 불러오는 중…</small>
 <h2>쉽게 비교</h2><table><tr><th></th><th>A. 우리 클립</th><th>B. 유튜브 구간</th></tr>
+<tr><td>유튜브 재생목록 방식</td><td>-</td><td>가능: 목록만 바꾸면 소식지 수정 없이 배경이 바뀜. 단 영상별 시작·끝 구간은 못 정하고 처음부터 끝까지 재생 → 배경용으로 10초 영상을 따로 올려 "배경용 재생목록"에 넣어야 함. 주소 뒤에 ?list=재생목록번호 를 붙이면 시험해 볼 수 있어요.</td></tr>
 <tr><td>처음 뜨는 속도</td><td>빠름 (0.1~0.3MB)</td><td>유튜브 플레이어를 먼저 불러와 느림</td></tr>
 <tr><td>폰 자동재생</td><td>잘 됨 (소리 없음)</td><td>폰에서 안 켜질 수 있음 (막히면 사진)</td></tr>
 <tr><td>유튜브 로고·제목</td><td>안 보임</td><td>잠깐 보이거나 끝에 추천영상이 뜰 수 있음</td></tr>
@@ -17,11 +18,13 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;ove
 <div class="rec"><b>미르 추천</b> 메인은 A(우리 클립)로 가볍고 안정적으로 하고, 영상을 자주 바꾸고 싶을 때만 B를 보조로 쓰는 방식이에요.</div>
 <p><a href="../">‹ 메인으로</a></p></div>
 <script>
-var C=5,i=Math.floor(Math.random()*C),a=document.getElementById("a"),an=document.getElementById("an");
-function ga(){a.poster="../hero/c"+(i+1)+".jpg";a.src="../hero/c"+(i+1)+".mp4";an.textContent="지금 "+(i+1)+"/5번 클립";a.play().catch(function(){an.textContent="이 기기는 자동재생이 막혔어요 (사진으로 대신)"})}
+var C=6,i=Math.floor(Math.random()*C),a=document.getElementById("a"),an=document.getElementById("an");
+function ga(){a.poster="../hero/c"+(i+1)+".jpg";a.src="../hero/c"+(i+1)+".mp4";an.textContent="지금 "+(i+1)+"/6번 클립";a.play().catch(function(){an.textContent="이 기기는 자동재생이 막혔어요 (사진으로 대신)"})}
 a.addEventListener("ended",function(){i=(i+1)%C;ga()});ga();
+document.querySelectorAll(".snd").forEach(function(b){b.onclick=function(){var on=b.textContent.indexOf("켜기")>=0;b.textContent=on?"🔊 소리 끄기":"🔇 소리 켜기";if(b.dataset.t==="a"){a.muted=!on;a.play().catch(function(){})}else if(pl){on?pl.unMute():pl.mute()}}});
+var LIST=new URLSearchParams(location.search).get("list");
 var S=[["QNRVCVTe9-E",30],["0qNOIAB_uYk",20],["ous1xpTeyPs",25],["R32dRYZMV34",40]],k=0,pl;
-function nx(){var s=S[k%S.length];k++;pl.loadVideoById({videoId:s[0],startSeconds:s[1],endSeconds:s[1]+10});document.getElementById("bn").textContent="지금 유튜브 구간 "+(((k-1)%S.length)+1)+"/4"}
+function nx(){if(LIST){pl.setLoop(true);pl.loadPlaylist({listType:"playlist",list:LIST});document.getElementById("bn").textContent="재생목록 방식 (영상을 처음부터 차례로)";return}var s=S[k%S.length];k++;pl.loadVideoById({videoId:s[0],startSeconds:s[1],endSeconds:s[1]+10});document.getElementById("bn").textContent="지금 유튜브 구간 "+(((k-1)%S.length)+1)+"/4"}
 window.onYouTubeIframeAPIReady=function(){pl=new YT.Player("yt",{playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,disablekb:1,iv_load_policy:3},events:{onReady:function(e){e.target.mute();nx()},onStateChange:function(e){if(e.data===0)nx()},onError:function(){document.getElementById("bn").textContent="이 기기에서 유튜브 재생이 막혔어요"}}})};
 var t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";document.head.appendChild(t);
 </script></body></html>
