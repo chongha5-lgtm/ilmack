@@ -403,7 +403,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <p><b>🎞️ 큰 행사는 사무국과 함께</b><br>졸업기념·기수행사처럼 사진과 영상이 많은 큰 행사는 사무국으로 연락 주세요. 영상 제작과 사진 보관을 함께 도와 드립니다.</p></div>
 <form id="f" novalidate>
 <h2>무엇을 올릴까요</h2>
-<div class="opts" role="group" aria-label="올릴 종류"><label><input type="radio" name="kind" value="review" checked>행사 후기 (끝난 행사)</label><label><input type="radio" name="kind" value="notice">공지 요청 (앞으로 있을 행사)</label></div>
+<div class="opts" role="group" aria-label="올릴 종류"><label><input type="radio" name="kind" value="review" checked>행사 후기 (끝난 행사)</label><label><input type="radio" name="kind" value="notice">공지 요청 (앞으로 있을 행사)</label><label><input type="radio" name="kind" value="family">경조사 (결혼·부고 알림)</label></div>
 <p id="kh" style="color:var(--soft);margin:8px 0 0">끝난 행사의 사진과 짧은 후기를 올립니다. 승인 뒤 소식지 기록에 나옵니다.</p>
 <h2>1. 어디에 실을까요</h2>
 <div class="opts" role="group" aria-label="게재 위치"><label><input type="checkbox" name="where" value="총동문 소식지" checked>총동문 소식지</label><label><input type="checkbox" name="where" value="기수 소식지">기수 소식지</label></div>
@@ -413,16 +413,19 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <label class="l" for="pl">장소</label><input id="pl" type="text" placeholder="예) 제주시 ○○식당">
 <label class="l" for="tt">한 줄 제목 *</label><input id="tt" type="text" placeholder="예) 신년 하례 및 정기 모임">
 <label class="l" for="sm" id="sml">한 줄 소감 <small>(1~2문장)</small></label><textarea id="sm" placeholder="예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다."></textarea>
-<h2 id="h3">3. 사진 (최대 4장)</h2>
+<div id="photoBox"><h2 id="h3">3. 사진 (최대 4장)</h2>
 <label class="drop" id="drop"><b id="dz">여기를 눌러 사진 고르기</b><span>폰은 앨범이나 카메라, PC는 끌어다 놓기도 됩니다</span><span style="color:var(--soft);font-size:14px">가로로 찍은 원본이 가장 좋아요 · 글씨나 날짜가 없는 사진 권장 · 자동으로 크기를 줄여 올려요</span><input id="ph" type="file" accept="image/*" multiple></label>
 <div class="thumbs" id="th"></div><p id="cnt" style="color:var(--soft);margin:6px 0 0"></p>
 <label class="l" for="yt">유튜브 영상 주소 <small>(있으면, 선택)</small></label><input id="yt" type="url" placeholder="https://www.youtube.com/...">
-<p style="color:var(--soft);margin:6px 0 0">영상 파일은 올리지 못해요. 영상은 유튜브에 올린 뒤 주소만 적어 주세요.</p>
+<p style="color:var(--soft);margin:6px 0 0">영상 파일은 올리지 못해요. 영상은 유튜브에 올린 뒤 주소만 적어 주세요.</p></div>
+<div id="famBox" hidden><h2>3. 온라인 경조 주소</h2>
+<label class="l" for="on">온라인 경조 주소 <small>(모바일 청첩장·부고 페이지 링크, 선택)</small></label><input id="on" type="url" placeholder="https://...">
+<p style="color:var(--soft);margin:6px 0 0">이름·날짜·장소만 적어 주세요. <b>계좌번호와 전화번호는 적지 않아요.</b> 계좌와 연락처는 온라인 경조 페이지에서 확인하게 됩니다. 부고는 <b>유족 동의를 받은 것만</b> 올려 주세요. 날짜가 지나면 소식지에서 저절로 내려갑니다.</p></div>
 <h2>4. 확인</h2>
 <label class="l" for="ct" id="ctl">연락처 <small>(사무국 확인용 · 소식지에는 나오지 않아요)</small></label><input id="ct" type="tel" placeholder="010-0000-0000">
 <label class="l" for="cd">올리기 코드 *</label><input id="cd" type="text" placeholder="사무국이 기수 임원께 알려 드린 코드" autocomplete="off">
 <div class="agree" style="display:block"><b>✅ 동의 (모두 체크해 주세요)</b>
-<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="ag" style="width:26px;height:26px;flex:none;margin-top:2px"><span>사진 속 동문들께 소식지와 SNS에 싣는 것을 미리 알리고 동의를 받았습니다.</span></label>
+<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="ag" style="width:26px;height:26px;flex:none;margin-top:2px"><span id="agt">사진 속 동문들께 소식지와 SNS에 싣는 것을 미리 알리고 동의를 받았습니다.</span></label>
 <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="ag2" style="width:26px;height:26px;flex:none;margin-top:2px"><span>올린 사진과 글은 총동문회의 기록과 홍보(소식지·영상·SNS 등)에 쓰일 수 있음에 동의합니다.</span></label></div>
 <button type="submit" class="go">올리기</button><p class="err" id="er" role="alert"></p>
 </form>
@@ -445,20 +448,22 @@ $("ph").addEventListener("change",e=>{$("er").textContent="";add([...e.target.fi
 $("th").addEventListener("click",e=>{const b=e.target.closest("button");if(b){files.splice(+b.dataset.i,1);draw()}});
 const dr=$("drop");["dragover","drop"].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();if(t==="drop")add([...e.dataTransfer.files])}));
 const isN=()=>document.querySelector('input[name=kind]:checked').value==="notice";
+const isF=()=>document.querySelector('input[name=kind]:checked').value==="family";
 function mode(){const n=isN();
- $("kh").textContent=n?"앞으로 있을 행사의 안내를 요청합니다. 바로 게시되지 않고 사무국에 요청으로 들어가며, 사무국이 카드뉴스로 만들어 알림소식에 올립니다.":"끝난 행사의 사진과 짧은 후기를 올립니다. 승인 뒤 소식지 기록에 나옵니다.";
- $("dtl").textContent=n?"행사 예정 날짜 *":"행사 날짜 *";
- $("sml").innerHTML=n?'안내 내용 <small>(시간·대상·신청 방법·마감일 등)</small>':'한 줄 소감 <small>(1~2문장)</small>';
+ const fm=isF();$("photoBox").hidden=fm;$("famBox").hidden=!fm;$("agt").textContent=fm?"당사자·유족께 소식지에 싣는 것을 알리고 동의를 받았습니다.":"사진 속 동문들께 소식지와 SNS에 싣는 것을 미리 알리고 동의를 받았습니다.";
+ $("kh").textContent=fm?"기수 동문의 경사(결혼 등)와 조사(부고)를 알립니다. 사무국 확인 뒤 알림소식에 올라가고, 날짜가 지나면 저절로 내려갑니다.":n?"앞으로 있을 행사의 안내를 요청합니다. 바로 게시되지 않고 사무국에 요청으로 들어가며, 사무국이 카드뉴스로 만들어 알림소식에 올립니다.":"끝난 행사의 사진과 짧은 후기를 올립니다. 승인 뒤 소식지 기록에 나옵니다.";
+ $("dtl").textContent=fm?"날짜 (결혼식·발인 등) *":n?"행사 예정 날짜 *":"행사 날짜 *";$("tt").placeholder=fm?"예) ○○○ 동문 자녀 결혼 / ○○○ 동문 별세":"예) 신년 하례 및 정기 모임";
+ $("sml").innerHTML=fm?'한 줄 안내 <small>(선택 · 이름·날짜·장소 외에는 적지 않아요)</small>':n?'안내 내용 <small>(시간·대상·신청 방법·마감일 등)</small>':'한 줄 소감 <small>(1~2문장)</small>';
  $("h3").textContent=n?"3. 카드뉴스·포스터 (있으면, 최대 4장)":"3. 사진 (최대 4장)";$("dz").textContent=n?"여기를 눌러 카드뉴스·포스터 고르기":"여기를 눌러 사진 고르기";
  $("ctl").innerHTML=n?'문의·신청 연락처 * <small>(카드뉴스에 들어갈 수 있어요)</small>':'연락처 <small>(사무국 확인용 · 소식지에는 나오지 않아요)</small>';
  $("sm").placeholder=n?"예) 1월 15일(금) 저녁 6시 30분, 전 기수 동문 및 가족, 신청은 1월 10일까지":"예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다.";
  document.querySelectorAll('input[name=where]').forEach(i=>{i.closest("label").style.display=n?"none":""});}
 document.querySelectorAll('input[name=kind]').forEach(i=>i.addEventListener("change",mode));
 $("f").addEventListener("submit",e=>{e.preventDefault();$("rs").hidden=true;
- const miss=[];if(!$("grp").value.trim())miss.push("기수·모임 이름");if(!$("dt").value)miss.push("행사 날짜");if(!$("tt").value.trim())miss.push("한 줄 제목");if(!$("cd").value.trim())miss.push("올리기 코드");if(isN()&&!$("ct").value.trim())miss.push("문의 연락처");if(isN()&&!$("sm").value.trim())miss.push("안내 내용");
+ const miss=[];if(!$("grp").value.trim())miss.push("기수·모임 이름");if(!$("dt").value)miss.push("행사 날짜");if(!$("tt").value.trim())miss.push("한 줄 제목");if(!$("cd").value.trim())miss.push("올리기 코드");if(isN()&&!$("ct").value.trim())miss.push("문의 연락처");if(isN()&&!isF()&&!$("sm").value.trim())miss.push("안내 내용");
  if(miss.length){$("er").textContent="먼저 채워 주세요: "+miss.join(", ");return}
  if(!$("ag").checked||!$("ag2").checked){$("er").textContent="동의 두 가지를 모두 체크해 주세요.";return}
- $("er").textContent="";$("sum").textContent=(isN()?"[공지 요청] ":"[행사 후기] ")+`${$("grp").value} · ${$("dt").value} · ${$("tt").value} · 사진 ${files.length}장`+($("yt").value?" · 유튜브 링크 있음":"");$("rl").innerHTML=isN()?"<li>공지 요청은 <b>바로 게시되지 않고</b> 사무국에 요청으로 들어갑니다.</li><li>사무국이 확인하고 <b>카드뉴스로 만들어</b> 알림소식에 올립니다.</li><li>필요하면 사무국이 연락처로 확인 전화를 드립니다.</li>":"<li>사진은 사무국 드라이브의 비공개 폴더에 모입니다.</li><li>사무국이 확인하고 <b>승인</b>하면 소식지에 올라갑니다.</li><li>승인 전에는 다른 사람에게 보이지 않습니다.</li>";$("rs").hidden=false;$("rs").scrollIntoView({behavior:"smooth",block:"center"});
+ $("er").textContent="";$("sum").textContent=isF()?`[경조사] ${$("grp").value} · ${$("dt").value} · ${$("tt").value}`+($("on").value?" · 온라인 경조 주소 있음":""):(isN()?"[공지 요청] ":"[행사 후기] ")+`${$("grp").value} · ${$("dt").value} · ${$("tt").value} · 사진 ${files.length}장`+($("yt").value?" · 유튜브 링크 있음":"");$("rl").innerHTML=isF()?"<li>경조사는 <b>사무국이 확인</b>한 뒤 알림소식에 올라갑니다.</li><li>이름·날짜·장소와 <b>온라인 경조 주소</b>만 나오고, 계좌·전화번호는 나오지 않아요.</li><li>날짜가 지나면 소식지에서 저절로 내려갑니다.</li>":isN()?"<li>공지 요청은 <b>바로 게시되지 않고</b> 사무국에 요청으로 들어갑니다.</li><li>사무국이 확인하고 <b>카드뉴스로 만들어</b> 알림소식에 올립니다.</li><li>필요하면 사무국이 연락처로 확인 전화를 드립니다.</li>":"<li>사진은 사무국 드라이브의 비공개 폴더에 모입니다.</li><li>사무국이 확인하고 <b>승인</b>하면 소식지에 올라갑니다.</li><li>승인 전에는 다른 사람에게 보이지 않습니다.</li>";$("rs").hidden=false;$("rs").scrollIntoView({behavior:"smooth",block:"center"});
 });
 </script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px}</style><span id="beta-badge">연습판<small>검토용</small></span><!--/BETA-->
