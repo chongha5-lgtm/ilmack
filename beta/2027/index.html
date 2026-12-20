@@ -377,16 +377,33 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 .board .row b{font-size:17px}.board .row .dd{font-weight:700;color:var(--red)}.board .row .ar{color:var(--soft);transition:transform .2s}.board .row[aria-expanded=true] .ar{transform:rotate(180deg)}
 .board .pn{padding:4px 8px 18px 6px}.board .pn .sum{background:var(--card);border-left:4px solid var(--gold);padding:10px 14px;margin:0 0 10px}.board .pn p{margin:8px 0}
 @media(max-width:700px){.board .row{grid-template-columns:1fr 24px;grid-template-areas:"d a" "t t"}.board .row .dd{grid-area:d}.board .row .tag{display:none}.board .row b{grid-area:t}.board .row .ar{grid-area:a}}
+
+.hero27{position:relative;min-height:min(72vh,560px);color:#fff;overflow:hidden;background:#0d1a33 url(hero/hero.jpg) center/cover;display:flex;align-items:flex-end}
+.hero27 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero27:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,50,.35),rgba(8,20,50,.55) 45%,rgba(8,20,50,.9))}
+.hero27 .wrap{position:relative;z-index:1;width:100%;padding-top:80px;padding-bottom:40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero27 .pill{display:inline-block;padding:5px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);font-size:14px;font-weight:700}
+.hero27 h1{font-size:clamp(34px,5.6vw,64px);line-height:1.12;margin:14px 0 0}.hero27 h1 em{font-style:normal;background:linear-gradient(90deg,#8fb4ff,#f3c969);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero27 p{margin:14px 0 0;font-size:17px;opacity:.95;max-width:30em}
+.hero27 .bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.hero27 .bt a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;font-weight:700;text-decoration:none;color:#fff;border:2px solid rgba(255,255,255,.7)}.hero27 .bt a.f{background:var(--blue);border-color:var(--blue)}
+.hero27 .ph3{position:relative;height:280px}.hero27 .ph3 img{position:absolute;width:62%;aspect-ratio:3/2;object-fit:cover;border:4px solid #fff;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.hero27 .ph3 img:nth-child(1){right:0;top:0;transform:rotate(3deg)}.hero27 .ph3 img:nth-child(2){left:0;top:80px;transform:rotate(-4deg)}.hero27 .ph3 img:nth-child(3){right:6%;top:150px;transform:rotate(2deg);width:50%}
+@media(max-width:800px){.hero27{min-height:560px}.hero27 .wrap{grid-template-columns:minmax(0,1fr)}.hero27 .ph3{height:190px}.hero27 .ph3 img{width:46%}.hero27 .ph3 img:nth-child(2){top:50px}.hero27 .ph3 img:nth-child(3){top:100px;width:40%}}
 </style></head>
 <body>
 <div class="demo"><div class="wrap">※ 노란 "예시" 표시는 모양 확인용 가짜 소식입니다. 진짜 소식이 생기면 지웁니다.</div></div>
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 2027년 소식지 (준비중)</span><div class="mmg"><span class="yrs" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2027</a><a href="../">2026</a><a href="../2025/">2025</a></span><a class="mm" href="../archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></header>
 <nav id="menu" aria-label="장 바로가기"><div class="wrap" id="menuw"></div></nav>
+<section class="hero27" aria-label="2027 一脈 소식 첫 화면"><video id="hv" autoplay muted loop playsinline preload="metadata" poster="hero/hero.jpg"><source src="hero/hero.mp4" type="video/mp4"></video>
+<div class="wrap"><div><span class="pill">● 2027 一脈 소식지 <span class="ex" style="margin-left:6px">시안</span></span><h1>동문 속으로,<br>다시 <em>하나로 잇는 一脈</em></h1><p>총동문회의 새 소식과 행사 안내를 이곳에서 가장 먼저 만나 보세요.</p><div class="bt"><a class="f" href="#top">다음 행사 보기 →</a><a href="video/" target="_blank" rel="noopener">🎬 영상관</a></div></div>
+<div class="ph3" aria-hidden="true"><img src="../img/fest4.jpg" alt=""><img src="../img/fest5.jpg" alt=""><img src="../img/fest6.jpg" alt=""></div></div></section>
+<script>(function(){var v=document.getElementById("hv"),c=navigator.connection||{};if(c.saveData||(c.effectiveType&&/2g|3g/.test(c.effectiveType))||matchMedia("(prefers-reduced-motion:reduce)").matches){v.remove();return}v.play&&v.play().catch(function(){})})()</script>
 <section class="band" id="greet"><div class="wrap lead">
 <div>
 <h2>사랑하는 일맥 동문 여러분께 <span class="ex">예시</span></h2>
 <p>2027년을 맞아 총동문회의 새해 인사말이 들어갈 자리입니다. 올해 다짐과 주요 일정, 동문 여러분께 드리는 당부를 짧게 적습니다.</p>
 <p>소식이 생길 때마다 이 소식지에 한 칸씩 채워 갑니다. 행사 안내는 <b>알림소식</b>에서 먼저 보시고, 끝난 행사는 사진과 영상으로 <b>기록</b>에서 다시 보세요.</p>
+<figure style="display:flex;align-items:center;gap:14px;margin:18px 0 0"><span style="flex:0 0 96px;width:96px;height:96px;border-radius:50%;border:3px dashed var(--gold);display:grid;place-items:center;text-align:center;font-size:13px;color:var(--soft);line-height:1.3">사진<br>자리</span><figcaption style="line-height:1.5"><b>제33대 총동문회장 강석반</b><br><span style="color:var(--soft);font-size:14px">사진을 받으면 이 자리에 넣습니다</span></figcaption></figure>
 <p class="sign">2027년 1월, 제주제일고등학교 총동문회</p>
 </div>
 <div class="nums" aria-label="숫자로 보는 총동문회"><div><b>25,668</b><span>총 졸업생 (명) · 2027 기준으로 갱신</span></div><div><b>32</b><span>역대 총동문회장 · 제32대까지</span></div><div><b>2,000+</b><span>일고인 축제의 날 참석 (명) · 2027 값으로 갱신</span></div><div><b>765</b><span>만만장학금 후원 동문 (명) · 2027 값으로 갱신</span></div></div>
@@ -429,6 +446,7 @@ document.getElementById("secs").innerHTML=html;document.getElementById("menuw").
 const T={notice:["📢","앞으로 있을 행사와 공지를 한눈에"],alumni:["🏛️","총동문회·기수 행사 기록"],school:["🏫","모교와 함께한 소식"],etc:["🤝","장학·동문 동정·동호회"],festival:["🎏","일고인 축제의 날 모음"]};
 let tl="";for(const s of SECS){if(!s.items.length)continue;const t=T[s.id];tl+=`<a class="tile${s.id==="notice"?" big":""}" href="#${s.id}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${s.t}</b><span class="ds">${t[1]}</span><span class="nn">${s.items.length}건 ›</span></a>`;}
 tl+='<a class="tile" href="../archive/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂️</span><b>자료실</b><span class="ds">총동문회 자료 · 영상 모음 (새 창)</span><span class="nn">열기 ›</span></a>';
+tl+='<a class="tile" href="video/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎬</span><b>영상관</b><span class="ds">일맥역사관 · 우리들의 一脈 · 연도별 영상 (새 창)</span><span class="nn">열기 ›</span></a>';
 tl+='<a class="tile" href="post/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📷</span><b>一脈 소식 올리기</b><span class="ds">기수 임원용 · 사진과 글 올리기 (새 창)</span><span class="nn">올리기 ›</span></a>';
 document.getElementById("tiles").innerHTML=tl;
 if(up[0]){const n=up[0],d=Math.round((new Date(n.date)-new Date(today))/864e5);document.getElementById("next").innerHTML=`<a class="nextb" href="notice/view/?id=${N.indexOf(n)}" target="_blank" rel="noopener" style="text-decoration:none"><span><span class="l">다음 행사</span><span class="dday">${d===0?"오늘":"D-"+d}</span></span><span><span class="l">${fmt(n.date)} · ${n.cat}</span><b>${esc(n.t)}</b></span></a>`;}
