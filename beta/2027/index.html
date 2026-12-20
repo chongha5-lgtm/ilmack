@@ -419,12 +419,15 @@ body.fs .hero27{min-height:100svh;box-sizing:border-box}
 <script>(function(){var v=document.getElementById("hv"),c=navigator.connection||{};
 if(c.saveData||(c.effectiveType&&/^2g|slow-2g/.test(c.effectiveType))){v.remove();var b0=document.querySelector(".nowbar");if(b0)b0.remove();return}
 /* 짧은 영상 6개를 차례로 틀고, 들어올 때마다 시작 영상이 달라집니다. 새 영상은 hero 폴더에 c6.mp4 식으로 넣고 숫자만 늘리면 됩니다 */
-var N=6,i=Math.floor(Math.random()*N);
+var N=6,i=0,F=[6,4,5,1,2,3];v.volume=.7;
 var T=["2025 신년하례회 · 동문회기 전달","2025 조직부·사업부 합동모임","2025 일맥야구단 격려방문","백호기 앞둔 축구부 훈련","전국체전 성화봉송","제37회 일고인의 밤 · 차돌가"];
-function go(){document.getElementById("ntt").textContent=T[i];v.poster="hero/c"+(i+1)+".jpg";v.src="hero/c"+(i+1)+".mp4";v.muted=sb.textContent.indexOf("끄기")<0;var r=v.play();if(r&&r.catch)r.catch(function(){["click","touchstart","scroll","keydown"].forEach(function(e){addEventListener(e,function(){v.play().catch(function(){})},{once:true,passive:true})})})}
+function go(){var n=F[i];document.getElementById("ntt").textContent=T[n-1];v.poster="hero/c"+n+".jpg";v.src="hero/c"+n+".mp4";v.muted=sb.textContent.indexOf("끄기")<0;var r=v.play();if(r&&r.catch)r.catch(function(){["click","touchstart","scroll","keydown"].forEach(function(e){addEventListener(e,function(){v.play().catch(function(){})},{once:true,passive:true})})})}
 var sb=document.getElementById("snd");sb.addEventListener("click",function(){v.muted=!v.muted;sb.textContent=v.muted?"🔇 소리 켜기":"🔊 소리 끄기";sb.classList.toggle("on",!v.muted);sb.setAttribute("aria-pressed",!v.muted);if(v.paused)v.play().catch(function(){})});
 document.getElementById("nxt").onclick=function(){i=(i+1)%N;go()};v.addEventListener("timeupdate",function(){if(v.duration)document.getElementById("pgb").style.width=(v.currentTime/v.duration*100)+"%"});
-v.addEventListener("ended",function(){i=(i+1)%N;go()});go()})()</script>
+v.addEventListener("ended",function(){i=(i+1)%N;go()});
+var away=0;function stop(){if(!v.paused){away=1;v.pause()}}function back(){if(away&&!document.hidden){away=0;v.play().catch(function(){})}}
+document.addEventListener("visibilitychange",function(){document.hidden?stop():back()});addEventListener("blur",stop);addEventListener("focus",back);addEventListener("pagehide",stop);
+go()})()</script>
 <script>(function(){var m=document.querySelector(".mast"),n=document.getElementById("menu"),h=document.querySelector(".hero27"),d=document.querySelector(".demo"),b=document.body;
 function fit(){var dh=d?d.offsetHeight:0;h.style.marginTop=-(m.offsetHeight+n.offsetHeight)+"px";h.style.minHeight=(innerHeight-dh)+"px";h.style.paddingTop=(m.offsetHeight+n.offsetHeight)+"px"}
 function sc(){b.classList.toggle("sc",scrollY>h.offsetHeight-n.offsetHeight-60)}
