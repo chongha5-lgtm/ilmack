@@ -455,7 +455,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const today=window.TODAY;
 const N=window.NEWS;
 const up=N.filter(n=>n.kind==="notice"&&n.date>=today).sort((a,b)=>a.date<b.date?-1:1);
-const rec=sec=>N.filter(n=>n.kind==="record"&&n.sec===sec&&(!window.SIM||n.date<=today)).sort((a,b)=>a.date<b.date?1:-1);
+const rec=sec=>N.filter(n=>n.kind==="record"&&n.sec===sec&&(!window.SIM||n.date<=today)).sort((a,b)=>(b.pin||0)-(a.pin||0)||(a.date<b.date?1:-1));
 const ex=n=>n.ex?'<span class="ex">예시</span>':"";
 const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.`);
 const nImg=n=>n.cn?`<div class="ph27 sq"><img loading="lazy" src="${ROOT}${n.cn}" alt=""></div>`:n.img?`<div class="ph27"><img loading="lazy" src="${ROOT}${n.img}" alt="">${n.photos&&n.photos.length>1?`<span class="cnt">사진 ${Math.min(n.photos.length,4)}장</span>`:""}</div>`:`<div class="noph" aria-hidden="true">一脈</div>`;
