@@ -354,7 +354,10 @@ footer{border-top:0}
 .ph27.sq{aspect-ratio:1/1}#secs .grid{align-items:start}.ph27 .cnt{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
 .card .noph{aspect-ratio:16/9!important}a.card{text-decoration:none;color:inherit}
 .bd-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;font-size:16px}
-.pgrid{align-items:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.pgrid img{width:100%;border-radius:6px;display:block}
+.pcar{position:relative;margin-top:14px}.pcar .tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:8px}.pcar .tr::-webkit-scrollbar{display:none}
+.pcar .tr{align-items:center;background:var(--card)}.pcar .tr img{flex:none;width:100%;max-height:70vh;object-fit:contain;background:transparent;scroll-snap-align:center;border-radius:8px}
+.pcar .nv{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:26px;cursor:pointer}.pcar .nv.l{left:8px}.pcar .nv.r{right:8px}
+.pcar .ct{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.65);color:#fff;font-weight:700;font-size:14px;padding:3px 12px;border-radius:999px}.pcar .hint{margin:6px 0 0;color:var(--soft);font-size:14px;text-align:center}
 .th{font-size:clamp(24px,3vw,32px);margin:0 0 14px}.th small{font:500 15px "Noto Sans KR",sans-serif;color:var(--soft);margin-left:8px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tile{display:flex;flex-direction:column;gap:6px;min-height:150px;padding:18px 20px;border-radius:14px;background:var(--card);border:2px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .12s,border-color .12s}
@@ -432,7 +435,8 @@ const dlg=document.getElementById("dlg");
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".card[data-id]")){e.preventDefault();e.target.click();}});
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-id]");
- if(b){const n=N[+b.dataset.id];document.getElementById("dbody").innerHTML=`<span class="tag t-${n.cat}">${n.cat}</span>${ex(n)}<h3>${esc(n.t)}</h3><div class="sum"><b>${fmt(n.date)}</b>${n.place?" · "+esc(n.place):""}<br>${esc(n.sum)}</div><p>${esc(n.body)}</p>${n.photos?`<div class="pgrid">${n.photos.slice(0,4).map(p=>`<img loading="lazy" src="${ROOT}${p}" alt="">`).join("")}</div>`:""}`;dlg.showModal();}
+ if(b){const n=N[+b.dataset.id];document.getElementById("dbody").innerHTML=`<span class="tag t-${n.cat}">${n.cat}</span>${ex(n)}<h3>${esc(n.t)}</h3><div class="sum"><b>${fmt(n.date)}</b>${n.place?" · "+esc(n.place):""}<br>${esc(n.sum)}</div><p>${esc(n.body)}</p>${n.photos?`<div class="pcar"><div class="tr">${n.photos.slice(0,4).map(p=>`<img loading="lazy" src="${ROOT}${p}" alt="">`).join("")}</div>${n.photos.length>1?`<button type="button" class="nv l" aria-label="이전 사진">‹</button><button type="button" class="nv r" aria-label="다음 사진">›</button><span class="ct">1 / ${Math.min(n.photos.length,4)}</span><p class="hint">옆으로 밀어서 다음 사진을 보세요</p>`:""}</div>`:""}`;dlg.showModal();const tr=document.querySelector(".pcar .tr");if(tr){const ct=document.querySelector(".pcar .ct"),tot=tr.children.length;tr.addEventListener("scroll",()=>{if(ct)ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tot});}}
+ const nv=e.target.closest(".pcar .nv");if(nv){const t=nv.parentNode.querySelector(".tr");t.scrollBy({left:(nv.classList.contains("r")?1:-1)*t.clientWidth,behavior:"smooth"});return}
  const m=e.target.closest("[data-more]");
  if(m){document.getElementById(m.dataset.more+"-more").classList.remove("hide");m.remove();}
  if(e.target.id==="dx"||e.target===dlg)dlg.close();
