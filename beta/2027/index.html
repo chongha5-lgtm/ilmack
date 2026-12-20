@@ -429,6 +429,7 @@ document.getElementById("secs").innerHTML=html;document.getElementById("menuw").
 const T={notice:["📢","앞으로 있을 행사와 공지를 한눈에"],alumni:["🏛️","총동문회·기수 행사 기록"],school:["🏫","모교와 함께한 소식"],etc:["🤝","장학·동문 동정·동호회"],festival:["🎏","일고인 축제의 날 모음"]};
 let tl="";for(const s of SECS){if(!s.items.length)continue;const t=T[s.id];tl+=`<a class="tile${s.id==="notice"?" big":""}" href="#${s.id}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${s.t}</b><span class="ds">${t[1]}</span><span class="nn">${s.items.length}건 ›</span></a>`;}
 tl+='<a class="tile" href="../archive/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂️</span><b>자료실</b><span class="ds">총동문회 자료 · 영상 모음 (새 창)</span><span class="nn">열기 ›</span></a>';
+tl+='<a class="tile" href="post/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📷</span><b>행사 올리기</b><span class="ds">기수 임원용 · 사진과 글 올리기 (새 창)</span><span class="nn">올리기 ›</span></a>';
 document.getElementById("tiles").innerHTML=tl;
 if(up[0]){const n=up[0],d=Math.round((new Date(n.date)-new Date(today))/864e5);document.getElementById("next").innerHTML=`<a class="nextb" href="notice/view/?id=${N.indexOf(n)}" target="_blank" rel="noopener" style="text-decoration:none"><span><span class="l">다음 행사</span><span class="dday">${d===0?"오늘":"D-"+d}</span></span><span><span class="l">${fmt(n.date)} · ${n.cat}</span><b>${esc(n.t)}</b></span></a>`;}
 const dlg=document.getElementById("dlg");
