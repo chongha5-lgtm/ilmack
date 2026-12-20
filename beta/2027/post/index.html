@@ -416,8 +416,8 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <div id="photoBox"><h2 id="h3">3. 사진 (최대 4장)</h2>
 <label class="drop" id="drop"><b id="dz">여기를 눌러 사진 고르기</b><span>폰은 앨범이나 카메라, PC는 끌어다 놓기도 됩니다</span><span style="color:var(--soft);font-size:14px">가로로 찍은 원본이 가장 좋아요 · 글씨나 날짜가 없는 사진 권장 · 자동으로 크기를 줄여 올려요</span><input id="ph" type="file" accept="image/*" multiple></label>
 <div class="thumbs" id="th"></div><p id="cnt" style="color:var(--soft);margin:6px 0 0"></p>
-<label class="l" for="yt">유튜브 영상 주소 <small>(있으면, 선택)</small></label><input id="yt" type="url" placeholder="https://www.youtube.com/...">
-<p style="color:var(--soft);margin:6px 0 0">영상 파일은 올리지 못해요. 영상은 유튜브에 올린 뒤 주소만 적어 주세요.</p></div>
+<label class="l" for="yt">영상 주소 <small>(구글드라이브 링크 또는 유튜브 주소, 선택)</small></label><input id="yt" type="url" placeholder="https://drive.google.com/... 또는 https://www.youtube.com/...">
+<p style="color:var(--soft);margin:6px 0 0">영상 파일은 여기에 올리지 못해요. 기수 구글드라이브 폴더에 올린 뒤 링크를 적어 주세요. 유튜브에 올렸다면 유튜브 주소를 적어도 돼요. (둘 다 있으면 유튜브로 보여 드려요.)</p></div>
 <div id="famBox" hidden><h2>3. 온라인 경조 주소</h2>
 <label class="l" for="on">온라인 경조 주소 <small>(모바일 청첩장·부고 페이지 링크, 선택)</small></label><input id="on" type="url" placeholder="https://...">
 <p style="color:var(--soft);margin:6px 0 0">이름·날짜·장소만 적어 주세요. <b>계좌번호와 전화번호는 적지 않아요.</b> 계좌와 연락처는 온라인 경조 페이지에서 확인하게 됩니다. 부고는 <b>유족 동의를 받은 것만</b> 올려 주세요. 날짜가 지나면 소식지에서 저절로 내려갑니다.</p></div>
@@ -435,7 +435,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <h2 style="margin-top:0">사용 방법 (4단계)</h2>
 <ol class="how"><li><b>종류 고르기</b><br>끝난 행사는 "행사 후기", 앞으로 있을 행사는 "공지 요청"을 눌러요.</li>
 <li><b>글 쓰기</b><br>기수·모임 이름, 날짜, 장소, 한 줄 제목과 소감을 적어요. 별표(*) 칸만 채우면 돼요.</li>
-<li><b>사진 고르기 (최대 4장)</b><br>"여기를 눌러 사진 고르기"를 누르고 폰 앨범에서 고르세요. 크기는 저절로 줄어요. 영상은 유튜브에 올린 뒤 주소만 적어 주세요.</li>
+<li><b>사진 고르기 (최대 4장)</b><br>"여기를 눌러 사진 고르기"를 누르고 폰 앨범에서 고르세요. 크기는 저절로 줄어요. 영상은 구글드라이브 기수 폴더에 올린 뒤 링크(또는 유튜브 주소)만 적어 주세요.</li>
 <li><b>확인하고 올리기</b><br>사무국이 알려 드린 "올리기 코드"를 적고, 동의 두 가지를 체크한 뒤 "올리기"를 눌러요. 사무국이 확인하면 소식지에 실려요.</li></ol>
 <p style="color:var(--soft)">어려우시면 사무국으로 사진과 글을 보내 주세요. 사무국이 대신 올려 드려요.</p>
 </div></section>
@@ -463,7 +463,7 @@ $("f").addEventListener("submit",e=>{e.preventDefault();$("rs").hidden=true;
  const miss=[];if(!$("grp").value.trim())miss.push("기수·모임 이름");if(!$("dt").value)miss.push("행사 날짜");if(!$("tt").value.trim())miss.push("한 줄 제목");if(!$("cd").value.trim())miss.push("올리기 코드");if(isN()&&!$("ct").value.trim())miss.push("문의 연락처");if(isN()&&!isF()&&!$("sm").value.trim())miss.push("안내 내용");
  if(miss.length){$("er").textContent="먼저 채워 주세요: "+miss.join(", ");return}
  if(!$("ag").checked||!$("ag2").checked){$("er").textContent="동의 두 가지를 모두 체크해 주세요.";return}
- $("er").textContent="";$("sum").textContent=isF()?`[경조사] ${$("grp").value} · ${$("dt").value} · ${$("tt").value}`+($("on").value?" · 온라인 경조 주소 있음":""):(isN()?"[공지 요청] ":"[행사 후기] ")+`${$("grp").value} · ${$("dt").value} · ${$("tt").value} · 사진 ${files.length}장`+($("yt").value?" · 유튜브 링크 있음":"");$("rl").innerHTML=isF()?"<li>경조사는 <b>사무국이 확인</b>한 뒤 알림소식에 올라갑니다.</li><li>이름·날짜·장소와 <b>온라인 경조 주소</b>만 나오고, 계좌·전화번호는 나오지 않아요.</li><li>날짜가 지나면 소식지에서 저절로 내려갑니다.</li>":isN()?"<li>공지 요청은 <b>바로 게시되지 않고</b> 사무국에 요청으로 들어갑니다.</li><li>사무국이 확인하고 <b>카드뉴스로 만들어</b> 알림소식에 올립니다.</li><li>필요하면 사무국이 연락처로 확인 전화를 드립니다.</li>":"<li>사진은 사무국 드라이브의 비공개 폴더에 모입니다.</li><li>사무국이 확인하고 <b>승인</b>하면 소식지에 올라갑니다.</li><li>승인 전에는 다른 사람에게 보이지 않습니다.</li>";$("rs").hidden=false;$("rs").scrollIntoView({behavior:"smooth",block:"center"});
+ $("er").textContent="";$("sum").textContent=isF()?`[경조사] ${$("grp").value} · ${$("dt").value} · ${$("tt").value}`+($("on").value?" · 온라인 경조 주소 있음":""):(isN()?"[공지 요청] ":"[행사 후기] ")+`${$("grp").value} · ${$("dt").value} · ${$("tt").value} · 사진 ${files.length}장`+($("yt").value?" · 영상 링크 있음":"");$("rl").innerHTML=isF()?"<li>경조사는 <b>사무국이 확인</b>한 뒤 알림소식에 올라갑니다.</li><li>이름·날짜·장소와 <b>온라인 경조 주소</b>만 나오고, 계좌·전화번호는 나오지 않아요.</li><li>날짜가 지나면 소식지에서 저절로 내려갑니다.</li>":isN()?"<li>공지 요청은 <b>바로 게시되지 않고</b> 사무국에 요청으로 들어갑니다.</li><li>사무국이 확인하고 <b>카드뉴스로 만들어</b> 알림소식에 올립니다.</li><li>필요하면 사무국이 연락처로 확인 전화를 드립니다.</li>":"<li>사진은 사무국 드라이브의 비공개 폴더에 모입니다.</li><li>사무국이 확인하고 <b>승인</b>하면 소식지에 올라갑니다.</li><li>승인 전에는 다른 사람에게 보이지 않습니다.</li>";$("rs").hidden=false;$("rs").scrollIntoView({behavior:"smooth",block:"center"});
 });
 </script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px}</style><span id="beta-badge">연습판<small>검토용</small></span><!--/BETA-->
