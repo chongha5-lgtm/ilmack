@@ -380,7 +380,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 
 .hero27{position:relative;min-height:min(72vh,560px);color:#fff;overflow:hidden;background:#0d1a33 url(hero/k1.jpg) center/cover;display:flex;align-items:flex-end}
 .hero27 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero27:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,50,.35),rgba(8,20,50,.55) 45%,rgba(8,20,50,.9))}
+.hero27:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,50,.35),rgba(8,20,50,.6) 35%,rgba(8,20,50,.93) 62%,rgba(8,20,50,.97))}
 .hero27 .wrap{position:relative;z-index:2;width:100%;padding-top:80px;padding-bottom:76px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:end}
 .hero27 .hl{position:absolute;inset:0;z-index:1}.hero27 .wrap{pointer-events:none}.hero27 .wrap a,.hero27 .wrap button{pointer-events:auto}.hero27 .snd{position:absolute;z-index:3;right:14px;bottom:14px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.5);color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}.hero27 .pill{display:inline-block;padding:5px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);font-size:14px;font-weight:700}
 .hero27 h1{font-size:clamp(34px,5.6vw,64px);line-height:1.12;margin:14px 0 0}.hero27 h1 em{font-style:normal;background:linear-gradient(90deg,#8fb4ff,#f3c969);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -455,7 +455,7 @@ fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(docume
 <p class="sign">2026년 12월, 제주제일고등학교 총동문회</p>
 
 </div>
-<div class="nums" aria-label="숫자로 보는 총동문회"><div><b>25,668</b><span>총 졸업생 (명) · 2027 기준으로 갱신</span></div><div><b>33</b><span>역대 총동문회장 · 제33대까지</span></div><div><b>2,000+</b><span>일고인 축제의 날 참석 (명) · 2027 값으로 갱신</span></div><div><b>765</b><span>만만장학금 후원 동문 (명) · 2027 값으로 갱신</span></div></div>
+<div class="nums" aria-label="숫자로 보는 총동문회"><div><b>25,668</b><span>총 졸업생 (명)<span class="ex"> · 2027 기준으로 갱신</span></span></div><div><b>33</b><span>역대 총동문회장 · 제33대까지</span></div><div><b>2,000+</b><span>일고인 축제의 날 참석 (명)<span class="ex"> · 2027 값으로 갱신</span></span></div><div><b>765</b><span>만만장학금 후원 동문 (명)<span class="ex"> · 2027 값으로 갱신</span></span></div></div>
 <p style="margin:14px 0 0"><a class="ghost-link" href="../archive/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none">총동문회 자료실 보기 →</a></p>
 </div></section>
 <section class="band" id="top"><div class="wrap"><div id="next"></div><h2 class="th">무엇을 볼까요? <small>누르면 그 소식으로 갑니다</small></h2><div class="tiles" id="tiles"></div><p class="plan" style="margin-top:20px"><b>보는 순서</b> 앞으로 있을 일은 <b>알림소식</b>에서 보고, 행사가 끝나면 사진과 후기가 나머지 칸에 기록으로 남습니다.</p></div></section>
@@ -490,8 +490,9 @@ for(const s of SECS){
   const shown=s.items.slice(0,s.notice?4:4),rest=s.items.slice(4);
   html+=`<section class="band" id="${s.id}"${s.id==="alumni"||s.id==="etc"?' style="background:var(--card)"':''}><div class="wrap"><div class="sec-h"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><h2>${s.t}</h2>${s.notice?'<a class="bd-btn" href="notice/" target="_blank" rel="noopener">공지 게시판 ›</a>':""}</div><p>${s.d}</p></div><div class="grid">${shown.map(card).join("")}${s.notice?'<a class="allc" href="notice/" target="_blank" rel="noopener"><b>전체 보기</b><span>공지 게시판 ›</span></a>':(rest.length?`<button type="button" class="allc" data-more="${s.id}"><b>전체 보기</b><span>${rest.length}건 더 ›</span></button>`:"")}</div>${rest.length?`<div class="grid hide" id="${s.id}-more" style="margin-top:22px">${rest.map(card).join("")}</div><div class="more"><button type="button" data-more="${s.id}">더 보기 (${rest.length})</button></div>`:""}</div></section>`;
 }
-menu+='<a href="../archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a>';
-document.getElementById("secs").innerHTML=html;document.getElementById("menuw").innerHTML=menu;
+if(menu)menu+='<a href="../archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a>';
+document.getElementById("secs").innerHTML=html;
+if(menu===""){var ya=document.querySelector(".yrs");if(ya)ya.style.flexWrap="wrap";ya.insertAdjacentHTML("beforeend",'<a href="../archive/" target="_blank" rel="noopener" style="white-space:nowrap;font-size:14px;padding:6px 13px">총동문회 자료실 ›</a>');document.getElementById("menu").style.display="none"}else{document.getElementById("menuw").innerHTML=menu}
 const T={notice:["📢","앞으로 있을 행사와 공지를 한눈에"],alumni:["🏛️","총동문회·기수 행사 기록"],school:["🏫","모교와 함께한 소식"],etc:["🤝","장학·동문 동정·동호회"],festival:["🎏","일고인 축제의 날 모음"]};
 let tl="";for(const s of SECS){if(!s.items.length)continue;const t=T[s.id];tl+=`<a class="tile${s.id==="notice"?" big":""}" href="#${s.id}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${s.t}</b><span class="ds">${t[1]}</span><span class="nn">${s.items.length}건 ›</span></a>`;}
 tl+='<a class="tile" href="../archive/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂️</span><b>총동문회 자료실</b><span class="ds">총동문회 자료 · 영상 모음 (새 창)</span><span class="nn">열기 ›</span></a>';
