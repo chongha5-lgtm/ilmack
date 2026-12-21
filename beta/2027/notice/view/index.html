@@ -396,7 +396,7 @@ el.innerHTML=`${(()=>{const L=(n.cns&&n.cns.length?n.cns:(n.cn?[n.cn]:[])).slice
 <h1>${esc(n.t)}</h1>
 <div class="facts"><div><small>일시</small><b>${fmt(n.date)}</b></div><div><small>장소</small><b>${esc(n.place||"추후 안내")}</b></div></div>
 <p><b>${esc(n.sum)}</b></p><p>${esc(n.body)}</p>
-<div class="cta"><a class="p" href="#" onclick="return false">신청·문의 (예시)</a><a class="s" href="../">← 공지 게시판</a></div>`}
+<div class="cta">${n.apply?`<a class="p" href="${n.apply}" target="_blank" rel="noopener">${n.applyLabel||"신청·문의"}</a>`:""}<a class="s" href="../">← 공지 게시판</a></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest(".pcar .nv");if(!b)return;const t=b.parentNode.querySelector(".tr");t.scrollBy({left:(b.classList.contains("r")?1:-1)*t.clientWidth,behavior:"smooth"})});
 const tr=document.querySelector(".pcar .tr");if(tr){const ct=document.querySelector(".pcar .ct");tr.addEventListener("scroll",()=>{ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tr.children.length})}
 </script>
