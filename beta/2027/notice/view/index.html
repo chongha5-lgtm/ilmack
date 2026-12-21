@@ -398,11 +398,23 @@ el.innerHTML=`${(()=>{const L=(n.cns&&n.cns.length?n.cns:(n.cn?[n.cn]:[])).slice
 <p><b>${esc(n.sum)}</b></p><p>${esc(n.body)}</p>
 <div class="cta">${n.apply?`<a class="p" href="${n.apply}" target="_blank" rel="noopener">${n.applyLabel||"신청·문의"}</a>`:""}<button type="button" class="kk" id="kk">💬 카톡방에 붙일 글 복사</button><a class="s" href="../">← 공지 게시판</a></div><p class="kkm" id="kkm" role="status"></p>`}
 
-document.addEventListener("click",async e=>{const b=e.target.closest("#kk");if(!b||!n)return;
-const wd="일월화수목금토"[new Date(n.date).getDay()];
-const t=["[제주제일고 총동문회 공지]","",(n.gisu?"["+n.gisu+"회] ":"")+n.t,"","📅 일시: "+fmt(n.date)+" ("+wd+")"+(n.time?" "+n.time:""),"📍 장소: "+(n.place||"추후 안내"),"","👉 자세한 안내는 一脈 소식지에서 확인하세요","https://chongha5-lgtm.github.io/ilmack/"].join("\n");
-let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{ok=document.execCommand("copy")}catch(_){}a.remove()}
-document.getElementById("kkm").textContent=ok?"복사됐어요. 카톡방에 붙여 넣으세요. (카드뉴스 사진은 길게 눌러 저장해서 같이 올리세요)":"복사가 안 됐어요. 글자를 길게 눌러 복사해 주세요."});
+function kkText(){const wd="일월화수목금토"[new Date(n.date).getDay()];
+return ["[제주제일고 총동문회 공지]","",(n.gisu?"["+n.gisu+"회] ":"")+n.t,"","📅 일시: "+fmt(n.date)+" ("+wd+")"+(n.time?" "+n.time:""),"📍 장소: "+(n.place||"추후 안내"),"","👉 자세한 안내는 一脈 소식지에서 확인하세요","https://chongha5-lgtm.github.io/ilmack/"].join("\n")}
+document.addEventListener("click",e=>{
+if(!n)return;
+const sh=e.target.closest("#kks");
+if(sh){if(navigator.share){navigator.share({text:kkText()}).catch(()=>{})}return}
+const b=e.target.closest("#kk");if(!b)return;
+const t=kkText();const m=document.getElementById("kkm");
+let box=document.getElementById("kkbox");
+if(!box){box=document.createElement("textarea");box.id="kkbox";box.readOnly=true;box.rows=9;box.setAttribute("aria-label","카톡 공지 글");box.style.cssText="display:block;width:100%;box-sizing:border-box;margin:12px 0 0;padding:12px;border:2px solid var(--line);border-radius:12px;font:16px/1.6 inherit;font-family:inherit;background:#fff;color:#111";m.parentNode.insertBefore(box,m)}
+box.value=t;box.style.display="block";
+let ok=false;
+try{box.focus();box.select();box.setSelectionRange(0,t.length);ok=document.execCommand("copy")}catch(_){}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>{ok=true;m.textContent="복사했어요. 카톡방에 붙여 넣으세요. 글이 안 붙으면 위 글을 길게 눌러 "복사"를 눌러 주세요. (카드 사진은 길게 눌러 저장해서 같이 올리세요)"}).catch(()=>{})}
+m.textContent=ok?"복사했어요. 카톡방에 붙여 넣으세요. 글이 안 붙으면 위 글을 길게 눌러 "복사"를 눌러 주세요. (카드 사진은 길게 눌러 저장해서 같이 올리세요)":"복사가 안 되면 위 글을 길게 눌러 \"복사\"를 눌러 주세요.";
+if(navigator.share&&!document.getElementById("kks")){const x=document.createElement("button");x.type="button";x.id="kks";x.textContent="카톡으로 바로 보내기";x.style.cssText="margin:10px 0 0;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid #191600;background:#fff;color:#191600;font:700 16px inherit;font-family:inherit;cursor:pointer";m.parentNode.insertBefore(x,m.nextSibling)}
+});
 document.addEventListener("click",e=>{const b=e.target.closest(".pcar .nv");if(!b)return;const t=b.parentNode.querySelector(".tr");t.scrollBy({left:(b.classList.contains("r")?1:-1)*t.clientWidth,behavior:"smooth"})});
 const tr=document.querySelector(".pcar .tr");if(tr){const ct=document.querySelector(".pcar .ct");tr.addEventListener("scroll",()=>{ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tr.children.length})}
 </script>
