@@ -380,7 +380,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <header class="mast"><div class="wrap"><b>一脈 공지</b><span>제주제일고등학교 총동문회 · 2027 공지·행사 안내</span><div class="mmg"><a class="mm" href="../">공지 게시판</a></div></div></header>
 <section class="band"><div class="wrap ev" id="ev"></div></section>
 <script>window.ROOT="../../../";</script>
-<script src="../../news.js?v=5"></script>
+<script src="../../news.js?v=6"></script>
 <script src="../../sim.js?v=7"></script>
 <script>
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -400,7 +400,7 @@ el.innerHTML=`${(()=>{const L=(n.cns&&n.cns.length?n.cns:(n.cn?[n.cn]:[])).slice
 
 document.addEventListener("click",async e=>{const b=e.target.closest("#kk");if(!b||!n)return;
 const wd="일월화수목금토"[new Date(n.date).getDay()];
-const t=["📢 [제주일고 총동문회 공지]","",n.t,"","📅 일시: "+fmt(n.date)+" ("+wd+")","📍 장소: "+(n.place||"추후 안내"),"",n.sum,"","👉 자세한 안내는 一脈 소식지에서 확인하세요","https://chongha5-lgtm.github.io/ilmack/"].join("\n");
+const t=["[제주제일고 총동문회 공지]","",n.t,"","📅 일시: "+fmt(n.date)+" ("+wd+")"+(n.time?" "+n.time:""),"📍 장소: "+(n.place||"추후 안내"),"","👉 자세한 안내는 一脈 소식지에서 확인하세요","https://chongha5-lgtm.github.io/ilmack/"].join("\n");
 let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{ok=document.execCommand("copy")}catch(_){}a.remove()}
 document.getElementById("kkm").textContent=ok?"복사됐어요. 카톡방에 붙여 넣으세요. (카드뉴스 사진은 길게 눌러 저장해서 같이 올리세요)":"복사가 안 됐어요. 글자를 길게 눌러 복사해 주세요."});
 document.addEventListener("click",e=>{const b=e.target.closest(".pcar .nv");if(!b)return;const t=b.parentNode.querySelector(".tr");t.scrollBy({left:(b.classList.contains("r")?1:-1)*t.clientWidth,behavior:"smooth"})});
