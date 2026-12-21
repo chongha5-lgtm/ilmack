@@ -380,7 +380,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <header class="mast"><div class="wrap"><b>一脈 공지</b><span>제주제일고등학교 총동문회 · 2027 공지·행사 안내</span><div class="mmg"><a class="mm" href="../">공지 게시판</a></div></div></header>
 <section class="band"><div class="wrap ev" id="ev"></div></section>
 <script>window.ROOT="../../../";</script>
-<script src="../../news.js?v=7"></script>
+<script src="../../news.js?v=8"></script>
 <script src="../../sim.js?v=7"></script>
 <script>
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -399,7 +399,7 @@ el.innerHTML=`<div class="kkbar"><button type="button" class="kk" id="kk">💬 �
 <div class="cta">${n.apply?`<a class="p" href="${n.apply}" target="_blank" rel="noopener">${n.applyLabel||"신청·문의"}</a>`:""}<a class="s" href="../">← 공지 게시판</a></div>`}
 
 function kkText(){const wd="일월화수목금토"[new Date(n.date).getDay()];
-return ["[제주제일고 총동문회 공지]","",(n.gisu?"["+n.gisu+"회] ":"")+n.t,"","📅 일시: "+fmt(n.date)+" ("+wd+")"+(n.time?" "+n.time:""),"📍 장소: "+(n.place||"추후 안내"),"","👉 자세한 안내는 一脈 소식지에서 확인하세요",(n.link||"https://chongha5-lgtm.github.io/ilmack/")].join("\n")}
+return ["[제주제일고 총동문회 공지]","",(n.gisu?"["+n.gisu+"회] ":"")+n.t,"","📅 일시: "+fmt(n.date)+" ("+wd+")"+(n.time?" "+n.time:""),"📍 장소: "+(n.place||"추후 안내"),"","👉 자세한 안내는 一脈 소식지에서 확인하세요",(n.link&&(!n.linkFrom||(Date.now()>=Date.parse(n.linkFrom)&&Date.now()<Date.parse(n.linkTo)))?n.link:"https://chongha5-lgtm.github.io/ilmack/")].join("\n")}
 document.addEventListener("click",e=>{
 if(!n)return;
 const sh=e.target.closest("#kks");
