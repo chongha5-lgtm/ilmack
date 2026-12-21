@@ -8,7 +8,6 @@
 window.NEWS=[
 {kind:"notice",cat:"총동문회",date:"2027-01-23",cn:"2027/img/cn_27_general.jpg",t:"2027 정기총회 및 신년하례회",place:"메종글래드 호텔",sum:"2027년 1월 23일(토). 시간과 자세한 안내는 추후 공지합니다.",body:"정기총회와 신년하례회 안내입니다. 시간, 참석 신청 방법은 확정되는 대로 이곳에 올라옵니다."},
 {kind:"notice",cat:"모교",date:"2027-01-05",cn:"2027/img/cn_27_graduation.jpg",t:"2027 모교 졸업식 참석 안내",place:"제주제일고 청룡관",sum:"2027년 1월 5일(화). 후배들의 새 출발을 함께 축하해 주세요. 시간은 추후 공지합니다.",body:"졸업식 참석 안내입니다. 시간과 참석 방법은 확정되는 대로 이곳에 올라옵니다."},
-{ex:1,kind:"notice",cat:"기수",date:"2027-01-15",cn:"2027/img/cn_26_newyear.jpg",t:"26회 동기회 신년 하례 및 정기 모임",place:"제주시 (예시)",sum:"26회 동문들의 새해 첫 만남입니다. 더 많은 현장 사진은 소식지에서 확인하세요.",body:"기수 행사 안내가 들어갑니다. (카드뉴스·사진은 AI로 만든 예시 이미지입니다.)"},
 {kind:"notice",cat:"축제",date:"2027-05-16",cn:"2027/img/cn_27_festival.jpg",t:"제46회 일고인 축제의 날",place:"제주제일고 운동장",sum:"2027년 5월 16일(일). 3월 말부터 준비 소식이 올라옵니다.",body:"축제 일정, 기수별 천막, 경품, 봉사 안내가 이곳에 올라옵니다."},
 {ex:1,kind:"record",sec:"alumni",cat:"총동문회",date:"2027-01-08",img:"img/fest1.jpg",photos:["img/fest1.jpg","img/fest4.jpg","img/fest5.jpg","img/fest6.jpg"],t:"신년 첫 회장단 회의 (기록 예시)",place:"총동문회 사무국",sum:"끝난 행사는 사진과 후기로 기록합니다.",body:"행사 뒤 사진과 후기가 들어갑니다."},
 {ex:1,kind:"record",sec:"school",cat:"모교",date:"2027-03-02",img:"img/jan4p.jpg",photos:["img/jan4p.jpg","img/jan24.jpg"],t:"입학식 축하 현수막 (기록 예시)",place:"모교",sum:"모교 소식은 행사 뒤 기록으로 올립니다.",body:"사진과 후기가 들어갑니다."},
