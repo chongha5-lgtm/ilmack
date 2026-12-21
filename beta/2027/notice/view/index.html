@@ -374,7 +374,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 @media(max-width:700px){.board .row{grid-template-columns:1fr 24px;grid-template-areas:"d a" "t t"}.board .row .dd{grid-area:d}.board .row .tag{display:none}.board .row b{grid-area:t}.board .row .ar{grid-area:a}}
 </style><style>.ev{max-width:760px}.ev h1{font-size:clamp(28px,4.2vw,40px);margin:10px 0 8px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.facts div{background:var(--card);border-top:4px solid var(--gold);padding:12px 14px}.facts small{display:block;color:var(--soft);font-size:13px}.facts b{font-size:18px}
 .cnimg{width:100%;max-width:560px;aspect-ratio:1/1;margin:0 auto 18px;border-radius:12px;overflow:hidden;background:var(--deep);color:#f0d68a;display:flex;align-items:center;justify-content:center;text-align:center;font:700 20px/1.5 "Noto Sans KR",sans-serif;padding:20px}.cnimg img{width:100%;height:100%;object-fit:contain}
-.ev p{font-size:17px}.cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.cta a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none}.cta .p{background:var(--red);color:#fff}.cta .s{border:2px solid var(--blue);color:var(--blue)}@media(max-width:700px){.facts{grid-template-columns:1fr}}</style></head>
+.ev p{font-size:17px}.cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.cta a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none}.cta .p{background:var(--red);color:#fff}.cta .kk{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;font:700 17px inherit;font-family:inherit;border:0;background:#fee500;color:#191600;cursor:pointer}.kkm{min-height:24px;font-weight:700;color:var(--blue)}.cta .s{border:2px solid var(--blue);color:var(--blue)}@media(max-width:700px){.facts{grid-template-columns:1fr}}</style></head>
 <body>
 <div class="demo"><div class="wrap">※ 모양 확인용 예시 화면입니다. 카드뉴스 이미지는 받으면 맨 위에 들어갑니다.</div></div>
 <header class="mast"><div class="wrap"><b>一脈 공지</b><span>제주제일고등학교 총동문회 · 2027 공지·행사 안내</span><div class="mmg"><a class="mm" href="../">공지 게시판</a></div></div></header>
@@ -396,7 +396,13 @@ el.innerHTML=`${(()=>{const L=(n.cns&&n.cns.length?n.cns:(n.cn?[n.cn]:[])).slice
 <h1>${esc(n.t)}</h1>
 <div class="facts"><div><small>일시</small><b>${fmt(n.date)}</b></div><div><small>장소</small><b>${esc(n.place||"추후 안내")}</b></div></div>
 <p><b>${esc(n.sum)}</b></p><p>${esc(n.body)}</p>
-<div class="cta">${n.apply?`<a class="p" href="${n.apply}" target="_blank" rel="noopener">${n.applyLabel||"신청·문의"}</a>`:""}<a class="s" href="../">← 공지 게시판</a></div>`}
+<div class="cta">${n.apply?`<a class="p" href="${n.apply}" target="_blank" rel="noopener">${n.applyLabel||"신청·문의"}</a>`:""}<button type="button" class="kk" id="kk">💬 카톡방에 붙일 글 복사</button><a class="s" href="../">← 공지 게시판</a></div><p class="kkm" id="kkm" role="status"></p>`}
+
+document.addEventListener("click",async e=>{const b=e.target.closest("#kk");if(!b||!n)return;
+const wd="일월화수목금토"[new Date(n.date).getDay()];
+const t=["📢 [제주일고 총동문회 공지]","",n.t,"","📅 일시: "+fmt(n.date)+" ("+wd+")","📍 장소: "+(n.place||"추후 안내"),"",n.sum,"","👉 자세한 안내는 一脈 소식지에서 확인하세요","https://chongha5-lgtm.github.io/ilmack/"].join("\n");
+let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{ok=document.execCommand("copy")}catch(_){}a.remove()}
+document.getElementById("kkm").textContent=ok?"복사됐어요. 카톡방에 붙여 넣으세요. (카드뉴스 사진은 길게 눌러 저장해서 같이 올리세요)":"복사가 안 됐어요. 글자를 길게 눌러 복사해 주세요."});
 document.addEventListener("click",e=>{const b=e.target.closest(".pcar .nv");if(!b)return;const t=b.parentNode.querySelector(".tr");t.scrollBy({left:(b.classList.contains("r")?1:-1)*t.clientWidth,behavior:"smooth"})});
 const tr=document.querySelector(".pcar .tr");if(tr){const ct=document.querySelector(".pcar .ct");tr.addEventListener("scroll",()=>{ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tr.children.length})}
 </script>
