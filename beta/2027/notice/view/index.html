@@ -380,7 +380,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <header class="mast"><div class="wrap"><b>一脈 공지</b><span>제주제일고등학교 총동문회 · 2027 공지·행사 안내</span><div class="mmg"><a class="mm" href="../">공지 게시판</a></div></div></header>
 <section class="band"><div class="wrap ev" id="ev"></div></section>
 <script>window.ROOT="../../../";</script>
-<script src="../../news.js?v=8"></script>
+<script src="../../news.js?v=9"></script>
 <script src="../../sim.js?v=7"></script>
 <script>
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -394,7 +394,7 @@ el.innerHTML=`<div class="kkbar"><button type="button" class="kk" id="kk">💬 �
  return `<div class="pcar"><div class="tr">${L.map(p=>`<img src="${ROOT}${p}" alt="${esc(n.t)} 카드뉴스">`).join("")}</div><button type="button" class="nv l" aria-label="이전">‹</button><button type="button" class="nv r" aria-label="다음">›</button><span class="ct">1 / ${L.length}</span><p class="hint">옆으로 밀어서 다음 장을 보세요</p></div>`})()}
 <span class="tag t-${n.cat}">${n.cat}</span>${n.ex?'<span class="ex">예시</span>':""}
 <h1>${esc(n.t)}</h1>
-<div class="facts"><div><small>일시</small><b>${fmt(n.date)}</b></div><div><small>장소</small><b>${esc(n.place||"추후 안내")}</b></div></div>
+<div class="facts"><div><small>일시</small><b>${fmt(n.date)}${n.time?" "+n.time:""}</b></div><div><small>장소</small><b>${esc(n.place||"추후 안내")}</b></div></div>
 <p><b>${esc(n.sum)}</b></p><p>${esc(n.body)}</p>
 <div class="cta">${n.apply?`<a class="p" href="${n.apply}" target="_blank" rel="noopener">${n.applyLabel||"신청·문의"}</a>`:""}<a class="s" href="../">← 공지 게시판</a></div>`}
 
