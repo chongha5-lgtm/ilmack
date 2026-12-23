@@ -387,6 +387,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.`);
 const qid=new URLSearchParams(location.search).get("id");const n=window.NEWS.find(x=>x.id&&x.id===qid)||window.NEWS[+qid];
 const mapUrl=n=>"https://map.kakao.com/link/search/"+encodeURIComponent(n.addr||n.place||"");
+if(n&&n.noopen){location.replace("../");}
 const el=document.getElementById("ev");
 if(!n){el.innerHTML='<h1>찾을 수 없는 공지입니다</h1><p><a href="../">공지 게시판으로</a></p>'}
 else{document.title=n.t+" · 2027 一脈 공지";

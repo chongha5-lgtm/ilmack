@@ -475,7 +475,8 @@ const ex=n=>n.ex?'<span class="ex">예시</span>':"";
 const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.`);
 const nImg=n=>n.cn?`<div class="ph27 sq"><img loading="lazy" src="${ROOT}${n.cn}" alt=""></div>`:n.img?`<div class="ph27"><img loading="lazy" src="${ROOT}${n.img}" alt="">${n.photos&&n.photos.length>1?`<span class="cnt">사진 ${Math.min(n.photos.length,4)}장</span>`:""}</div>`:`<div class="noph" aria-hidden="true">一脈</div>`;
 const meta=n=>`<div class="bd"><span class="date">${fmt(n.date)} <span class="tag t-${n.cat}">${n.cat}</span>${ex(n)}</span><h3>${esc(n.t)}</h3></div>`;
-const card=n=>n.kind==="notice"?`<a class="card" href="notice/view/?id=${encodeURIComponent(n.id||N.indexOf(n))}" target="_blank" rel="noopener" aria-label="${esc(n.t)} (새 창에서 열림)">${nImg(n)}${meta(n)}</a>`:`<article class="card" tabindex="0" role="button" data-id="${N.indexOf(n)}" aria-label="${esc(n.t)} 사진 보기">${nImg(n)}${meta(n)}</article>`;
+const NOOPEN='<span style="display:block;padding:0 14px 12px;color:var(--soft);font-size:15px">자세한 내용은 회원 단톡방 공고문 참고</span>';
+const card=n=>n.kind==="notice"&&n.noopen?`<div class="card" style="cursor:default" aria-label="${esc(n.t)}">${nImg(n)}${meta(n)}${NOOPEN}</div>`:n.kind==="notice"?`<a class="card" href="notice/view/?id=${encodeURIComponent(n.id||N.indexOf(n))}" target="_blank" rel="noopener" aria-label="${esc(n.t)} (새 창에서 열림)">${nImg(n)}${meta(n)}</a>`:`<article class="card" tabindex="0" role="button" data-id="${N.indexOf(n)}" aria-label="${esc(n.t)} 사진 보기">${nImg(n)}${meta(n)}</article>`;
 const SECS=[
  {id:"notice",t:"알림소식",d:"앞으로 있을 행사와 공지 · 가까운 날짜순",items:up,notice:1},
  {id:"alumni",t:"동문회소식",d:"총동문회와 기수 행사 기록(졸업기념·기수행사)",items:rec("alumni")},
@@ -499,7 +500,7 @@ tl+='<a class="tile" href="../archive/2027/?v=3" target="_blank" rel="noopener">
 tl+='<a class="tile" href="video/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎬</span><b>일맥 영상실</b><span class="ds">일맥역사관 · 우리들의 一脈 · 연도별 영상 (새 창)</span><span class="nn">열기 ›</span></a>';
 tl+='<a class="tile" href="post/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📷</span><b>一脈 소식 올리기</b><span class="ds">기수 임원용 · 사진과 글 올리기 (새 창)</span><span class="nn">올리기 ›</span></a>';
 document.getElementById("tiles").innerHTML=tl;
-if(up[0]){document.getElementById("next").innerHTML='<div class="nextw">'+up.slice(0,3).map(n=>{const d=Math.round((new Date(n.date)-new Date(today))/864e5);return `<a class="nextb" href="notice/view/?id=${encodeURIComponent(n.id||N.indexOf(n))}" target="_blank" rel="noopener" style="text-decoration:none"><span class="l">${esc(n.sn||n.t)}</span><span class="dday">${d===0?"오늘":"D-"+d}</span><span class="l">${fmt(n.date)}</span></a>`}).join("")+'</div>';}
+if(up[0]){document.getElementById("next").innerHTML='<div class="nextw">'+up.slice(0,3).map(n=>{const d=Math.round((new Date(n.date)-new Date(today))/864e5);const T=n.noopen?"div":"a";return `<${T} class="nextb"${n.noopen?' style="text-decoration:none;cursor:default"':` href="notice/view/?id=${encodeURIComponent(n.id||N.indexOf(n))}" target="_blank" rel="noopener" style="text-decoration:none"`}><span class="l">${esc(n.sn||n.t)}</span><span class="dday">${d===0?"오늘":"D-"+d}</span><span class="l">${fmt(n.date)}</span></${T}>`}).join("")+'</div>';}
 const dlg=document.getElementById("dlg");
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".card[data-id]")){e.preventDefault();e.target.click();}});
 document.addEventListener("click",e=>{
