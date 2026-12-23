@@ -341,7 +341,7 @@ footer{border-top:0}
 .empty-note{margin:0;color:var(--soft)}
 .ex{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;vertical-align:middle}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:var(--blue)}
-.tag.t-모교{background:#2a7a4b}.tag.t-기수{background:#a8641c}.tag.t-총동문회{background:var(--blue)}.tag.t-축제{background:var(--red)}
+.tag.t-모교{background:#25884f}.tag.t-기수{background:#b8661a}.tag.t-총동문회{background:#2f6fd6}.tag.t-축제{background:var(--red)}
 .more{margin-top:18px;text-align:center}.more button,.more a{min-height:44px;padding:0 22px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:700 16px "Noto Sans KR",sans-serif;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .simbar{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.simbar a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid #c9a93b;border-radius:999px;color:#5a4300;text-decoration:none;font-weight:700;background:#fff}.simbar a.on{background:#b8902f;color:#fff}
 .card .date{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;white-space:normal}
@@ -371,6 +371,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <script>document.write('<script src="../news.js?t='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
 <script src="../sim.js?v=7"></script>
 <script>
+const tagT=n=>n.cat==="기수"?((n.gisu||((n.of||"").match(/^(\d+)회/)||[])[1])?(n.gisu||(n.of.match(/^(\d+)회/)||[])[1])+"회":"기수"):n.cat;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const today=window.TODAY;
 const items=window.NEWS.filter(n=>n.kind==="notice"&&n.date>=today).sort((a,b)=>a.date<b.date?-1:1);
@@ -382,7 +383,7 @@ function draw(){
  document.getElementById("chips").innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join("");
  const list=items.filter(n=>cur==="전체"||n.cat===cur);
  document.getElementById("none").hidden=list.length>0;
- document.getElementById("board").innerHTML=list.map((n,i)=>n.noopen?`<li><div class="row" style="cursor:default"><span class="dd">${fmt(n.date)}</span><span class="tag t-${n.cat}">${n.cat}</span><b>${esc(n.t)}</b></div><div style="padding:0 6px 14px;color:var(--soft);font-size:16px;line-height:1.6">${n.time?esc(n.time)+" · ":""}${esc(n.place||"")}<br>자세한 내용은 회원 단톡방 공고문을 참고해 주세요.</div></li>`:`<li><button type="button" class="row" aria-expanded="false" aria-controls="p${i}"><span class="dd">${fmt(n.date)}</span><span class="tag t-${n.cat}">${n.cat}</span><b>${esc(n.t)}${n.ex?'<span class="ex">예시</span>':""}</b><span class="ar">▾</span></button><div class="pn" id="p${i}" hidden><div class="sum">${n.place?"<b>장소</b> "+esc(n.place)+"<br>":""}${esc(n.sum)}</div><p>${esc(n.body)}</p>${n.noopen?'<p style="color:var(--soft)">자세한 내용은 회원 단톡방 공고문을 참고해 주세요.</p>':`<p><a class="vbtn" href="view/?id=${encodeURIComponent(n.id||window.NEWS.indexOf(n))}">자세히 보기 (카드뉴스·전체 내용) ›</a></p>`}</div></li>`).join("");
+ document.getElementById("board").innerHTML=list.map((n,i)=>n.noopen?`<li><div class="row" style="cursor:default"><span class="dd">${fmt(n.date)}</span><span class="tag t-${n.cat}">${tagT(n)}</span><b>${esc(n.t)}</b></div><div style="padding:0 6px 14px;color:var(--soft);font-size:16px;line-height:1.6">${n.time?esc(n.time)+" · ":""}${esc(n.place||"")}<br>자세한 내용은 회원 단톡방 공고문을 참고해 주세요.</div></li>`:`<li><button type="button" class="row" aria-expanded="false" aria-controls="p${i}"><span class="dd">${fmt(n.date)}</span><span class="tag t-${n.cat}">${tagT(n)}</span><b>${esc(n.t)}${n.ex?'<span class="ex">예시</span>':""}</b><span class="ar">▾</span></button><div class="pn" id="p${i}" hidden><div class="sum">${n.place?"<b>장소</b> "+esc(n.place)+"<br>":""}${esc(n.sum)}</div><p>${esc(n.body)}</p>${n.noopen?'<p style="color:var(--soft)">자세한 내용은 회원 단톡방 공고문을 참고해 주세요.</p>':`<p><a class="vbtn" href="view/?id=${encodeURIComponent(n.id||window.NEWS.indexOf(n))}">자세히 보기 (카드뉴스·전체 내용) ›</a></p>`}</div></li>`).join("");
 }
 document.addEventListener("click",e=>{
  const c=e.target.closest("[data-c]");if(c){cur=c.dataset.c;draw();drawPast();return}
@@ -391,7 +392,7 @@ document.addEventListener("click",e=>{
 function drawPast(){
  const list=pastItems.filter(n=>cur==="전체"||n.cat===cur);
  document.getElementById("pastbox").hidden=!pastItems.length;document.getElementById("pastn").textContent=list.length+"건";
- document.getElementById("past").innerHTML=list.map(n=>{const r=recOf(n);return `<li><${n.noopen?"div":"a"} class="row" style="text-decoration:none"${n.noopen?"":` href="view/?id=${encodeURIComponent(n.id||window.NEWS.indexOf(n))}"`}><span class="dd">${fmt(n.date)}</span><span class="tag t-${n.cat}">${n.cat}</span><b>${esc(n.t)} <span class="end">종료</span>${r?' <span class="end" style="background:var(--blue)">후기 있음</span>':""}${n.ex?'<span class="ex">예시</span>':""}</b><span class="ar">${n.noopen?"":"›"}</span></${n.noopen?"div":"a"}>${r?`<div style="padding:0 6px 12px"><a class="vbtn" href="../#alumni">후기 사진 보러 가기 ›</a></div>`:""}</li>`}).join("");
+ document.getElementById("past").innerHTML=list.map(n=>{const r=recOf(n);return `<li><${n.noopen?"div":"a"} class="row" style="text-decoration:none"${n.noopen?"":` href="view/?id=${encodeURIComponent(n.id||window.NEWS.indexOf(n))}"`}><span class="dd">${fmt(n.date)}</span><span class="tag t-${n.cat}">${tagT(n)}</span><b>${esc(n.t)} <span class="end">종료</span>${r?' <span class="end" style="background:var(--blue)">후기 있음</span>':""}${n.ex?'<span class="ex">예시</span>':""}</b><span class="ar">${n.noopen?"":"›"}</span></${n.noopen?"div":"a"}>${r?`<div style="padding:0 6px 12px"><a class="vbtn" href="../#alumni">후기 사진 보러 가기 ›</a></div>`:""}</li>`}).join("");
 }
 draw();drawPast();
 </script>
