@@ -372,7 +372,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 .board .row b{font-size:17px}.board .row .dd{font-weight:700;color:var(--red)}.board .row .ar{color:var(--soft);transition:transform .2s}.board .row[aria-expanded=true] .ar{transform:rotate(180deg)}
 .board .pn{padding:4px 8px 18px 6px}.board .pn .sum{background:var(--card);border-left:4px solid var(--gold);padding:10px 14px;margin:0 0 10px}.board .pn p{margin:8px 0}
 @media(max-width:700px){.board .row{grid-template-columns:1fr 24px;grid-template-areas:"d a" "t t"}.board .row .dd{grid-area:d}.board .row .tag{display:none}.board .row b{grid-area:t}.board .row .ar{grid-area:a}}
-</style><style>.ev{max-width:760px}.ev h1{font-size:clamp(28px,4.2vw,40px);margin:10px 0 8px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.facts div{background:var(--card);border-top:4px solid var(--gold);padding:12px 14px}.facts small{display:block;color:var(--soft);font-size:13px}.facts b{font-size:18px}
+</style><style>.mp{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 16px;border-radius:999px;background:#fff;border:2px solid var(--blue);color:var(--blue);font-weight:700;font-size:16px;text-decoration:none}.big{display:grid;grid-template-columns:1fr;gap:12px;margin:26px 0 8px}.big div{background:#fff7e0;border:3px solid var(--gold);border-radius:14px;padding:16px 18px}.big small{display:block;color:var(--soft);font-weight:700;font-size:15px}.big b{display:block;font-size:clamp(24px,6vw,32px);line-height:1.35;margin-top:4px}.ag{background:var(--card);border-left:4px solid var(--gold);padding:10px 14px}.docw{margin:14px 0}.docw img{display:block;width:100%;max-width:520px;margin-top:8px;border:1px solid var(--line)}.ev{max-width:760px}.ev h1{font-size:clamp(28px,4.2vw,40px);margin:10px 0 8px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.facts div{background:var(--card);border-top:4px solid var(--gold);padding:12px 14px}.facts small{display:block;color:var(--soft);font-size:13px}.facts b{font-size:18px}
 .cnimg{width:100%;max-width:560px;aspect-ratio:1/1;margin:0 auto 18px;border-radius:12px;overflow:hidden;background:var(--deep);color:#f0d68a;display:flex;align-items:center;justify-content:center;text-align:center;font:700 20px/1.5 "Noto Sans KR",sans-serif;padding:20px}.cnimg img{width:100%;height:100%;object-fit:contain}
 .ev p{font-size:17px}.cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.cta a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none}.cta .p{background:var(--red);color:#fff}.kk{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;font:700 17px inherit;font-family:inherit;border:0;background:#fee500;color:#191600;cursor:pointer}.kkbar{margin:0 0 10px}.kkm{min-height:0;margin:0 0 12px;font-weight:700;color:var(--blue)}.cta .s{border:2px solid var(--blue);color:var(--blue)}@media(max-width:700px){.facts{grid-template-columns:1fr}}</style></head>
 <body>
@@ -386,6 +386,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.`);
 const qid=new URLSearchParams(location.search).get("id");const n=window.NEWS.find(x=>x.id&&x.id===qid)||window.NEWS[+qid];
+const mapUrl=n=>"https://map.kakao.com/link/search/"+encodeURIComponent(n.addr||n.place||"");
 const el=document.getElementById("ev");
 if(!n){el.innerHTML='<h1>찾을 수 없는 공지입니다</h1><p><a href="../">공지 게시판으로</a></p>'}
 else{document.title=n.t+" · 2027 一脈 공지";
@@ -396,10 +397,13 @@ el.innerHTML=`<div class="kkbar"><button type="button" class="kk" id="kk">💬 �
 <h1>${esc(n.t)}</h1>
 <div class="facts"><div><small>일시</small><b>${fmt(n.date)}${n.time?" "+n.time:""}</b></div><div><small>장소</small><b>${esc(n.place||"추후 안내")}</b></div></div>
 <p><b>${esc(n.sum)}</b></p><p>${esc(n.body)}</p>
+${n.agenda?`<p class="ag"><b>안건</b> ${esc(n.agenda)}</p>`:""}${n.doc?`<div class="docw"><b>공문 보기</b><a href="${ROOT}${n.doc}" target="_blank" rel="noopener"><img src="${ROOT}${n.doc}" alt="${esc(n.t)} 공문"></a></div>`:""}
+<div class="big"><div><small>일시</small><b>${fmt(n.date)} (${"일월화수목금토"[new Date(n.date).getDay()]})${n.time?"<br>"+n.time:""}</b></div><div><small>장소</small><b>${esc(n.place||"추후 안내")}</b>${n.place?`<a class="mp" href="${mapUrl(n)}" target="_blank" rel="noopener">🗺️ 지도 보기</a>`:""}</div></div>
 <div class="cta">${n.apply?`<a class="p" href="${n.apply}" target="_blank" rel="noopener">${n.applyLabel||"신청·문의"}</a>`:""}<a class="s" href="../">← 공지 게시판</a></div>`}
 
+function shareUrl(){if(n.id)return new URL("../s/"+encodeURIComponent(n.id)+"/",location.href).href;return n.link||"https://chongha5-lgtm.github.io/ilmack/"}
 function kkText(){const wd="일월화수목금토"[new Date(n.date).getDay()];
-return ["[제주제일고 총동문회 공지]","",(n.gisu?"["+n.gisu+"회] ":"")+n.t,"","📅 일시: "+fmt(n.date)+" ("+wd+")"+(n.time?" "+n.time:""),"📍 장소: "+(n.place||"추후 안내"),"","👉 자세한 안내는 一脈 소식지에서 확인하세요",(n.link&&(!n.linkFrom||(Date.now()>=Date.parse(n.linkFrom)&&Date.now()<Date.parse(n.linkTo)))?n.link:"https://chongha5-lgtm.github.io/ilmack/")].join("\n")}
+return ["[제주제일고 총동문회 공지]","",(n.gisu?"["+n.gisu+"회] ":"")+n.t,"","📅 일시: "+fmt(n.date)+" ("+wd+")"+(n.time?" "+n.time:""),"📍 장소: "+(n.place||"추후 안내"),"","👉 자세한 안내는 一脈 소식지에서 확인하세요",shareUrl()].join("\n")}
 document.addEventListener("click",e=>{
 if(!n)return;
 const sh=e.target.closest("#kks");
