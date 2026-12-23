@@ -538,7 +538,7 @@ box.value=t;let ok=false;try{box.focus();box.select();box.setSelectionRange(0,t.
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).catch(()=>{});
 m.textContent=ok?"복사했어요. 카톡방에 붙여 넣으세요. 글이 안 붙으면 위 글을 길게 눌러 ‘복사’를 눌러 주세요.":"복사가 안 되면 위 글을 길게 눌러 ‘복사’를 눌러 주세요.";
 if(navigator.share&&!document.getElementById("kks")){const x=document.createElement("button");x.type="button";x.id="kks";x.textContent="카톡으로 바로 보내기";x.style.cssText="margin:10px 0 0;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid #191600;background:#fff;color:#191600;font:700 16px inherit;font-family:inherit;cursor:pointer";x.addEventListener("click",()=>navigator.share({text:t}).catch(()=>{}));m.parentNode.insertBefore(x,m.nextSibling)}});
-(function(){const r=new URLSearchParams(location.search).get("r");if(!r)return;const i=N.findIndex(x=>x.id===r);const el=i>=0&&document.querySelector('[data-id="'+i+'"]');if(el)el.click()})();
+(function(){const r=new URLSearchParams(location.search).get("r");if(!r)return;const i=N.findIndex(x=>x.id===r);const el=i>=0&&document.querySelector('[data-id="'+i+'"]');if(el){el.click();try{history.replaceState(null,"",location.pathname+location.hash)}catch(_){}}})();
 </script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px}</style><span id="beta-badge">연습판<small>검토용</small></span><!--/BETA-->
 <script>(function(){var ls=[].slice.call(document.querySelectorAll("#menu a[href^='#']")),tick=0;if(!ls.length)return;
