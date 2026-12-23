@@ -404,7 +404,7 @@ ${n.agenda?`<p class="ag"><b>안건</b> ${esc(n.agenda)}</p>`:""}${n.doc?`<div c
 
 function shareUrl(){if(n.id)return new URL("../s/"+encodeURIComponent(n.id)+"/",location.href).href;return n.link||"https://chongha5-lgtm.github.io/ilmack/"}
 function kkText(){const wd="일월화수목금토"[new Date(n.date).getDay()];
-return ["[제주제일고 총동문회 공지]","",(n.gisu?"["+n.gisu+"회] ":"")+n.t,"","📅 일시: "+fmt(n.date)+" ("+wd+")"+(n.time?" "+n.time:""),"📍 장소: "+(n.place||"추후 안내"),"","👉 자세한 안내는 一脈 소식지에서 확인하세요",shareUrl()].join("\n")}
+return ["[제주제일고 총동문회 공지]","","제목 : "+(n.gisu?"["+n.gisu+"회] ":"")+n.t,"일시 : "+fmt(n.date)+" ("+wd+")"+(n.time?" "+n.time:""),"장소 : "+(n.place||"추후 안내"),...(n.kk?["내용 : "+n.kk]:[]),"","👉 자세히 보기",shareUrl()].join("\n")}
 document.addEventListener("click",e=>{
 if(!n)return;
 const sh=e.target.closest("#kks");

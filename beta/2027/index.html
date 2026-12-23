@@ -512,7 +512,7 @@ document.addEventListener("click",e=>{const zi=e.target.closest("#dbody .pcar .t
  if(m){document.getElementById(m.dataset.more+"-more").classList.remove("hide");m.remove();}
  if(e.target.id==="dx"||e.target===dlg)dlg.close();
 });
-const kkRecText=n=>{const wd="일월화수목금토"[new Date(n.date).getDay()];const f=n.date.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>y+". "+(+mo)+". "+(+da)+".");return ["[제주제일고 총동문회 소식]","",n.t,"","📅 "+f+" ("+wd+")"+(n.place?"\n📍 "+n.place:""),"",n.kk||n.sum,"","👉 자세한 내용은 一脈 소식지에서 확인하세요",new URL("notice/s/"+encodeURIComponent(n.id)+"/",location.href).href].join("\n")};
+const kkRecText=n=>{const wd="일월화수목금토"[new Date(n.date).getDay()];const f=n.date.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>y+". "+(+mo)+". "+(+da)+".");return ["[제주제일고 총동문회 소식]","","제목 : "+n.t,"일시 : "+f+" ("+wd+")","내용 : "+(n.kk||n.sum),"","👉 자세히 보기",new URL("notice/s/"+encodeURIComponent(n.id)+"/",location.href).href].join("\n")};
 document.addEventListener("click",e=>{const kb=e.target.closest("[data-kk]");if(!kb)return;const n=N.find(x=>x.id===kb.dataset.kk);if(!n)return;const t=kkRecText(n),m=kb.parentNode.nextElementSibling;
 let box=document.getElementById("kkbox");if(!box){box=document.createElement("textarea");box.id="kkbox";box.readOnly=true;box.rows=9;box.setAttribute("aria-label","카톡 소식 글");box.style.cssText="display:block;width:100%;box-sizing:border-box;margin:12px 0 0;padding:12px;border:2px solid var(--line);border-radius:12px;font:16px/1.6 inherit;font-family:inherit;background:#fff;color:#111";m.parentNode.insertBefore(box,m)}
 box.value=t;let ok=false;try{box.focus();box.select();box.setSelectionRange(0,t.length);ok=document.execCommand("copy")}catch(_){}
