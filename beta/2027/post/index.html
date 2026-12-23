@@ -407,6 +407,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <p id="kh" style="color:var(--soft);margin:8px 0 0">끝난 행사의 사진과 짧은 후기를 올립니다. 승인 뒤 소식지 기록에 나옵니다.</p>
 <h2>1. 어디에 실을까요</h2>
 <div class="opts" role="group" aria-label="게재 위치"><label><input type="checkbox" name="where" value="총동문 소식지" checked>총동문 소식지</label><label><input type="checkbox" name="where" value="기수 소식지">기수 소식지</label></div>
+<label class="l" for="nm">올리는 분 이름 * <small>(사무국 확인용 · 소식지에는 나오지 않아요)</small></label><input id="nm" type="text" placeholder="예) 홍길동" autocomplete="name">
 <label class="l" for="grp">기수 / 모임 이름 *</label><input id="grp" type="text" placeholder="예) 26회 동기회">
 <h2>2. 행사 내용</h2>
 <label class="l" for="dt" id="dtl">행사 날짜 *</label><input id="dt" type="date">
@@ -463,13 +464,13 @@ function mode(){const n=isN();
  document.querySelectorAll('input[name=where]').forEach(i=>{i.closest("label").style.display=n?"none":""});}
 document.querySelectorAll('input[name=kind]').forEach(i=>i.addEventListener("change",mode));
 $("f").addEventListener("submit",async e=>{e.preventDefault();$("rs").hidden=true;
- const miss=[];if(!$("grp").value.trim())miss.push("기수·모임 이름");if(!$("dt").value)miss.push("행사 날짜");if(!$("tt").value.trim())miss.push("한 줄 제목");if(!$("cd").value.trim())miss.push("올리기 코드");if(isN()&&!$("ct").value.trim())miss.push("문의 연락처");if(isN()&&!isF()&&!$("sm").value.trim())miss.push("안내 내용");
+ const miss=[];if(!$("nm").value.trim())miss.push("올리는 분 이름");if(!$("grp").value.trim())miss.push("기수·모임 이름");if(!$("dt").value)miss.push("행사 날짜");if(!$("tt").value.trim())miss.push("한 줄 제목");if(!$("cd").value.trim())miss.push("올리기 코드");if(isN()&&!$("ct").value.trim())miss.push("문의 연락처");if(isN()&&!isF()&&!$("sm").value.trim())miss.push("안내 내용");
  if(miss.length){$("er").textContent="먼저 채워 주세요: "+miss.join(", ");return}
  if(!$("ag").checked||!$("ag2").checked){$("er").textContent="동의 두 가지를 모두 체크해 주세요.";return}
 
  if(APPS_URL){const btn=document.querySelector("#f .go");btn.disabled=true;$("er").textContent="올리는 중이에요… 잠시만 기다려 주세요.";
   const k=isF()?"family":isN()?"notice":"review";
-  const pl={kind:k,where:[...document.querySelectorAll('input[name=where]:checked')].map(i=>i.value).join(", "),group:$("grp").value.trim(),date:$("dt").value,place:$("pl").value.trim(),title:$("tt").value.trim(),summary:$("sm").value.trim(),record:$("rc").value.trim(),video:$("yt").value.trim(),online:$("on").value.trim(),contact:$("ct").value.trim(),code:$("cd").value.trim(),agree1:$("ag").checked,agree2:$("ag2").checked,photos:isF()?[]:files.map(o=>o.data)};
+  const pl={kind:k,where:[...document.querySelectorAll('input[name=where]:checked')].map(i=>i.value).join(", "),name:$("nm").value.trim(),group:$("grp").value.trim(),date:$("dt").value,place:$("pl").value.trim(),title:$("tt").value.trim(),summary:$("sm").value.trim(),record:$("rc").value.trim(),video:$("yt").value.trim(),online:$("on").value.trim(),contact:$("ct").value.trim(),code:$("cd").value.trim(),agree1:$("ag").checked,agree2:$("ag2").checked,photos:isF()?[]:files.map(o=>o.data)};
   let ok=false,why="";try{const r=await fetch(APPS_URL,{method:"POST",body:JSON.stringify(pl),redirect:"follow"});const j=await r.json();ok=!!j.ok;why=j.error||""}catch(x){why="net"}
   btn.disabled=false;$("rst").textContent="✅ 접수됐어요";$("rsn").textContent="(사무국이 확인한 뒤 소식지에 올라가요)";
   if(!ok){$("er").textContent=why==="code"?"올리기 코드가 맞지 않아요. 사무국에 코드를 다시 확인해 주세요.":"저장이 안 됐어요. 잠시 뒤 다시 눌러 주세요. 계속 안 되면 사무국으로 사진과 글을 보내 주세요.";return}
