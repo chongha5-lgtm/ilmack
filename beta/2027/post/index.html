@@ -430,7 +430,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="ag2" style="width:26px;height:26px;flex:none;margin-top:2px"><span>올린 사진과 글은 총동문회의 기록과 홍보(소식지·영상·SNS 등)에 쓰일 수 있음에 동의합니다.</span></label></div>
 <button type="submit" class="go">올리기</button><p class="err" id="er" role="alert"></p>
 </form>
-<div class="res" id="rs" hidden><b>미리보기 결과</b> (실제로는 저장되지 않았어요)<ol id="rl"></ol><p id="sum" style="margin:10px 0 0;color:var(--soft)"></p></div>
+<div class="res" id="rs" hidden><b id="rst">미리보기 결과</b> <span id="rsn">(실제로는 저장되지 않았어요)</span><ol id="rl"></ol><p id="sum" style="margin:10px 0 0;color:var(--soft)"></p></div>
 </div></section>
 <section class="band" style="background:var(--card)"><div class="wrap fm">
 <h2 style="margin-top:0">사용 방법 (4단계)</h2>
@@ -441,8 +441,10 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <p style="color:var(--soft)">어려우시면 사무국으로 사진과 글을 보내 주세요. 사무국이 대신 올려 드려요.</p>
 </div></section>
 <script>
+/* 저장 연결: 비어 있으면 미리보기만. 구글 Apps Script 웹앱 주소를 넣으면 실제로 시트에 저장됩니다. */
+const APPS_URL="";
 const MAX=4,files=[];const $=id=>document.getElementById(id);
-function shrink(f){return new Promise(res=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const m=1600,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(u);res({url:URL.createObjectURL(b),size:b.size,name:f.name})},"image/jpeg",.85)};im.onerror=()=>res(null);im.src=u})}
+function shrink(f){return new Promise(res=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const m=1600,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(u);const fr=new FileReader();fr.onload=()=>res({url:URL.createObjectURL(b),size:b.size,name:f.name,data:fr.result});fr.readAsDataURL(b)},"image/jpeg",.85)};im.onerror=()=>res(null);im.src=u})}
 async function add(list){for(const f of list){if(files.length>=MAX){$("er").textContent="사진은 최대 4장까지 올릴 수 있어요.";break}if(!/^image\//.test(f.type))continue;const o=await shrink(f);if(o)files.push(o)}draw()}
 function draw(){$("th").innerHTML=files.map((o,i)=>`<figure><img src="${o.url}" alt=""><button type="button" data-i="${i}" aria-label="사진 빼기">✕</button><small>${Math.round(o.size/1024)}KB</small></figure>`).join("");$("cnt").textContent=files.length?`사진 ${files.length}장을 골랐어요 (최대 ${MAX}장)`:""}
 $("ph").addEventListener("change",e=>{$("er").textContent="";add([...e.target.files]);e.target.value=""});
@@ -460,10 +462,18 @@ function mode(){const n=isN();
  $("sm").placeholder=n?"예) 1월 15일(금) 저녁 6시 30분, 전 기수 동문 및 가족, 신청은 1월 10일까지":"예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다.";
  document.querySelectorAll('input[name=where]').forEach(i=>{i.closest("label").style.display=n?"none":""});}
 document.querySelectorAll('input[name=kind]').forEach(i=>i.addEventListener("change",mode));
-$("f").addEventListener("submit",e=>{e.preventDefault();$("rs").hidden=true;
+$("f").addEventListener("submit",async e=>{e.preventDefault();$("rs").hidden=true;
  const miss=[];if(!$("grp").value.trim())miss.push("기수·모임 이름");if(!$("dt").value)miss.push("행사 날짜");if(!$("tt").value.trim())miss.push("한 줄 제목");if(!$("cd").value.trim())miss.push("올리기 코드");if(isN()&&!$("ct").value.trim())miss.push("문의 연락처");if(isN()&&!isF()&&!$("sm").value.trim())miss.push("안내 내용");
  if(miss.length){$("er").textContent="먼저 채워 주세요: "+miss.join(", ");return}
  if(!$("ag").checked||!$("ag2").checked){$("er").textContent="동의 두 가지를 모두 체크해 주세요.";return}
+
+ if(APPS_URL){const btn=document.querySelector("#f .go");btn.disabled=true;$("er").textContent="올리는 중이에요… 잠시만 기다려 주세요.";
+  const k=isF()?"family":isN()?"notice":"review";
+  const pl={kind:k,where:[...document.querySelectorAll('input[name=where]:checked')].map(i=>i.value).join(", "),group:$("grp").value.trim(),date:$("dt").value,place:$("pl").value.trim(),title:$("tt").value.trim(),summary:$("sm").value.trim(),record:$("rc").value.trim(),video:$("yt").value.trim(),online:$("on").value.trim(),contact:$("ct").value.trim(),code:$("cd").value.trim(),agree1:$("ag").checked,agree2:$("ag2").checked,photos:isF()?[]:files.map(o=>o.data)};
+  let ok=false,why="";try{const r=await fetch(APPS_URL,{method:"POST",body:JSON.stringify(pl),redirect:"follow"});const j=await r.json();ok=!!j.ok;why=j.error||""}catch(x){why="net"}
+  btn.disabled=false;$("rst").textContent="✅ 접수됐어요";$("rsn").textContent="(사무국이 확인한 뒤 소식지에 올라가요)";
+  if(!ok){$("er").textContent=why==="code"?"올리기 코드가 맞지 않아요. 사무국에 코드를 다시 확인해 주세요.":"저장이 안 됐어요. 잠시 뒤 다시 눌러 주세요. 계속 안 되면 사무국으로 사진과 글을 보내 주세요.";return}
+ }
  $("er").textContent="";$("sum").textContent=isF()?`[경조사] ${$("grp").value} · ${$("dt").value} · ${$("tt").value}`+($("on").value?" · 온라인 경조 주소 있음":""):(isN()?"[공지 요청] ":"[행사 후기] ")+`${$("grp").value} · ${$("dt").value} · ${$("tt").value} · 사진 ${files.length}장`+($("yt").value?" · 영상 링크 있음":"")+($("rc").value.trim()?" · 기록 있음":"");$("rl").innerHTML=isF()?"<li>경조사는 <b>사무국이 확인</b>한 뒤 알림소식에 올라갑니다.</li><li>이름·날짜·장소와 <b>온라인 경조 주소</b>만 나오고, 계좌·전화번호는 나오지 않아요.</li><li>날짜가 지나면 소식지에서 저절로 내려갑니다.</li>":isN()?"<li>공지 요청은 <b>바로 게시되지 않고</b> 사무국에 요청으로 들어갑니다.</li><li>사무국이 확인하고 <b>카드뉴스로 만들어</b> 알림소식에 올립니다.</li><li>필요하면 사무국이 연락처로 확인 전화를 드립니다.</li>":"<li>사진은 사무국 드라이브의 비공개 폴더에 모입니다.</li><li>사무국이 확인하고 <b>승인</b>하면 소식지에 올라갑니다.</li><li>승인 전에는 다른 사람에게 보이지 않습니다.</li>";$("rs").hidden=false;$("rs").scrollIntoView({behavior:"smooth",block:"center"});
 });
 </script>
