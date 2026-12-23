@@ -117,8 +117,8 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 .card .noph{align-items:center;justify-content:center;padding:0;background:var(--deep,#0d2a5c);color:#f0d68a;font:800 28cqw/1 "Nanum Myeongjo",serif!important;font-size:28cqw!important;line-height:1!important;letter-spacing:.06em!important;white-space:nowrap;aspect-ratio:16/10!important;padding:0!important}.pcar{position:relative;max-width:560px;margin:0 auto 18px}.pcar .tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;border-radius:12px;background:var(--card)}.pcar .tr::-webkit-scrollbar{display:none}.pcar .tr img{flex:none;width:100%;aspect-ratio:1/1;object-fit:contain;scroll-snap-align:center}.pcar .nv{position:absolute;top:45%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:26px;cursor:pointer}.pcar .nv.l{left:8px}.pcar .nv.r{right:8px}.pcar .ct{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.65);color:#fff;font-weight:700;font-size:14px;padding:3px 12px;border-radius:999px}.pcar .hint{margin:6px 0 0;color:var(--soft);font-size:14px;text-align:center}.simbar{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.simbar a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid #c9a93b;border-radius:999px;color:#5a4300;text-decoration:none;font-weight:700;background:#fff}.simbar a.on{background:#b8902f;color:#fff}</style>
 
 <style id="meetline">.meetline{margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.meetline b{color:var(--blue);margin-right:6px;font-size:17px}.meetline span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}.meetline span i{font-style:normal;color:var(--blue);font-weight:800;margin-right:6px}</style>
-<style id="beta2-css">
-/* ===== 연습판2: 맨 위 고정 메뉴 ===== */
+<style id="menu-css">
+/* ===== 맨 위 고정 메뉴 ===== */
 html{scroll-padding-top:70px}
 nav#menu{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--blue);box-shadow:0 2px 6px rgba(0,0,0,.06)}
 nav#menu .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -341,7 +341,7 @@ footer{border-top:0}
 .empty-note{margin:0;color:var(--soft)}
 .ex{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;vertical-align:middle}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:var(--blue)}
-.tag.t-모교{background:#2a7a4b}.tag.t-기수{background:#a8641c}.tag.t-총동문회{background:var(--blue)}.tag.t-축제{background:var(--red)}
+.tag.t-모교{background:#25884f}.tag.t-기수{background:#b8661a}.tag.t-총동문회{background:#2f6fd6}.tag.t-축제{background:var(--red)}
 .more{margin-top:18px;text-align:center}.more button,.more a{min-height:44px;padding:0 22px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:700 16px "Noto Sans KR",sans-serif;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .hide{display:none!important}
 dialog{border:0;border-radius:14px;max-width:min(680px,94vw);width:100%;padding:0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.55)}
@@ -359,7 +359,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 .empty-note{margin:0;color:var(--soft)}
 .ex{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;vertical-align:middle}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:var(--blue)}
-.tag.t-모교{background:#2a7a4b}.tag.t-기수{background:#a8641c}.tag.t-총동문회{background:var(--blue)}.tag.t-축제{background:var(--red)}
+.tag.t-모교{background:#25884f}.tag.t-기수{background:#b8661a}.tag.t-총동문회{background:#2f6fd6}.tag.t-축제{background:var(--red)}
 .more{margin-top:18px;text-align:center}.more button,.more a{min-height:44px;padding:0 22px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:700 16px "Noto Sans KR",sans-serif;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .hide{display:none!important}
 dialog{border:0;border-radius:14px;max-width:min(680px,94vw);width:100%;padding:0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.55)}
@@ -372,33 +372,39 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 .board .row b{font-size:17px}.board .row .dd{font-weight:700;color:var(--red)}.board .row .ar{color:var(--soft);transition:transform .2s}.board .row[aria-expanded=true] .ar{transform:rotate(180deg)}
 .board .pn{padding:4px 8px 18px 6px}.board .pn .sum{background:var(--card);border-left:4px solid var(--gold);padding:10px 14px;margin:0 0 10px}.board .pn p{margin:8px 0}
 @media(max-width:700px){.board .row{grid-template-columns:1fr 24px;grid-template-areas:"d a" "t t"}.board .row .dd{grid-area:d}.board .row .tag{display:none}.board .row b{grid-area:t}.board .row .ar{grid-area:a}}
-</style><style>.ev{max-width:760px}.ev h1{font-size:clamp(28px,4.2vw,40px);margin:10px 0 8px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.facts div{background:var(--card);border-top:4px solid var(--gold);padding:12px 14px}.facts small{display:block;color:var(--soft);font-size:13px}.facts b{font-size:18px}
+</style><style>.mp{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 16px;border-radius:999px;background:#fff;border:2px solid var(--blue);color:var(--blue);font-weight:700;font-size:16px;text-decoration:none}.big{display:grid;grid-template-columns:1fr;gap:12px;margin:26px 0 8px}.big div{background:#fff7e0;border:3px solid var(--gold);border-radius:14px;padding:16px 18px}.big small{display:block;color:var(--soft);font-weight:700;font-size:15px}.big b{display:block;font-size:clamp(24px,6vw,32px);line-height:1.35;margin-top:4px}.ag{background:var(--card);border-left:4px solid var(--gold);padding:10px 14px}.docw{margin:14px 0}.docw img{display:block;width:100%;max-width:520px;margin-top:8px;border:1px solid var(--line)}.ev{max-width:760px}.ev h1{font-size:clamp(28px,4.2vw,40px);margin:10px 0 8px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.facts div{background:var(--card);border-top:4px solid var(--gold);padding:12px 14px}.facts small{display:block;color:var(--soft);font-size:13px}.facts b{font-size:18px}
 .cnimg{width:100%;max-width:560px;aspect-ratio:1/1;margin:0 auto 18px;border-radius:12px;overflow:hidden;background:var(--deep);color:#f0d68a;display:flex;align-items:center;justify-content:center;text-align:center;font:700 20px/1.5 "Noto Sans KR",sans-serif;padding:20px}.cnimg img{width:100%;height:100%;object-fit:contain}
 .ev p{font-size:17px}.cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.cta a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none}.cta .p{background:var(--red);color:#fff}.kk{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;font:700 17px inherit;font-family:inherit;border:0;background:#fee500;color:#191600;cursor:pointer}.kkbar{margin:0 0 10px}.kkm{min-height:0;margin:0 0 12px;font-weight:700;color:var(--blue)}.cta .s{border:2px solid var(--blue);color:var(--blue)}@media(max-width:700px){.facts{grid-template-columns:1fr}}</style></head>
 <body>
 <header class="mast"><div class="wrap"><b>一脈 공지</b><span>제주제일고등학교 총동문회 · 2027 공지·행사 안내</span><div class="mmg"><a class="mm" href="../">공지 게시판</a></div></div></header>
 <section class="band"><div class="wrap ev" id="ev"></div></section>
 <script>window.ROOT="../../../";</script>
-<script src="../../news.js?v=9"></script>
+<script>document.write('<script src="../../news.js?t='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
 <script src="../../sim.js?v=1"></script>
 <script>
+const tagT=n=>n.cat==="기수"?((n.gisu||((n.of||"").match(/^(\d+)회/)||[])[1])?(n.gisu||(n.of.match(/^(\d+)회/)||[])[1])+"회":"기수"):n.cat;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.`);
-const n=window.NEWS[+new URLSearchParams(location.search).get("id")];
+const qid=new URLSearchParams(location.search).get("id");const n=window.NEWS.find(x=>x.id&&x.id===qid)||window.NEWS[+qid];
+const mapUrl=n=>"https://map.kakao.com/link/search/"+encodeURIComponent(n.addr||n.place||"");
+if(n&&n.noopen){location.replace("../");}
 const el=document.getElementById("ev");
 if(!n){el.innerHTML='<h1>찾을 수 없는 공지입니다</h1><p><a href="../">공지 게시판으로</a></p>'}
 else{document.title=n.t+" · 2027 一脈 공지";
 el.innerHTML=`<div class="kkbar"><button type="button" class="kk" id="kk">💬 카톡방에 붙일 글 복사</button></div><p class="kkm" id="kkm" role="status"></p>${(()=>{const L=(n.cns&&n.cns.length?n.cns:(n.cn?[n.cn]:[])).slice(0,4);if(!L.length)return `<div class="cnimg">카드뉴스(정사각) 이미지가<br>들어갈 자리</div>`;
  if(L.length===1)return `<div class="cnimg"><img src="${ROOT}${L[0]}" alt="${esc(n.t)} 카드뉴스"></div>`;
  return `<div class="pcar"><div class="tr">${L.map(p=>`<img src="${ROOT}${p}" alt="${esc(n.t)} 카드뉴스">`).join("")}</div><button type="button" class="nv l" aria-label="이전">‹</button><button type="button" class="nv r" aria-label="다음">›</button><span class="ct">1 / ${L.length}</span><p class="hint">옆으로 밀어서 다음 장을 보세요</p></div>`})()}
-<span class="tag t-${n.cat}">${n.cat}</span>${n.ex?'<span class="ex">예시</span>':""}
-<h1>${esc(n.t)}</h1>
+<span class="tag t-${n.cat}">${tagT(n)}</span>${n.ex?'<span class="ex">예시</span>':""}
+<h1>${n.gisu?esc("["+n.gisu+"회] "):""}${esc(n.t)}</h1>
 <div class="facts"><div><small>일시</small><b>${fmt(n.date)}${n.time?" "+n.time:""}</b></div><div><small>장소</small><b>${esc(n.place||"추후 안내")}</b></div></div>
 <p><b>${esc(n.sum)}</b></p><p>${esc(n.body)}</p>
+${n.agenda?`<p class="ag"><b>안건</b> ${esc(n.agenda)}</p>`:""}${n.doc?`<div class="docw"><b>공문 보기</b><a href="${ROOT}${n.doc}" target="_blank" rel="noopener"><img src="${ROOT}${n.doc}" alt="${esc(n.t)} 공문"></a></div>`:""}
+<div class="big"><div><small>일시</small><b>${fmt(n.date)} (${"일월화수목금토"[new Date(n.date).getDay()]})${n.time?"<br>"+n.time:""}</b></div><div><small>장소</small><b>${esc(n.place||"추후 안내")}</b>${n.place?`<a class="mp" href="${mapUrl(n)}" target="_blank" rel="noopener">🗺️ 지도 보기</a>`:""}</div></div>
 <div class="cta">${n.apply?`<a class="p" href="${n.apply}" target="_blank" rel="noopener">${n.applyLabel||"신청·문의"}</a>`:""}<a class="s" href="../">← 공지 게시판</a></div>`}
 
+function shareUrl(){if(n.id)return new URL("../s/"+encodeURIComponent(n.id)+"/",location.href).href;return n.link||"https://chongha5-lgtm.github.io/ilmack/"}
 function kkText(){const wd="일월화수목금토"[new Date(n.date).getDay()];
-return ["[제주제일고 총동문회 공지]","",(n.gisu?"["+n.gisu+"회] ":"")+n.t,"","📅 일시: "+fmt(n.date)+" ("+wd+")"+(n.time?" "+n.time:""),"📍 장소: "+(n.place||"추후 안내"),"","👉 자세한 안내는 一脈 소식지에서 확인하세요",(n.link&&(!n.linkFrom||(Date.now()>=Date.parse(n.linkFrom)&&Date.now()<Date.parse(n.linkTo)))?n.link:"https://chongha5-lgtm.github.io/ilmack/")].join("\n")}
+return ["[제주제일고 총동문회 공지]","","제목 : "+(n.gisu?"["+n.gisu+"회] ":"")+n.t,"일시 : "+fmt(n.date)+" ("+wd+")"+(n.time?" "+n.time:""),"장소 : "+(n.place||"추후 안내"),...(n.kk?["내용 : "+n.kk]:[]),"","👉 자세히 보기",shareUrl()].join("\n")}
 document.addEventListener("click",e=>{
 if(!n)return;
 const sh=e.target.closest("#kks");

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2027 一脈 소식지 (빈 틀)</title>
+<title>2027 一脈 소식지</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -117,8 +117,8 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 .card .noph{align-items:center;justify-content:center;padding:0;background:var(--deep,#0d2a5c);color:#f0d68a;font:800 28cqw/1 "Nanum Myeongjo",serif!important;font-size:28cqw!important;line-height:1!important;letter-spacing:.06em!important;white-space:nowrap;aspect-ratio:16/10!important;padding:0!important}</style>
 
 <style id="meetline">.meetline{margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.meetline b{color:var(--blue);margin-right:6px;font-size:17px}.meetline span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}.meetline span i{font-style:normal;color:var(--blue);font-weight:800;margin-right:6px}</style>
-<style id="beta2-css">
-/* ===== 연습판2: 맨 위 고정 메뉴 ===== */
+<style id="menu-css">
+/* ===== 맨 위 고정 메뉴 ===== */
 html{scroll-padding-top:70px}
 nav#menu{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--blue);box-shadow:0 2px 6px rgba(0,0,0,.06)}
 nav#menu .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -422,13 +422,30 @@ body.fs .hero27{min-height:100svh;box-sizing:border-box}
  .more{display:none}
 }
 body.noex .ex{display:none!important}
-</style></head>
+</style><style>#dbody .pcar{margin:0 0 14px}#dbody .pcar .tr img{max-height:min(36vh,380px);cursor:zoom-in}#dbody .pcar .hint{margin:6px 0 0}</style><style>.kkbar{margin:0 0 10px}.kkm{min-height:0;margin:0 0 12px;font-weight:700;color:var(--blue)}.kk{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px inherit;font-family:inherit;border:0;background:#fee500;color:#191600;cursor:pointer}</style><style>
+.tag.t-모교{background:#25884f}.tag.t-기수{background:#b8661a}.tag.t-총동문회{background:#2f6fd6}
+.mast .wrap{position:relative}.mast .yrs{position:relative;opacity:1;font-size:inherit;display:block}
+.mast .yrs .yb{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:800 15px/1 inherit;font-family:inherit;cursor:pointer}
+body.fs .mast .yrs .yb{background:#fff;color:#0d2a5c;border-color:#fff}
+.mast .yrs .ym{position:absolute;right:0;top:100%;margin-top:6px;z-index:60;min-width:130px;padding:6px;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:1}
+.mast .yrs .ym[hidden]{display:none}
+.mast .yrs .ym a,body.fs .yrs .ym a{display:flex;justify-content:space-between;gap:14px;min-height:44px;align-items:center;padding:0 16px;border:0;border-radius:10px;background:none;color:#0d2a5c!important;font-weight:800;font-size:16px;text-decoration:none}
+.mast .yrs .ym a[aria-current=page]::after{content:"✓"}
+.mast .yrs .ym a:hover{background:#eef2fb}
+nav#menu a,body.fs nav#menu a,body.fs.sc nav#menu a{background:transparent!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;padding:0 14px;min-height:44px;font-size:17px;color:var(--soft);text-shadow:none}
+nav#menu a[aria-current=true]{color:var(--blue)!important;border-bottom-color:var(--gold)!important}
+body.fs nav#menu a{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.65)}
+body.fs nav#menu a[aria-current=true]{color:#fff!important}
+body.fs.sc nav#menu a{color:var(--soft);text-shadow:none}body.fs.sc nav#menu a[aria-current=true]{color:var(--blue)!important}
+@media(max-width:700px){.mast .wrap>span:not(.yrs){display:none}.mast .mmg{width:auto;overflow:visible;padding:0;flex-wrap:nowrap}.mast .wrap{align-items:center;flex-wrap:nowrap}
+nav#menu::after{content:"›";position:absolute;right:0;top:0;bottom:0;width:34px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:var(--soft);pointer-events:none}body.fs:not(.sc) nav#menu::after{color:#fff}}
+</style><style>#dbody h4.sec{margin:18px 0 4px;font-size:16px;font-weight:800;color:var(--blue)}</style><style>#dbody .gth{display:grid;grid-template-columns:repeat(4,minmax(0,112px));justify-content:center;gap:6px;padding:8px 0 0}#dbody .gth button{padding:0;border:2px solid transparent;border-radius:6px;background:none;cursor:pointer;overflow:hidden;opacity:.7}#dbody .gth button img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}#dbody .gth button[aria-current=true]{border-color:var(--gold);opacity:1}</style></head>
 <body class="fs">
-<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 2027년 소식지</span><div class="mmg"><span class="yrs" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2027</a><a href="../">2026</a></span></div></div></header>
+<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 2027년 소식지</span><div class="mmg"><span class="yrs" role="navigation" aria-label="연도 고르기"><button type="button" class="yb" aria-haspopup="true" aria-expanded="false" id="yb">2027 <i aria-hidden="true">▾</i></button><span class="ym" id="ym" hidden><a href="./" aria-current="page">2027</a><a href="../">2026</a></span></span></div></div></header>
 <nav id="menu" aria-label="장 바로가기"><div class="wrap" id="menuw"></div></nav>
 <section class="hero27" aria-label="2027 一脈 소식 첫 화면"><video id="hv" autoplay muted playsinline preload="metadata" poster="hero/k1.jpg"></video>
 <div class="nowbar"><div class="np"><i class="dot"></i><span id="ntt">영상 불러오는 중</span><button type="button" id="snd" class="snd" aria-label="소리 켜기" aria-pressed="false">🔇 소리 켜기</button><b class="pg"><u id="pgb"></u></b></div></div>
-<div class="wrap"><div><h1>동문 속으로,<br>다시 <em>하나로 잇는 一脈</em></h1><p>총동문회의 새 소식과 행사 안내를 이곳에서 가장 먼저 만나 보세요.</p><p class="lk"><a href="../archive/" target="_blank" rel="noopener">🗂️ 총동문회 자료실</a></p></div>
+<div class="wrap"><div><h1>동문 속으로,<br>다시 <em>하나로 잇는 一脈</em></h1><p>총동문회의 새 소식과 행사 안내를 이곳에서 가장 먼저 만나 보세요.</p><p class="lk"><a href="../archive/" target="_blank" rel="noopener">🗂️ 총동문회 자료실</a> <span style="font-size:14px;opacity:.85">· 12월 말 정산 후 2027 반영 예정</span></p></div>
 </div></section>
 <script>(function(){var v=document.getElementById("hv"),c=navigator.connection||{};
 if(c.saveData||(c.effectiveType&&/^2g|slow-2g/.test(c.effectiveType))){v.remove();var b0=document.querySelector(".nowbar");if(b0)b0.remove();return}
@@ -452,7 +469,7 @@ fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(docume
 <footer><div class="wrap"><span>발행 제주제일고등학교 총동문회 · 2027년</span></div></footer>
 <dialog id="dlg"><div class="dh"><b>자세히 보기</b><button type="button" id="dx">닫기 ✕</button></div><div class="db" id="dbody"></div></dialog>
 <script>window.ROOT="../";</script>
-<script src="news.js?v=9"></script>
+<script>document.write('<script src="news.js?t='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
 <script src="sim.js?v=1"></script>
 <script>
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -460,11 +477,13 @@ const today=window.TODAY;
 const N=window.NEWS;
 const up=N.filter(n=>n.kind==="notice"&&n.date>=today).sort((a,b)=>a.date<b.date?-1:1);
 const rec=sec=>N.filter(n=>n.kind==="record"&&n.sec===sec&&(!window.SIM||n.date<=today)).sort((a,b)=>a.date<b.date?1:-1);
+window.tagT=n=>n.cat==="기수"?((n.gisu||((n.of||"").match(/^(\d+)회/)||[])[1])?(n.gisu||(n.of.match(/^(\d+)회/)||[])[1])+"회":"기수"):n.cat;
 const ex=n=>n.ex?'<span class="ex">예시</span>':"";
 const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.`);
 const nImg=n=>n.cn?`<div class="ph27 sq"><img loading="lazy" src="${ROOT}${n.cn}" alt=""></div>`:n.img?`<div class="ph27"><img loading="lazy" src="${ROOT}${n.img}" alt="">${n.photos&&n.photos.length>1?`<span class="cnt">사진 ${Math.min(n.photos.length,4)}장</span>`:""}</div>`:`<div class="noph" aria-hidden="true">一脈</div>`;
-const meta=n=>`<div class="bd"><span class="date">${fmt(n.date)} <span class="tag t-${n.cat}">${n.cat}</span>${ex(n)}</span><h3>${esc(n.t)}</h3></div>`;
-const card=n=>n.kind==="notice"?`<a class="card" href="notice/view/?id=${N.indexOf(n)}" target="_blank" rel="noopener" aria-label="${esc(n.t)} (새 창에서 열림)">${nImg(n)}${meta(n)}</a>`:`<article class="card" tabindex="0" role="button" data-id="${N.indexOf(n)}" aria-label="${esc(n.t)} 사진 보기">${nImg(n)}${meta(n)}</article>`;
+const meta=n=>`<div class="bd"><span class="date">${fmt(n.date)} <span class="tag t-${n.cat}">${tagT(n)}</span>${ex(n)}</span><h3>${esc(n.t)}</h3></div>`;
+const NOOPEN='<span style="display:block;padding:0 14px 12px;color:var(--soft);font-size:15px">자세한 내용은 회원 단톡방 공고문 참고</span>';
+const card=n=>n.kind==="notice"&&n.noopen?`<div class="card" style="cursor:default" aria-label="${esc(n.t)}">${nImg(n)}${meta(n)}${NOOPEN}</div>`:n.kind==="notice"?`<a class="card" href="notice/view/?id=${encodeURIComponent(n.id||N.indexOf(n))}" target="_blank" rel="noopener" aria-label="${esc(n.t)} (새 창에서 열림)">${nImg(n)}${meta(n)}</a>`:`<article class="card" tabindex="0" role="button" data-id="${N.indexOf(n)}" aria-label="${esc(n.t)} 사진 보기">${nImg(n)}${meta(n)}</article>`;
 const SECS=[
  {id:"notice",t:"알림소식",d:"앞으로 있을 행사와 공지 · 가까운 날짜순",items:up,notice:1},
  {id:"alumni",t:"동문회소식",d:"총동문회와 기수 행사 기록(졸업기념·기수행사)",items:rec("alumni")},
@@ -484,19 +503,29 @@ document.getElementById("secs").innerHTML=html;
 if(menu===""){var ya=document.querySelector(".yrs");if(ya)ya.style.flexWrap="wrap";ya.insertAdjacentHTML("beforeend",'<a href="../archive/" target="_blank" rel="noopener" style="white-space:nowrap;font-size:14px;padding:6px 13px">총동문회 자료실 ›</a>');document.getElementById("menu").style.display="none"}else{document.getElementById("menuw").innerHTML=menu}
 const T={notice:["📢","앞으로 있을 행사와 공지를 한눈에"],alumni:["🏛️","총동문회·기수 행사 기록"],school:["🏫","모교와 함께한 소식"],etc:["🤝","장학·동문 동정·동호회"],festival:["🎏","일고인 축제의 날 모음"]};
 let tl="";for(const s of SECS){if(!s.items.length)continue;const t=T[s.id];tl+=`<a class="tile${s.id==="notice"?" big":""}" href="#${s.id}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${s.t}</b><span class="ds">${t[1]}</span><span class="nn">${s.items.length}건 ›</span></a>`;}
-tl+='<a class="tile" href="../archive/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂️</span><b>총동문회 자료실</b><span class="ds">총동문회 자료 · 영상 모음 (새 창)</span><span class="nn">열기 ›</span></a>';
+tl+='<a class="tile" href="../archive/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂️</span><b>총동문회 자료실</b><span class="ds">12월 말 정산 후 2027 자료 반영 예정 (새 창)</span><span class="nn">열기 ›</span></a>';
+tl+='<div class="tile" style="cursor:default;opacity:.8"><span class="ic" aria-hidden="true">🎬</span><b>일맥 영상실</b><span class="ds">2027년 1월 초 연결 예정</span><span class="nn">준비 중</span></div>';
 document.getElementById("tiles").innerHTML=tl;
-if(up[0]){document.getElementById("next").innerHTML='<div class="nextw">'+up.slice(0,3).map(n=>{const d=Math.round((new Date(n.date)-new Date(today))/864e5);return `<a class="nextb" href="notice/view/?id=${N.indexOf(n)}" target="_blank" rel="noopener" style="text-decoration:none"><span class="l">${esc(n.sn||n.t)}</span><span class="dday">${d===0?"오늘":"D-"+d}</span><span class="l">${fmt(n.date)}</span></a>`}).join("")+'</div>';}
+if(up[0]){document.getElementById("next").innerHTML='<div class="nextw">'+up.slice(0,3).map(n=>{const d=Math.round((new Date(n.date)-new Date(today))/864e5);const T=n.noopen?"div":"a";return `<${T} class="nextb"${n.noopen?' style="text-decoration:none;cursor:default"':` href="notice/view/?id=${encodeURIComponent(n.id||N.indexOf(n))}" target="_blank" rel="noopener" style="text-decoration:none"`}><span class="l">${esc(n.sn||n.t)}</span><span class="dday">${d===0?"오늘":"D-"+d}</span><span class="l">${fmt(n.date)}</span></${T}>`}).join("")+'</div>';}
 const dlg=document.getElementById("dlg");
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".card[data-id]")){e.preventDefault();e.target.click();}});
-document.addEventListener("click",e=>{
+document.addEventListener("click",e=>{const zi=e.target.closest("#dbody .pcar .tr img");if(zi){window.open(zi.src,"_blank","noopener");return}
  const b=e.target.closest("[data-id]");
- if(b){const n=N[+b.dataset.id];document.getElementById("dbody").innerHTML=`<span class="tag t-${n.cat}">${n.cat}</span>${ex(n)}<h3>${esc(n.t)}</h3><div class="sum"><b>${fmt(n.date)}</b>${n.place?" · "+esc(n.place):""}<br>${esc(n.sum)}</div><p>${esc(n.body)}</p>${n.photos?`<div class="pcar"><div class="tr">${n.photos.slice(0,4).map(p=>`<img loading="lazy" src="${ROOT}${p}" alt="">`).join("")}</div>${n.photos.length>1?`<button type="button" class="nv l" aria-label="이전 사진">‹</button><button type="button" class="nv r" aria-label="다음 사진">›</button><span class="ct">1 / ${Math.min(n.photos.length,4)}</span><p class="hint">옆으로 밀어서 다음 사진을 보세요</p>`:""}</div>`:""}`;dlg.showModal();const tr=document.querySelector(".pcar .tr");if(tr){const ct=document.querySelector(".pcar .ct"),tot=tr.children.length;tr.addEventListener("scroll",()=>{if(ct)ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tot});}}
+ if(b){const n=N[+b.dataset.id];document.getElementById("dbody").innerHTML=`${n.id&&!n.ex?`<div class="kkbar"><button type="button" class="kk" data-kk="${esc(n.id)}">💬 카톡방에 붙일 글 복사</button></div><p class="kkm" role="status"></p>`:""}${n.photos?`<div class="pcar"><div class="tr">${n.photos.slice(0,4).map(p=>`<img loading="lazy" src="${ROOT}${p}" alt="">`).join("")}</div>${n.photos.length>1?`<button type="button" class="nv l" aria-label="이전 사진">‹</button><button type="button" class="nv r" aria-label="다음 사진">›</button><span class="ct">1 / ${Math.min(n.photos.length,4)}</span><div class="gth">${n.photos.slice(0,4).map((p,k)=>`<button type="button" data-i="${k}" aria-label="사진 ${k+1}" aria-current="${k?"false":"true"}"><img loading="lazy" src="${ROOT}${p}" alt=""></button>`).join("")}</div><p class="hint">옆으로 밀어서 다음 사진을 보세요</p>`:""}</div>`:""}<span class="tag t-${n.cat}">${tagT(n)}</span>${ex(n)}<h3>${esc(n.t)}</h3><div class="sum"><b>${fmt(n.date)}</b>${n.place?" · "+esc(n.place):""}<br>${esc(n.sum)}</div>${esc(n.body||"").split("\n").map(x=>x.startsWith("## ")?`<h4 class="sec">${x.slice(3)}</h4>`:"<p>"+x+"</p>").join("")}`;dlg.showModal();const tr=document.querySelector(".pcar .tr");if(tr){const ct=document.querySelector(".pcar .ct"),tot=tr.children.length;tr.addEventListener("scroll",()=>{if(ct)ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tot;document.querySelectorAll("#dbody .gth button").forEach((b,k)=>b.setAttribute("aria-current",k===Math.round(tr.scrollLeft/tr.clientWidth)?"true":"false"))});}}
+ const tb=e.target.closest("#dbody .gth button");if(tb){const t=document.querySelector("#dbody .pcar .tr");t.scrollTo({left:+tb.dataset.i*t.clientWidth,behavior:"smooth"});return}
  const nv=e.target.closest(".pcar .nv");if(nv){const t=nv.parentNode.querySelector(".tr");t.scrollBy({left:(nv.classList.contains("r")?1:-1)*t.clientWidth,behavior:"smooth"});return}
  const m=e.target.closest("[data-more]");
  if(m){document.getElementById(m.dataset.more+"-more").classList.remove("hide");m.remove();}
  if(e.target.id==="dx"||e.target===dlg)dlg.close();
 });
+const kkRecText=n=>{const wd="일월화수목금토"[new Date(n.date).getDay()];const f=n.date.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>y+". "+(+mo)+". "+(+da)+".");return ["[제주제일고 총동문회 소식]","","제목 : "+n.t,"일시 : "+f+" ("+wd+")","내용 : "+(n.kk||n.sum),"","👉 자세히 보기",new URL("notice/s/"+encodeURIComponent(n.id)+"/",location.href).href].join("\n")};
+document.addEventListener("click",e=>{const kb=e.target.closest("[data-kk]");if(!kb)return;const n=N.find(x=>x.id===kb.dataset.kk);if(!n)return;const t=kkRecText(n),m=kb.parentNode.nextElementSibling;
+let box=document.getElementById("kkbox");if(!box){box=document.createElement("textarea");box.id="kkbox";box.readOnly=true;box.rows=9;box.setAttribute("aria-label","카톡 소식 글");box.style.cssText="display:block;width:100%;box-sizing:border-box;margin:12px 0 0;padding:12px;border:2px solid var(--line);border-radius:12px;font:16px/1.6 inherit;font-family:inherit;background:#fff;color:#111";m.parentNode.insertBefore(box,m)}
+box.value=t;let ok=false;try{box.focus();box.select();box.setSelectionRange(0,t.length);ok=document.execCommand("copy")}catch(_){}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).catch(()=>{});
+m.textContent=ok?"복사했어요. 카톡방에 붙여 넣으세요. 글이 안 붙으면 위 글을 길게 눌러 ‘복사’를 눌러 주세요.":"복사가 안 되면 위 글을 길게 눌러 ‘복사’를 눌러 주세요.";
+if(navigator.share&&!document.getElementById("kks")){const x=document.createElement("button");x.type="button";x.id="kks";x.textContent="카톡으로 바로 보내기";x.style.cssText="margin:10px 0 0;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid #191600;background:#fff;color:#191600;font:700 16px inherit;font-family:inherit;cursor:pointer";x.addEventListener("click",()=>navigator.share({text:t}).catch(()=>{}));m.parentNode.insertBefore(x,m.nextSibling)}});
+(function(){const r=new URLSearchParams(location.search).get("r");if(!r)return;const i=N.findIndex(x=>x.id===r);const el=i>=0&&document.querySelector('[data-id="'+i+'"]');if(el){el.click();try{history.replaceState(null,"",location.pathname+location.hash)}catch(_){}}})();
 </script>
 
 <script>(function(){var ls=[].slice.call(document.querySelectorAll("#menu a[href^='#']")),tick=0;if(!ls.length)return;
@@ -505,4 +534,4 @@ function spy(){tick=0;var y=innerHeight*.35,cur=-1;secs.forEach(function(sc,i){i
 ls.forEach(function(a,i){a.setAttribute("aria-current",i===cur?"true":"false")});
 if(cur>=0){var on=ls[cur];on.parentNode.scrollTo({left:on.offsetLeft-16,behavior:"smooth"})}}
 addEventListener("scroll",function(){if(!tick){tick=1;requestAnimationFrame(spy)}},{passive:true});addEventListener("resize",spy);spy()})()</script>
-</body></html>
+<script>(function(){var b=document.getElementById("yb"),m=document.getElementById("ym");if(!b||!m)return;function c(){m.hidden=true;b.setAttribute("aria-expanded","false");b.lastElementChild.textContent="▾"}b.addEventListener("click",function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",String(o));b.lastElementChild.textContent=o?"▴":"▾"});document.addEventListener("click",function(e){if(!m.contains(e.target))c()});document.addEventListener("keydown",function(e){if(e.key==="Escape")c()})})();</script></body></html>
