@@ -667,7 +667,7 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
     m.textContent=ok?"복사했어요. 카톡방에 붙여 넣으세요. 글이 안 붙으면 위 글을 길게 눌러 ‘복사’를 눌러 주세요.":"복사가 안 되면 위 글을 길게 눌러 ‘복사’를 눌러 주세요.";
     if(navigator.share&&!document.getElementById("kks")){var x=document.createElement("button");x.type="button";x.id="kks";x.textContent="카톡으로 바로 보내기";x.style.cssText="margin:10px 0 0;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid #191600;background:#fff;color:#191600;font:700 16px inherit;font-family:inherit;cursor:pointer";x.addEventListener("click",function(){navigator.share({text:t}).catch(function(){})});m.parentNode.insertBefore(x,m.nextSibling)}});
   /* 링크로 바로 그 카드 열기: ?e=<id> */
-  (function(){var q=new URLSearchParams(location.search).get("e");if(!q)return;var c=document.querySelector('.card[data-eid="'+q.replace(/[^\w-]/g,"")+'"]');if(c){c.scrollIntoView();open(c)}})();
+  (function(){var q=new URLSearchParams(location.search).get("e");if(!q)return;var c=document.querySelector('.card[data-eid="'+q.replace(/[^\w-]/g,"")+'"]');if(c){c.scrollIntoView();open(c);try{history.replaceState(null,"",location.pathname+location.hash)}catch(_){}}})();
 
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pop.hidden)close()});
 
