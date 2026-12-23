@@ -422,7 +422,7 @@ body.fs .hero27{min-height:100svh;box-sizing:border-box}
  .more{display:none}
 }
 body.noex .ex{display:none!important}
-</style></head>
+</style><style>#dbody .pcar{margin:0 0 14px}#dbody .pcar .tr img{max-height:min(36vh,380px);cursor:zoom-in}#dbody .pcar .hint{margin:6px 0 0}</style></head>
 <body class="fs">
 <div class="demo"><div class="wrap"><span class="ex">※ 노란 "예시" 표시는 모양 확인용 가짜 소식입니다. 진짜 소식이 생기면 지웁니다.</span></div></div>
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 2027년 소식지 (준비중)</span><div class="mmg"><span class="yrs" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2027</a><a href="../">2026</a><a href="../2025/">2025</a></span></div></div></header>
@@ -504,9 +504,9 @@ document.getElementById("tiles").innerHTML=tl;
 if(up[0]){document.getElementById("next").innerHTML='<div class="nextw">'+up.slice(0,3).map(n=>{const d=Math.round((new Date(n.date)-new Date(today))/864e5);const T=n.noopen?"div":"a";return `<${T} class="nextb"${n.noopen?' style="text-decoration:none;cursor:default"':` href="notice/view/?id=${encodeURIComponent(n.id||N.indexOf(n))}" target="_blank" rel="noopener" style="text-decoration:none"`}><span class="l">${esc(n.sn||n.t)}</span><span class="dday">${d===0?"오늘":"D-"+d}</span><span class="l">${fmt(n.date)}</span></${T}>`}).join("")+'</div>';}
 const dlg=document.getElementById("dlg");
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".card[data-id]")){e.preventDefault();e.target.click();}});
-document.addEventListener("click",e=>{
+document.addEventListener("click",e=>{const zi=e.target.closest("#dbody .pcar .tr img");if(zi){window.open(zi.src,"_blank","noopener");return}
  const b=e.target.closest("[data-id]");
- if(b){const n=N[+b.dataset.id];document.getElementById("dbody").innerHTML=`<span class="tag t-${n.cat}">${n.cat}</span>${ex(n)}<h3>${esc(n.t)}</h3><div class="sum"><b>${fmt(n.date)}</b>${n.place?" · "+esc(n.place):""}<br>${esc(n.sum)}</div><p>${esc(n.body)}</p>${n.photos?`<div class="pcar"><div class="tr">${n.photos.slice(0,4).map(p=>`<img loading="lazy" src="${ROOT}${p}" alt="">`).join("")}</div>${n.photos.length>1?`<button type="button" class="nv l" aria-label="이전 사진">‹</button><button type="button" class="nv r" aria-label="다음 사진">›</button><span class="ct">1 / ${Math.min(n.photos.length,4)}</span><p class="hint">옆으로 밀어서 다음 사진을 보세요</p>`:""}</div>`:""}`;dlg.showModal();const tr=document.querySelector(".pcar .tr");if(tr){const ct=document.querySelector(".pcar .ct"),tot=tr.children.length;tr.addEventListener("scroll",()=>{if(ct)ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tot});}}
+ if(b){const n=N[+b.dataset.id];document.getElementById("dbody").innerHTML=`${n.photos?`<div class="pcar"><div class="tr">${n.photos.slice(0,4).map(p=>`<img loading="lazy" src="${ROOT}${p}" alt="">`).join("")}</div>${n.photos.length>1?`<button type="button" class="nv l" aria-label="이전 사진">‹</button><button type="button" class="nv r" aria-label="다음 사진">›</button><span class="ct">1 / ${Math.min(n.photos.length,4)}</span><p class="hint">옆으로 밀어서 다음 사진을 보세요</p>`:""}</div>`:""}<span class="tag t-${n.cat}">${n.cat}</span>${ex(n)}<h3>${esc(n.t)}</h3><div class="sum"><b>${fmt(n.date)}</b>${n.place?" · "+esc(n.place):""}<br>${esc(n.sum)}</div>${esc(n.body||"").split("\n").map(x=>"<p>"+x+"</p>").join("")}`;dlg.showModal();const tr=document.querySelector(".pcar .tr");if(tr){const ct=document.querySelector(".pcar .ct"),tot=tr.children.length;tr.addEventListener("scroll",()=>{if(ct)ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tot});}}
  const nv=e.target.closest(".pcar .nv");if(nv){const t=nv.parentNode.querySelector(".tr");t.scrollBy({left:(nv.classList.contains("r")?1:-1)*t.clientWidth,behavior:"smooth"});return}
  const m=e.target.closest("[data-more]");
  if(m){document.getElementById(m.dataset.more+"-more").classList.remove("hide");m.remove();}
