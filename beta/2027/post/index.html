@@ -443,7 +443,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 </div></section>
 <script>
 /* 저장 연결: 비어 있으면 미리보기만. 구글 Apps Script 웹앱 주소를 넣으면 실제로 시트에 저장됩니다. */
-const APPS_URL="";
+const APPS_URL="https://script.google.com/macros/s/AKfycbwEbonOBjYDCrJOlLtxQR6lD5R-SRTrVRepuuJMvWjmx4VoKoMebHCT6JdzCA59oVwP/exec";
 const MAX=4,files=[];const $=id=>document.getElementById(id);
 function shrink(f){return new Promise(res=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const m=1600,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(u);const fr=new FileReader();fr.onload=()=>res({url:URL.createObjectURL(b),size:b.size,name:f.name,data:fr.result});fr.readAsDataURL(b)},"image/jpeg",.85)};im.onerror=()=>res(null);im.src=u})}
 async function add(list){for(const f of list){if(files.length>=MAX){$("er").textContent="사진은 최대 4장까지 올릴 수 있어요.";break}if(!/^image\//.test(f.type))continue;const o=await shrink(f);if(o)files.push(o)}draw()}
