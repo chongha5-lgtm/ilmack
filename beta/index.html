@@ -674,7 +674,7 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
   pop.addEventListener("click",function(e){if(e.target===pop)close()});
   /* 카톡 보내기: id가 있는 카드는 카드를 열면 "카톡방에 붙일 글 복사"가 보임. 링크는 s/<id>/ 공유 페이지(카톡 미리보기 사진·제목용) */
   function kkText(e){var m=e.d.match(/(\d+)\.\s*(\d+)/),mo=+m[1],da=+m[2],wd="일월화수목금토"[new Date(2026,mo-1,da).getDay()];
-    return ["[제주제일고 총동문회 소식]","",e.t,"","📅 2026. "+mo+". "+da+". ("+wd+")","",e.kk||e.p,"","👉 자세한 내용은 一脈 소식지에서 확인하세요",new URL("s/"+encodeURIComponent(e.id)+"/",location.href).href].join("\n")}
+    return ["[제주제일고 총동문회 소식]","","제목 : "+e.t,"일시 : 2026. "+mo+". "+da+". ("+wd+")","내용 : "+(e.kk||e.p),"","👉 자세히 보기",new URL("s/"+encodeURIComponent(e.id)+"/",location.href).href].join("\n")}
   document.addEventListener("click",function(ev){var kb=ev.target.closest("[data-kk]");if(!kb)return;var e=E.filter(function(x){return x.id===kb.dataset.kk})[0];if(!e)return;var t=kkText(e),m=kb.parentNode.nextElementSibling;
     var box=document.getElementById("kkbox");if(!box){box=document.createElement("textarea");box.id="kkbox";box.readOnly=true;box.rows=9;box.setAttribute("aria-label","카톡 소식 글");box.style.cssText="display:block;width:100%;box-sizing:border-box;margin:12px 0 0;padding:12px;border:2px solid var(--line);border-radius:12px;font:16px/1.6 inherit;font-family:inherit;background:#fff;color:#111";m.parentNode.insertBefore(box,m)}
     box.value=t;var ok=false;try{box.focus();box.select();box.setSelectionRange(0,t.length);ok=document.execCommand("copy")}catch(_){}
