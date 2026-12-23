@@ -787,19 +787,6 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
       var b=e.target.closest(".hc");if(!b)return;
       var x=HIST[+b.dataset.k];if(!hOpen(x))return;hPlay(x);
     });
-    /* 안내 팝업: 가장 최근에 공개된 편의 포스터를 처음 방문할 때 한 번 보여 줍니다(같은 기기에서는 새 편이 열릴 때까지 다시 안 뜸) */
-    var last=null;HIST.forEach(function(x){if(hOpen(x))last=x});
-    if(last){
-      var seen=0;try{seen=+localStorage.getItem("histSeen")||0}catch(_){}
-      if(last.n>seen){
-        setTimeout(function(){
-          openHTML('<div class="hintro"><img src="'+last.p+'" alt="일맥역사관 '+last.n+'편 안내 포스터"><p class="aiq">※ 포스터 그림은 AI가 만든 이미지입니다.</p><div class="row"><button type="button" class="go" id="hiGo">\u25b6 '+last.n+'편 보기</button></div></div>');
-          pop.classList.add("intro");
-          try{localStorage.setItem("histSeen",String(last.n))}catch(_){}
-          document.getElementById("hiGo").addEventListener("click",function(){hPlay(last)});
-        },700);
-      }
-    }
   }
   /* 옆으로 넘기는 줄: 끝까지 가면 흐림 제거 */
   [].slice.call(document.querySelectorAll(".rail,#menu .wrap")).forEach(function(el){
