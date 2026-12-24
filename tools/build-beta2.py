@@ -111,7 +111,7 @@ rep_html = '''
 
 hist_html = '''
 <section class="band" id="hist"><div class="wrap">
-<div class="sec-h"><h2>一脈 역사관</h2><p>一脈의 역사를 1편부터 6편까지 차례로 만나 보세요. 새 편은 공개 시각(한국시간)이 되면 저절로 열립니다. 옆으로 넘겨 보세요.</p></div>
+<div class="sec-h"><h2>一脈 역사관</h2><p>一脈의 역사를 1편부터 6편까지 차례로 만나 보세요. 1편부터 6편까지 모두 열려 있습니다. 옆으로 넘겨 보세요.</p></div>
 <div class="rail" id="histRail" tabindex="0" aria-label="一脈 역사관 1편부터 6편"></div>
 <p class="aiq">※ 일맥역사관은 제주제일고등학교 홈페이지 자료를 기반으로 제작되었습니다.<br>※ 포스터 그림은 AI가 만든 이미지입니다.</p>
 </div></section>
@@ -444,7 +444,7 @@ js = r'''
     {n:3,p:"../beta2/hist/hist3.jpg",t:"제일정신을 기르는 머나먼 여로, 원보훈련",at:"2026-12-17T09:00:00+09:00",yt:"-PP7YnJ-BCw"},
     {n:4,p:"../beta2/hist/hist4.jpg",t:"가교사에서 노형벌까지, 일고 교사의 변천",at:"2026-12-21T09:00:00+09:00",yt:"apQoVPAWroI"},
     {n:5,p:"../beta2/hist/hist5.jpg",t:"자주·창조·협동, 제일정신의 뿌리",at:"2026-12-24T09:00:00+09:00",yt:"l9H8UbJ6aT4"},
-    {n:6,p:"../beta2/hist/hist6.jpg",t:"모교와 함께 걸어온 세월, 一脈 총동문회",at:"2026-12-28T09:00:00+09:00",yt:"R32dRYZMV34"}
+    {n:6,p:"../beta2/hist/hist6.jpg",t:"모교와 함께 걸어온 세월, 一脈 총동문회",at:"2026-12-25T03:00:00+09:00",yt:"R32dRYZMV34"}
   ];
   var hr=document.getElementById("histRail");
   function hOpen(x){return Date.now()>=new Date(x.at).getTime()}
