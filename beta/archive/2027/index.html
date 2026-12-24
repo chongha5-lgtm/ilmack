@@ -132,10 +132,10 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 <hr class="sp">
 <section id="life" style="padding-top:26px">
 <h2 class="part">평생회비</h2>
-<p class="lead">평생회비를 내 주신 동문 여러분, 고맙습니다. 일고인 축제의 날 내지 45·46쪽 자료이며 2026년 4월 30일 기준입니다.</p>
+<p class="lead">평생회비를 내 주신 동문 여러분, 고맙습니다. <span data-t="life_asof">일고인 축제의 날 내지 45·46쪽 자료이며 2026년 4월 30일 기준입니다.</span></p>
 <div class="tiles">
- <div class="tile"><div class="l">평생회비 납부 동문</div><div class="v" data-k="life_people">314<small>명</small></div><div class="s">20만원 236명 · 30만원 39명 · 50만원 39명</div></div>
- <div class="tile"><div class="l">현재 잔액</div><div class="v" data-k="life_balance">4,949<small>만원</small></div><div class="s">정기예금 4,499만 + 보통예금 450만</div></div>
+ <div class="tile"><div class="l">평생회비 납부 동문</div><div class="v" data-k="life_people">314<small>명</small></div><div class="s" data-t="life_people_note">20만원 236명 · 30만원 39명 · 50만원 39명</div></div>
+ <div class="tile"><div class="l">현재 잔액</div><div class="v" data-k="life_balance">4,949<small>만원</small></div><div class="s" data-t="life_balance_note">정기예금 4,499만 + 보통예금 450만</div></div>
  <div class="tile"><div class="l">회관 건립 기금</div><div class="v" data-k="life_hall">1,000<small>만원</small></div><div class="s">2024년 12월 12일 전달</div></div>
  <div class="tile"><div class="l">가장 많은 기수</div><div class="v">24회<small></small></div><div class="s">31명 · 그다음 29회 18명, 30회 17명</div></div>
 </div>
@@ -201,10 +201,10 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 <h2 class="part">연회비</h2><div class="yrs2" role="navigation" aria-label="연도 고르기"><a href="#dues" aria-current="page">2027</a><a href="../?v=2#dues">2026</a><a href="../2025/?v=2#dues">2025</a></div>
 <div>
 <h2 style="font-size:21px">2026년 연회비(3만 원) 납부 현황</h2>
-<p class="lead">2026년 1월 1일부터 11월 30일까지, 평생회비는 제외한 숫자입니다.</p>
+<p class="lead" data-t="dues_lead">2026년 1월 1일부터 11월 30일까지, 평생회비는 제외한 숫자입니다.</p>
 <div class="tiles">
- <div class="tile"><div class="l">올해 납부 동문</div><div class="v" data-k="dues_2026_people">231<small>명</small></div><div class="s">11월 30일 기준</div></div>
- <div class="tile"><div class="l">올해 납부액(계산)</div><div class="v" data-k="dues_2026_amount">693<small>만원</small></div><div class="s">231명 × 3만 원</div></div>
+ <div class="tile"><div class="l">올해 납부 동문</div><div class="v" data-k="dues_2026_people">231<small>명</small></div><div class="s" data-t="dues_asof">11월 30일 기준</div></div>
+ <div class="tile"><div class="l">올해 납부액(계산)</div><div class="v" data-k="dues_2026_amount">693<small>만원</small></div><div class="s" data-t="dues_note">231명 × 3만 원</div></div>
 </div>
 <h2 style="margin-top:26px;font-size:21px">연회비 해마다 <small style="font-size:15px;font-weight:400;color:var(--soft)">(옅은 막대 2026은 11월 30일까지)</small></h2>
 <div class="chart big" id="f1"></div>
@@ -223,16 +223,16 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 <div id="mm2026">
 <section>
 <h2>한눈에 보기</h2>
-<p class="lead">2026년 12월 16일 14:05 기준 (총동문회 공지)</p>
+<p class="lead" data-t="manman_asof">2026년 12월 16일 14:05 기준 (총동문회 공지)</p>
 <div class="tiles">
  <div class="tile"><div class="l">올해 참여 동문</div><div class="v" data-k="manman_people">765<small>명</small></div><div class="s">기수 미표시 4명 포함</div></div>
  <div class="tile"><div class="l">올해 모금액</div><div class="v" data-k="manman_amount">1,386<small>만원</small></div><div class="s">이월 17만·예금이자 1만 포함</div></div>
  <div class="tile"><div class="l">모교에 전달</div><div class="v" data-k="manman_given">500<small>만원</small></div><div class="s">5월 17일 일고인 축제의 날 기탁</div></div>
- <div class="tile"><div class="l">2022년부터 누적 기부</div><div class="v" data-k="manman_total">6,306<small>만원</small></div><div class="s">2022~2025 4,920만 + 올해 1,386만</div></div>
+ <div class="tile"><div class="l">2022년부터 누적 기부</div><div class="v" data-k="manman_total">6,306<small>만원</small></div><div class="s" data-t="manman_total_note">2022~2025 4,920만 + 올해 1,386만</div></div>
 </div>
-<div class="meter" aria-label="목표 1만 명 중 765명 참여">
+<div class="meter" id="mmeter" aria-label="목표 1만 명 중 765명 참여">
  <div class="bar"><i style="width:7.65%"></i></div>
- <div class="row"><span>목표 동문 <b>1만 명</b>까지</span><span><b style="color:var(--ink)">765명</b> · 7.7%</span></div>
+ <div class="row"><span>목표 동문 <b id="mgoal">1만 명</b>까지</span><span><b id="mnow" style="color:var(--ink)">765명</b> · <span id="mpct">7.7%</span></span></div>
 </div>
 </section>
 
@@ -443,11 +443,24 @@ q.addEventListener("input",()=>{const k=q.value.trim().replace(/\s+/g," ");let h
 })();
 </script>
 <script>
-/* 구글시트 연동: 기범 계정 시트를 '웹에 게시(CSV)' 한 주소를 아래에 넣으면 숫자가 시트 값으로 바뀝니다. 비어 있거나 읽기 실패하면 위에 적힌 숫자를 그대로 보여 줍니다. */
-(function(){var SHEET_CSV="";if(!SHEET_CSV)return;
-fetch(SHEET_CSV,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
-var o={};t.split(/\r?\n/).slice(1).forEach(function(l){var c=l.split(",");if(c[0]&&c[1]!==undefined&&!isNaN(+c[1]))o[c[0].trim()]=+c[1]});
-document.querySelectorAll("[data-k]").forEach(function(e){var k=e.getAttribute("data-k");if(o[k]===undefined)return;var sm=e.querySelector("small");e.firstChild.nodeValue=o[k].toLocaleString("ko-KR")})}).catch(function(){})})();
+/* 구글시트 연동: '[미르] 자료실 공개용 합계' 시트의 '공개 숫자' 탭을 웹에 게시(CSV)한 주소를 SHEET_CSV에 넣으면 숫자가 시트 값으로 바뀝니다.
+   - 시트의 '공개' 칸이 O인 줄만 반영합니다. 키 칸 이름(data-k 숫자, data-t 글)이 화면과 같아야 합니다.
+   - 주소가 비어 있거나 읽기 실패하면, 마지막으로 읽었던 값(이 기기에 저장)을, 그것도 없으면 위에 적힌 숫자를 그대로 보여 줍니다. */
+(function(){var SHEET_CSV="";if(!SHEET_CSV)return;var LS="ilmack_archive_sheet_v1";
+function parse(t){var rows=[],r=[],c="",q=false,i,ch;t=t.replace(/^\uFEFF/,"");
+for(i=0;i<t.length;i++){ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+else if(ch==='"')q=true;else if(ch===","){r.push(c);c=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);c="";rows.push(r);r=[]}else c+=ch}
+if(c!==""||r.length){r.push(c);rows.push(r)}return rows}
+function toMap(t){var o={};parse(t).slice(1).forEach(function(c){var k=(c[5]||"").trim(),v=(c[1]||"").trim(),pub=(c[3]||"").trim().toUpperCase();if(!k||v===""||pub!=="O")return;o[k]=v});return o}
+function apply(o){
+document.querySelectorAll("[data-k]").forEach(function(e){var k=e.getAttribute("data-k");if(o[k]===undefined)return;var n=+o[k].replace(/,/g,"");if(isNaN(n))return;e.firstChild.nodeValue=n.toLocaleString("ko-KR")});
+document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(o[k]===undefined)return;e.textContent=o[k]});
+var p=+(o.manman_people||"").replace(/,/g,""),g=+(o.manman_goal||"10000").replace(/,/g,"");
+if(p>0&&g>0){var pct=Math.min(100,p/g*100),m=document.getElementById("mmeter");
+if(m){m.querySelector(".bar i").style.width=pct+"%";document.getElementById("mnow").textContent=p.toLocaleString("ko-KR")+"명";document.getElementById("mpct").textContent=(Math.round(pct*10)/10)+"%";
+document.getElementById("mgoal").textContent=g%10000===0?(g/10000)+"만 명":g.toLocaleString("ko-KR")+"명";m.setAttribute("aria-label","목표 "+document.getElementById("mgoal").textContent+" 중 "+p.toLocaleString("ko-KR")+"명 참여")}}}
+fetch(SHEET_CSV,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var o=toMap(t);if(!Object.keys(o).length)throw 0;apply(o);try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}})
+.catch(function(){try{var o=JSON.parse(localStorage.getItem(LS)||"null");if(o)apply(o)}catch(e){}})})();
 </script>
 </body>
 </html>
