@@ -82,6 +82,9 @@ _dept = ('<section class="band" id="dept"><div class="wrap"><div class="sec-h"><
 h = h.replace('<section class="band" id="festival">', _dept + '<section class="band" id="festival">', 1)
 
 
+# 용어 통일: 우리 총동문회의 회관은 "총동문회관"
+h = h.replace("동문회관", "총동문회관").replace("총총동문회관", "총동문회관")
+
 # 4-6) 사진 없는 카드: 학교 색 바탕에 큰 一脈 (제목은 아래 글자로)
 h = h.replace('<div class="noph">${esc(e.t)}</div>', '<div class="noph" aria-hidden="true">一脈</div>', 1)
 h = h.replace('${e.img?`<h3>${esc(e.t)}</h3>`:""}', '<h3>${esc(e.t)}</h3>', 1)
