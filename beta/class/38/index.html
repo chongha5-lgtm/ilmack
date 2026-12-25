@@ -474,7 +474,7 @@ var st=document.createElement("style");st.textContent=".kkbar{margin:0 0 10px}.k
 window.KKBAR=function(){return '<div class="kkbar"><button type="button" class="kk" data-kk38="1">💬 카톡방에 붙일 글 복사</button></div><p class="kkm" role="status"></p>'};
 /* 글 순서: 제목 → 안건 → 내용 → 일시 → 장소 (빈 줄·없는 칸은 빼기). 비밀번호는 넣지 않고, 주소는 이 소식지 주소(입구에서 비밀번호를 물음)만 넣는다. */
 function kkText(n){var wd="일월화수목금토"[new Date(n.date).getDay()],f=n.date.replace(/^(\d+)-(\d+)-(\d+)$/,function(m,y,mo,da){return y+". "+(+mo)+". "+(+da)+"."}),when="일시 : "+f+" ("+wd+")"+(n.time?" "+n.time:""),c=n.kc||n.sum,L;
- if(n.cat==="경조사"){var ty=n.type||(/부고|별세|상중|조문|장례|발인/.test(n.t)?"부고":(/결혼|혼례|웨딩/.test(n.t)?"결혼":"경조사"));
+ if(n.cat==="경조사"){var ty=n.type||(/부고|별세|상중|조문|장례|발인|[부모]친상|조[부모]상|빙[부모]상|배우자상|본인상|[부모]상|상$/.test(n.t)?"부고":(/결혼|혼례|웨딩/.test(n.t)?"결혼":"경조사"));
   L=["["+GI+"회 "+ty+"]","","제목 : "+n.t];if(c)L.push("내용 : "+c);L.push(when);if(n.place)L.push("장소 : "+n.place);if(n.online&&n.online!=="#")L.push("온라인 경조 : "+n.online);}
  else{L=["[제주제일고 "+GI+"회 "+(n.kind==="notice"?"공지":"소식")+"]","","제목 : "+n.t];if(n.agenda)L.push("안건 : "+n.agenda);if(c)L.push("내용 : "+c);L.push(when);if(n.place)L.push("장소 : "+n.place);}
  L.push("","👉 자세히 보기",location.origin+location.pathname);return L.join("\n")}
