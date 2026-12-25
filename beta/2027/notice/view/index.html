@@ -402,7 +402,7 @@ el.innerHTML=`<div class="kkbar"><button type="button" class="kk" id="kk">💬 �
  if(L.length===1)return `<div class="cnimg"><img src="${ROOT}${L[0]}" alt="${esc(n.t)} 카드뉴스"></div>`;
  return `<div class="pcar"><div class="tr">${L.map(p=>`<img src="${ROOT}${p}" alt="${esc(n.t)} 카드뉴스">`).join("")}</div><button type="button" class="nv l" aria-label="이전">‹</button><button type="button" class="nv r" aria-label="다음">›</button><span class="ct">1 / ${L.length}</span><p class="hint">옆으로 밀어서 다음 장을 보세요</p></div>`})()}
 <span class="tag t-${n.cat}">${tagT(n)}</span>${n.ex?'<span class="ex">예시</span>':""}
-<h1>${n.gisu?esc("["+n.gisu+"회] "):""}${esc(n.t)}</h1>
+<h1>${(n.gisu&&String(n.t).indexOf(n.gisu+"회")!==0)?esc("["+n.gisu+"회] "):""}${esc(n.t)}</h1>
 <div class="facts"><div><small>일시</small><b>${fmt(n.date)}${n.time?" "+n.time:""}</b></div><div><small>장소</small><b>${esc(n.place||"추후 안내")}</b></div></div>
 <p><b>${esc(n.sum)}</b></p><p>${esc(n.body)}</p>${moreHtml(n)}
 ${n.agenda?`<p class="ag"><b>안건</b> ${esc(n.agenda)}</p>`:""}${n.doc?`<div class="docw"><b>공문 보기</b><a href="${ROOT}${n.doc}" target="_blank" rel="noopener"><img src="${ROOT}${n.doc}" alt="${esc(n.t)} 공문"></a></div>`:""}
@@ -411,7 +411,7 @@ ${n.agenda?`<p class="ag"><b>안건</b> ${esc(n.agenda)}</p>`:""}${n.doc?`<div c
 
 function shareUrl(){if(n.id)return new URL("../s/"+encodeURIComponent(n.id)+"/",location.href).href;return n.link||"https://chongha5-lgtm.github.io/ilmack/"}
 function kkText(){const wd="일월화수목금토"[new Date(n.date).getDay()];
-return ["[제주제일고 총동문회 공지]","","제목 : "+(n.gisu?"["+n.gisu+"회] ":"")+n.t,"일시 : "+fmt(n.date)+" ("+wd+")"+(n.time?" "+n.time:""),"장소 : "+(n.place||"추후 안내"),...(n.kk?["내용 : "+n.kk]:[]),"","👉 자세히 보기",shareUrl()].join("\n")}
+return ["[제주제일고 총동문회 공지]","","제목 : "+((n.gisu&&String(n.t).indexOf(n.gisu+"회")!==0)?"["+n.gisu+"회] ":"")+n.t,"일시 : "+fmt(n.date)+" ("+wd+")"+(n.time?" "+n.time:""),"장소 : "+(n.place||"추후 안내"),...(n.kk?["내용 : "+n.kk]:[]),"","👉 자세히 보기",shareUrl()].join("\n")}
 document.addEventListener("click",e=>{
 if(!n)return;
 const sh=e.target.closest("#kks");
