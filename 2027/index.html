@@ -318,7 +318,7 @@ footer{border-top:0}
 .mast{border-bottom:1px solid var(--line)}
 #pop .sheet{border-radius:26px 26px 0 0}
 #heart,#pride,#rep{background:var(--card)!important}
-</style><style id="modal-fit">
+.mp{display:inline-flex;align-items:center;min-height:44px;margin:0 0 10px;padding:0 16px;border-radius:999px;background:#fff;border:2px solid var(--blue);color:var(--blue);font-weight:700;font-size:16px;text-decoration:none}</style><style id="modal-fit">
 /* 카드를 눌렀을 때: 사진을 줄이고 검은 띠를 없애, 사진+날짜+제목+기본 설명이 한 화면에 보이게 */
 .card.in-modal{--pf:min(40vh,420px)}
 .card.in-modal .ph{aspect-ratio:auto!important;background:transparent!important;display:flex;justify-content:center;align-items:center;max-height:var(--pf)}
@@ -492,6 +492,11 @@ const APPS_URL="https://script.google.com/macros/s/AKfycbwEbonOBjYDCrJOlLtxQR6lD
 window.tagT=n=>n.cat==="기수"?((n.gisu||((n.of||"").match(/^(\d+)회/)||[])[1])?(n.gisu||(n.of.match(/^(\d+)회/)||[])[1])+"회":"기수"):n.cat;
 const ex=n=>n.ex?'<span class="ex">예시</span>':"";
 const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.`);
+/* 지도 보기: 주소를 아는 장소에만 단추를 보입니다. 이사 등으로 주소가 정해지면 아래 KNOWN에 한 줄만 넣으세요. 예) [/사무국/,"제주시 ○○로 12"] */
+const KNOWN=[[/모교|제주제일고/,"제주제일고등학교"]];
+const splitPlace=p=>{const m=String(p||"").split(/ \/ (.+)/);return {name:m[0],addr:(m[1]||"").trim()}};
+const mapQ=n=>{const s=splitPlace(n.place);if(n.addr||s.addr)return n.addr||s.addr;for(const k of KNOWN)if(k[0].test(s.name))return k[1];return ""};
+const mapBtn=n=>{const q=mapQ(n);return q?`<a class="mp" href="https://map.kakao.com/link/search/${encodeURIComponent(q)}" target="_blank" rel="noopener">🗺️ 지도 보기</a>`:""};
 const SRC=p=>/^data:image\/jpeg;base64,/.test(p)?p:ROOT+p;
 const nImg=n=>n.cn?`<div class="ph27 sq"><img loading="lazy" src="${ROOT}${n.cn}" alt=""></div>`:n.img?`<div class="ph27"><img loading="lazy" src="${SRC(n.img)}" alt="">${(n.n||(n.photos&&n.photos.length)||0)>1?`<span class="cnt">사진 ${Math.min(n.n||n.photos.length,4)}장</span>`:""}</div>`:`<div class="noph" aria-hidden="true">一脈</div>`;
 const meta=n=>`<div class="bd"><span class="date">${fmt(n.date)} <span class="tag t-${n.cat}">${tagT(n)}</span>${ex(n)}</span><h3>${esc(n.t)}</h3></div>`;
@@ -527,7 +532,7 @@ if(up[0]){document.getElementById("next").innerHTML='<div class="nextw">'+up.sli
 draw();
 
 const dlg=document.getElementById("dlg");
-function openItem(n){document.getElementById("dbody").innerHTML=`${n.id&&!n.ex?`<div class="kkbar"><button type="button" class="kk" data-kk="${esc(n.id)}">💬 카톡방에 붙일 글 복사</button></div><p class="kkm" role="status"></p>`:""}${n.photos?`<div class="pcar"><div class="tr">${n.photos.slice(0,4).map(p=>`<img loading="lazy" src="${SRC(p)}" alt="">`).join("")}</div>${n.photos.length>1?`<button type="button" class="nv l" aria-label="이전 사진">‹</button><button type="button" class="nv r" aria-label="다음 사진">›</button><span class="ct">1 / ${Math.min(n.photos.length,4)}</span><div class="gth">${n.photos.slice(0,4).map((p,k)=>`<button type="button" data-i="${k}" aria-label="사진 ${k+1}" aria-current="${k?"false":"true"}"><img loading="lazy" src="${SRC(p)}" alt=""></button>`).join("")}</div><p class="hint">옆으로 밀어서 다음 사진을 보세요</p>`:""}</div>`:""}<span class="tag t-${n.cat}">${tagT(n)}</span>${ex(n)}<h3>${esc(n.t)}</h3><div class="sum"><b>${fmt(n.date)}</b>${n.place?" · "+esc(n.place):""}<br>${esc(n.sum)}</div>${esc(n.body||"").split("\n").map(x=>x.startsWith("## ")?`<h4 class="sec">${x.slice(3)}</h4>`:"<p>"+x+"</p>").join("")}`;if(!dlg.open)dlg.showModal();dlg.dataset.cur=n.sid||"";const tr=document.querySelector(".pcar .tr");if(tr){const ct=document.querySelector(".pcar .ct"),tot=tr.children.length;tr.addEventListener("scroll",()=>{if(ct)ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tot;document.querySelectorAll("#dbody .gth button").forEach((b,k)=>b.setAttribute("aria-current",k===Math.round(tr.scrollLeft/tr.clientWidth)?"true":"false"))});}}
+function openItem(n){document.getElementById("dbody").innerHTML=`${n.id&&!n.ex?`<div class="kkbar"><button type="button" class="kk" data-kk="${esc(n.id)}">💬 카톡방에 붙일 글 복사</button></div><p class="kkm" role="status"></p>`:""}${n.photos?`<div class="pcar"><div class="tr">${n.photos.slice(0,4).map(p=>`<img loading="lazy" src="${SRC(p)}" alt="">`).join("")}</div>${n.photos.length>1?`<button type="button" class="nv l" aria-label="이전 사진">‹</button><button type="button" class="nv r" aria-label="다음 사진">›</button><span class="ct">1 / ${Math.min(n.photos.length,4)}</span><div class="gth">${n.photos.slice(0,4).map((p,k)=>`<button type="button" data-i="${k}" aria-label="사진 ${k+1}" aria-current="${k?"false":"true"}"><img loading="lazy" src="${SRC(p)}" alt=""></button>`).join("")}</div><p class="hint">옆으로 밀어서 다음 사진을 보세요</p>`:""}</div>`:""}<span class="tag t-${n.cat}">${tagT(n)}</span>${ex(n)}<h3>${esc(n.t)}</h3><div class="sum"><b>${fmt(n.date)}</b>${n.place?" · "+esc(splitPlace(n.place).name):""}<br>${esc(n.sum)}</div>${mapBtn(n)}${esc(n.body||"").split("\n").map(x=>x.startsWith("## ")?`<h4 class="sec">${x.slice(3)}</h4>`:"<p>"+x+"</p>").join("")}`;if(!dlg.open)dlg.showModal();dlg.dataset.cur=n.sid||"";const tr=document.querySelector(".pcar .tr");if(tr){const ct=document.querySelector(".pcar .ct"),tot=tr.children.length;tr.addEventListener("scroll",()=>{if(ct)ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tot;document.querySelectorAll("#dbody .gth button").forEach((b,k)=>b.setAttribute("aria-current",k===Math.round(tr.scrollLeft/tr.clientWidth)?"true":"false"))});}}
 
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".card[data-id]")){e.preventDefault();e.target.click();}});
 document.addEventListener("click",e=>{const zi=e.target.closest("#dbody .pcar .tr img");if(zi){window.open(zi.src,"_blank","noopener");return}

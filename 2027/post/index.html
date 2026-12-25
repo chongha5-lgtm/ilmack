@@ -411,7 +411,8 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <label class="l" for="grp">몇 회 / 모임 이름 *</label><input id="grp" type="text" placeholder="예) 34회, 청맥회, 사무국">
 <h2>2. 행사 내용</h2>
 <label class="l" for="dt" id="dtl">행사 날짜 *</label><input id="dt" type="date">
-<label class="l" for="pl">장소</label><input id="pl" type="text" placeholder="예) 제주시 ○○식당">
+<label class="l" for="pl">장소</label><input id="pl" type="text" maxlength="40" placeholder="예) ○○식당">
+<label class="l" for="ad">장소 주소 <small>(선택 · 적으면 소식지에 지도 보기 단추가 나와요. 안 적으면 단추가 안 나와요)</small></label><input id="ad" type="text" maxlength="55" placeholder="예) 제주시 ○○로 12">
 <label class="l" for="tt">한 줄 제목 *</label><input id="tt" type="text" placeholder="예) 신년 하례 및 정기 모임">
 <label class="l" for="sm" id="sml">한 줄 소감 <small>(1~2문장)</small></label><textarea id="sm" placeholder="예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다."></textarea>
 <div id="rcBox"><label class="l" for="rc">기록 <small>(선택 · 대회라면 우승·메달리스트·니어·롱기 등)</small></label><textarea id="rc" placeholder="예) 우승 ○○○, 메달리스트 ○○○, 니어 ○○○, 롱기 ○○○"></textarea></div>
@@ -472,7 +473,7 @@ $("f").addEventListener("submit",async e=>{e.preventDefault();$("rs").hidden=tru
 
  if(APPS_URL){const btn=document.querySelector("#f .go");btn.disabled=true;$("er").textContent="올리는 중이에요… 잠시만 기다려 주세요.";
   const k=isF()?"family":isN()?"notice":"review";
-  const pl={kind:k,where:[...document.querySelectorAll('input[name=where]:checked')].map(i=>i.value).join(", "),name:$("nm").value.trim(),group:$("grp").value.trim(),date:$("dt").value,place:$("pl").value.trim(),title:$("tt").value.trim(),summary:$("sm").value.trim(),record:$("rc").value.trim(),video:$("yt").value.trim(),online:$("on").value.trim(),contact:$("ct").value.trim(),code:$("cd").value.trim(),agree1:$("ag").checked,agree2:$("ag2").checked,photos:isF()?[]:files.map(o=>o.data)};
+  const pl={kind:k,where:[...document.querySelectorAll('input[name=where]:checked')].map(i=>i.value).join(", "),name:$("nm").value.trim(),group:$("grp").value.trim(),date:$("dt").value,place:($("pl").value.trim()&&$("ad").value.trim())?$("pl").value.trim()+" / "+$("ad").value.trim():$("pl").value.trim(),title:$("tt").value.trim(),summary:$("sm").value.trim(),record:$("rc").value.trim(),video:$("yt").value.trim(),online:$("on").value.trim(),contact:$("ct").value.trim(),code:$("cd").value.trim(),agree1:$("ag").checked,agree2:$("ag2").checked,photos:isF()?[]:files.map(o=>o.data)};
   let ok=false,why="";try{const r=await fetch(APPS_URL,{method:"POST",body:JSON.stringify(pl),redirect:"follow"});const j=await r.json();ok=!!j.ok;why=j.error||""}catch(x){why="net"}
   btn.disabled=false;$("rst").textContent="✅ 접수됐어요";$("rsn").textContent="(사무국이 확인한 뒤 소식지에 올라가요)";
   if(!ok){$("er").textContent=why==="code"?"올리기 코드가 맞지 않아요. 사무국에 코드를 다시 확인해 주세요.":"저장이 안 됐어요. 잠시 뒤 다시 눌러 주세요. 계속 안 되면 사무국으로 사진과 글을 보내 주세요.";return}
