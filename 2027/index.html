@@ -527,7 +527,7 @@ document.getElementById("secs").innerHTML=html;
 if(menu===""){var ya=document.querySelector(".yrs");if(ya)ya.style.flexWrap="wrap";ya.insertAdjacentHTML("beforeend",'<a href="../archive/" target="_blank" rel="noopener" style="white-space:nowrap;font-size:14px;padding:6px 13px">총동문회 자료실 ›</a>');document.getElementById("menu").style.display="none"}else{document.getElementById("menuw").innerHTML=menu}
 const T={notice:["📢","앞으로 있을 행사와 공지를 한눈에"],alumni:["🏛️","총동문회·기수 행사 기록"],school:["🏫","모교와 함께한 소식"],etc:["🤝","장학·동문 동정·동호회"],festival:["🎏","일고인 축제의 날 모음"]};
 let tl="";for(const s of SECS){if(!s.items.length)continue;const t=T[s.id];tl+=`<a class="tile${s.id==="notice"?" big":""}" href="#${s.id}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${s.t}</b><span class="ds">${t[1]}</span><span class="nn">${s.items.length}건 ›</span></a>`;}
-tl+='<a class="tile" href="../archive/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂️</span><b>총동문회 자료실</b><span class="ds">12월 말 정산 후 2027 자료 반영 예정 (새 창)</span><span class="nn">열기 ›</span></a>';
+tl+='<a class="tile" href="../archive/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂️</span><b>총동문회 자료실</b><span class="ds">졸업생 수·역대 회장·회비·장학금 (새 창)</span><span class="nn">열기 ›</span></a>';
 tl+='<a class="tile" href="video/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎬</span><b>일맥 영상실</b><span class="ds">일맥역사관 · 우리들의 一脈 · 연도별 영상 (새 창)</span><span class="nn">열기 ›</span></a>';
 tl+='<a class="tile" href="post/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📷</span><b>一脈 소식 올리기</b><span class="ds">기수 임원용 · 사진과 글 올리기 (새 창)</span><span class="nn">올리기 ›</span></a>';
 document.getElementById("tiles").innerHTML=tl;
@@ -549,7 +549,7 @@ document.addEventListener("click",e=>{const zi=e.target.closest("#dbody .pcar .t
  if(e.target.id==="dx"||e.target===dlg)dlg.close();
 });
 const recUrl=n=>n.fromSheet?location.origin+location.pathname+"?r="+encodeURIComponent(n.id):new URL("notice/s/"+encodeURIComponent(n.id)+"/",location.href).href;
-const kkRecText=n=>{const wd="일월화수목금토"[new Date(n.date).getDay()];const f=n.date.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>y+". "+(+mo)+". "+(+da)+".");const pre=n.grp?"["+n.grp+"] ":(n.gisu?"["+n.gisu+"회] ":"");return ["[제주제일고 총동문회 소식]","","제목 : "+pre+n.t,"일시 : "+f+" ("+wd+")",...(n.place?["장소 : "+n.place]:[]),...(n.kk?["내용 : "+n.kk]:[]),"","👉 자세히 보기",recUrl(n)].join("\n")};
+const kkRecText=n=>{const wd="일월화수목금토"[new Date(n.date).getDay()];const f=n.date.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>y+". "+(+mo)+". "+(+da)+".");const pre=n.grp?"["+n.grp+"] ":((n.gisu&&String(n.t).indexOf(n.gisu+"회")!==0)?"["+n.gisu+"회] ":"");return ["[제주제일고 총동문회 소식]","","제목 : "+pre+n.t,"일시 : "+f+" ("+wd+")",...(n.place?["장소 : "+n.place]:[]),...(n.kk?["내용 : "+n.kk]:[]),"","👉 자세히 보기",recUrl(n)].join("\n")};
 document.addEventListener("click",e=>{const kb=e.target.closest("[data-kk]");if(!kb)return;const n=N.find(x=>x.id===kb.dataset.kk);if(!n)return;const t=kkRecText(n),m=kb.parentNode.nextElementSibling;
 let box=document.getElementById("kkbox");if(!box){box=document.createElement("textarea");box.id="kkbox";box.readOnly=true;box.rows=9;box.setAttribute("aria-label","카톡 소식 글");box.style.cssText="display:block;width:100%;box-sizing:border-box;margin:12px 0 0;padding:12px;border:2px solid var(--line);border-radius:12px;font:16px/1.6 inherit;font-family:inherit;background:#fff;color:#111";m.parentNode.insertBefore(box,m)}
 box.value=t;let ok=false;try{box.focus();box.select();box.setSelectionRange(0,t.length);ok=document.execCommand("copy")}catch(_){}
@@ -566,4 +566,36 @@ function spy(){tick=0;ls=[].slice.call(document.querySelectorAll("#menu a[href^=
 ls.forEach(function(a,i){a.setAttribute("aria-current",i===cur?"true":"false")});
 if(cur>=0){var on=ls[cur];if(on.parentNode)on.parentNode.scrollTo({left:on.offsetLeft-16,behavior:"smooth"})}}
 addEventListener("scroll",function(){if(!tick){tick=1;requestAnimationFrame(spy)}},{passive:true});addEventListener("resize",spy);spy()})()</script>
-<script>(function(){var b=document.getElementById("yb"),m=document.getElementById("ym");if(!b||!m)return;function c(){m.hidden=true;b.setAttribute("aria-expanded","false");b.lastElementChild.textContent="▾"}b.addEventListener("click",function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",String(o));b.lastElementChild.textContent=o?"▴":"▾"});document.addEventListener("click",function(e){if(!m.contains(e.target))c()});document.addEventListener("keydown",function(e){if(e.key==="Escape")c()})})();</script></body></html>
+<script>(function(){var b=document.getElementById("yb"),m=document.getElementById("ym");if(!b||!m)return;function c(){m.hidden=true;b.setAttribute("aria-expanded","false");b.lastElementChild.textContent="▾"}b.addEventListener("click",function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",String(o));b.lastElementChild.textContent=o?"▴":"▾"});document.addEventListener("click",function(e){if(!m.contains(e.target))c()});document.addEventListener("keydown",function(e){if(e.key==="Escape")c()})})();</script><style>
+#mpop{border:0;padding:0;border-radius:14px;width:min(420px,92vw);max-height:92vh;background:#fff;color:#1a1a1a;overflow:hidden}
+#mpop::backdrop{background:rgba(0,0,0,.6)}
+#mpop .mh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:var(--blue,#1f4fa3);color:#fff}
+#mpop .mh b{font-size:17px}
+#mpop .mx{min-height:48px;padding:0 20px;border-radius:99px;border:2px solid #fff;background:#fff;color:#0d2a5c;font:800 17px/1 inherit;cursor:pointer}
+#mpop .mb{max-height:calc(92vh - 150px);overflow:auto}
+#mpop .mb img{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain;background:#0b1c3a}
+#mpop .mi{padding:10px 14px 4px;font-size:16px;line-height:1.5}
+#mpop .mi b{display:block;font-size:18px}
+#mpop .mf{display:flex;gap:8px;padding:10px 12px 14px;flex-wrap:wrap}
+#mpop .mf button{flex:1 1 140px;min-height:48px;border-radius:10px;font:800 16px/1.2 inherit;cursor:pointer;border:2px solid var(--blue,#1f4fa3);background:#fff;color:var(--blue,#1f4fa3)}
+#mpop .mf .go{background:var(--blue,#1f4fa3);color:#fff}
+</style>
+<dialog id="mpop" aria-label="총동문회 주요행사 안내"><div class="mh"><b>📢 총동문회 주요행사</b><button type="button" class="mx" id="mpx">닫기 ✕</button></div><div class="mb" id="mpb"></div><div class="mf"><button type="button" class="go" id="mpg">자세히 보기</button><button type="button" id="mpd">오늘 하루 보지 않기</button></div></dialog>
+<script>
+/* 주요행사 팝업(기본 꺼짐): news.js 에서 popup:true 로 켠 공지만, 행사 날짜 전까지(popFrom~popTo 가 있으면 그 기간에만) 첫 화면에서 보여 줍니다. */
+(function(){try{
+var q=location.search||"";if(/[?&](r|id)=/.test(q)||location.hash)return;
+var T=window.TODAY,L=(window.NEWS||[]).filter(function(n){return n.popup&&n.kind==="notice"&&n.date>=T&&(!n.popFrom||T>=n.popFrom)&&(!n.popTo||T<=n.popTo)}).sort(function(a,b){return a.date<b.date?-1:1}),n=L[0];if(!n)return;
+var key="mp-"+n.id,td=String(T);try{if(localStorage.getItem(key)===td)return}catch(e){}
+var d=document.getElementById("mpop"),wd="일월화수목금토"[new Date(n.date).getDay()],f=n.date.replace(/^(\d+)-(\d+)-(\d+)$/,function(m,y,mo,da){return y+". "+(+mo)+". "+(+da)+"."});
+var line=n.agenda?"<br>"+esc(n.agenda):"";
+document.getElementById("mpb").innerHTML=(n.cn?'<img src="'+ROOT+n.cn+'" alt="'+esc(n.t)+'">':"")+'<div class="mi"><b>'+esc(n.t)+"</b>"+f+" ("+wd+")"+(n.time?" "+esc(n.time):"")+(n.place?" · "+esc(splitPlace(n.place).name):"")+line+"</div>";
+var g=document.getElementById("mpg");if(n.noopen)g.style.display="none";
+g.onclick=function(){d.close();var i=N.indexOf(n);if(i>=0&&typeof openItem==="function")openItem(n)};
+document.getElementById("mpx").onclick=function(){d.close()};
+document.getElementById("mpd").onclick=function(){try{localStorage.setItem(key,td)}catch(e){}d.close()};
+d.addEventListener("click",function(e){if(e.target===d)d.close()});
+setTimeout(function(){if(typeof d.showModal==="function")d.showModal()},600);
+}catch(e){}})();
+</script>
+</body></html>
