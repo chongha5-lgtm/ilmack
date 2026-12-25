@@ -409,6 +409,7 @@ body.fs .hero27{min-height:100svh;box-sizing:border-box}
 .hero27 .snd.on{background:#fff;color:#0d2a5c}.hero27 .np .snd{min-height:34px;padding:0 12px;font-size:14px;border-width:1.5px;box-shadow:none;flex:none}
 
 /* 폰: 모든 칸을 옆으로 넘기기 */
+.hero27 p.ch{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:14px;opacity:1}.hero27 p.ch span{opacity:.85;margin-right:2px}.hero27 .ch a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(8,20,50,.55);color:#fff;text-decoration:none;padding:0}.hero27 .ch a:hover,.hero27 .ch a:focus-visible{background:#fff;color:#0d2a5c}
 .hero27 .lk{margin:16px 0 0;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.hero27 .lk a{color:#fff;text-decoration:underline;text-underline-offset:4px;opacity:.95;padding:6px 0}.hero27 .lk i{opacity:.5;font-style:normal}
 .allc{display:none}
 @media(max-width:800px){
@@ -446,7 +447,7 @@ nav#menu::after{content:"›";position:absolute;right:0;top:0;bottom:0;width:34p
 <nav id="menu" aria-label="장 바로가기"><div class="wrap" id="menuw"></div></nav>
 <section class="hero27" aria-label="2027 一脈 소식 첫 화면"><video id="hv" autoplay muted playsinline preload="metadata" poster="hero/k1.jpg"></video>
 <div class="nowbar"><div class="np"><i class="dot"></i><span id="ntt">영상 불러오는 중</span><button type="button" id="snd" class="snd" aria-label="소리 켜기" aria-pressed="false">🔇 소리 켜기</button><b class="pg"><u id="pgb"></u></b></div></div>
-<div class="wrap"><div><h1>동문 속으로,<br>다시 <em>하나로 잇는 一脈</em></h1><p>총동문회의 새 소식과 행사 안내를 이곳에서 가장 먼저 만나 보세요.</p><p class="lk"><!--BETA--><a href="https://www.instagram.com/jje_ilmack/" target="_blank" rel="noopener"><svg width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-.17em;margin-right:4px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>인스타그램</a><i>·</i><!--/BETA--><a href="../archive/2027/?v=3" target="_blank" rel="noopener">🗂️ 총동문회 자료실</a><i>·</i><a href="video/" target="_blank" rel="noopener">🎬 일맥 영상실</a><i>·</i><a href="post/" target="_blank" rel="noopener">📷 행사 올리기</a></p></div>
+<div class="wrap"><div><h1>동문 속으로,<br>다시 <em>하나로 잇는 一脈</em></h1><p>총동문회의 새 소식과 행사 안내를 이곳에서 가장 먼저 만나 보세요.</p><p class="lk"><a href="../archive/2027/?v=3" target="_blank" rel="noopener">🗂️ 총동문회 자료실</a><i>·</i><a href="video/" target="_blank" rel="noopener">🎬 일맥 영상실</a><i>·</i><a href="post/" target="_blank" rel="noopener">📷 행사 올리기</a></p><p class="ch"><span>총동문회 채널</span><a href="https://www.instagram.com/jje_ilmack/" target="_blank" rel="noopener" aria-label="인스타그램 (새 창)" title="인스타그램"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a><a href="https://www.youtube.com/@jejujeil_ilmack" target="_blank" rel="noopener" aria-label="유튜브 (새 창)" title="유튜브"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#0d1a33"/></svg></a></p></div>
 </div></section>
 <script>(function(){var v=document.getElementById("hv"),c=navigator.connection||{};
 if(c.saveData||(c.effectiveType&&/^2g|slow-2g/.test(c.effectiveType))){v.remove();var b0=document.querySelector(".nowbar");if(b0)b0.remove();return}
@@ -464,16 +465,16 @@ go()})()</script>
 function fit(){var dh=d?d.offsetHeight:0;h.style.marginTop=-(m.offsetHeight+n.offsetHeight)+"px";h.style.minHeight=(innerHeight-dh)+"px";h.style.paddingTop=(m.offsetHeight+n.offsetHeight)+"px"}
 function sc(){b.classList.toggle("sc",scrollY>h.offsetHeight-n.offsetHeight-60)}
 fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);if(window.ResizeObserver){var ro=new ResizeObserver(fit);ro.observe(m);ro.observe(n);if(d)ro.observe(d)}addEventListener("scroll",sc,{passive:true})})()</script>
-<!-- 인사말: 회장이 바뀔 때까지 숨김. 다시 보이게 하려면 아래 줄의 hidden 한 단어만 지우세요. -->
-<section class="band" id="greet" hidden><div class="wrap lead">
+<!-- 인사말: 2026년 내용 그대로. 1월 말 정기총회 뒤 새 회장 인사말로 바꿉니다. -->
+<section class="band" id="greet"><div class="wrap lead">
 <div>
-<h2>사랑하는 일맥 동문 여러분께 <span class="ex">예시</span></h2>
+<h2>사랑하는 일맥 동문 여러분께</h2>
 <p>2026년 제32대 총동문회는 "동문 속으로 더 깊이"를 다짐하며 한 해를 열었습니다. 3월 첫 회장단회의를 시작으로 일곱 차례 회의를 이어 왔고, 모교 축구부의 백호기 우승 길을 함께 응원했으며, 5월 17일 제45회 일고인 축제의 날에는 2천여 동문과 가족이 모교 교정에 모였습니다.</p><p>장학기금을 맡겨 주신 선배님들, 기수별 동창회와 각 모임의 따뜻한 소식, 후배들을 위해 발로 뛰어 주신 임원 여러분 덕분에 한 해가 풍성했습니다. 영상이 있는 소식에는 <b>영상보기</b> 단추를 달아 두었습니다. 그날의 현장을 함께 다시 보시길 바랍니다.</p>
 <figure style="display:flex;align-items:center;gap:14px;margin:18px 0 0"><img src="../img/hall/p33.jpg" alt="제33대 총동문회장 강석반" style="flex:0 0 96px;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)"><figcaption style="line-height:1.5"><b>제33대 총동문회장 강석반</b></figcaption></figure>
 <p class="sign">2026년 12월, 제주제일고등학교 총동문회</p>
 
 </div>
-<div class="nums" aria-label="숫자로 보는 총동문회"><div><b>25,668</b><span>총 졸업생 (명)<span class="exn"> · 2027 기준으로 갱신</span></span></div><div><b>33</b><span>역대 총동문회장 · 제33대까지</span></div><div><b>2,000+</b><span>일고인 축제의 날 참석 (명)<span class="exn"> · 2027 값으로 갱신</span></span></div><div><b>765</b><span>만만장학금 후원 동문 (명)<span class="exn"> · 2027 값으로 갱신</span></span></div></div>
+<div class="nums" aria-label="숫자로 보는 총동문회"><div><b>25,668</b><span>총 졸업생 (명)</span></div><div><b>33</b><span>역대 총동문회장 · 제33대까지</span></div><div><b>2,000+</b><span>일고인 축제의 날 참석 (명)</span></div><div><b>765</b><span>만만장학금 후원 동문 (명)</span></div></div>
 <p style="margin:14px 0 0"><a class="ghost-link" href="../archive/2027/?v=3" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none">총동문회 자료실 보기 →</a></p>
 </div></section>
 <section class="band" id="top"><div class="wrap"><div id="next"></div><h2 class="th">무엇을 볼까요? <small>누르면 그 소식으로 갑니다</small></h2><div class="tiles" id="tiles"></div><p class="plan" style="margin-top:20px"><b>보는 순서</b> 앞으로 있을 일은 <b>알림소식</b>에서 보고, 행사가 끝나면 사진과 후기가 나머지 칸에 기록으로 남습니다.</p></div></section>
