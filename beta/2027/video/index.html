@@ -139,13 +139,13 @@ dialog{border:0;border-radius:14px;padding:0;width:min(94vw,860px);background:#0
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style id="theme">:root{--ff:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif}html *{font-family:var(--ff)!important}body{font-weight:400;letter-spacing:-.01em}h1,h2,h3{font-weight:800!important;letter-spacing:-.03em}.mast{background:var(--bg)!important;color:var(--blue)!important;border-bottom:1px solid var(--line)!important}.mast b{font-weight:800}.mast span{color:var(--soft);opacity:1}</style></head><body>
 <header class="mast"><div class="wrap"><b>一脈 영상실</b><span>제주제일고등학교 총동문회 · 2027 (연습판 시안)</span></div></header>
 <main class="wrap">
-<nav class="vm" aria-label="칸 바로가기"><a href="#c">一脈 캠페인</a><a href="#h">일맥역사관</a><a href="#o">우리들의 一脈</a><a href="#y">연도별 영상</a></nav>
+<nav class="vm" aria-label="칸 바로가기"><a href="#c">一脈 캠페인</a><a href="#h">일맥역사관</a><a href="#o">우리들의 一脈</a><a href="#y">一脈 연간영상집</a></nav>
 <div class="vh"><h1>🎬 일맥 영상실</h1><p>옆으로 밀어서 보세요. 누르면 영상이 나옵니다.</p></div>
 <section class="vs" id="c"><h2>一脈 캠페인</h2><p class="sub">개척이가 알려 주는 일맥 이야기 (세로 영상, 새 편이 맨 앞)</p><div class="rail" id="r4"></div></section>
 <hr style="border:0;height:3px;background:var(--gold);margin:22px 0 6px;border-radius:2px">
 <section class="vs" id="h"><h2>一脈 역사관</h2><p class="sub">우리 일고의 역사를 한 편에 담았습니다.</p><div class="rail" id="r1"></div></section>
-<section class="vs" id="o"><h2>우리들의 一脈</h2><p class="sub">동문들의 이야기 4편 (구상 중)</p><div class="rail" id="r2"></div></section>
-<section class="vs" id="y"><h2>연도별 영상</h2><p class="sub">한 해의 영상을 통합본 한 편씩 모았습니다. 옆으로 넘겨 보세요.</p><div class="rail" id="r3"></div></section>
+<section class="vs" id="o"><h2>우리들의 一脈</h2><p class="sub">2026년 일고인 축제의 날 책자와 각 기수가 사무국에 보내주신 자료로 만들었습니다. 앞으로도 자료를 모아 계속 보완하겠습니다. 간직하신 옛 사진이 있거나 고칠 내용이 있으면 사무국(010-6708-7941)으로 알려주세요.</p><div class="rail" id="r2"></div></section>
+<section class="vs" id="y"><h2>一脈 연간영상집</h2><p class="sub">한 해의 소식을 영상 한 편에 담았습니다.</p><div class="rail" id="r3"></div></section>
 <p style="margin:24px 0"><a href="../" style="font-weight:700">‹ 소식지로 돌아가기</a></p>
 </main>
 <dialog id="dg"><div class="yb" id="yb"></div><button class="cl" id="cl">닫기</button></dialog>
@@ -157,11 +157,11 @@ const card=(c,i)=>c.m?`<button type="button" class="vc ${c.big?'big':''}" data-m
 :`<button type="button" class="vc ${c.big?'big':''}" data-y="${c.yt}"><span class="pi"><img src="${R}${c.img}" alt=""><span class="vb">▶ 보기</span></span><span class="pt"><small>${c.d||''}</small><b>${c.t}</b></span></button>`;
 const fill=(id,a)=>document.getElementById(id).innerHTML=a.map(card).join("");
 fill("r1",[{big:1,m:"films/hist.mp4",img:"2027/films/hist.jpg",t:"一脈 역사관 통합 다큐멘터리",d:"약 3분 35초 · 감상용 V1 (연습판 시험)"}]);
-fill("r2",[{yt:"BjtchmhLby4",img:"2027/films/ours1.jpg",t:"우리들의 一脈 1",d:"1편 · 유튜브"}].concat([2,3,4].map(n=>({ph:n+"단계",t:"우리들의 一脈 "+n+"단계",d:"구상 중"}))));
+fill("r2",[{yt:"BjtchmhLby4",img:"2027/films/ours1.jpg",t:"우리들의 一脈 1편 (1회~19회)",d:"1편 · 유튜브"},{yt:"HH6kkIwOaaU",img:"2027/films/ours2.jpg",t:"우리들의 一脈 2편 (20회~29회 용맥회)",d:"2편 · 유튜브"},{ph:"준비 중",t:"우리들의 一脈 3편 (30회~39회 청맥회)",d:"준비 중"},{ph:"준비 중",t:"우리들의 一脈 4편 (40회부터)",d:"준비 중"}]);
 const Y=[
-{m:"films/y2026.mp4",img:"2027/films/y2026.jpg",t:"2026 一脈 연간영상 (1차 검토본)",d:"2026년 1월~12월 · 약 7분 23초"},
-{t:"2025 一脈 영상집",d:"2025년 1월~12월 · 7분 35초",img:"vid/y2025.jpg",soon:1,tag:"소식지 2026에서 보기"},
-{t:"2024 一脈 영상",d:"자료 정리 후 올립니다",ph:"2024",soon:1}];
+{m:"films/y2026.mp4",img:"2027/films/y2026.jpg",t:"2026 一脈 영상집 (업데이트 중)",d:"2026년 1월~12월 · 약 7분 23초"},
+{m:"../vid/y2025.mp4",img:"vid/y2025.jpg",t:"2025 一脈 영상집",d:"2025년 1월~12월 · 7분 35초 · 제작 17회 고종익"},
+{t:"2024 一脈 영상집",d:"자료 정리 후 올립니다",ph:"2024",soon:1}];
 fill("r3",Y);
 const dg=document.getElementById("dg"),yb=document.getElementById("yb");
 document.addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(!b||b.tagName!=="BUTTON"||b.parentNode===yt)return;yb.innerHTML='<iframe src="https://www.youtube.com/embed/'+b.dataset.y+'?autoplay=1&playsinline=1&rel=0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>';dg.showModal()});
