@@ -432,11 +432,10 @@ function op(){b.classList.remove("locked");document.getElementById("lk").style.d
 if(sessionStorage.getItem(K)==="1")op();else b.classList.add("locked");
 document.getElementById("lf").addEventListener("submit",async function(e){e.preventDefault();if(await sha(document.getElementById("pw").value.trim())===H){sessionStorage.setItem(K,"1");op()}else document.getElementById("er").textContent="비밀번호가 맞지 않아요."})})()</script>
 
-<div class="demo"><div class="wrap"><span class="ex">※ 38회 기수 소식지 시안입니다. 노란 "예시" 표시는 모양 확인용 가짜 소식입니다.</span></div></div>
 <header class="mast"><div class="wrap"><b>38 NEWS</b><span>제주제일고등학교 38회 동기 소식지 (시안)</span></div></header>
 <nav id="menu" aria-label="장 바로가기"><div class="wrap" id="menuw"></div></nav>
 <section class="hero27" aria-label="2027 一脈 소식 첫 화면"><img class="hbg" src="cover.jpg" alt="38회 대표 사진">
-<div class="wrap"><div><h1>38회 동기들의<br><em>하나로 잇는 一脈</em></h1><p>38회 동기 소식과 모임 안내를 이곳에서 가장 먼저 만나 보세요.</p><p class="lk"><a href="../../2027/">🏛️ 총동문 소식지로</a></p></div></div></section>
+<div class="wrap"><div><h1>38회 동기들의<br><em>하나로 잇는 一脈</em></h1><p>38회 동기 소식과 모임 안내를 이곳에서 가장 먼저 만나 보세요.</p><p class="lk"><a href="../../2027/">🏛️ 총동문회 소식지로</a></p></div></div></section>
 <script>(function(){var m=document.querySelector(".mast"),n=document.getElementById("menu"),h=document.querySelector(".hero27"),d=document.querySelector(".demo"),b=document.body;
 function fit(){var dh=d?d.offsetHeight:0;h.style.marginTop=-(m.offsetHeight+n.offsetHeight)+"px";h.style.minHeight=(innerHeight-dh)+"px";h.style.paddingTop=(m.offsetHeight+n.offsetHeight)+"px"}
 function sc(){b.classList.toggle("sc",scrollY>h.offsetHeight-n.offsetHeight-60)}
@@ -473,12 +472,12 @@ for(const s of SECS){
   const shown=s.items.slice(0,s.notice?4:4),rest=s.items.slice(4);
   html+=`<section class="band" id="${s.id}"${s.id==="alumni"||s.id==="etc"?' style="background:var(--card)"':''}><div class="wrap"><div class="sec-h"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><h2>${s.t}</h2></div><p>${s.d}</p></div><div class="grid">${shown.map(card).join("")}${s.notice?'<a class="allc" href="notice/" target="_blank" rel="noopener"><b>전체 보기</b><span>공지 게시판 ›</span></a>':(rest.length?`<button type="button" class="allc" data-more="${s.id}"><b>전체 보기</b><span>${rest.length}건 더 ›</span></button>`:"")}</div>${rest.length?`<div class="grid hide" id="${s.id}-more" style="margin-top:22px">${rest.map(card).join("")}</div><div class="more"><button type="button" data-more="${s.id}">더 보기 (${rest.length})</button></div>`:""}</div></section>`;
 }
-if(menu)menu+='<a href="#hof">명예의 전당</a><a href="../../2027/">총동문 소식지로 ›</a>';
+if(menu)menu+='<a href="#hof">명예의 전당</a><a href="../../2027/">총동문회 소식지로 ›</a>';
 document.getElementById("secs").innerHTML=html;
 document.getElementById("menuw").innerHTML=menu;
 const T={notice:["📢","앞으로 있을 모임과 공지"],alumni:["👥","동기 모임과 행사 이야기"],etc:["🎬","동기들이 담은 영상"]};
 let tl="";for(const s of SECS){if(!s.items.length)continue;const t=T[s.id];tl+=`<a class="tile${s.id==="notice"?" big":""}" href="#${s.id}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${s.t}</b><span class="ds">${t[1]}</span><span class="nn">${s.items.length}건 ›</span></a>`;}
-tl+='<a class="tile" href="../../2027/"><span class="ic" aria-hidden="true">🏛️</span><b>총동문 소식지로</b><span class="ds">총동문회 전체 소식</span><span class="nn">가기 ›</span></a>';
+tl+='<a class="tile" href="../../2027/"><span class="ic" aria-hidden="true">🏛️</span><b>총동문회 소식지로</b><span class="ds">총동문회 전체 소식</span><span class="nn">가기 ›</span></a>';
 document.getElementById("tiles").innerHTML=tl;
 const upn=up.filter(n=>n.cat!=="경조사");if(upn[0]){const n=upn[0],d=Math.round((new Date(n.date)-new Date(today))/864e5);document.getElementById("next").innerHTML=`<a class="nextb" href="notice/view/?id=${N.indexOf(n)}" target="_blank" rel="noopener" style="text-decoration:none"><span><span class="l">다음 행사</span><span class="dday">${d===0?"오늘":"D-"+d}</span></span><span><span class="l">${fmt(n.date)} · ${n.cat}</span><b>${esc(n.t)}</b></span></a>`;}
 const dlg=document.getElementById("dlg");
