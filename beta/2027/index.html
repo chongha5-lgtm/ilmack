@@ -351,7 +351,7 @@ footer{border-top:0}
 .empty-note{margin:0;color:var(--soft)}
 .ex{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;vertical-align:middle}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:var(--blue)}
-.tag.t-모교{background:#2a7a4b}.tag.t-기수{background:#a8641c}.tag.t-총동문회{background:var(--blue)}.tag.t-축제{background:var(--red)}
+.tag.t-나눔{background:#7a4fb0}.tag.t-모교{background:#2a7a4b}.tag.t-기수{background:#a8641c}.tag.t-총동문회{background:var(--blue)}.tag.t-축제{background:var(--red)}
 .more{margin-top:18px;text-align:center}.more button,.more a{min-height:44px;padding:0 22px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:700 16px "Noto Sans KR",sans-serif;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .simbar{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.simbar a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid #c9a93b;border-radius:999px;color:#5a4300;text-decoration:none;font-weight:700;background:#fff}.simbar a.on{background:#b8902f;color:#fff}
 .card .date{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;white-space:normal}
@@ -434,7 +434,7 @@ body.fs .hero27{min-height:100svh;box-sizing:border-box}
 }
 body.noex .ex{display:none!important}
 </style><style>#dbody .pcar{margin:0 0 14px}#dbody .pcar .tr img{max-height:min(36vh,380px);cursor:zoom-in}#dbody .pcar .hint{margin:6px 0 0}</style><style>.kkbar{margin:0 0 10px}.kkm{min-height:0;margin:0 0 12px;font-weight:700;color:var(--blue)}.kk{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px inherit;font-family:inherit;border:0;background:#fee500;color:#191600;cursor:pointer}</style><style>
-.tag.t-모교{background:#25884f}.tag.t-기수{background:#b8661a}.tag.t-총동문회{background:#2f6fd6}
+.tag.t-나눔{background:#7a4fb0}.tag.t-모교{background:#25884f}.tag.t-기수{background:#b8661a}.tag.t-총동문회{background:#2f6fd6}
 .mast .wrap{position:relative}.mast .yrs{position:relative;opacity:1;font-size:inherit;display:block}
 .mast .yrs .yb{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:800 15px/1 inherit;font-family:inherit;cursor:pointer}
 body.fs .mast .yrs .yb{background:#fff;color:#0d2a5c;border-color:#fff}
@@ -525,7 +525,7 @@ const SECS=[
  {id:"notice",t:"알림소식",d:"앞으로 있을 행사와 공지 · 가까운 날짜순",items:up,notice:1},
  {id:"alumni",t:"총동문회소식",d:"총동문회와 기수 행사 기록(졸업기념·기수행사)",items:rec("alumni")},
  {id:"school",t:"모교소식",d:"모교와 함께한 소식",items:rec("school")},
- {id:"etc",t:"기타소식",d:"장학과 나눔 · 동문 동정 · 동호회 모임",items:rec("etc")},
+ {id:"etc",t:"동문소식",d:"장학과 나눔 · 동문 동정 · 동호회 모임",items:rec("etc")},
  {id:"festival",t:"축제",d:"일고인 축제의 날 준비부터 후기까지 한곳에",items:rec("festival").concat(up.filter(n=>n.cat==="축제"))}
 ];
 let html="",menu="";
