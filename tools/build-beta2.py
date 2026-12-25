@@ -44,9 +44,9 @@ h = h.replace("</header>", "</header>\n" + nav_new, 1)
 h = re.sub(r'<a class="mm"[^>]*href="manman/"[^>]*>[^<]*</a>', '<a class="mm" href="archive/" target="_blank" rel="noopener">총동문회 자료실 ›</a>', h, count=1)
 _yb = re.search(r'<button type="button" class="mm" id="y25b" data-f="y2025">2025년 자취 ›</button>', h)
 assert _yb, "2025년 자취 단추를 찾지 못함"
-h = h.replace(_yb.group(0), '<span class="yrs" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2026</a><a href="2025/">2025</a></span>'
+h = h.replace(_yb.group(0), '<span class="yrs" role="navigation" aria-label="연도 고르기"><!--Y27--><a href="2027/">2027</a><!--/Y27--><a href="./" aria-current="page">2026</a><a href="2025/">2025</a></span>'
               '<button type="button" id="y25b" data-f="y2025" hidden></button>', 1)
-h = h.replace("</style>\n</head>", ".yrs{display:flex;gap:6px;align-self:center;order:-1}.yrs a{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:800;font-size:15px}.yrs a[aria-current=page]{background:var(--blue);color:#fff}.yrs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}</style>\n</head>", 1)
+h = h.replace("</style>\n</head>", ".mast .yrs{flex:none}.mast .yrs a{flex:none;white-space:nowrap;padding:6px 13px}.yrs{display:flex;gap:6px;align-self:center;order:-1}.yrs a{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:800;font-size:15px}.yrs a[aria-current=page]{background:var(--blue);color:#fff}.yrs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}</style>\n</head>", 1)
 
 # 4-2) 숫자로 보는 2026년 → 총동문회 자료실 숫자 4칸 (+자료실 링크). nEv/nVid 는 스크립트가 찾으므로 숨겨서 남김
 nums_old = re.search(r'<div class="nums" aria-label="숫자로 보는 2026년">.*?</div>\n</div>', h, re.S).group(0)

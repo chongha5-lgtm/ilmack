@@ -38,17 +38,14 @@ EV = [
  (3, 4, None, "71기 모교 입학식 · 축하 화분", "3월 4일 모교 71기 입학식에 총동문회 축하 화분을 보냈습니다.", None, "school"),
  (3, 4, None, "28회 동창회(회장 이성일) 모교사랑 장학금 300만원", "졸업 40주년을 맞아 고동현 교장(28회) 부임을 축하하며 입학식에 맞춰 기탁", "0304", "give"),
  (3, 7, None, "38회 변동진·임진우·조주명 축구부 장학금", "각 100만원. 한 번이 아니라 10년을 목표로 이어가겠다는 약속", "0307", "give"),
- (3, 10, None, "31대 회장단회의(2차)", "13명 · 축제의 날 기념품 선정", None, "org"),
  (3, 14, None, "37회 김기한·정재호·한정호 후배사랑 장학금", "각 100만원. 고1 독일어 은사이신 교장 선생님과의 인연으로 기탁", "0314", "give"),
  (3, 22, None, "일맥대학생 연합회 신입생 환영회", "천둥소리 19시 · 올해 졸업한 68회 새내기 25학번 80여 명 참석 · 김태선(64) 연합회장 · 총동문회 강지윤 회장 등 임원 6명이 참석해 인사와 건배를 나눴습니다.", None, "etc"),
  (3, 31, None, "축제의 날 임원 · 기수별 회장(총무) 준비회의", "천둥소리 19시 · 100명 · 2회 문창조 동문과 9·10회 동문도 참석 · 슬로건 「70년 일맥의 기상, 제일로 빛나라」 발표, 기수별 분납금 책정", "0331", "fest"),
  (4, 4, 5, "백호기 청소년 축구대회 모교 축구부 격려", "종합경기장 주경기장 · 강지윤 회장 격려금 전달, 축구부 동문회 격려. 응원 현수막(「그래도 역시, 일고!」 「PRIDE IN JEIL」)을 내걸었습니다.", None, "school"),
  (4, 10, None, "박경린(22) 초대 제주RISE센터장 임명", "제주테크노파크가 4월 10일 제주벤처마루에서 초대 제주RISE센터장 임명장 수여식을 열었습니다. 박경린 제주대 교수(22회)가 임명됐습니다.", None, "people"),
- (4, 9, None, "31대 회장단회의(3차)", "10명", None, "org"),
  (4, 16, None, "축제의 날 모교 방문 협의와 책자·홍보 준비", "총동문회 3명(김재식29·김성현31·현경철32)과 모교 4명이 만나 협조를 논의했습니다. 화장실 3곳 개방, 5월 15일 본관 외벽 대형 현수막, 5월 17일 천막 설치, 5월 18일 새벽 조기축구 없음, 쓰레기 완벽 처리. 책자 광고는 5월 9일 마감, 일간지 홍보는 5월 12~16일, 옥외 현수막 6곳과 전광판 영상도 준비했습니다.", None, "fest"),
  (4, 16, None, "역대 총동문회장과의 모임", "서원 토종닭 · 70주년 축제의 날 도움 방안 논의", None, "org"),
  (4, 26, None, "8회 동창회 졸업 60주년 기념 행사", "아젠토피오레 15시", "0426", "grad"),
- (5, 14, None, "31대 회장단회의(4차)", "축제의 날 최종 점검", None, "org"),
  (5, 17, None, "18회 동창회(회장 한석도) 졸업 50주년", "오리엔탈호텔 한라홀 17시", "0517a", "grad"),
  (5, 17, None, "28회 동창회(회장 이성일) 졸업 40주년", "가파도", "0517b", "grad"),
  (5, 18, None, "개교 70주년 제44회 일고인 축제의 날", "「70년 일맥의 기상, 제일로 빛나라」", None, "fest"),
@@ -85,6 +82,13 @@ EV = [
  (12, 30, None, "34회 모교사랑 장학금 기부", "12월 30일 34회 골프동호회가 장학금을 후원했습니다. (신문 기사 기준)", None, "give"),
 ]
 # 부서별 활동: (부서, [(월, 일, 표시)], 함께한 부서, 영상 장면 번호, 덧붙임)
+# 지운 카드(사진 없는 회장단회의 3건, 날짜는 위 회장단회의 칸 MEET에 그대로 있음). 되살리려면 아래 줄을 EV 안으로 옮기세요.
+REMOVED_EV = [
+ (3, 10, None, "31대 회장단회의(2차)", "13명 · 축제의 날 기념품 선정", None, "org"),
+ (4, 9, None, "31대 회장단회의(3차)", "10명", None, "org"),
+ (5, 14, None, "31대 회장단회의(4차)", "축제의 날 최종 점검", None, "org"),
+]
+
 DEPT = [  # 같은 날 합동으로 모인 부서는 카드 1장: ([부서들], [(월, 일, 표시)], 영상 장면 번호, 덧붙임)
     (["장학부", "봉사부"], [(2, 14, "")], [13], "장학부 부장 고동완(31) · 봉사부 부장 김기한(37) · 만부정 18:30"),
     (["기획부", "홍보부"], [(3, 5, "")], [22], ""),
@@ -171,6 +175,7 @@ EXTRA_CSS = """<style>
 .meetline span i{font-style:normal;color:var(--blue);font-weight:800;margin-right:6px}
 .card:not(.in-modal),.card.in-modal{container-type:inline-size}
 .card .noph{align-items:center;justify-content:center;padding:0;background:var(--deep,#0d2a5c);color:#f0d68a;font:800 28cqw/1 "Nanum Myeongjo",serif!important;font-size:28cqw!important;line-height:1!important;letter-spacing:.06em!important;white-space:nowrap;aspect-ratio:16/10!important;padding:0!important}
+.mast .yrs{flex:none}.mast .yrs a{flex:none;white-space:nowrap;padding:6px 13px}
 .subh{margin:34px 0 14px;font-size:20px}
 .feat .vcr{margin-top:10px}
 .vcred{display:block;margin:8px 4px 0;font-size:14px;color:rgba(255,255,255,.85)}
@@ -223,7 +228,7 @@ js_data = json.dumps(ev, ensure_ascii=False)
 CATS = [("org", ["org"], "총동문회"), ("dept", ["dept"], "부서별 활동"), ("festival", ["fest"], "축제"), ("school", ["school"], "모교와 함께"),
         ("give", ["give"], "장학과 나눔"), ("grad", ["grad"], "졸업기념"), ("people", ["etc", "people"], "기타")]
 menu = "".join('<a href="#%s">%s</a>' % (cid, nm) for cid, _, nm in CATS)
-TITLE = {"org": ("총동문회 이렇게 일했습니다", "여덟 번의 회장단회의와 역대 회장단 모임, 일고인의 밤으로 한 해 살림을 꾸렸습니다."),
+TITLE = {"org": ("총동문회 이렇게 일했습니다", "회장단회의 여덟 차례의 날짜는 위에 모았고, 사진이 있는 모임과 역대 회장단 모임, 일고인의 밤을 카드로 남겼습니다."),
          "dept": ("부서별 활동", "31대 각 부 임원 모임을 부서별로 모았습니다. 같은 날 함께 모인 부서는 카드 한 장에 담았습니다.")}
 fi = next(i for i, e in enumerate(ev) if e.get("main"))
 FEST = """<span id="e%d"></span>
@@ -257,10 +262,11 @@ meet = "".join("<span><i>%s</i>%s</span>" % (a, b) for a, b in MEET)
 archive_href = "../archive/" if HONPAN else "../archive/2025/"
 pride_href = "../pride/"
 back_href = "../"
+y27 = "" if HONPAN else '<!--Y27--><a href="../2027/">2027</a><!--/Y27-->'  # 2027 본판이 열리기 전엔 본판에 나오지 않음(본판 반영 때 이 표시 구간이 빠짐)
 
 body = f"""<body>
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제31대 · 2025년</span><div class="mmg">
-<div class="yrs" role="navigation" aria-label="연도 고르기"><a href="{back_href}">2026</a><a href="./" aria-current="page">2025</a></div>
+<div class="yrs" role="navigation" aria-label="연도 고르기">{y27}<a href="{back_href}">2026</a><a href="./" aria-current="page">2025</a></div>
 <a class="mm" href="{pride_href}" target="_blank" rel="noopener">자랑스런 일고인 ›</a><a class="mm" href="{archive_href}" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></header>
 <nav id="menu" aria-label="장 바로가기"><div class="wrap"><a href="#greet">소개</a><a href="#year">한 해 달력</a><a href="#meet">회장단회의</a>{menu}<a href="{archive_href}">총동문회 자료실</a></div></nav>
 
