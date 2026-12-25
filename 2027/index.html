@@ -493,8 +493,8 @@ window.tagT=n=>n.cat==="기수"?((n.gisu||((n.of||"").match(/^(\d+)회/)||[])[1]
 const ex=n=>n.ex?'<span class="ex">예시</span>':"";
 const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.`);
 /* 지도 보기: 주소를 아는 장소에만 단추를 보입니다. 이사 등으로 주소가 정해지면 아래 KNOWN에 한 줄만 넣으세요. 예) [/사무국/,"제주시 ○○로 12"] . PINS는 좌표를 확인한 곳이라 핀이 바로 찍힙니다 */
-const PINS=[[/메종\s*글래드/,"메종글래드 제주호텔",33.4856030,126.4889029]];
-const KNOWN=[[/모교|제주제일고/,"제주제일고등학교"]];
+const PINS=[[/메종\s*글래드/,"메종글래드 제주호텔",33.4856030,126.4889029],[/모교|제주제일고/,"제주제일고등학교",33.4806191,126.4796713],[/한라아트홀/,"제주한라아트홀",33.4761592,126.4747592]];
+const KNOWN=[];
 const splitPlace=p=>{const m=String(p||"").split(/ \/ (.+)/);return {name:m[0],addr:(m[1]||"").trim()}};
 const mapQ=n=>{const s=splitPlace(n.place);if(n.addr||s.addr)return n.addr||s.addr;for(const k of KNOWN)if(k[0].test(s.name))return k[1];return ""};
 const mapUrl=n=>{const s=splitPlace(n.place);if(!n.addr&&!s.addr)for(const k of PINS)if(k[0].test(s.name))return "https://map.kakao.com/link/map/"+encodeURIComponent(k[1])+","+k[2]+","+k[3];const q=mapQ(n);return q?"https://map.kakao.com/link/search/"+encodeURIComponent(q):""};
