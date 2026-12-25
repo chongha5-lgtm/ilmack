@@ -69,7 +69,7 @@ nav.sub a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .gchart svg{display:block;width:100%;height:auto;overflow:visible}
 .gchart text{font-family:inherit;fill:var(--soft);font-size:12px}
 .gchart .val{fill:var(--ink);font-weight:700;font-size:13px}
-.plist2{list-style:none;margin:0;padding:0 0 10px;display:grid;grid-template-rows:auto;grid-auto-flow:column;grid-auto-columns:128px;align-items:start;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.plist2 .pc2{scroll-snap-align:start}
+.plist2{list-style:none;margin:0;padding:0 0 10px;display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:132px;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.plist2 .pc2{scroll-snap-align:start}
 .pc2{background:var(--card);border-radius:12px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
 .pc2 .av{width:76px;height:76px;border-radius:50%;background:var(--line);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;margin-bottom:6px}
 .pc2 .av img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
@@ -77,7 +77,7 @@ nav.sub a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .pc2 b{font-size:14px;color:var(--blue)}
 .pc2 span:not(.av){font-size:17px;font-weight:700}
 .pc2 em{font-style:normal;font-size:13px;color:var(--soft)}
-.pc2 .gi{font-size:13px;color:var(--soft)}.pc2 .pd{font-size:12px;color:var(--soft);line-height:1.35;margin-top:3px;text-align:center;white-space:nowrap}.pc2.cur{outline:2px solid var(--blue)}
+.pc2.cur{outline:2px solid var(--blue)}
 .pc2.tbd span:not(.av){color:var(--soft);font-weight:500;font-size:15px}
 .mast a.back{color:#fff;opacity:.85;font-size:14px}
 @media(max-width:600px){.tiles{grid-template-columns:1fr 1fr}.tile{padding:14px}.tile .v{font-size:28px}.tile .v small{font-size:15px}}
@@ -96,17 +96,17 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 .lf-row b{flex:none;width:78px;color:var(--blue)}.lf-row b small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
 .lf-row span{flex:1}.lf-row mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 2px}
 .lf-row[hidden]{display:none}.lf-none{padding:12px 4px;color:var(--soft);font-size:17px}
-</style><style>.yrs2{display:flex;gap:8px;margin:6px 0 14px}.yrs2 a{display:inline-flex;align-items:center;min-height:34px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:800;font-size:14px}.yrs2 a[aria-current=page]{background:var(--blue);color:#fff}</style></head>
+</style></head>
 <body>
 <header class="mast"><div class="wrap">
 <small>제주제일고등학교 총동문회 · 一脈</small>
 <h1>총동문회 자료실</h1>
-<p>졸업생 수, 역대 회장, 평생회비, 연회비, 만만장학금까지. 총동문회의 기록을 한곳에 모았습니다.</p>
+<p>졸업생 수, 역대 회장, 연회비, 평생회비, 만만장학금까지. 총동문회의 기록을 한곳에 모았습니다.</p>
 </div></header>
-<nav class="sub" aria-label="자료실 바로가기"><div class="wrap"><a class="back" href="../">← 2026 소식지</a><a href="#grad">졸업생 수</a><a href="#pres">역대 회장</a><a href="#life">평생회비</a><a href="#dues">연회비</a><a href="#manman">만만장학금</a></div></nav>
+<nav class="sub" aria-label="자료실 바로가기"><div class="wrap"><a class="back" href="../">← 소식지</a><a href="#grad">졸업생 수</a><a href="#pres">역대 회장</a><a href="#dues">연회비</a><a href="#life">평생회비</a><a href="#manman">만만장학금</a></div></nav>
 
 <main class="wrap">
-<div class="yrbar" role="navigation" aria-label="연도 고르기"><a href="2027/?v=3">2027년</a><a href="./" aria-current="page">2026년</a><a href="2025/?v=2">2025년</a></div>
+<div class="yrbar" role="navigation" aria-label="연도 고르기"><a href="./" aria-current="page">2026년</a><a href="2025/">2025년</a></div>
 
 <section id="grad">
 <h2 class="part">기수별 졸업생 수</h2>
@@ -124,11 +124,29 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 <hr class="sp">
 <section id="pres">
 <h2 class="part">역대 총동문회장</h2>
-<p class="lead">제33대 회장님부터 초대까지 이어 온 회장님입니다. 옆으로 넘겨 보세요.</p>
-<ul class="plist2"><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p33.jpg" alt="33대 회장 강석반"></span><b>33대</b><span>강석반</span><small class="gi">28회</small><small class="pd">2027<br>취임 예정</small></li><li class="pc2 cur"><span class="av"><img loading="lazy" src="../img/hall/p32.jpg" alt="32대 회장 강희석"></span><b>32대</b><span>강희석</span><small class="gi">27회</small><small class="pd">2026.01.24~<br>현재 회장</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p31.jpg" alt="31대 회장 강지윤"></span><b>31대</b><span>강지윤</span><small class="gi">26회</small><small class="pd">2025.01.25~<br>2026.01.23</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p30.jpg" alt="30대 회장 김양근"></span><b>30대</b><span>김양근</span><small class="gi">25회</small><small class="pd">2024.01.12~<br>2025.01.24</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p29.jpg" alt="29대 회장 양경필"></span><b>29대</b><span>양경필</span><small class="gi">24회</small><small class="pd">2023.01.14~<br>2024.01.11</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p28.jpg" alt="28대 회장 문성종"></span><b>28대</b><span>문성종</span><small class="gi">23회</small><small class="pd">2022.01.26~<br>2023.01.13</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p27.jpg" alt="27대 회장 이기창"></span><b>27대</b><span>이기창</span><small class="gi">22회</small><small class="pd">2021.01.19~<br>2022.01.25</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p26.jpg" alt="26대 회장 정승영"></span><b>26대</b><span>정승영</span><small class="gi">21회</small><small class="pd">2020.01.11~<br>2021.01.18</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p25.jpg" alt="25대 회장 우용구"></span><b>25대</b><span>우용구</span><small class="gi">20회</small><small class="pd">2019.01.12~<br>2020.01.10</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p24.jpg" alt="24대 회장 현용행"></span><b>24대</b><span>현용행</span><small class="gi">19회</small><small class="pd">2018.01.13~<br>2019.01.11</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p23.jpg" alt="23대 회장 이연봉"></span><b>23대</b><span>이연봉</span><small class="gi">18회</small><small class="pd">2017.01.14~<br>2018.01.12</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p22.jpg" alt="22대 회장 강관보"></span><b>22대</b><span>강관보</span><small class="gi">17회</small><small class="pd">2016.01.09~<br>2017.01.13</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p21.jpg" alt="21대 회장 현성우"></span><b>21대</b><span>故 현성우</span><small class="gi">16회</small><small class="pd">2015.01.31~<br>2016.01.08</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p20.jpg" alt="20대 회장 이상윤"></span><b>20대</b><span>이상윤</span><small class="gi">15회</small><small class="pd">2014.01.11~<br>2015.01.30</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p19.jpg" alt="19대 회장 조한신"></span><b>19대</b><span>조한신</span><small class="gi">14회</small><small class="pd">2013.01.19~<br>2014.01.10</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p15.jpg" alt="17·18대 회장 부평국"></span><b>18대</b><span>부평국</span><small class="gi">13회</small><small class="pd">2012.01.07~<br>2013.01.18</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p15.jpg" alt="17·18대 회장 부평국"></span><b>17대</b><span>부평국</span><small class="gi">13회</small><small class="pd">2011.01.08~<br>2012.01.06</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p14.jpg" alt="16대 회장 강택상"></span><b>16대</b><span>故 강택상</span><small class="gi">12회</small><small class="pd">2010.01.23~<br>2011.01.07</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p13.jpg" alt="15대 회장 문영찬"></span><b>15대</b><span>故 문영찬</span><small class="gi">11회</small><small class="pd">2009.01.17~<br>2010.01.22</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p12.jpg" alt="14대 회장 김만순"></span><b>14대</b><span>故 김만순</span><small class="gi">9회</small><small class="pd">2008.01.26~<br>2009.01.16</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p11.jpg" alt="13대 회장 한경훈"></span><b>13대</b><span>한경훈</span><small class="gi">8회</small><small class="pd">2005.01.27~<br>2008.01.25</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p10.jpg" alt="12대 회장 현승탁"></span><b>12대</b><span>현승탁</span><small class="gi">7회</small><small class="pd">2003.02.11~<br>2005.01.26</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p09.jpg" alt="11대 회장 고영섭"></span><b>11대</b><span>고영섭</span><small class="gi">6회</small><small class="pd">2000.02~<br>2003.01</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p08.jpg" alt="10대 회장 이용희"></span><b>10대</b><span>이용희</span><small class="gi">2회</small><small class="pd">1996.05.11~<br>2000.01</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p07.jpg" alt="9대 회장 고상린"></span><b>9대</b><span>故 고상린</span><small class="gi">2회</small><small class="pd">1994.10.22~<br>1996.05.10</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p06.jpg" alt="8대 회장 문승배"></span><b>8대</b><span>故 문승배</span><small class="gi">2회</small><small class="pd">1991.10.19~<br>1994.10.21</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p05.jpg" alt="7대 회장 김하종"></span><b>7대</b><span>김하종</span><small class="gi">1회</small><small class="pd">1988.09.01~<br>1991.10.18</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p04.jpg" alt="6대 회장 윤한수"></span><b>6대</b><span>故 윤한수</span><small class="gi">1회</small><small class="pd">1985.05.16~<br>1988</small><em>명예회장</em></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p02.jpg" alt="2·3·5대 회장 문천탁"></span><b>5대</b><span>故 문천탁</span><small class="gi">1회</small><small class="pd">1982.02.28~<br>1985.05.15</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p03.jpg" alt="4대 회장 홍충기"></span><b>4대</b><span>故 홍충기</span><small class="gi">1회</small><small class="pd">1979.02.18~<br>1982.02.27</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p02.jpg" alt="2·3·5대 회장 문천탁"></span><b>3대</b><span>故 문천탁</span><small class="gi">1회</small><small class="pd">1976.01.25~<br>1979.02.17</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p02.jpg" alt="2·3·5대 회장 문천탁"></span><b>2대</b><span>故 문천탁</span><small class="gi">1회</small><small class="pd">1964.06.28~<br>1976.01.24</small></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p01.jpg" alt="초대 회장 고점상"></span><b>초대</b><span>故 고점상</span><small class="gi">1회</small><small class="pd">1960.01.11~<br>1964.06.27</small></li></ul>
-<p class="note">故는 고인이 되신 분입니다. 재임 기간은 제45회 일고인 축제의 날 책자 기준입니다.</p>
+<p class="lead">현재 제32대 회장님부터 초대까지 이어 온 회장님입니다. 옆으로 넘겨 보세요.</p>
+<ul class="plist2"><li class="pc2 cur"><span class="av"><img loading="lazy" src="../img/hall/p32.jpg" alt="32대 회장 강희석"></span><b>32대</b><span>강희석</span><em>현재 회장</em></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p31.jpg" alt="31대 회장 강지윤"></span><b>31대</b><span>강지윤</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p30.jpg" alt="30대 회장 김양근"></span><b>30대</b><span>김양근</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p29.jpg" alt="29대 회장 양경필"></span><b>29대</b><span>양경필</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p28.jpg" alt="28대 회장 문성종"></span><b>28대</b><span>문성종</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p27.jpg" alt="27대 회장 이기창"></span><b>27대</b><span>이기창</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p26.jpg" alt="26대 회장 정승영"></span><b>26대</b><span>정승영</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p25.jpg" alt="25대 회장 우용구"></span><b>25대</b><span>우용구</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p24.jpg" alt="24대 회장 현용행"></span><b>24대</b><span>현용행</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p23.jpg" alt="23대 회장 이연봉"></span><b>23대</b><span>이연봉</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p22.jpg" alt="22대 회장 강관보"></span><b>22대</b><span>강관보</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p21.jpg" alt="21대 회장 현성우"></span><b>21대</b><span>故 현성우</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p20.jpg" alt="20대 회장 이상윤"></span><b>20대</b><span>이상윤</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p19.jpg" alt="19대 회장 조한신"></span><b>19대</b><span>조한신</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p15.jpg" alt="17·18대 회장 부평국"></span><b>17·18대</b><span>부평국</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p14.jpg" alt="16대 회장 강택상"></span><b>16대</b><span>故 강택상</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p13.jpg" alt="15대 회장 문영찬"></span><b>15대</b><span>故 문영찬</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p12.jpg" alt="14대 회장 김만순"></span><b>14대</b><span>故 김만순</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p11.jpg" alt="13대 회장 한경훈"></span><b>13대</b><span>한경훈</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p10.jpg" alt="12대 회장 현승탁"></span><b>12대</b><span>현승탁</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p09.jpg" alt="11대 회장 고영섭"></span><b>11대</b><span>고영섭</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p08.jpg" alt="10대 회장 이용희"></span><b>10대</b><span>이용희</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p07.jpg" alt="9대 회장 고상린"></span><b>9대</b><span>故 고상린</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p06.jpg" alt="8대 회장 문승배"></span><b>8대</b><span>故 문승배</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p05.jpg" alt="7대 회장 김하종"></span><b>7대</b><span>김하종</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p04.jpg" alt="6대 회장 윤한수"></span><b>6대</b><span>故 윤한수</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p03.jpg" alt="4대 회장 홍충기"></span><b>4대</b><span>故 홍충기</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p02.jpg" alt="2·3·5대 회장 문천탁"></span><b>2·3·5대</b><span>故 문천탁</span></li><li class="pc2"><span class="av"><img loading="lazy" src="../img/hall/p01.jpg" alt="초대 회장 고점상"></span><b>초대</b><span>故 고점상</span></li></ul>
+<p class="note">故는 고인이 되신 분입니다.</p>
 </section>
 <hr class="sp">
+<section id="dues" style="padding-top:26px">
+<h2 class="part">연회비</h2>
+<div>
+<h2 style="font-size:21px">2026년 연회비(3만 원) 납부 현황</h2>
+<p class="lead">2026년 1월 1일부터 11월 30일까지, 평생회비는 제외한 숫자입니다.</p>
+<div class="tiles">
+ <div class="tile"><div class="l">올해 납부 동문</div><div class="v">231<small>명</small></div><div class="s">11월 30일 기준</div></div>
+ <div class="tile"><div class="l">올해 납부액(계산)</div><div class="v">693<small>만원</small></div><div class="s">231명 × 3만 원</div></div>
+</div>
+<h2 style="margin-top:26px;font-size:21px">연회비 해마다 <small style="font-size:15px;font-weight:400;color:var(--soft)">(옅은 막대 2026은 11월 30일까지)</small></h2>
+<div class="chart big" id="f1"></div>
+<h2 style="margin-top:26px;font-size:21px">올해 연회비, 기수대별</h2>
+<div class="chart big" id="f2"></div>
+<div class="callout l2">가장 많이 낸 기수는 <b>24회 32명</b>입니다. 20대 기수(21~30회)에서 가장 많이 참여했습니다.</div>
+<p class="note">2023~2025년은 자료실의 년도별 납부금 현황입니다. 올해 납부액은 인원에 3만 원을 곱한 계산값입니다.</p>
+</div>
+</section>
+
 <section id="life" style="padding-top:26px">
 <h2 class="part">평생회비</h2>
 <p class="lead">평생회비를 내 주신 동문 여러분, 고맙습니다. 일고인 축제의 날 내지 45·46쪽 자료이며 2026년 4월 30일 기준입니다.</p>
@@ -150,7 +168,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 <p class="lead">기수 순서이며, 같은 기수 안에서는 가나다 순입니다. 이름이나 기수(예: 24회)를 입력하면 찾아 줍니다.</p>
 <input class="lf-search" id="lfq" type="search" placeholder="이름 또는 기수로 찾기" aria-label="평생회비 납부 동문 찾기" autocomplete="off">
 <div id="lfl">
-<details class="lf-g"><summary>1~19회 <small>69명</small></summary><div class="lf-row" data-t="1회 김상택"><b>1회<small>(1명)</small></b><span>김상택</span></div>
+<details class="lf-g" open><summary>1~19회 <small>69명</small></summary><div class="lf-row" data-t="1회 김상택"><b>1회<small>(1명)</small></b><span>김상택</span></div>
 <div class="lf-row" data-t="6회 김성두"><b>6회<small>(1명)</small></b><span>김성두</span></div>
 <div class="lf-row" data-t="7회 고영필"><b>7회<small>(1명)</small></b><span>고영필</span></div>
 <div class="lf-row" data-t="8회 강대원 강성진 고두승 양중익 한경훈 한근세"><b>8회<small>(6명)</small></b><span>강대원, 강성진, 고두승, 양중익, 한경훈, 한근세</span></div>
@@ -165,7 +183,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 <div class="lf-row" data-t="17회 김성도 김행석 양길현 양성봉 양성호 장황택 현창희"><b>17회<small>(7명)</small></b><span>김성도, 김행석, 양길현, 양성봉, 양성호, 장황택, 현창희</span></div>
 <div class="lf-row" data-t="18회 고창수 김원하 오경수 이연봉 임문범 정덕수 진홍국"><b>18회<small>(7명)</small></b><span>고창수, 김원하, 오경수, 이연봉, 임문범, 정덕수, 진홍국</span></div>
 <div class="lf-row" data-t="19회 강규진 강대임 고상돈 정경원 현길호"><b>19회<small>(5명)</small></b><span>강규진, 강대임, 고상돈, 정경원, 현길호</span></div></details>
-<details class="lf-g"><summary>20~29회 <small>158명</small></summary><div class="lf-row" data-t="20회 강경원 고태신 김기호 김대식 김은형 김희철 박종길 양문호 양종수 오남순 우용구 이덕륭 임근형"><b>20회<small>(13명)</small></b><span>강경원, 고태신, 김기호, 김대식, 김은형, 김희철, 박종길, 양문호, 양종수, 오남순, 우용구, 이덕륭, 임근형</span></div>
+<details class="lf-g" open><summary>20~29회 <small>158명</small></summary><div class="lf-row" data-t="20회 강경원 고태신 김기호 김대식 김은형 김희철 박종길 양문호 양종수 오남순 우용구 이덕륭 임근형"><b>20회<small>(13명)</small></b><span>강경원, 고태신, 김기호, 김대식, 김은형, 김희철, 박종길, 양문호, 양종수, 오남순, 우용구, 이덕륭, 임근형</span></div>
 <div class="lf-row" data-t="21회 강경택 김윤식 문영봉 박용석 양성윤 오영수 이명돈 이성호 전익주 한상엽 현동식 황용철"><b>21회<small>(12명)</small></b><span>강경택, 김윤식, 문영봉, 박용석, 양성윤, 오영수, 이명돈, 이성호, 전익주, 한상엽, 현동식, 황용철</span></div>
 <div class="lf-row" data-t="22회 강경돈 고동원 김종철 김창석 김한철 백명철 송재호 양진호 양창기 이규남 이기창 이용민 현병관"><b>22회<small>(13명)</small></b><span>강경돈, 고동원, 김종철, 김창석, 김한철, 백명철, 송재호, 양진호, 양창기, 이규남, 이기창, 이용민, 현병관</span></div>
 <div class="lf-row" data-t="23회 강봉균 곽경부 곽경부 김경천 김영균 임철식 최영현 현용주 홍성모"><b>23회<small>(9명)</small></b><span>강봉균, 곽경부, 곽경부, 김경천, 김영균, 임철식, 최영현, 현용주, 홍성모</span></div>
@@ -175,7 +193,7 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 <div class="lf-row" data-t="27회 강희석 김수오 김종익 박성필 박영지 박원배 원용필 임병식 임정홍 정우철 한유용 홍경우"><b>27회<small>(12명)</small></b><span>강희석, 김수오, 김종익, 박성필, 박영지, 박원배, 원용필, 임병식, 임정홍, 정우철, 한유용, 홍경우</span></div>
 <div class="lf-row" data-t="28회 강상염 고동현 고원국 김남현 김영범 김용범 김태영 문성만 백범진 양기봉 양승익 오진석 이동철 이승용 이우석 이종인 한홍권"><b>28회<small>(17명)</small></b><span>강상염, 고동현, 고원국, 김남현, 김영범, 김용범, 김태영, 문성만, 백범진, 양기봉, 양승익, 오진석, 이동철, 이승용, 이우석, 이종인, 한홍권</span></div>
 <div class="lf-row" data-t="29회 강기탁 고정용 김일범 김재훈 김창석 문영찬 박상준 박성익 부경훈 손찬익 양해용 이영언 임정만 정기훈 조훈 주영훈 허성우 현석한"><b>29회<small>(18명)</small></b><span>강기탁, 고정용, 김일범, 김재훈, 김창석, 문영찬, 박상준, 박성익, 부경훈, 손찬익, 양해용, 이영언, 임정만, 정기훈, 조훈, 주영훈, 허성우, 현석한</span></div></details>
-<details class="lf-g"><summary>30회 이후 <small>86명</small></summary><div class="lf-row" data-t="30회 강경호 고경남 고경택 고흥범 김근홍 김대성 김동만 김봉주 김성종 송시경 양기철 이경수 이종협 장원영 장은식 정부 한종생"><b>30회<small>(17명)</small></b><span>강경호, 고경남, 고경택, 고흥범, 김근홍, 김대성, 김동만, 김봉주, 김성종, 송시경, 양기철, 이경수, 이종협, 장원영, 장은식, 정부, 한종생</span></div>
+<details class="lf-g" open><summary>30회 이후 <small>86명</small></summary><div class="lf-row" data-t="30회 강경호 고경남 고경택 고흥범 김근홍 김대성 김동만 김봉주 김성종 송시경 양기철 이경수 이종협 장원영 장은식 정부 한종생"><b>30회<small>(17명)</small></b><span>강경호, 고경남, 고경택, 고흥범, 김근홍, 김대성, 김동만, 김봉주, 김성종, 송시경, 양기철, 이경수, 이종협, 장원영, 장은식, 정부, 한종생</span></div>
 <div class="lf-row" data-t="31회 강필규 고동완 고승우 김남형 김상림 김형근 김호영 백승태 송현우 양상우 오상욱 임재현 현승훈 현요안"><b>31회<small>(14명)</small></b><span>강필규, 고동완, 고승우, 김남형, 김상림, 김형근, 김호영, 백승태, 송현우, 양상우, 오상욱, 임재현, 현승훈, 현요안</span></div>
 <div class="lf-row" data-t="32회 고태호 김용우 김형남 백종학 송남진 신용운 이성훈 이용석 전창범 허민구"><b>32회<small>(10명)</small></b><span>고태호, 김용우, 김형남, 백종학, 송남진, 신용운, 이성훈, 이용석, 전창범, 허민구</span></div>
 <div class="lf-row" data-t="33회 고용호 고용호 박시옥 이상섭"><b>33회<small>(4명)</small></b><span>고용호, 고용호, 박시옥, 이상섭</span></div>
@@ -190,56 +208,36 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 <div class="lf-row" data-t="48회 고동효 좌시훈"><b>48회<small>(2명)</small></b><span>고동효, 좌시훈</span></div>
 <div class="lf-row" data-t="50회 장준호"><b>50회<small>(1명)</small></b><span>장준호</span></div>
 <div class="lf-row" data-t="53회 윤종훈"><b>53회<small>(1명)</small></b><span>윤종훈</span></div></details>
-<details class="lf-g"><summary>기수 확인 중 <small>1명</small></summary><div class="lf-row" data-t="기수 확인 중 김동균"><b>?<small>(1명)</small></b><span>김동균</span></div></details>
+<details class="lf-g" open><summary>기수 확인 중 <small>1명</small></summary><div class="lf-row" data-t="기수 확인 중 김동균"><b>?<small>(1명)</small></b><span>김동균</span></div></details>
 <p class="lf-none" id="lfn" hidden>찾는 분이 없습니다. 내지에 빠졌거나 이름이 다르면 총동문회 사무국으로 알려 주세요.</p>
 </div>
 <p class="note">1996~2005년 20만 원 납부자는 일부 빠져 있어 자료를 모으는 중입니다. 이름·기수에 잘못이 있으면 총동문회 사무국으로 알려 주세요. 내지와 같은 자료입니다.</p>
 </section>
-<hr class="sp">
-<section id="dues" style="padding-top:26px">
-<h2 class="part">연회비</h2><div class="yrs2" role="navigation" aria-label="연도 고르기"><a href="2027/?v=3#dues">2027</a><a href="#dues" aria-current="page">2026</a><a href="2025/?v=2#dues">2025</a></div>
-<div>
-<h2 style="font-size:21px">2026년 연회비(3만 원) 납부 현황</h2>
-<p class="lead">2026년 1월 1일부터 11월 30일까지, 평생회비는 제외한 숫자입니다.</p>
-<div class="tiles">
- <div class="tile"><div class="l">올해 납부 동문</div><div class="v">231<small>명</small></div><div class="s">11월 30일 기준</div></div>
- <div class="tile"><div class="l">올해 납부액(계산)</div><div class="v">693<small>만원</small></div><div class="s">231명 × 3만 원</div></div>
-</div>
-<h2 style="margin-top:26px;font-size:21px">연회비 해마다 <small style="font-size:15px;font-weight:400;color:var(--soft)">(옅은 막대 2026은 11월 30일까지)</small></h2>
-<div class="chart big" id="f1"></div>
-<h2 style="margin-top:26px;font-size:21px">올해 연회비, 기수대별</h2>
-<div class="chart big" id="f2"></div>
-<div class="callout l2">가장 많이 낸 기수는 <b>24회 32명</b>입니다. 20대 기수(21~30회)에서 가장 많이 참여했습니다.</div>
-<p class="note">2023~2025년은 자료실의 년도별 납부금 현황입니다. 올해 납부액은 인원에 3만 원을 곱한 계산값입니다.</p>
-</div>
-</section>
 
-
-
-<h2 class="part" id="manman" style="padding-top:26px">만만장학금<button type="button" class="tblgo">표로 보기</button></h2><div class="yrs2" role="navigation" aria-label="연도 고르기"><a href="2027/?v=3#manman">2027</a><a href="#manman" aria-current="page">2026</a><a href="2025/?v=2#manman">2025</a></div>
+<h2 class="part" id="manman" style="padding-top:26px">만만장학금<button type="button" class="tblgo">표로 보기</button></h2>
 <p class="lead">만만장학금은 해마다 새로 시작합니다. 연도를 눌러 지난해 자료도 볼 수 있습니다.</p>
 <div class="ytabs" role="tablist" aria-label="만만장학금 연도 고르기"><button type="button" role="tab" data-y="2026" aria-selected="true">2026년</button><button type="button" role="tab" data-y="2027" aria-selected="false">2027년</button></div>
 <div id="mm2026">
 <section>
 <h2>한눈에 보기</h2>
-<p class="lead">2026년 12월 16일 14:05 기준 (총동문회 공지)</p>
+<p class="lead">2026년 11월 30일 기준 (총동문회 자료실)</p>
 <div class="tiles">
- <div class="tile"><div class="l">올해 참여 동문</div><div class="v">765<small>명</small></div><div class="s">기수 미표시 4명 포함</div></div>
- <div class="tile"><div class="l">올해 모금액</div><div class="v">1,386<small>만원</small></div><div class="s">이월 17만·예금이자 1만 포함</div></div>
- <div class="tile"><div class="l">모교에 전달</div><div class="v">500<small>만원</small></div><div class="s">5월 17일 일고인 축제의 날 기탁</div></div>
- <div class="tile"><div class="l">2022년부터 누적 기부</div><div class="v">6,306<small>만원</small></div><div class="s">2022~2025 4,920만 + 올해 1,386만</div></div>
+ <div class="tile"><div class="l">올해 참여 동문</div><div class="v">744<small>명</small></div><div class="s">중복 기부 11명 포함</div></div>
+ <div class="tile"><div class="l">올해 모금액</div><div class="v">1,358<small>만원</small></div><div class="s">작년 이월 17만원 포함</div></div>
+ <div class="tile"><div class="l">모교에 전달</div><div class="v">500<small>만원</small></div><div class="s">6월 5일 모교 장학금 기탁</div></div>
+ <div class="tile"><div class="l">2022년부터 누적 기부</div><div class="v">6,278<small>만원</small></div><div class="s">2022~2025 4,920만 + 올해 1,358만</div></div>
 </div>
-<div class="meter" aria-label="목표 1만 명 중 765명 참여">
- <div class="bar"><i style="width:7.65%"></i></div>
- <div class="row"><span>목표 동문 <b>1만 명</b>까지</span><span><b style="color:var(--ink)">765명</b> · 7.7%</span></div>
+<div class="meter" aria-label="목표 1만 명 중 744명 참여">
+ <div class="bar"><i style="width:7.44%"></i></div>
+ <div class="row"><span>목표 동문 <b>1만 명</b>까지</span><span><b style="color:var(--ink)">744명</b> · 7.4%</span></div>
 </div>
 </section>
 
-<details id="tblbox"><summary>표로 보기 (현황 26회)</summary><table id="tbl"><tr><th>기준일</th><th>참여 인원</th><th>모금액(만원)</th></tr></table></details>
+<details id="tblbox"><summary>표로 보기 (현황 25회)</summary><table id="tbl"><tr><th>기준일</th><th>참여 인원</th><th>모금액(만원)</th></tr></table></details>
 
 <section>
 <h2>참여는 이렇게 늘었어요</h2>
-<p class="lead">임원방에 올라온 현황 26번을 이어 그렸습니다. 점을 누르면 그날 숫자가 나옵니다.</p>
+<p class="lead">임원방에 올라온 현황 25번을 이어 그렸습니다. 점을 누르면 그날 숫자가 나옵니다.</p>
 <div class="grid2">
  <div><p class="cap">참여 동문 (누적)</p><div class="chart" id="c1"></div></div>
  <div><p class="cap">모금액 (누적)</p><div class="chart" id="c2"></div></div>
@@ -258,25 +256,25 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 <p class="lead">금액대별 참여 인원입니다.</p>
 <div class="chart" id="c4"></div>
 <div class="callout"><b>10명 중 8명(82%)이 1만 원</b>으로 함께했습니다. 큰 금액보다 많은 사람이 조금씩, 만만장학금의 뜻 그대로입니다.</div>
-<p class="note">1만 원 인원(631명)은 총동문회 공지 그대로이며 이월 17만 원·예금이자 1만 원이 들어 있습니다. 20만 원 1건은 10회 동창회 단체 기부입니다.</p>
+<p class="note">1만 원 인원(614명)은 총동문회 자료 그대로입니다. 20만 원 1건은 10회 동창회 단체 기부입니다.</p>
 </section>
 
 
 <section>
 <h2>해마다 얼마나 모였을까</h2>
-<p class="lead">2022년 4월 15일 시작부터 해마다 모인 금액입니다. 막대 위는 금액, 아래는 참여 인원입니다. 옅은 막대(2026)는 12월 16일까지입니다.</p>
+<p class="lead">2022년 4월 15일 시작부터 해마다 모인 금액입니다. 막대 위는 금액, 아래는 참여 인원입니다. 옅은 막대(2026)는 11월 30일까지입니다.</p>
 <div class="chart big" id="y1"></div>
-<div class="callout l2">2022~2025년 <b>4년 합계 2,983명 · 4,920만 원</b>, 올해(12월 16일까지) <b>765명 · 1,386만 원</b>을 더하면 <b>6,306만 원</b>입니다. 올해는 12월 말까지 더 늘어날 수 있습니다.</div>
-<p class="note">올해 금액에는 지난해 이월액 17만 원·예금이자 1만 원과 일고인 축제의 날(5/17) 500만 원 기탁이 포함되어 있습니다.</p>
+<div class="callout l2">2022~2025년 <b>4년 합계 2,983명 · 4,920만 원</b>, 올해(11월 30일까지) <b>744명 · 1,358만 원</b>을 더하면 <b>6,278만 원</b>입니다. 올해는 12월 말까지 더 늘어날 수 있습니다.</div>
+<p class="note">올해 금액에는 지난해 이월액 17만 원과 일고인 축제의 날(5/17) 500만 원 기탁이 포함되어 있습니다.</p>
 </section>
 
 <section>
 <h2>어느 기수가 많이 참여했을까</h2>
-<p class="lead">2026년 기부자를 기수대별로 모았습니다(11월 30일 자료).</p>
+<p class="lead">2026년 기부자를 기수대별로 모았습니다.</p>
 <div class="chart big" id="dn1"></div>
 <div class="top5" id="top5"></div>
 <div class="callout l2"><b>9회 선배님들은 졸업생 136명 중 61명(45%)</b>이 참여해 참여율이 가장 높습니다. 사람 수로는 34회가 84명으로 가장 많습니다.</div>
-<p class="note">기수별 그래프는 11월 30일 자료(744명) 기준입니다. 기수 칸에 적힌 기부자는 706명입니다. 나머지(단체·기수 미표기 등)는 자료에 기수가 없습니다. 중복 기부 11명이 포함된 숫자입니다.</p>
+<p class="note">기수 칸에 적힌 기부자는 706명입니다. 나머지(단체·기수 미표기 등)는 자료에 기수가 없습니다. 중복 기부 11명이 포함된 숫자입니다.</p>
 </section>
 
 
@@ -308,12 +306,12 @@ hr.sp{border:0;border-top:1px solid var(--line);margin:34px 0 0}
 </section></div>
 </main>
 
-<footer><div class="wrap">자료: 2026 제32대 총동문회 임원방 만만장학금 현황 공지(2026.2.13~12.16). 모금액은 5월 17일 일고인 축제의 날 모교 기탁 500만원을 더한 올해 전체 금액입니다.<br>발행 제주제일고등학교 총동문회 (제32대)</div></footer>
+<footer><div class="wrap">자료: 2026 제32대 총동문회 임원방 만만장학금 현황 공지(2026.2.13~11.26). 모금액은 6월 5일 모교 기탁 500만원을 더한 올해 전체 금액입니다.<br>발행 제주제일고등학교 총동문회 (제32대)</div></footer>
 
 <script>
-const D=[["2.13",151,305],["2.20",168,439],["2.27",195,487],["3.10",213,516],["3.16",257,590],["3.20",284,639],["3.31",312,681],["4.7",365,752],["4.15",447,864],["4.24",463,885],["5.18",504,945],["5.27",530,984],["6.8",537,995],["6.22",561,1029],["7.1",567,1035],["7.21",582,1059],["8.6",644,1185],["8.14",652,1193],["8.26",659,1229],["9.4",686,1271],["9.22",693,1282],["10.2",697,1291],["10.12",713,1319],["11.3",732,1345],["11.26",742,1356],["12.16",765,1386]];
+const D=[["2.13",151,305],["2.20",168,439],["2.27",195,487],["3.10",213,516],["3.16",257,590],["3.20",284,639],["3.31",312,681],["4.7",365,752],["4.15",447,864],["4.24",463,885],["5.18",504,945],["5.27",530,984],["6.8",537,995],["6.22",561,1029],["7.1",567,1035],["7.21",582,1059],["8.6",644,1185],["8.14",652,1193],["8.26",659,1229],["9.4",686,1271],["9.22",693,1282],["10.2",697,1291],["10.12",713,1319],["11.3",732,1345],["11.26",742,1356]];
 const M=[["1~2월",195],["3월",117],["4월",151],["5월",67],["6월",31],["7월",21],["8월",77],["9월",34],["10월",20],["11월",29]];
-const T=[["1만원",631],["2만원",44],["3만원",26],["5만원",45],["6만원",1],["10만원",14],["20만원",1,"10회 동창회"],["30만원",1],["50만원",1],["100만원",1]];
+const T=[["1만원",614],["2만원",41],["3만원",26],["5만원",44],["6만원",1],["10만원",14],["20만원",1,"10회 동창회"],["30만원",1],["50만원",1],["100만원",1]];
 const ns="http://www.w3.org/2000/svg",fmt=n=>n.toLocaleString("ko-KR");
 function el(t,a,p){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
 function tipFor(box){const t=document.createElement("div");t.className="tip";box.appendChild(t);return(h,x,y)=>{if(h==null){t.style.opacity=0;return}t.innerHTML=h;t.style.opacity=1;const bw=box.clientWidth,tw=t.offsetWidth;t.style.left=Math.max(4,Math.min(bw-tw-4,x-tw/2))+"px";t.style.top=(y-t.offsetHeight-10)+"px"}}
@@ -323,11 +321,11 @@ function line(id,idx,unit){
  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img"},box);
  const max=niceMax(Math.max(...D.map(d=>d[idx]))*1.05),x=i=>L+i*(W-L-R)/(D.length-1),y=v=>Tp+(H-Tp-B)*(1-v/max);
  for(let k=0;k<=4;k++){const v=max*k/4;el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--line)","stroke-width":1},svg);el("text",{x:L-6,y:y(v)+4,"text-anchor":"end"},svg).textContent=fmt(v)}
- ["2.13","4.7","6.8","8.6","10.2","12.16"].forEach(lab=>{const i=D.findIndex(d=>d[0]==lab);el("text",{x:x(i),y:H-8,"text-anchor":"middle"},svg).textContent=lab});
+ ["2.13","4.7","6.8","8.6","10.2","11.26"].forEach(lab=>{const i=D.findIndex(d=>d[0]==lab);el("text",{x:x(i),y:H-8,"text-anchor":"middle"},svg).textContent=lab});
  const pts=D.map((d,i)=>[x(i),y(d[idx])]);
  el("path",{d:"M"+pts.map(p=>p.join(",")).join("L")+`L${x(D.length-1)},${y(0)}L${x(0)},${y(0)}Z`,fill:"var(--blue)",opacity:.1},svg);
  el("path",{d:"M"+pts.map(p=>p.join(",")).join("L"),fill:"none",stroke:"var(--blue)","stroke-width":2.5,"stroke-linejoin":"round"},svg);
- if(idx==2){const i=D.findIndex(d=>d[0]=="5.18");el("line",{x1:x(i),x2:x(i),y1:Tp,y2:y(0),stroke:"var(--gold)","stroke-dasharray":"3 3"},svg);el("text",{x:x(i)+5,y:Tp+10,"text-anchor":"start"},svg).textContent="5.17 모교 500만원 기탁"}
+ if(idx==2){const i=D.findIndex(d=>d[0]=="6.8");el("line",{x1:x(i),x2:x(i),y1:Tp,y2:y(0),stroke:"var(--gold)","stroke-dasharray":"3 3"},svg);el("text",{x:x(i)-4,y:Tp+10,"text-anchor":"end"},svg).textContent="6.5 모교 500만원 기탁"}
  const last=pts[pts.length-1];el("circle",{cx:last[0],cy:last[1],r:4.5,fill:"var(--blue)",stroke:"var(--card)","stroke-width":2},svg);
  el("text",{x:last[0]-6,y:last[1]-10,"text-anchor":"end",class:"val"},svg).textContent=fmt(D[D.length-1][idx])+unit;
  const dot=el("circle",{r:5,fill:"var(--blue)",stroke:"var(--card)","stroke-width":2,opacity:0},svg),vl=el("line",{y1:Tp,y2:y(0),stroke:"var(--soft)","stroke-width":1,opacity:0},svg);
@@ -350,7 +348,7 @@ function vbars(){
 }
 function hbars(){
  const box=document.getElementById("c4"),W=Math.max(280,Math.min(700,box.clientWidth-20)),rh=30,L=70,R=60,H=T.length*rh+8;const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img"},box);
- const max=631,x=v=>(W-L-R)*v/max,tip=tipFor(box),tot=765;
+ const max=614,x=v=>(W-L-R)*v/max,tip=tipFor(box),tot=744;
  T.forEach((t,i)=>{const y0=4+i*rh,w=Math.max(3,x(t[1]));
   el("text",{x:L-10,y:y0+rh/2+4,"text-anchor":"end"},svg).textContent=t[0];
   el("path",{d:`M${L},${y0+5}H${L+w-4}Q${L+w},${y0+5} ${L+w},${y0+9}V${y0+rh-9}Q${L+w},${y0+rh-5} ${L+w-4},${y0+rh-5}H${L}Z`,fill:"var(--blue)"},svg);
@@ -386,7 +384,7 @@ function hb2(id,data,unit){
 }
 function draw2(){
  ["y1","dn1","f1","f2"].forEach(i=>document.getElementById(i).innerHTML="");
- vb2("y1",[["2022",1120,"744명"],["2023",1100,"636명"],["2024",1200,"733명"],["2025",1500,"870명"],["2026",1386,"765명",1]],"만",true);
+ vb2("y1",[["2022",1120,"744명"],["2023",1100,"636명"],["2024",1200,"733명"],["2025",1500,"870명"],["2026",1358,"744명",1]],"만",true);
  hb2("dn1",grp(DN),"명");
  vb2("f1",[["2023",12,"4명"],["2024",75,"25명"],["2025",893,"292명"],["2026",693,"231명",1]],"만",true);
  hb2("f2",grp(FE),"명");
@@ -421,8 +419,7 @@ gdraw();let rw=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-
 const gt=document.getElementById("gtbl");G.forEach((g,i)=>{const r=gt.insertRow();[(i+1)+"회",1958+i,g].forEach(v=>r.insertCell().textContent=v)});
 })();
 </script>
-<!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;pointer-events:auto;cursor:default}#beta-badge small{font-weight:500;opacity:.85;margin-left:4px}@media print{#beta-badge{display:none}}</style>
-<span id="beta-badge" title="연습판입니다. 확인 후 본판 반영하면 본판 주소에 올라갑니다.">연습판<small>검토용</small></span><a id="gc-admin" href="https://ilmack38.goatcounter.com/" target="_blank" rel="noopener" title="본판 방문 통계 (로그인 필요, 연습판에서만 보임)" style="position:fixed;left:12px;bottom:46px;z-index:99999;background:#1d3557;color:#fff;font:700 13px/1 'Noto Sans KR',sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3);text-decoration:none">📊 방문 통계</a><!--/BETA--><script>
+<script>
 (function(){
 const DEC=[["1~10회", 19], ["11~20회", 63], ["21~30회", 162], ["31~40회", 59], ["41~50회", 9], ["51회 이후", 1]];
 function d(){["lf1","lf2","lf3"].forEach(i=>{const e=document.getElementById(i);if(e)e.innerHTML=""});
@@ -441,5 +438,6 @@ q.addEventListener("input",()=>{const k=q.value.trim().replace(/\s+/g," ");let h
  none.hidden=!k||hit>0});
 })();
 </script>
-</body>
+<!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;pointer-events:auto;cursor:default}#beta-badge small{font-weight:500;opacity:.85;margin-left:4px}@media print{#beta-badge{display:none}}</style>
+<span id="beta-badge" title="연습판입니다. 확인 후 본판 반영하면 본판 주소에 올라갑니다.">연습판<small>검토용</small></span><a id="gc-admin" href="https://ilmack38.goatcounter.com/" target="_blank" rel="noopener" title="본판 방문 통계 (로그인 필요, 연습판에서만 보임)" style="position:fixed;left:12px;bottom:46px;z-index:99999;background:#1d3557;color:#fff;font:700 13px/1 'Noto Sans KR',sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3);text-decoration:none">📊 방문 통계</a><!--/BETA--></body>
 </html>
