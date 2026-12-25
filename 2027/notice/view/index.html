@@ -388,6 +388,7 @@ const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.
 const qid=new URLSearchParams(location.search).get("id");const n=window.NEWS.find(x=>x.id&&x.id===qid)||window.NEWS[+qid];
 const mapUrl=n=>"https://map.kakao.com/link/search/"+encodeURIComponent(n.addr||n.place||"");
 if(n&&n.noopen){location.replace("../");}
+const moreHtml=n=>{if(!n.more)return "";const L=(n.photos||[]).slice(0,4);return (L.length?`<div class="pcar"><div class="tr">${L.map(p=>`<img src="${ROOT}${p}" alt="후보 건물 사진">`).join("")}</div><button type="button" class="nv l" aria-label="이전">‹</button><button type="button" class="nv r" aria-label="다음">›</button><span class="ct">1 / ${L.length}</span><p class="hint">옆으로 밀어서 다음 사진을 보세요</p></div>`:"")+n.more.split("\n").map(l=>l.startsWith("## ")?`<h3 style="margin:18px 0 6px;font-size:20px">${esc(l.slice(3))}</h3>`:`<p>${esc(l)}</p>`).join("")};
 const el=document.getElementById("ev");
 if(!n){el.innerHTML='<h1>찾을 수 없는 공지입니다</h1><p><a href="../">공지 게시판으로</a></p>'}
 else{document.title=n.t+" · 2027 一脈 공지";
@@ -397,7 +398,7 @@ el.innerHTML=`<div class="kkbar"><button type="button" class="kk" id="kk">💬 �
 <span class="tag t-${n.cat}">${tagT(n)}</span>${n.ex?'<span class="ex">예시</span>':""}
 <h1>${n.gisu?esc("["+n.gisu+"회] "):""}${esc(n.t)}</h1>
 <div class="facts"><div><small>일시</small><b>${fmt(n.date)}${n.time?" "+n.time:""}</b></div><div><small>장소</small><b>${esc(n.place||"추후 안내")}</b></div></div>
-<p><b>${esc(n.sum)}</b></p><p>${esc(n.body)}</p>
+<p><b>${esc(n.sum)}</b></p><p>${esc(n.body)}</p>${moreHtml(n)}
 ${n.agenda?`<p class="ag"><b>안건</b> ${esc(n.agenda)}</p>`:""}${n.doc?`<div class="docw"><b>공문 보기</b><a href="${ROOT}${n.doc}" target="_blank" rel="noopener"><img src="${ROOT}${n.doc}" alt="${esc(n.t)} 공문"></a></div>`:""}
 <div class="big"><div><small>일시</small><b>${fmt(n.date)} (${"일월화수목금토"[new Date(n.date).getDay()]})${n.time?"<br>"+n.time:""}</b></div><div><small>장소</small><b>${esc(n.place||"추후 안내")}</b>${n.place?`<a class="mp" href="${mapUrl(n)}" target="_blank" rel="noopener">🗺️ 지도 보기</a>`:""}</div></div>
 <div class="cta">${n.apply?`<a class="p" href="${n.apply}" target="_blank" rel="noopener">${n.applyLabel||"신청·문의"}</a>`:""}<a class="s" href="../">← 공지 게시판</a></div>`}
@@ -421,7 +422,7 @@ m.textContent=ok?"복사했어요. 카톡방에 붙여 넣으세요. 글이 안 
 if(navigator.share&&!document.getElementById("kks")){const x=document.createElement("button");x.type="button";x.id="kks";x.textContent="카톡으로 바로 보내기";x.style.cssText="margin:10px 0 0;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid #191600;background:#fff;color:#191600;font:700 16px inherit;font-family:inherit;cursor:pointer";m.parentNode.insertBefore(x,m.nextSibling)}
 });
 document.addEventListener("click",e=>{const b=e.target.closest(".pcar .nv");if(!b)return;const t=b.parentNode.querySelector(".tr");t.scrollBy({left:(b.classList.contains("r")?1:-1)*t.clientWidth,behavior:"smooth"})});
-const tr=document.querySelector(".pcar .tr");if(tr){const ct=document.querySelector(".pcar .ct");tr.addEventListener("scroll",()=>{ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tr.children.length})}
+document.querySelectorAll(".pcar").forEach(c=>{const tr=c.querySelector(".tr"),ct=c.querySelector(".ct");tr.addEventListener("scroll",()=>{ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tr.children.length})});
 </script>
 
 </body></html>
