@@ -548,7 +548,7 @@ draw();
  fetch(APPS_URL,{redirect:"follow",signal:ctl.signal}).then(r=>r.json()).then(j=>{
   clearTimeout(tm);
   const have=N.map(n=>n.date+"|"+nz(n.t)),titles=N.map(n=>nz(n.t));
-  const add=((j&&j.items)||[]).slice(0,40).filter(i=>i&&i.kind==="행사 후기"&&/^\d{4}-\d{2}-\d{2}$/.test(String(i.date))&&String(i.title||"").trim()).map(i=>{
+  const add=((j&&j.items)||[]).slice(0,40).filter(i=>i&&i.kind==="행사 후기"&&!(i.where!=null&&/기수/.test(String(i.where))&&!/총동문/.test(String(i.where)))&&/^\d{4}-\d{2}-\d{2}$/.test(String(i.date))&&String(i.title||"").trim()).map(i=>{
    const g=String(i.group||"").slice(0,60),m=g.match(/^(\d{1,2})\s*회/),w=String(i.where||"");
    const ti=nm(i.title).slice(0,120),sid="sh-"+hash(String(i.date)+ti);return {id:sid,sid:sid,kind:"record",sec:"alumni",cat:m?"기수":"총동문회",gisu:m?+m[1]:undefined,date:String(i.date),t:ti,place:String(i.place||"").slice(0,100),sum:String(i.summary||"").slice(0,1500),body:String(i.record||"").slice(0,800),fromSheet:1,grp:g,r:(Number.isInteger(i.r)&&i.r>1)?i.r:0,n:(Number.isInteger(i.r)&&i.r>1)?Math.max(0,Math.min(4,Number(i.n)||0)):0};
   }).filter(n=>!have.includes(n.date+"|"+nz(n.t))&&!titles.includes(nz(n.t)));
