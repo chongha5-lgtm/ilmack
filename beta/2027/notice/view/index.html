@@ -387,7 +387,11 @@ const tagT=n=>n.cat==="기수"?((n.gisu||((n.of||"").match(/^(\d+)회/)||[])[1])
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.`);
 const qid=new URLSearchParams(location.search).get("id");const n=window.NEWS.find(x=>x.id&&x.id===qid)||window.NEWS[+qid];
-const mapUrl=n=>"https://map.kakao.com/link/search/"+encodeURIComponent(n.addr||n.place||"");
+/* 지도 보기: 주소를 아는 장소에만 단추를 보입니다. 이사 등으로 주소가 정해지면 아래 KNOWN에 한 줄만 넣으세요. 예) [/사무국/,"제주시 ○○로 12"] */
+const KNOWN=[[/모교|제주제일고/,"제주제일고등학교"]];
+const splitPlace=p=>{const m=String(p||"").split(/ \/ (.+)/);return {name:m[0],addr:(m[1]||"").trim()}};
+const mapQ=n=>{const s=splitPlace(n.place);if(n.addr||s.addr)return n.addr||s.addr;for(const k of KNOWN)if(k[0].test(s.name))return k[1];return ""};
+const mapBtn=n=>{const q=mapQ(n);return q?`<a class="mp" href="https://map.kakao.com/link/search/${encodeURIComponent(q)}" target="_blank" rel="noopener">🗺️ 지도 보기</a>`:""};
 if(n&&n.noopen){location.replace("../");}
 const moreHtml=n=>{if(!n.more)return "";const L=(n.photos||[]).slice(0,4);return (L.length?`<div class="pcar"><div class="tr">${L.map(p=>`<img src="${ROOT}${p}" alt="후보 건물 사진">`).join("")}</div><button type="button" class="nv l" aria-label="이전">‹</button><button type="button" class="nv r" aria-label="다음">›</button><span class="ct">1 / ${L.length}</span><p class="hint">옆으로 밀어서 다음 사진을 보세요</p></div>`:"")+n.more.split("\n").map(l=>l.startsWith("## ")?`<h3 style="margin:18px 0 6px;font-size:20px">${esc(l.slice(3))}</h3>`:`<p>${esc(l)}</p>`).join("")};
 const el=document.getElementById("ev");
@@ -401,7 +405,7 @@ el.innerHTML=`<div class="kkbar"><button type="button" class="kk" id="kk">💬 �
 <div class="facts"><div><small>일시</small><b>${fmt(n.date)}${n.time?" "+n.time:""}</b></div><div><small>장소</small><b>${esc(n.place||"추후 안내")}</b></div></div>
 <p><b>${esc(n.sum)}</b></p><p>${esc(n.body)}</p>${moreHtml(n)}
 ${n.agenda?`<p class="ag"><b>안건</b> ${esc(n.agenda)}</p>`:""}${n.doc?`<div class="docw"><b>공문 보기</b><a href="${ROOT}${n.doc}" target="_blank" rel="noopener"><img src="${ROOT}${n.doc}" alt="${esc(n.t)} 공문"></a></div>`:""}
-<div class="big"><div><small>일시</small><b>${fmt(n.date)} (${"일월화수목금토"[new Date(n.date).getDay()]})${n.time?"<br>"+n.time:""}</b></div><div><small>장소</small><b>${esc(n.place||"추후 안내")}</b>${n.place?`<a class="mp" href="${mapUrl(n)}" target="_blank" rel="noopener">🗺️ 지도 보기</a>`:""}</div></div>
+<div class="big"><div><small>일시</small><b>${fmt(n.date)} (${"일월화수목금토"[new Date(n.date).getDay()]})${n.time?"<br>"+n.time:""}</b></div><div><small>장소</small><b>${esc(splitPlace(n.place).name||"추후 안내")}</b>${mapBtn(n)}</div></div>
 <div class="cta">${n.apply?`<a class="p" href="${n.apply}" target="_blank" rel="noopener">${n.applyLabel||"신청·문의"}</a>`:""}<a class="s" href="../">← 공지 게시판</a></div>`}
 
 function shareUrl(){if(n.id)return new URL("../s/"+encodeURIComponent(n.id)+"/",location.href).href;return n.link||"https://chongha5-lgtm.github.io/ilmack/"}
