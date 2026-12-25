@@ -1,0 +1,6 @@
+/* 2027 연습판 모양 확인용 예시 카드 4개(2026-12-25에 화면에서 뺌). 화면에서 읽히지 않는 보관용 파일입니다.
+   다시 보려면 news.js의 window.NEWS 목록 안에 붙여 넣으세요(ex:1 이 "예시" 표시를 켭니다). 사진은 beta/2027/img/ 안에 남아 있습니다. */
+{ex:1,kind:"record",sec:"alumni",cat:"총동문회",date:"2027-01-08",img:"img/fest1.jpg",photos:["img/fest1.jpg","img/fest4.jpg","img/fest5.jpg","img/fest6.jpg"],t:"신년 첫 회장단 회의 (기록 예시)",place:"총동문회 사무국",sum:"끝난 행사는 사진과 후기로 기록합니다.",body:"행사 뒤 사진과 후기가 들어갑니다."},
+{ex:1,kind:"record",sec:"etc",cat:"기타",date:"2027-04-10",img:"img/apr9.jpg",photos:["img/apr9.jpg"],t:"장학기금 기탁 (기록 예시)",place:"총동문회 사무국",sum:"장학과 나눔, 동문 동정, 동호회 모임 소식입니다.",body:"사진과 후기가 들어갑니다."},
+{ex:1,kind:"record",sec:"festival",cat:"축제",date:"2027-03-25",img:"img/fest5.jpg",photos:["img/fest5.jpg","img/fest6.jpg","img/fest4.jpg"],t:"축제 준비 1차 점검 (기록 예시)",place:"총동문회 사무국",sum:"축제 관련 소식(준비·당일·후기)을 한곳에 모읍니다.",body:"축제 준비 과정이 들어갑니다."},
+{ex:1,kind:"record",sec:"alumni",cat:"기수",of:"26회 동기회 신년 하례 및 정기 모임",date:"2027-01-16",img:"img/fest4.jpg",photos:["img/fest4.jpg","img/fest5.jpg","img/fest6.jpg","img/fest1.jpg"],t:"26회 동기회 신년 하례 및 정기 모임 (후기)",place:"제주시 (예시)",sum:"26회 동문들의 새해 첫 만남, 현장 사진입니다.",body:"행사가 끝나면 같은 행사가 기록 카드로 이어집니다. 사진 최대 4장과 짧은 후기가 들어갑니다."}
