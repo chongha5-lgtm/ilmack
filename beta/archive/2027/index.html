@@ -446,7 +446,7 @@ q.addEventListener("input",()=>{const k=q.value.trim().replace(/\s+/g," ");let h
 /* 구글시트 연동: '[미르] 자료실 공개용 합계' 시트의 '공개 숫자' 탭을 웹에 게시(CSV)한 주소를 SHEET_CSV에 넣으면 숫자가 시트 값으로 바뀝니다.
    - 시트의 '공개' 칸이 O인 줄만 반영합니다. 키 칸 이름(data-k 숫자, data-t 글)이 화면과 같아야 합니다.
    - 주소가 비어 있거나 읽기 실패하면, 마지막으로 읽었던 값(이 기기에 저장)을, 그것도 없으면 위에 적힌 숫자를 그대로 보여 줍니다. */
-(function(){var SHEET_CSV="";if(!SHEET_CSV)return;var LS="ilmack_archive_sheet_v1";
+(function(){var SHEET_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vR0Tx2Kbs7qLjjzcG45QXkug4oNwf_gnRLVDJl9qZ3Unz9br9hbgoVlEKuiMnbSP440BGtfW4bR8zb4/pub?gid=468104371&single=true&output=csv";if(!SHEET_CSV)return;var LS="ilmack_archive_sheet_v1";
 function parse(t){var rows=[],r=[],c="",q=false,i,ch;t=t.replace(/^\uFEFF/,"");
 for(i=0;i<t.length;i++){ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
 else if(ch==='"')q=true;else if(ch===","){r.push(c);c=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);c="";rows.push(r);r=[]}else c+=ch}
