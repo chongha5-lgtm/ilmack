@@ -157,7 +157,7 @@ const card=(c,i)=>c.m?`<button type="button" class="vc ${c.big?'big':''}" data-m
 :`<button type="button" class="vc ${c.big?'big':''}" data-y="${c.yt}"><span class="pi"><img src="${R}${c.img}" alt=""><span class="vb">▶ 보기</span></span><span class="pt"><small>${c.d||''}</small><b>${c.t}</b></span></button>`;
 const fill=(id,a)=>document.getElementById(id).innerHTML=a.map(card).join("");
 fill("r1",[{big:1,m:"films/hist.mp4",img:"2027/films/hist.jpg",t:"一脈 역사관 통합 다큐멘터리",d:"약 3분 35초 · 감상용 V1 (연습판 시험)"}]);
-fill("r2",[{yt:"BjtchmhLby4",img:"2027/films/ours1.jpg",t:"우리들의 一脈 1편 (1회~19회)",d:"1편 · 유튜브"},{yt:"HH6kkIwOaaU",img:"2027/films/ours2.jpg",t:"우리들의 一脈 2편 (20회~29회 용맥회)",d:"2편 · 유튜브"},{ph:"준비 중",t:"우리들의 一脈 3편 (30회~39회 청맥회)",d:"준비 중"},{ph:"준비 중",t:"우리들의 一脈 4편 (40회 이후)",d:"준비 중"}]);
+fill("r2",[{yt:"BjtchmhLby4",img:"2027/films/ours1.jpg",t:"우리들의 一脈 1편 (1회~19회)",d:"1편 · 유튜브"},{yt:"HH6kkIwOaaU",img:"2027/films/ours2.jpg",t:"우리들의 一脈 2편 (20회~29회 용맥회)",d:"2편 · 유튜브"},{ph:"준비 중",t:"우리들의 一脈 3편 (30회~39회 청맥회)",d:"준비 중"},{ph:"준비 중",t:"우리들의 一脈 4편 (40회부터)",d:"준비 중"}]);
 const Y=[
 {m:"films/y2026.mp4",img:"2027/films/y2026.jpg",t:"2026 一脈 영상집 (업데이트 중)",d:"2026년 1월~12월 · 약 7분 23초"},
 {m:"../vid/y2025.mp4",img:"vid/y2025.jpg",t:"2025 一脈 영상집",d:"2025년 1월~12월 · 7분 35초 · 제작 17회 고종익"},
