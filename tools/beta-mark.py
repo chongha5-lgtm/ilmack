@@ -9,6 +9,9 @@ import sys
 
 SITE = "https://chongha5-lgtm.github.io/ilmack/"
 START, END = "<!--BETA-->", "<!--/BETA-->"
+# 2027 연도 단추: 연습판에만 보이게 감싼 구간. 2027 본판을 열 때 Y27_OPEN = True 로 바꾸면 본판에도 남음
+Y27_START, Y27_END = "<!--Y27-->", "<!--/Y27-->"
+Y27_OPEN = False
 LINK_MARK = 'data-beta-link="1" '
 
 HEAD = START + '<meta name="robots" content="noindex,nofollow">' + END
@@ -26,7 +29,9 @@ def write(p, h):
     open(p, "w", encoding="utf-8").write(h)
 
 
-def strip(h):
+def strip(h, y27=True):
+    if y27 and not Y27_OPEN:
+        h = re.sub(re.escape(Y27_START) + ".*?" + re.escape(Y27_END), "", h, flags=re.S)
     h = re.sub(re.escape(START) + ".*?" + re.escape(END), "", h, flags=re.S)
     # 베타용으로 바꾼 링크를 공개 주소로 되돌림
     h = re.sub(LINK_MARK + r'href="(?:\.\./)?(' + "|".join(SUB) + r')/"',
@@ -35,7 +40,7 @@ def strip(h):
 
 
 def add(h, is_sub):
-    h = strip(h)
+    h = strip(h, y27=False)
     h = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + HEAD, h, count=1)
     i = h.rfind("</body>")
     h = h[:i] + BADGE + h[i:] if i >= 0 else h + BADGE
