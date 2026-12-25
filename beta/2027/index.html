@@ -492,10 +492,17 @@ const APPS_URL="https://script.google.com/macros/s/AKfycbwEbonOBjYDCrJOlLtxQR6lD
 window.tagT=n=>n.cat==="기수"?((n.gisu||((n.of||"").match(/^(\d+)회/)||[])[1])?(n.gisu||(n.of.match(/^(\d+)회/)||[])[1])+"회":"기수"):n.cat;
 const ex=n=>n.ex?'<span class="ex">예시</span>':"";
 const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.`);
-const nImg=n=>n.cn?`<div class="ph27 sq"><img loading="lazy" src="${ROOT}${n.cn}" alt=""></div>`:n.img?`<div class="ph27"><img loading="lazy" src="${ROOT}${n.img}" alt="">${n.photos&&n.photos.length>1?`<span class="cnt">사진 ${Math.min(n.photos.length,4)}장</span>`:""}</div>`:`<div class="noph" aria-hidden="true">一脈</div>`;
+const SRC=p=>/^data:image\/jpeg;base64,/.test(p)?p:ROOT+p;
+const nImg=n=>n.cn?`<div class="ph27 sq"><img loading="lazy" src="${ROOT}${n.cn}" alt=""></div>`:n.img?`<div class="ph27"><img loading="lazy" src="${SRC(n.img)}" alt="">${(n.n||(n.photos&&n.photos.length)||0)>1?`<span class="cnt">사진 ${Math.min(n.n||n.photos.length,4)}장</span>`:""}</div>`:`<div class="noph" aria-hidden="true">一脈</div>`;
 const meta=n=>`<div class="bd"><span class="date">${fmt(n.date)} <span class="tag t-${n.cat}">${tagT(n)}</span>${ex(n)}</span><h3>${esc(n.t)}</h3></div>`;
 const NOOPEN='<span style="display:block;padding:0 14px 12px;color:var(--soft);font-size:15px">자세한 내용은 회원 단톡방 공고문 참고</span>';
 const card=n=>n.kind==="notice"&&n.noopen?`<div class="card" style="cursor:default" aria-label="${esc(n.t)}">${nImg(n)}${meta(n)}${n.agenda?`<span style="display:block;padding:0 14px 6px;font-size:15px"><b>안건</b> ${esc(n.agenda)}</span>`:""}${NOOPEN}</div>`:n.kind==="notice"?`<a class="card" href="notice/view/?id=${encodeURIComponent(n.id||N.indexOf(n))}" target="_blank" rel="noopener" aria-label="${esc(n.t)} (새 창에서 열림)">${nImg(n)}${meta(n)}</a>`:`<article class="card" tabindex="0" role="button" data-id="${N.indexOf(n)}" aria-label="${esc(n.t)} 사진 보기">${nImg(n)}${meta(n)}</article>`;
+/* 시트 글의 사진: 스크립트가 승인된 후기의 사진만 data 주소로 건네줍니다. 못 불러오면 一脈 글씨 그대로 */
+const photoCache={};
+const getPhoto=(n,i)=>{const k=n.r+"."+i;return photoCache[k]||(photoCache[k]=fetch(APPS_URL+"?photo="+k,{redirect:"follow"}).then(r=>r.json()).then(j=>{if(!j||!j.ok||!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(j.data||""))throw 0;return j.data}).catch(()=>{delete photoCache[k];return null}))};
+function setCover(n){const el=document.querySelector('[data-id="'+N.indexOf(n)+'"]');if(el&&el.firstElementChild)el.firstElementChild.outerHTML=nImg(n)}
+function loadCover(n){if(!n.n||n.img)return;getPhoto(n,1).then(d=>{if(d){n.img=d;n.photos=[d];setCover(n)}})}
+function loadAll(n){if(!n.n||n.all)return;n.all=1;Promise.all([1,2,3,4].slice(0,n.n).map(i=>getPhoto(n,i))).then(a=>{const ok=a.filter(Boolean);if(ok.length&&ok.length>(n.photos||[]).length){n.photos=ok;n.img=ok[0];if(dlg.open&&dlg.dataset.cur===n.sid)openItem(n);setCover(n)}else n.all=0})}
 function draw(){
 const up=N.filter(n=>n.kind==="notice"&&n.date>=today).sort((a,b)=>a.date<b.date?-1:1);
 const rec=sec=>N.filter(n=>n.kind==="record"&&n.sec===sec&&(!window.SIM||n.date<=today)).sort((a,b)=>a.date<b.date?1:-1);
@@ -529,39 +536,46 @@ draw();
    밖에서 들어온 글이므로 글자로만 다루고(esc), 이름·연락처·코드는 내려받지도 않습니다. */
 (function(){
  const nz=t=>String(t||"").replace(/[\s.,·]/g,"").toLowerCase();
- const hash=t=>{let h=5381;for(const c of t)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
+ const hash=t=>{let h=5381;for(let k=0;k<t.length;k++)h=((h<<5)+h+t.charCodeAt(k))>>>0;return h.toString(36)};const nm=t=>String(t||"").replace(/\s+/g," ").trim();
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),8000);
  fetch(APPS_URL,{redirect:"follow",signal:ctl.signal}).then(r=>r.json()).then(j=>{
   clearTimeout(tm);
   const have=N.map(n=>n.date+"|"+nz(n.t)),titles=N.map(n=>nz(n.t));
   const add=((j&&j.items)||[]).slice(0,40).filter(i=>i&&i.kind==="행사 후기"&&/^\d{4}-\d{2}-\d{2}$/.test(String(i.date))&&String(i.title||"").trim()).map(i=>{
    const g=String(i.group||"").slice(0,60),m=g.match(/^(\d{1,2})\s*회/),w=String(i.where||"");
-   return {sid:"sh-"+hash(i.date+i.title),kind:"record",sec:"alumni",cat:m?"기수":"총동문회",gisu:m?+m[1]:undefined,date:String(i.date),t:String(i.title).slice(0,120),place:String(i.place||"").slice(0,100),sum:String(i.summary||"").slice(0,1500),body:String(i.record||"").slice(0,800),fromSheet:1};
+   const ti=nm(i.title).slice(0,120),sid="sh-"+hash(String(i.date)+ti);return {id:sid,sid:sid,kind:"record",sec:"alumni",cat:m?"기수":"총동문회",gisu:m?+m[1]:undefined,date:String(i.date),t:ti,place:String(i.place||"").slice(0,100),sum:String(i.summary||"").slice(0,1500),body:String(i.record||"").slice(0,800),fromSheet:1,grp:g,r:(Number.isInteger(i.r)&&i.r>1)?i.r:0,n:(Number.isInteger(i.r)&&i.r>1)?Math.max(0,Math.min(4,Number(i.n)||0)):0};
   }).filter(n=>!have.includes(n.date+"|"+nz(n.t))&&!titles.includes(nz(n.t)));
   if(!add.length)return;
   add.forEach(n=>{if(!N.some(x=>x.sid===n.sid))N.push(n)});
   draw();
- }).catch(()=>{clearTimeout(tm)});
+  add.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,6).forEach(loadCover);
+  openR();
+ }).catch(()=>{clearTimeout(tm)}).finally(()=>{if(window.__r&&/^sh-/.test(window.__r)){window.__r=null;try{history.replaceState(null,"",location.pathname+location.hash)}catch(_){}}});
 })();
 const dlg=document.getElementById("dlg");
+function openItem(n){document.getElementById("dbody").innerHTML=`${n.id&&!n.ex?`<div class="kkbar"><button type="button" class="kk" data-kk="${esc(n.id)}">💬 카톡방에 붙일 글 복사</button></div><p class="kkm" role="status"></p>`:""}${n.photos?`<div class="pcar"><div class="tr">${n.photos.slice(0,4).map(p=>`<img loading="lazy" src="${SRC(p)}" alt="">`).join("")}</div>${n.photos.length>1?`<button type="button" class="nv l" aria-label="이전 사진">‹</button><button type="button" class="nv r" aria-label="다음 사진">›</button><span class="ct">1 / ${Math.min(n.photos.length,4)}</span><div class="gth">${n.photos.slice(0,4).map((p,k)=>`<button type="button" data-i="${k}" aria-label="사진 ${k+1}" aria-current="${k?"false":"true"}"><img loading="lazy" src="${SRC(p)}" alt=""></button>`).join("")}</div><p class="hint">옆으로 밀어서 다음 사진을 보세요</p>`:""}</div>`:""}<span class="tag t-${n.cat}">${tagT(n)}</span>${ex(n)}<h3>${esc(n.t)}</h3><div class="sum"><b>${fmt(n.date)}</b>${n.place?" · "+esc(n.place):""}<br>${esc(n.sum)}</div>${esc(n.body||"").split("\n").map(x=>x.startsWith("## ")?`<h4 class="sec">${x.slice(3)}</h4>`:"<p>"+x+"</p>").join("")}`;if(!dlg.open)dlg.showModal();dlg.dataset.cur=n.sid||"";const tr=document.querySelector(".pcar .tr");if(tr){const ct=document.querySelector(".pcar .ct"),tot=tr.children.length;tr.addEventListener("scroll",()=>{if(ct)ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tot;document.querySelectorAll("#dbody .gth button").forEach((b,k)=>b.setAttribute("aria-current",k===Math.round(tr.scrollLeft/tr.clientWidth)?"true":"false"))});}}
+
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".card[data-id]")){e.preventDefault();e.target.click();}});
 document.addEventListener("click",e=>{const zi=e.target.closest("#dbody .pcar .tr img");if(zi){window.open(zi.src,"_blank","noopener");return}
  const b=e.target.closest("[data-id]");
- if(b){const n=N[+b.dataset.id];document.getElementById("dbody").innerHTML=`${n.id&&!n.ex?`<div class="kkbar"><button type="button" class="kk" data-kk="${esc(n.id)}">💬 카톡방에 붙일 글 복사</button></div><p class="kkm" role="status"></p>`:""}${n.photos?`<div class="pcar"><div class="tr">${n.photos.slice(0,4).map(p=>`<img loading="lazy" src="${ROOT}${p}" alt="">`).join("")}</div>${n.photos.length>1?`<button type="button" class="nv l" aria-label="이전 사진">‹</button><button type="button" class="nv r" aria-label="다음 사진">›</button><span class="ct">1 / ${Math.min(n.photos.length,4)}</span><div class="gth">${n.photos.slice(0,4).map((p,k)=>`<button type="button" data-i="${k}" aria-label="사진 ${k+1}" aria-current="${k?"false":"true"}"><img loading="lazy" src="${ROOT}${p}" alt=""></button>`).join("")}</div><p class="hint">옆으로 밀어서 다음 사진을 보세요</p>`:""}</div>`:""}<span class="tag t-${n.cat}">${tagT(n)}</span>${ex(n)}<h3>${esc(n.t)}</h3><div class="sum"><b>${fmt(n.date)}</b>${n.place?" · "+esc(n.place):""}<br>${esc(n.sum)}</div>${esc(n.body||"").split("\n").map(x=>x.startsWith("## ")?`<h4 class="sec">${x.slice(3)}</h4>`:"<p>"+x+"</p>").join("")}`;dlg.showModal();const tr=document.querySelector(".pcar .tr");if(tr){const ct=document.querySelector(".pcar .ct"),tot=tr.children.length;tr.addEventListener("scroll",()=>{if(ct)ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tot;document.querySelectorAll("#dbody .gth button").forEach((b,k)=>b.setAttribute("aria-current",k===Math.round(tr.scrollLeft/tr.clientWidth)?"true":"false"))});}}
+ if(b){const n=N[+b.dataset.id];openItem(n);if(n.fromSheet)loadAll(n);}
  const tb=e.target.closest("#dbody .gth button");if(tb){const t=document.querySelector("#dbody .pcar .tr");t.scrollTo({left:+tb.dataset.i*t.clientWidth,behavior:"smooth"});return}
  const nv=e.target.closest(".pcar .nv");if(nv){const t=nv.parentNode.querySelector(".tr");t.scrollBy({left:(nv.classList.contains("r")?1:-1)*t.clientWidth,behavior:"smooth"});return}
  const m=e.target.closest("[data-more]");
  if(m){document.getElementById(m.dataset.more+"-more").classList.remove("hide");m.remove();}
  if(e.target.id==="dx"||e.target===dlg)dlg.close();
 });
-const kkRecText=n=>{const wd="일월화수목금토"[new Date(n.date).getDay()];const f=n.date.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>y+". "+(+mo)+". "+(+da)+".");return ["[제주제일고 총동문회 소식]","","제목 : "+n.t,"일시 : "+f+" ("+wd+")","내용 : "+(n.kk||n.sum),"","👉 자세히 보기",new URL("notice/s/"+encodeURIComponent(n.id)+"/",location.href).href].join("\n")};
+const recUrl=n=>n.fromSheet?location.origin+location.pathname+"?r="+encodeURIComponent(n.id):new URL("notice/s/"+encodeURIComponent(n.id)+"/",location.href).href;
+const kkRecText=n=>{const wd="일월화수목금토"[new Date(n.date).getDay()];const f=n.date.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>y+". "+(+mo)+". "+(+da)+".");const pre=n.grp?"["+n.grp+"] ":(n.gisu?"["+n.gisu+"회] ":"");return ["[제주제일고 총동문회 소식]","","제목 : "+pre+n.t,"일시 : "+f+" ("+wd+")",...(n.place?["장소 : "+n.place]:[]),...(n.kk?["내용 : "+n.kk]:[]),"","👉 자세히 보기",recUrl(n)].join("\n")};
 document.addEventListener("click",e=>{const kb=e.target.closest("[data-kk]");if(!kb)return;const n=N.find(x=>x.id===kb.dataset.kk);if(!n)return;const t=kkRecText(n),m=kb.parentNode.nextElementSibling;
 let box=document.getElementById("kkbox");if(!box){box=document.createElement("textarea");box.id="kkbox";box.readOnly=true;box.rows=9;box.setAttribute("aria-label","카톡 소식 글");box.style.cssText="display:block;width:100%;box-sizing:border-box;margin:12px 0 0;padding:12px;border:2px solid var(--line);border-radius:12px;font:16px/1.6 inherit;font-family:inherit;background:#fff;color:#111";m.parentNode.insertBefore(box,m)}
 box.value=t;let ok=false;try{box.focus();box.select();box.setSelectionRange(0,t.length);ok=document.execCommand("copy")}catch(_){}
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).catch(()=>{});
 m.textContent=ok?"복사했어요. 카톡방에 붙여 넣으세요. 글이 안 붙으면 위 글을 길게 눌러 ‘복사’를 눌러 주세요.":"복사가 안 되면 위 글을 길게 눌러 ‘복사’를 눌러 주세요.";
 if(navigator.share&&!document.getElementById("kks")){const x=document.createElement("button");x.type="button";x.id="kks";x.textContent="카톡으로 바로 보내기";x.style.cssText="margin:10px 0 0;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid #191600;background:#fff;color:#191600;font:700 16px inherit;font-family:inherit;cursor:pointer";x.addEventListener("click",()=>navigator.share({text:t}).catch(()=>{}));m.parentNode.insertBefore(x,m.nextSibling)}});
-(function(){const r=new URLSearchParams(location.search).get("r");if(!r)return;const i=N.findIndex(x=>x.id===r);const el=i>=0&&document.querySelector('[data-id="'+i+'"]');if(el){el.click();try{history.replaceState(null,"",location.pathname+location.hash)}catch(_){}}})();
+window.__r=new URLSearchParams(location.search).get("r");
+function openR(){const r=window.__r;if(!r)return false;const i=N.findIndex(x=>x.id===r);const el=i>=0&&document.querySelector('[data-id="'+i+'"]');if(el){el.click();window.__r=null;try{history.replaceState(null,"",location.pathname+location.hash)}catch(_){}return true}return false}
+if(!openR()&&!/^sh-/.test(window.__r||"")){window.__r=null;try{history.replaceState(null,"",location.pathname+location.hash)}catch(_){}}
 </script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px}</style><span id="beta-badge">연습판<small>검토용</small></span><!--/BETA-->
 <script>(function(){var ls=[],secs=[],tick=0;
