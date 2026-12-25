@@ -453,7 +453,7 @@ nav#menu::after{content:"›";position:absolute;right:0;top:0;bottom:0;width:34p
 if(c.saveData||(c.effectiveType&&/^2g|slow-2g/.test(c.effectiveType))){v.remove();var b0=document.querySelector(".nowbar");if(b0)b0.remove();return}
 /* 짧은 영상 9개를 정해진 순서대로 틀어 줍니다. 새 영상은 hero 폴더에 c6.mp4 식으로 넣고 숫자만 늘리면 됩니다 */
 var N=12,i=0,F=[1,2,3,4,5,6,7,8,9,10,11,12];v.volume=.7;
-var T=["제37회 일고인의 밤 · 차돌가 합창","一脈 역사관 · 우리가 기록한 오늘","2025 신년하례회 · 동문회기 전달","38회 관악산 원보훈련 · 축문","백호기 2026 · 세대를 잇는 응원","2026 제45회 일고인 축제의 날","용맥회·청맥회 합동 송년회","축구부 송년회 · 한목소리 자랑가","우리들의 一脈 · 제1부","28회 환갑잔치 · 청춘의 환갑","39회 졸업 30주년 · 후배 사랑","44회 졸업 25주년 · 함께 더한 25년"];
+var T=["제37회 일고인의 밤 · 차돌가 합창","一脈 역사관 · 우리가 기록한 오늘","2025 신년하례회 · 총동문회기 전달","38회 관악산 원보훈련 · 축문","백호기 2026 · 세대를 잇는 응원","2026 제45회 일고인 축제의 날","용맥회·청맥회 합동 송년회","축구부 송년회 · 한목소리 자랑가","우리들의 一脈 · 제1부","28회 환갑잔치 · 청춘의 환갑","39회 졸업 30주년 · 후배 사랑","44회 졸업 25주년 · 함께 더한 25년"];
 function go(){var n=F[i];document.getElementById("ntt").textContent=T[n-1];v.poster="hero/k"+n+".jpg";v.src="hero/k"+n+".mp4";v.muted=sb.textContent.indexOf("끄기")<0;var r=v.play();if(r&&r.catch)r.catch(function(){["click","touchstart","scroll","keydown"].forEach(function(e){addEventListener(e,function(){v.play().catch(function(){})},{once:true,passive:true})})})}
 var sb=document.getElementById("snd");sb.addEventListener("click",function(){v.muted=!v.muted;sb.textContent=v.muted?"🔇 소리 켜기":"🔊 소리 끄기";sb.classList.toggle("on",!v.muted);sb.setAttribute("aria-pressed",!v.muted);if(v.paused)v.play().catch(function(){})});
 v.addEventListener("timeupdate",function(){if(v.duration)document.getElementById("pgb").style.width=(v.currentTime/v.duration*100)+"%"});
@@ -501,7 +501,7 @@ const up=N.filter(n=>n.kind==="notice"&&n.date>=today).sort((a,b)=>a.date<b.date
 const rec=sec=>N.filter(n=>n.kind==="record"&&n.sec===sec&&(!window.SIM||n.date<=today)).sort((a,b)=>a.date<b.date?1:-1);
 const SECS=[
  {id:"notice",t:"알림소식",d:"앞으로 있을 행사와 공지 · 가까운 날짜순",items:up,notice:1},
- {id:"alumni",t:"동문회소식",d:"총동문회와 기수 행사 기록(졸업기념·기수행사)",items:rec("alumni")},
+ {id:"alumni",t:"총동문회소식",d:"총동문회와 기수 행사 기록(졸업기념·기수행사)",items:rec("alumni")},
  {id:"school",t:"모교소식",d:"모교와 함께한 소식",items:rec("school")},
  {id:"etc",t:"기타소식",d:"장학과 나눔 · 동문 동정 · 동호회 모임",items:rec("etc")},
  {id:"festival",t:"축제",d:"일고인 축제의 날 준비부터 후기까지 한곳에",items:rec("festival").concat(up.filter(n=>n.cat==="축제"))}
