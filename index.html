@@ -334,9 +334,20 @@ footer{border-top:0}
 .gal .gct{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.65);color:#fff;font-weight:700;font-size:14px;padding:3px 10px;border-radius:999px}
 .gal .gth{display:grid;grid-template-columns:repeat(4,minmax(0,112px));justify-content:center;gap:6px;padding:8px 0 0;margin:0}.gal .gth button{padding:0;border:2px solid transparent;border-radius:6px;background:none;cursor:pointer;overflow:hidden;opacity:.7}.gal .gth button img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.gal .gth button[aria-current=true]{border-color:var(--gold);opacity:1}
 
-</style></head>
+</style><style id="yearmenu">
+.mast .wrap{position:relative}.mast .yrs{position:relative;opacity:1;font-size:inherit;display:block;order:-1;align-self:center}
+.mast .yrs .yb{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:800 15px/1 inherit;font-family:inherit;cursor:pointer}
+body.fs .mast .yrs .yb{background:#fff;color:#0d2a5c;border-color:#fff}
+.mast .yrs .ym{position:absolute;left:0;top:100%;margin-top:6px;z-index:60;min-width:130px;padding:6px;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:1}
+.mast .yrs .ym[hidden]{display:none}
+.mast .yrs .ym a,body.fs .yrs .ym a{display:flex;justify-content:space-between;gap:14px;min-height:44px;align-items:center;padding:0 16px;border:0;border-radius:10px;background:none;color:#0d2a5c!important;font-weight:800;font-size:16px;text-decoration:none}
+.mast .yrs .ym a[aria-current=page]::after{content:"✓"}
+.mast .yrs .ym a:hover{background:#eef2fb}
+@media(max-width:700px){.mast .mmg{overflow:visible;flex-wrap:wrap;width:100%}}
+</style>
+</head>
 <body>
-<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제32대 · 2026년 송년호</span><div class="mmg"><a class="mm" href="manman/" target="_blank" rel="noopener">만만장학금 현황 보기 ›</a><a class="mm" href="pride/" target="_blank" rel="noopener">자랑스런 일고인 ›</a><button type="button" class="mm" id="y25b" data-f="y2025">2025년 자취 ›</button></div></div></header>
+<header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제32대 · 2026년 송년호</span><div class="mmg"><a class="mm" href="manman/" target="_blank" rel="noopener">만만장학금 현황 보기 ›</a><a class="mm" href="pride/" target="_blank" rel="noopener">자랑스런 일고인 ›</a><span class="yrs" role="navigation" aria-label="연도 고르기"><button type="button" class="yb" aria-haspopup="true" aria-expanded="false" id="yb">2026 <i aria-hidden="true">▾</i></button><span class="ym" id="ym" hidden><a href="2027/">2027</a><a href="./" aria-current="page">2026</a><a href="2025/">2025</a></span></span><button type="button" id="y25b" data-f="y2025" hidden></button></div></div></header>
 <nav id="menu" aria-label="장 바로가기"><div class="wrap"><a href="#greet">인사말</a><a href="#rep">一脈 행사</a><a href="#hist">一脈 역사관</a><a href="#year">한 해 달력</a><a href="#org">총동문회</a><a href="#festival">축제</a><a href="#school">모교와 함께</a><a href="#give">장학과 나눔</a><a href="#grad">졸업기념</a><a href="#class">회별기념</a><a href="#people">기타</a><a href="#pride">자랑스런 일고인</a><a href="#heart">함께한 마음</a><a href="archive/">총동문회 자료실</a></div></nav>
 
 <section class="hero">
@@ -898,5 +909,6 @@ function go(g,i){var t=g.querySelector(".gtr");t.scrollTo({left:i*t.clientWidth,
 document.addEventListener("click",function(e){var n=e.target.closest(".gal .gn");if(n){var g=n.closest(".gal");go(g,Math.max(0,Math.min(g.querySelectorAll(".gs").length-1,cur(g)+(n.classList.contains("r")?1:-1))));return}var b=e.target.closest(".gal .gth button");if(b){go(b.closest(".gal"),+b.dataset.i)}});
 document.addEventListener("scroll",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("gtr"))upd(t.closest(".gal"))},true);
 document.addEventListener("keydown",function(e){if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;var g=document.querySelector("#pop .gal");if(!g||/INPUT|TEXTAREA/.test((e.target||{}).tagName))return;var n=g.querySelectorAll(".gs").length;go(g,Math.max(0,Math.min(n-1,cur(g)+(e.key==="ArrowRight"?1:-1))))});
-})();</script></body>
+})();</script><script id="yearmenu-js">(function(){var b=document.getElementById("yb"),m=document.getElementById("ym");if(!b||!m)return;function c(){m.hidden=true;b.setAttribute("aria-expanded","false");b.lastElementChild.textContent="▾"}b.addEventListener("click",function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",String(o));b.lastElementChild.textContent=o?"▴":"▾"});document.addEventListener("click",function(e){if(!m.contains(e.target))c()});document.addEventListener("keydown",function(e){if(e.key==="Escape")c()})})();</script>
+</body>
 </html>
