@@ -12,12 +12,12 @@
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--blue);color:var(--blue);font-weight:800;text-decoration:none}.tabs a[aria-current=true]{background:var(--blue);color:#fff}
 .sel{display:flex;gap:10px;margin:0 0 14px}.sel select{flex:0 1 calc(50% - 5px);min-height:48px;padding:0 12px;border:2px solid var(--blue);border-radius:12px;background:var(--bg);color:var(--ink);font:700 16px "Noto Sans KR",sans-serif}
 @media(min-width:801px){.sel select{flex:0 0 200px}}
-.list{border-top:2px solid var(--ink)}.row{border-bottom:1px solid var(--line)}.row>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:92px auto 1fr;gap:8px 12px;align-items:center;padding:14px 4px;min-height:56px}.row>summary::-webkit-details-marker{display:none}
+.list{border-top:2px solid var(--ink)}.row{border-bottom:1px solid var(--line)}.row>.rl{color:inherit;text-decoration:none;cursor:pointer;display:grid;grid-template-columns:92px auto 1fr;gap:8px 12px;align-items:center;padding:14px 4px;min-height:56px}.row>.rl:active{background:#f4efe3}
 .dt{color:var(--soft);font-weight:700;font-size:16px}.tg{display:inline-flex;gap:4px}.tag{font-size:14px;font-weight:800;line-height:1;border-radius:7px}.t-제주,.t-재경{color:#fff;padding:5px 10px}.t-제주{background:#0e8290}.t-재경{background:#9a6f12}.t-모임{color:#2459b3;font-size:16px}.t-골프{color:#1c6b48;font-size:16px}.t-경조사{color:#59606e;font-size:16px}
 .ti{font-weight:700;word-break:keep-all}.bodyx{padding:2px 6px 18px 6px;color:var(--ink)}.bodyx p{margin:6px 0}.bodyx .m{color:var(--soft)}.bodyx a.go{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none;margin-top:8px}
 .pg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:22px 0 0}.pg button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px inherit;cursor:pointer}.pg button[aria-current=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .emp{color:var(--soft);padding:24px 4px}#lk{padding:60px 18px;text-align:center}#lk a{font-weight:800;color:var(--blue)}
-@media(max-width:600px){.row>summary{grid-template-columns:auto 1fr;grid-template-areas:"d g" "t t"}.row>summary .dt{grid-area:d}.row>summary .tg{grid-area:g}.row>summary .ti{grid-area:t}}
+@media(max-width:600px){.row>.rl{grid-template-columns:auto 1fr;grid-template-areas:"d g" "t t"}.row>.rl .dt{grid-area:d}.row>.rl .tg{grid-area:g}.row>.rl .ti{grid-area:t}}
 </style></head>
 <body>
 <header class="mast"><div class="w"><b>38 NEWS 게시판</b><a href="../">← 38회방으로</a></div></header>
@@ -41,10 +41,8 @@ function all(){return N.map(function(n,i){n._i=i;return n}).filter(function(n){r
 function mk(k,list,tx,cur,L){var has=L.filter(function(l){return list.some(function(n){return(k==="r"?n.reg:n.cat)===l})});return has.length<2?"":'<select data-k="'+k+'" aria-label="'+tx+' 고르기"><option value="">'+tx+' 전체</option>'+has.map(function(l){return'<option'+(cur===l?" selected":"")+'>'+l+'</option>'}).join("")+'</select>'}
 function render(){
  var base=all(),L=base.filter(function(n){return(!R||n.reg===R)&&(!C||n.cat===C)}),pages=Math.max(1,Math.ceil(L.length/PER));if(P>pages)P=pages;
- var rows=L.slice((P-1)*PER,P*PER).map(function(n){var b="";if(n.time)b+='<p><span class="m">시간</span> '+esc(n.time)+'</p>';if(n.place)b+='<p><span class="m">장소</span> '+esc(String(n.place).replace(/\s*\(예시\)/,""))+'</p>';if(n.sum)b+='<p>'+esc(n.sum)+'</p>';if(n.body)b+='<p>'+esc(n.body)+'</p>';
-  var lk=n.sec==="alumni"?"":(n.youtube||n.drive);if(lk&&/^https:\/\//.test(lk))b+='<a class="go" href="'+esc(lk)+'" target="_blank" rel="noopener">영상 보기 ›</a> ';
-  b+='<a class="go" href="../?n='+n._i+'">'+(n.apply&&n.cat!=="경조사"?"38회방에서 보기·참가신청 ›":"38회방에서 자세히 보기 ›")+'</a>';
-  return'<details class="row"><summary><span class="dt">'+fmt(n.date)+'</span><span class="tg"><span class="tag t-'+n.reg+'">'+n.reg+'</span><span class="tag t-'+n.cat+'">'+n.cat+'</span></span><span class="ti">'+esc(n.t)+(n.ex?' <small style="color:var(--soft)">(예시)</small>':"")+'</span></summary><div class="bodyx">'+b+'</div></details>'}).join("");
+ var rows=L.slice((P-1)*PER,P*PER).map(function(n){
+  return'<div class="row"><a class="rl" href="../?n='+n._i+'&b='+S+'"><span class="dt">'+fmt(n.date)+'</span><span class="tg"><span class="tag t-'+n.reg+'">'+n.reg+'</span><span class="tag t-'+n.cat+'">'+n.cat+'</span></span><span class="ti">'+esc(n.t)+(n.ex?' <small style="color:var(--soft)">(예시)</small>':"")+'</span></a></div>'}).join("");
  var pg="";if(pages>1)for(var i=1;i<=pages;i++)pg+='<button type="button" data-p="'+i+'"'+(i===P?' aria-current="true"':"")+'>'+i+'</button>';
  app.innerHTML='<h1>소식 게시판</h1><div class="tabs">'+TABS.map(function(t){return'<a href="?s='+t[0]+'"'+(t[0]===S?' aria-current="true"':"")+'>'+t[1]+'</a>'}).join("")+'</div>'+(function(){var h=mk("r",base,"지역",R,SR)+mk("c",base,"종류",C,SL[S]);return h?'<div class="sel">'+h+'</div>':""})()+'<div class="list">'+(rows||'<p class="emp">소식이 아직 없어요.</p>')+'</div>'+(pg?'<div class="pg" role="navigation" aria-label="쪽">'+pg+'</div>':"");
 }

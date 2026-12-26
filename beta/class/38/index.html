@@ -593,10 +593,10 @@ fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(docume
 <footer><div class="wrap"><span>발행 38회 동기회 · 제주제일고등학교 총동문회</span></div></footer>
 <dialog id="dlg"><div class="dh"><b>자세히 보기</b><button type="button" id="dx">닫기 ✕</button></div><div class="db" id="dbody"></div></dialog>
 <script>window.ROOT="../../";</script>
-<script src="class.js?v=9"></script>
+<script src="class.js?v=10"></script>
 <script>(function(){try{var d=JSON.parse(sessionStorage.getItem("cd"+"38")||"null");if(Array.isArray(d)&&d.length)window.NEWS=window.NEWS.concat(d)}catch(e){}})()</script>
 <script>/* 행사 폴더 사진(드라이브 줄인 그림): 저장해 둔 목록을 사진 없는 같은 날짜 행사에 붙입니다. 그림이 안 뜨면 '사진 준비 중'으로 바꿉니다. */
-(function(){try{var m=JSON.parse(sessionStorage.getItem("ev38")||"[]");m.forEach(function(e){window.NEWS.forEach(function(n){if(n.sec==="alumni"&&n.date===e.d&&!(n.photos&&n.photos.length))n.photos=e.ids.map(function(i){return"https://drive.google.com/thumbnail?id="+i+"&sz=w1600"})})})}catch(x){}
+(function(){try{var m=JSON.parse(sessionStorage.getItem("ev38")||"[]");m.forEach(function(e){window.NEWS.forEach(function(n){if(n.sec==="alumni"&&n.date===e.d&&(n.fb||!(n.photos&&n.photos.length)))n.photos=e.ids.map(function(i){return"https://drive.google.com/thumbnail?id="+i+"&sz=w1600"})})})}catch(x){}
 document.addEventListener("error",function(ev){var im=ev.target;if(!im||im.tagName!=="IMG"||!/drive\.google\.com\/thumbnail/.test(im.src))return;var w=im.closest(".ph27");if(w){w.className="ph27 pend";w.innerHTML="<span>사진 준비 중</span>";return}var s=im.parentNode;im.remove();var c=document.querySelector(".pcar");if(c&&!c.querySelector("img")){c.innerHTML='<p class="hint">사진 준비 중입니다</p>'}},true)})()</script>
 <script src="../../2027/sim.js?v=7"></script>
 <script>
@@ -686,7 +686,7 @@ function snUp(g){const w=g.parentNode,l=w.querySelector(".sn.l"),r=w.querySelect
 document.addEventListener("scroll",e=>{if(e.target.classList&&e.target.classList.contains("slide"))snUp(e.target)},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-sl]");if(!b)return;const g=b.parentNode.querySelector(".slide");g.scrollBy({left:+b.dataset.sl*(g.clientWidth+10),behavior:"smooth"})});
 setTimeout(()=>document.querySelectorAll(".slide").forEach(snUp),400);
-window.__openQ=function(){if(window.__qo||document.body.classList.contains("locked"))return;var q=location.search,m=/[?&]n=(\d+)/.exec(q),r=/[?&]r=([0-9a-z]+)/.exec(q),k=-1;if(r)for(var i=0;i<N.length;i++)if(rid38(N[i])===r[1]){k=i;break}if(m&&N[+m[1]])k=+m[1];if(k<0)return;window.__qo=1;var sp=document.createElement("span");sp.dataset.id=k;document.body.appendChild(sp);sp.click();sp.remove()};setTimeout(window.__openQ,350);
+window.__openQ=function(){if(window.__qo||document.body.classList.contains("locked"))return;var q=location.search,m=/[?&]n=(\d+)/.exec(q),r=/[?&]r=([0-9a-z]+)/.exec(q),k=-1;if(r)for(var i=0;i<N.length;i++)if(rid38(N[i])===r[1]){k=i;break}if(m&&N[+m[1]])k=+m[1];if(k<0)return;window.__qo=1;var sp=document.createElement("span");sp.dataset.id=k;document.body.appendChild(sp);sp.click();sp.remove();var bb=/[?&]b=(notice|alumni|etc)(&|$)/.exec(q);if(bb)document.getElementById("dlg").addEventListener("close",function(){location.replace("board/?s="+bb[1])},{once:true})};setTimeout(window.__openQ,350);
 const mapQ=q=>"https://map.kakao.com/link/search/"+encodeURIComponent(q);
 const golfBox=n=>{const g=n.golf,r=[];
  if(g.addr)r.push(["골프장 주소",`${esc(g.addr)} <a class="mp" href="${mapQ(g.addr)}" target="_blank" rel="noopener">지도 보기</a>`]);
