@@ -574,7 +574,7 @@ const applyBox=(n,msg)=>{const a=n.apply,L=a.list||[],lg=a.log||[],c=L.length,k=
  <div class="apn"><span><b>참석 ${c}명</b></span></div>
  <div class="apl">${c?`<ol>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:"<p>아직 신청한 분이 없어요.</p>"}${a.ex&&!a.synced?'<span class="ex">예시</span>':""}
  ${lg.length?`<p class="apg">${lg.map(x=>`${esc(x[0])} 불참 (${esc(x[1])})`).join("<br>")}</p>`:""}
- <p class="apx">이름은 ${n.cat==="골프"?"골프회장":"회장"}과 임원만 볼 수 있어요</p></div>
+</div>
  <form class="apf" onsubmit="return false"><label>이름 *<input class="apin" type="text" maxlength="20" autocomplete="off" placeholder="예) 홍길동"></label>
  <div class="apbt"><button type="button" class="apgo" data-ap="yes"${a.closed?" disabled":""}>신청</button><button type="button" class="apgo ghost" data-ap="no">불참</button></div><p class="apm" role="status">${a.closed?"신청 마감일이 지났어요. 불참은 계속 누를 수 있어요.":""}${msg?esc(msg):""}</p></form></div>`};
 const apSet=(n,j)=>{const a=n.apply;a.list=j.list||[];a.log=j.log||[];a.closed=!!j.closed;if(j.deadline)a.deadline=j.deadline;a.synced=1};
