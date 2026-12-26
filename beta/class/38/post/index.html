@@ -362,7 +362,7 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 .board .row b{font-size:17px}.board .row .dd{font-weight:700;color:var(--red)}.board .row .ar{color:var(--soft);transition:transform .2s}.board .row[aria-expanded=true] .ar{transform:rotate(180deg)}
 .board .pn{padding:4px 8px 18px 6px}.board .pn .sum{background:var(--card);border-left:4px solid var(--gold);padding:10px 14px;margin:0 0 10px}.board .pn p{margin:8px 0}
 @media(max-width:700px){.board .row{grid-template-columns:1fr 24px;grid-template-areas:"d a" "t t"}.board .row .dd{grid-area:d}.board .row .tag{display:none}.board .row b{grid-area:t}.board .row .ar{grid-area:a}}
-</style></head>
+</style><style id="slim">.kk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 20px}.kk p{margin:6px 0;color:var(--soft)}.kk textarea{min-height:90px;margin-top:6px}.kk .sec{margin-top:10px;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-weight:700;font-size:17px}#kkR{font-weight:700;color:#1c6b48}#more{margin:22px 0 0;border:1px solid var(--line);border-radius:14px;background:#fff}#more>summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:8px;padding:0 16px;font-weight:700;font-size:18px;color:var(--blue);list-style:none}#more>summary::-webkit-details-marker{display:none}#more[open]>summary{border-bottom:1px solid var(--line)}#more .mbody{padding:0 16px 16px}#more small{font-weight:400;color:var(--soft)}</style></head>
 <style>
 .empty-note{margin:0;color:var(--soft)}
 .ex{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;vertical-align:middle}
@@ -400,62 +400,59 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <section class="band"><div class="wrap fm">
 <h1 style="font-size:clamp(28px,4vw,38px)">38회 소식 올리기</h1>
 <div class="guide"><p style="font-size:1.12em"><b>여기에 올린 글은 <u>38회방</u>에만 나와요.</b><br>사무국이 확인한 뒤 올라가고, 끝나면 38회방으로 돌아갑니다.</p>
-<p><b>📷 임원용 화면이에요</b><br>"올리기 코드"를 받은 임원이 행사 사진(12장까지)과 짧은 글을 올립니다. 골프 공지는 주소·참가비·순서·안내문 그림과 참가신청 받기까지 여기서 한 번에 넣어요.</p></div>
+<p><b>📷 임원용 화면이에요</b><br>꼭 필요한 칸만 먼저 보여요. 더 적고 싶으면 <b>"더 적기"</b>를 눌러요. 카톡 공지가 있으면 맨 위 칸에 붙여넣어 보세요.</p></div>
 <form id="f" novalidate>
+<div class="kk" id="kkBox"><b>💬 카톡 공지 붙여넣기 <small>(선택)</small></b><p>단톡방에 올리던 공지 글을 통째로 붙이면 아래 칸을 채워 드려요. 읽지 못한 칸은 비워 두니, 확인하고 고쳐서 올려 주세요.</p><textarea id="kk" placeholder="여기에 공지 글을 붙여넣기"></textarea><button type="button" id="kkGo" class="sec">칸 채우기</button><p id="kkR" aria-live="polite"></p></div>
 <h2>무엇을 올릴까요</h2>
-<div class="opts" role="group" aria-label="올릴 종류"><label><input type="radio" name="kind" value="review" checked>소식 (끝난 행사)</label><label><input type="radio" name="kind" value="notice">알림 (앞으로 있을 행사, 알릴 내용)</label></div>
+<div class="opts" role="group" aria-label="올릴 종류"><label><input type="radio" name="kind" value="review" checked>소식 (끝난 행사)</label><label><input type="radio" name="kind" value="notice">알림 (앞으로 있을 행사)</label></div>
 <p id="kh" style="color:var(--soft);margin:8px 0 0">끝난 행사의 사진과 짧은 소식을 올립니다. 승인 뒤 소식지 기록에 나옵니다.</p>
-<h2>1. 어떤 소식인가요</h2>
 <div hidden><label><input type="checkbox" name="where" value="총동문회 소식지"></label><label><input type="checkbox" name="where" value="기수 소식지" checked></label></div>
-<div id="rgBox"><p style="margin:0 0 6px"><b>지역을 골라 주세요</b> <small style="color:var(--soft)">(38회방에서 골라 볼 수 있어요)</small></p><div class="opts" id="rgOpts" role="radiogroup" aria-label="지역"></div><p style="margin:12px 0 6px"><b>종류를 골라 주세요</b></p><div class="opts" id="tyOpts" role="radiogroup" aria-label="종류"></div></div>
-<label class="l" for="nm">올리는 분 이름 * <small>(사무국 확인용 · 소식지에는 나오지 않아요)</small></label><input id="nm" type="text" placeholder="예) 홍길동" autocomplete="name">
 <input id="grp" type="hidden" value="38회">
-<h2>2. 행사 내용</h2>
+<div id="rgBox"><p style="margin:18px 0 6px"><b>지역</b></p><div class="opts" id="rgOpts" role="radiogroup" aria-label="지역"></div><p style="margin:12px 0 6px"><b>종류</b></p><div class="opts" id="tyOpts" role="radiogroup" aria-label="종류"></div></div>
 <label class="l" for="dt" id="dtl">행사 날짜 *</label><input id="dt" type="date">
-<label class="l" for="pl">장소</label><input id="pl" type="text" maxlength="40" placeholder="예) ○○식당">
-<label class="l" for="ad">장소 주소 <small>(선택 · 적으면 소식지에 지도 보기 단추가 나와요. 안 적으면 단추가 안 나와요)</small></label><input id="ad" type="text" maxlength="55" placeholder="예) 제주시 ○○로 12">
-<label class="l" for="tt">한 줄 제목 *</label><input id="tt" type="text" placeholder="예) 신년 하례 및 정기 모임">
-<label class="l" for="sm" id="sml">한 줄 소감 <small>(1~2문장)</small></label><textarea id="sm" placeholder="예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다."></textarea>
-<div id="ntBox" hidden><label class="l" for="gT">시간 <small>(선택)</small></label><input id="gT" type="text" maxlength="20" placeholder="예) 저녁 6시 30분"></div>
-<div id="golfBox" hidden><h2>골프 공지 칸 <small style="font-weight:400;color:var(--soft)">(아는 것만 적어요)</small></h2>
+<div id="ntBox" hidden><label class="l" for="gT">시간</label><input id="gT" type="text" maxlength="20" placeholder="예) 낮 12시 30분"></div>
+<label class="l" for="pl">장소</label><input id="pl" type="text" maxlength="40" placeholder="예) 부영CC">
+<label class="l" for="tt">제목 <small id="ttH">(비워 두면 자동으로 정해요)</small></label><input id="tt" type="text" placeholder="예) 신년 하례 및 정기 모임">
+<div id="golfMain" hidden><label class="l" for="gF">참가비</label><input id="gF" type="text" maxlength="60" placeholder="예) 40,000원"></div>
+<div id="apBox" hidden><label style="display:flex;gap:10px;align-items:flex-start;margin-top:16px"><input type="checkbox" id="gAp" checked style="width:26px;height:26px;flex:none;margin-top:2px"><span><b>참가신청 받기</b> (38회방에서 이름만 넣고 신청·불참을 눌러요)</span></label>
+<label class="l" for="gD">신청 마감일 <small>(없으면 비워 두세요)</small></label><input id="gD" type="date"></div>
+<div id="smBox"><label class="l" for="sm" id="sml">한 줄 소감 <small>(1~2문장)</small></label><textarea id="sm" placeholder="예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다."></textarea></div>
+<div id="slotMain"><div id="photoBox"><h2 id="h3">사진 (최대 12장)</h2>
+<label class="drop" id="drop"><b id="dz">여기를 눌러 사진 고르기</b><span>폰은 앨범이나 카메라, PC는 끌어다 놓기도 됩니다</span><span style="color:var(--soft);font-size:14px">가로로 찍은 원본이 가장 좋아요 · 자동으로 크기를 줄여 올려요</span><input id="ph" type="file" accept="image/*" multiple></label>
+<p id="nph" hidden style="color:var(--soft);margin:8px 0 0">안내문 그림은 <b>최대 2장</b>이에요. 나머지 내용은 글로 적어 주세요.</p><div class="thumbs" id="th"></div><p id="cnt" style="color:var(--soft);margin:6px 0 0"></p></div></div>
+<details id="more"><summary>더 적기 ▾ <small id="moreH"></small></summary><div class="mbody">
+<label class="l" for="ad">장소 주소 <small>(적으면 지도 보기 단추가 나와요)</small></label><input id="ad" type="text" maxlength="55" placeholder="예) 제주시 ○○로 12">
+<div id="slotSm"></div>
+<div id="golfBox" hidden><h3 style="margin:18px 0 0;font-size:18px">골프 공지 칸 <small style="font-weight:400;color:var(--soft)">(아는 것만 적어요)</small></h3>
 <label class="l" for="gA">골프장 주소</label><input id="gA" type="text" maxlength="80" placeholder="예) 제주특별자치도 서귀포시 남원읍 남조로 960">
-<label class="l" for="gF">참가비</label><input id="gF" type="text" maxlength="60" placeholder="예) 30,000원">
 <label class="l" for="gG">그린피·카트비</label><input id="gG" type="text" maxlength="80" placeholder="예) 그린피 ○○원 · 카트비 ○○원">
 <label class="l" for="gM">식사</label><input id="gM" type="text" maxlength="80" placeholder="예) 조식 제공 · 라운드 후 석식">
 <label class="l" for="gP">시상 <small>(쉼표로 나눠 적어요)</small></label><input id="gP" type="text" maxlength="120" placeholder="예) 메달리스트, 신페리오 1~3위, 니어, 롱기">
-<label class="l" for="gO">행사 순서 <small>(한 줄에 하나: 시간 내용 / 장소)</small></label><textarea id="gO" maxlength="600" placeholder="07:30 집결 / 클럽하우스&#10;08:00 티오프&#10;13:00 시상식 / 식당"></textarea>
-<p style="color:var(--soft);margin:8px 0 0">안내문 그림이 있으면 아래 <b>그림 칸</b>에 올려 주세요 (최대 2장).</p></div>
-<div id="apBox" hidden><h2>참가신청</h2><label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px"><input type="checkbox" id="gAp" checked style="width:26px;height:26px;flex:none;margin-top:2px"><span><b>참가신청 받기</b> (38회방에서 이름으로 신청·불참을 눌러요)</span></label>
-<label class="l" for="gD">신청 마감일 <small>(없으면 비워 두세요)</small></label><input id="gD" type="date">
-</div>
-<div id="rcBox"><label class="l" for="rc">기록 <small>(선택 · 대회라면 우승·메달리스트·니어·롱기 등)</small></label><textarea id="rc" placeholder="예) 우승 ○○○, 메달리스트 ○○○, 니어 ○○○, 롱기 ○○○"></textarea></div>
-<div id="photoBox"><h2 id="h3">3. 사진 (최대 12장)</h2>
-<label class="drop" id="drop"><b id="dz">여기를 눌러 사진 고르기</b><span>폰은 앨범이나 카메라, PC는 끌어다 놓기도 됩니다</span><span style="color:var(--soft);font-size:14px">가로로 찍은 원본이 가장 좋아요 · 글씨나 날짜가 없는 사진 권장 · 자동으로 크기를 줄여 올려요</span><input id="ph" type="file" accept="image/*" multiple></label>
-<p id="nph" hidden style="color:var(--soft);margin:8px 0 0">안내문 그림은 <b>최대 2장</b>이에요. 나머지 내용은 글로 적어 주세요.</p><div class="thumbs" id="th"></div><p id="cnt" style="color:var(--soft);margin:6px 0 0"></p>
-<label class="l" for="yt">영상 주소 <small>(구글드라이브 링크 또는 유튜브 주소, 선택)</small></label><input id="yt" type="url" placeholder="https://drive.google.com/... 또는 https://www.youtube.com/...">
-<p style="color:var(--soft);margin:6px 0 0">영상 파일은 여기에 올리지 못해요. 기수 구글드라이브 폴더에 올린 뒤 링크를 적어 주세요. 유튜브에 올렸다면 유튜브 주소를 적어도 돼요. (둘 다 있으면 유튜브로 보여 드려요.)</p></div>
-<!-- 부고는 2026-12-23에 일단 뺌. 되살리려면: 위 종류 라벨을 "경조사 (결혼·부고 알림)"로, 안내 문구와 결과 문구에 "조사(부고)·유족 동의"를 다시 넣으면 됩니다. -->
-<div id="famBox" hidden><h2>3. 온라인 주소</h2>
-<label class="l" for="on">온라인 주소 <small>(모바일 청첩장 링크, 선택)</small></label><input id="on" type="url" placeholder="https://...">
-<p style="color:var(--soft);margin:6px 0 0">이름·날짜·장소만 적어 주세요. <b>계좌번호와 전화번호는 적지 않아요.</b> 계좌와 연락처는 온라인 청첩장 페이지에서 확인하게 됩니다. 날짜가 지나면 소식지에서 저절로 내려갑니다.</p></div>
-<h2>4. 확인</h2>
+<label class="l" for="gO">행사 순서 <small>(한 줄에 하나: 시간 내용 / 장소)</small></label><textarea id="gO" maxlength="600" placeholder="07:30 집결 / 클럽하우스&#10;08:00 티오프&#10;13:00 시상식 / 식당"></textarea></div>
+<div id="rcBox"><label class="l" for="rc">기록 <small>(대회라면 우승·메달리스트·니어·롱기 등)</small></label><textarea id="rc" placeholder="예) 우승 ○○○, 메달리스트 ○○○, 니어 ○○○, 롱기 ○○○"></textarea></div>
+<div id="slotPh"></div>
+<div id="ytBox"><label class="l" for="yt">영상 주소 <small>(구글드라이브 링크 또는 유튜브 주소)</small></label><input id="yt" type="url" placeholder="https://drive.google.com/... 또는 https://www.youtube.com/...">
+<p style="color:var(--soft);margin:6px 0 0">영상 파일은 여기에 올리지 못해요. 기수 구글드라이브 폴더에 올린 뒤 링크를 적어 주세요.</p></div>
+<div id="famBox" hidden><label class="l" for="on">온라인 주소 <small>(모바일 청첩장 링크)</small></label><input id="on" type="url" placeholder="https://..."><p style="color:var(--soft);margin:6px 0 0"><b>계좌번호와 전화번호는 적지 않아요.</b></p></div>
 <label class="l" for="ct" id="ctl">연락처 <small>(사무국 확인용 · 소식지에는 나오지 않아요)</small></label><input id="ct" type="tel" placeholder="010-0000-0000">
-<label class="l" for="cd">올리기 코드 *</label><input id="cd" type="text" placeholder="기수 회장·임원께 알려 드린 코드 (예: 34-1234)" autocomplete="off">
-<p style="color:var(--soft);margin:6px 0 0">기수별 올리기 코드는 사무국으로 문의해 주세요.</p>
-<p style="color:var(--soft);margin:8px 0 0">보내 주신 이름과 연락처는 사무국이 확인하는 데만 쓰고 소식지에는 나오지 않습니다. 필요한 기간만 보관한 뒤 지우며, 일찍 지워 달라고 하시면 사무국에 말씀해 주세요.</p>
-<div class="agree" style="display:block"><b>✅ 동의 (모두 체크해 주세요)</b>
-<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="ag" style="width:26px;height:26px;flex:none;margin-top:2px"><span id="agt">사진 속 동문들께 소식지와 SNS에 싣는 것을 미리 알리고 동의를 받았습니다.</span></label>
-<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="ag2" style="width:26px;height:26px;flex:none;margin-top:2px"><span>올린 사진과 글은 총동문회의 기록과 홍보(소식지·영상·SNS 등)에 쓰일 수 있음에 동의합니다.</span></label></div>
+</div></details>
+<h2>확인</h2>
+<label class="l" for="nm">올리는 분 이름 * <small>(사무국 확인용 · 이 폰에 기억해 둬요)</small></label><input id="nm" type="text" placeholder="예) 홍길동" autocomplete="name">
+<label class="l" for="cd">올리기 코드 *</label><input id="cd" type="text" placeholder="기수 회장·임원께 알려 드린 코드" autocomplete="off">
+<label style="display:flex;gap:10px;align-items:center;margin-top:10px"><input type="checkbox" id="rmc" style="width:24px;height:24px;flex:none"><span>이 폰에서는 코드 기억하기 <small style="color:var(--soft)">(다음부터 안 적어도 돼요)</small></span></label>
+<p style="color:var(--soft);margin:8px 0 0">코드는 사무국으로 문의해 주세요. 보내 주신 이름과 연락처는 사무국이 확인하는 데만 쓰고 소식지에는 나오지 않습니다.</p>
+<div class="agree" style="display:block"><b>✅ 동의</b>
+<label id="agL" hidden style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="ag" style="width:26px;height:26px;flex:none;margin-top:2px"><span id="agt">사진 속 동문들께 소식지와 SNS에 싣는 것을 미리 알리고 동의를 받았습니다.</span></label>
+<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="ag2" style="width:26px;height:26px;flex:none;margin-top:2px"><span>올린 글과 사진은 총동문회의 기록과 홍보(소식지·영상·SNS 등)에 쓰일 수 있음에 동의합니다.</span></label></div>
 <button type="submit" class="go">올리기</button><p class="err" id="er" role="alert"></p>
 </form>
 <div class="res" id="rs" hidden><b id="rst">접수 결과</b> <span id="rsn"></span><ol id="rl"></ol><p id="sum" style="margin:10px 0 0;color:var(--soft)"></p></div>
 </div></section>
 <section class="band" style="background:var(--card)"><div class="wrap fm">
-<h2 style="margin-top:0">사용 방법 (4단계)</h2>
-<ol class="how"><li><b>종류 고르기</b><br>끝난 행사는 "소식", 앞으로 있을 행사와 알릴 내용은 "알림"을 눌러요.</li>
-<li><b>글 쓰기</b><br>몇 회 / 모임 이름, 날짜, 장소, 한 줄 제목과 소감을 적어요. 별표(*) 칸만 채우면 돼요.</li>
-<li><b>사진 고르기</b><br>"여기를 눌러 사진 고르기"를 누르고 폰 앨범에서 고르세요. 크기는 저절로 줄어요. 영상은 구글드라이브 기수 폴더에 올린 뒤 링크(또는 유튜브 주소)만 적어 주세요.</li>
-<li><b>확인하고 올리기</b><br>올리기 코드를 적고, 동의 두 가지를 체크한 뒤 "올리기"를 눌러요.</li></ol>
+<h2 style="margin-top:0">사용 방법 (3단계)</h2>
+<ol class="how"><li><b>종류 고르기</b><br>끝난 행사는 "소식", 앞으로 있을 행사는 "알림"을 눌러요. 카톡 공지는 맨 위 칸에 붙여넣으면 칸이 채워져요.</li>
+<li><b>날짜·장소·제목</b><br>별표(*) 칸과 보이는 칸만 채우면 돼요. 제목을 비우면 자동으로 정해져요.</li>
+<li><b>확인하고 올리기</b><br>이름과 올리기 코드를 적고 "올리기"를 눌러요. 사진을 넣었다면 동의 체크도 해 주세요.</li></ol>
 </div></section>
 <script>
 /* 저장 연결: 구글 Apps Script 웹앱 주소. 접수하면 실제로 시트에 저장됩니다. */
@@ -463,7 +460,7 @@ const APPS_URL="https://script.google.com/macros/s/AKfycbwEbonOBjYDCrJOlLtxQR6lD
 const files=[];const MAXALL=4,MAXCLS=12,wh=()=>[...document.querySelectorAll("input[name=where]")],whOn=n=>{const b=wh().find(i=>i.value.indexOf(n)>=0);return !!b&&b.checked&&b.closest("label").style.display!=="none"};const MAX=()=>document.querySelector("input[name=kind]:checked").value==="notice"?2:(whOn("기수")?MAXCLS:MAXALL);const $=id=>document.getElementById(id);
 function shrink(f,sm){return new Promise(res=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const m=sm?1280:1600,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(u);const fr=new FileReader();fr.onload=()=>res({url:URL.createObjectURL(b),size:b.size,name:f.name,data:fr.result});fr.readAsDataURL(b)},"image/jpeg",sm?.8:.85)};im.onerror=()=>res(null);im.src=u})}
 async function add(list){let bad=0;for(const f of list){if(files.length>=MAX()){$("er").textContent=MAX()===2?"알림의 그림은 최대 2장까지 올릴 수 있어요.":MAX()>4?"사진은 최대 12장까지 올릴 수 있어요.":"사진은 최대 4장까지 올릴 수 있어요. (기수 소식지를 함께 고르면 12장까지 올릴 수 있어요)";break}if(!/^image\//.test(f.type)){bad++;continue}const o=await shrink(f,files.length>=4);if(o)files.push(o);else bad++}draw();if(bad)$("er").textContent="사진 "+bad+"장은 읽지 못했어요. JPG나 PNG 사진인지 확인하거나, 폰 앨범에서 다른 사진을 골라 주세요."}
-function draw(){const both=whOn("총동문")&&whOn("기수"),pick=both&&files.length>4,ns=files.filter(o=>o.star).length;$("th").innerHTML=files.map((o,i)=>`<figure><img src="${o.url}" alt=""><button type="button" data-i="${i}" aria-label="사진 빼기">✕</button>${pick?`<button type="button" class="star${o.star?" on":""}" data-s="${i}" aria-pressed="${o.star?"true":"false"}">${o.star?"★ 대표 사진":"☆ 대표 사진으로"}</button>`:""}<small>${Math.round(o.size/1024)}KB</small></figure>`).join("");$("cnt").innerHTML=files.length?`사진 ${files.length}장을 골랐어요 (최대 ${MAX()}장)`+(pick?`<br><b>총동문회 소식지에 나올 대표 사진 4장을 눌러 골라 주세요</b> (${ns}/4 · 안 고르면 앞의 4장). 전부 기수 소식지에 나와요.`:"")+(files.length>MAX()?"<br>총동문회 소식지만 고르면 앞의 4장만 올라가요.":"")+(files.length>=MAX()&&MAX()>4?"<br>더 많은 사진은 구글드라이브 기수 폴더에 올려 주세요.":""):"";const h=$("h3");if(h&&!isN())h.textContent="3. 사진 (최대 12장)"}
+function draw(){const both=whOn("총동문")&&whOn("기수"),pick=both&&files.length>4,ns=files.filter(o=>o.star).length;$("th").innerHTML=files.map((o,i)=>`<figure><img src="${o.url}" alt=""><button type="button" data-i="${i}" aria-label="사진 빼기">✕</button>${pick?`<button type="button" class="star${o.star?" on":""}" data-s="${i}" aria-pressed="${o.star?"true":"false"}">${o.star?"★ 대표 사진":"☆ 대표 사진으로"}</button>`:""}<small>${Math.round(o.size/1024)}KB</small></figure>`).join("");$("cnt").innerHTML=files.length?`사진 ${files.length}장을 골랐어요 (최대 ${MAX()}장)`+(pick?`<br><b>총동문회 소식지에 나올 대표 사진 4장을 눌러 골라 주세요</b> (${ns}/4 · 안 고르면 앞의 4장). 전부 기수 소식지에 나와요.`:"")+(files.length>MAX()?"<br>총동문회 소식지만 고르면 앞의 4장만 올라가요.":"")+(files.length>=MAX()&&MAX()>4?"<br>더 많은 사진은 구글드라이브 기수 폴더에 올려 주세요.":""):"";$("agL").hidden=!files.length}
 /* 올리는 순서: 대표 사진(★)을 앞에, 4장이 안 되면 앞의 사진으로 채움. 앞의 4장이 사진1~4 칸(총동문회 소식지)에 들어가고 나머지는 기수 소식지 전용 */
 function ordered(){const m=MAX(),a=files.slice(0,m);if(!(whOn("총동문")&&whOn("기수"))||a.length<=4)return a;const st=a.filter(o=>o.star).slice(0,4),rest=a.filter(o=>st.indexOf(o)<0);return st.concat(rest)}
 $("ph").addEventListener("change",e=>{$("er").textContent="";add([...e.target.files]);e.target.value=""});
@@ -472,31 +469,71 @@ const dr=$("drop");["dragover","drop"].forEach(t=>dr.addEventListener(t,e=>{e.pr
 const isN=()=>document.querySelector('input[name=kind]:checked').value==="notice";
 const isF=()=>document.querySelector('input[name=kind]:checked').value==="family";
 function mode(){const n=isN();
- const fm=isF();$("rcBox").hidden=n||fm;$("photoBox").hidden=fm;$("famBox").hidden=!fm;$("agt").textContent=fm?"당사자께 소식지에 싣는 것을 알리고 동의를 받았습니다.":"사진 속 동문들께 소식지와 SNS에 싣는 것을 미리 알리고 동의를 받았습니다.";
- $("kh").textContent=fm?"기수 동문의 경사(결혼 등)를 알립니다. 사무국 확인 뒤 알림소식에 올라가고, 날짜가 지나면 저절로 내려갑니다.":n?"앞으로 있을 행사나 알릴 내용을 보냅니다. 바로 게시되지 않고 사무국이 확인한 뒤 38회방에 올립니다.":"끝난 행사의 사진과 짧은 소식을 올립니다. 승인 뒤 소식지 기록에 나옵니다.";
- $("dtl").textContent=fm?"날짜 (결혼식 등) *":n?"행사 예정 날짜 *":"행사 날짜 *";$("tt").placeholder=fm?"예) ○○○ 동문 자녀 결혼":"예) 신년 하례 및 정기 모임";
- $("sml").innerHTML=fm?'한 줄 안내 <small>(선택 · 이름·날짜·장소 외에는 적지 않아요)</small>':n?'안내 내용 <small>(시간·대상·신청 방법·마감일 등)</small>':'한 줄 소감 <small>(1~2문장)</small>';
- $("h3").textContent=n?"3. 포스터·카드뉴스·안내 자료 그림 (있으면, 최대 2장)":"3. 사진 (최대 12장)";$("dz").textContent=n?"여기를 눌러 그림 고르기 (최대 2장)":"여기를 눌러 사진 고르기";$("nph").hidden=!n;if(n&&files.length>2)files.length=2;draw();
- $("ctl").innerHTML=n?'문의·신청 연락처 * <small>(카드뉴스에 들어갈 수 있어요)</small>':'연락처 <small>(사무국 확인용 · 소식지에는 나오지 않아요)</small>';
- $("sm").placeholder=n?"예) 1월 15일(금) 저녁 6시 30분, 전 기수 동문 및 가족, 신청은 1월 10일까지":"예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다.";
- document.querySelectorAll('input[name=where]').forEach(i=>{i.closest("label").style.display=n?"none":""});}
+ $("rcBox").hidden=n;$("agt").textContent="사진 속 동문들께 소식지와 SNS에 싣는 것을 미리 알리고 동의를 받았습니다.";
+ $("kh").textContent=n?"앞으로 있을 행사나 알릴 내용을 보냅니다. 바로 게시되지 않고 사무국이 확인한 뒤 38회방에 올립니다.":"끝난 행사의 사진과 짧은 소식을 올립니다. 승인 뒤 소식지 기록에 나옵니다.";
+ $("dtl").textContent=n?"행사 예정 날짜 *":"행사 날짜 *";
+ $("sml").innerHTML=n?'안내 내용 <small>(시간·대상·신청 방법 등, 선택)</small>':'한 줄 소감 <small>(1~2문장)</small>';
+ $("sm").placeholder=n?"예) 전 기수 동문 및 가족 참석, 신청은 1월 10일까지":"예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다.";
+ const sm=$("smBox"),ph=$("photoBox");if(n){$("slotSm").appendChild(sm);$("slotPh").appendChild(ph)}else{$("f").insertBefore(sm,$("slotMain"));$("slotMain").appendChild(ph)}
+ $("h3").textContent=n?"안내문·포스터 그림 (있으면, 최대 2장)":"사진 (최대 12장)";$("dz").textContent=n?"여기를 눌러 그림 고르기 (최대 2장)":"여기를 눌러 사진 고르기";$("nph").hidden=!n;if(n&&files.length>2)files.length=2;
+ $("moreH").textContent=n?"(주소·안내 내용·안내문 그림·연락처)":"(장소 주소·기록·영상 주소·연락처)";
+ $("ctl").innerHTML='연락처 <small>(사무국 확인용 · 소식지에는 나오지 않아요)</small>';
+ document.querySelectorAll('input[name=where]').forEach(i=>{i.closest("label").style.display=n?"none":""});rgShow();sug();draw();}
 const REGIONS=["제주","재경"],TYPES=["모임","골프","경조사"];$("rgOpts").innerHTML=REGIONS.map((r,k)=>`<label><input type="radio" name="rg" value="${r}"${k?"":" checked"}>${r}${r==="재경"?" (서울·수도권)":""}</label>`).join("");$("tyOpts").innerHTML=TYPES.map((r,k)=>`<label><input type="radio" name="ty" value="${r}"${k?"":" checked"}>${r}${r==="골프"?" (골프 대회)":r==="경조사"?" (결혼·부고 등)":" (일반 모임)"}</label>`).join("");
-const rgOn=()=>true;const rgV=()=>(document.querySelector("input[name=ty]:checked")||{}).value||"모임";const rrV=()=>(document.querySelector("input[name=rg]:checked")||{}).value||"제주";function rgShow(){$("golfBox").hidden=!(isN()&&rgV()==="골프");$("ntBox").hidden=!isN();$("apBox").hidden=!(isN()&&rgV()!=="경조사")}
+const rgOn=()=>true;const rgV=()=>(document.querySelector("input[name=ty]:checked")||{}).value||"모임";const rrV=()=>(document.querySelector("input[name=rg]:checked")||{}).value||"제주";function rgShow(){const n=isN(),g=n&&rgV()==="골프";$("golfBox").hidden=!g;$("golfMain").hidden=!g;$("ntBox").hidden=!n;$("apBox").hidden=!(n&&rgV()!=="경조사");$("famBox").hidden=!(n&&rgV()==="경조사");sug()}
+const sugT=()=>{const d=$("dt").value,m=d?(+d.slice(5,7))+"월 ":"",t=rgV();return m+(t==="골프"?"골프 월례대회":t==="경조사"?"경조사 안내":"동기 모임")};
+function sug(){$("tt").placeholder="비우면 「"+sugT()+"」로 올라가요"}
+$("dt").addEventListener("change",sug);
 document.querySelectorAll('input[name=ty]').forEach(i=>i.addEventListener("change",rgShow));
 document.querySelectorAll('input[name=kind]').forEach(i=>i.addEventListener("change",mode));
 document.querySelectorAll('input[name=kind]').forEach(i=>i.addEventListener("change",rgShow));rgShow();
 function xtra(){if(!isN())return undefined;const v=i=>$(i).value.trim(),x={};if(rgV()==="골프")x.golf={addr:v("gA"),fee:v("gF"),green:v("gG"),meal:v("gM"),prize:v("gP").split(/[,，、]/).map(s=>s.trim()).filter(Boolean),order:v("gO").split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split("/"),m=/^(\S+)\s+(.*)$/.exec(p[0].trim());return m?[m[1],m[2],(p[1]||"").trim()]:["",p[0].trim(),(p[1]||"").trim()]})};if(v("gT"))x.time=v("gT");if(rgV()!=="경조사"&&$("gAp").checked)x.apply={deadline:$("gD").value||""};return Object.keys(x).length?x:undefined}
+
+/* 카톡 공지 읽기: 외부 서비스 없이 이 화면 안에서 규칙으로 읽어요 */
+function kkParse(){const raw=$("kk").value.replace(/\r/g,""),L=raw.split("\n").map(s=>s.trim()).filter(Boolean),got=[],more=[];
+ if(!L.length){$("kkR").style.color="#a33";$("kkR").textContent="붙여넣은 글이 없어요.";return}
+ const q=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0"),tdy=new Date(),T0=tdy.getFullYear()+"-"+pad(tdy.getMonth()+1)+"-"+pad(tdy.getDate());
+ const val=re=>{for(const l of L){const m=re.exec(l);if(m&&m[1]&&m[1].trim())return m[1].trim()}return""};
+ const dparse=(s,ref)=>{let m=/(20\d\d)\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})/.exec(s);if(m)return{v:m[1]+"-"+pad(m[2])+"-"+pad(m[3]),t:m[0]};m=/(\d{1,2})\s*월\s*(\d{1,2})\s*일/.exec(s);if(m){let y=ref?+ref.slice(0,4):tdy.getFullYear(),v=y+"-"+pad(m[1])+"-"+pad(m[2]);if(ref){if(v>ref)v=(y-1)+"-"+pad(m[1])+"-"+pad(m[2])}else if(v<T0)v=(y+1)+"-"+pad(m[1])+"-"+pad(m[2]);return{v:v,t:m[0]}}return null};
+ const set=(id,v,nm,fold)=>{v=(v||"").trim();if(!v)return;$(id).value=v;got.push(nm);if(fold)more.push(nm)};
+ q('input[name=kind][value=notice]').checked=true;
+ const ty=/골프|라운딩|티오프|샷건|\bcc\b|CC/.test(raw)?"골프":/결혼|청첩|부고|장례|경조/.test(raw)?"경조사":"모임";q('input[name=ty][value='+ty+']').checked=true;
+ /* 날짜·시간 */
+ const dl=val(/(?:일\s*시|날\s*짜|일\s*자|대회\s*시간|모임\s*시간|시\s*간)\s*[:：]\s*(.+)/)||"";let dd=dparse(dl)||dparse(raw);
+ if(dd){$("dt").value=dd.v;got.push("날짜")}
+ const tstr=(dl||"").replace(dd?dd.t:"","").replace(/\(.\)/g,"");let tm=/(오전|오후|낮|저녁|아침)?\s*(\d{1,2})\s*(?::|시)\s*(\d{1,2})?\s*분?/.exec(tstr);
+ if(!tm){const l2=raw.replace(dd?dd.t:"","");tm=/(오전|오후|낮|저녁|아침)\s*(\d{1,2})\s*(?::|시)\s*(\d{1,2})?\s*분?/.exec(l2)||/(?:^|\s)(\d{1,2}):(\d{2})/.exec(l2)&&(function(m){return[m[0],"",m[1],m[2]]})(/(?:^|\s)(\d{1,2}):(\d{2})/.exec(l2))}
+ if(tm){let s=tm[0].includes(":")||/:/.test(tm[0])?(tm[1]?tm[1]+" ":"")+tm[2]+":"+pad(tm[3]||0):(tm[1]?tm[1]+" ":"")+tm[2]+"시"+(tm[3]?" "+tm[3]+"분":"");if(/샷건/.test(raw))s+=" 샷건";set("gT",s.slice(0,20),"시간")}
+ /* 장소 */
+ let pl=val(/(?:대회\s*장소|모임\s*장소|골프장|장\s*소)\s*[:：]\s*(.+)/);if(pl){const par=/\(([^)]*(?:그카|그린|카트)[^)]*)\)/.exec(pl);if(par){const g=par[1].replace(/[:：]/g," ").replace(/\s+/g," ").trim();set("gG",g,"그린피·카트비",true)}pl=pl.replace(/\(.*$/,"").replace(/\s+$/,"");set("pl",pl.slice(0,40),"장소")}
+ set("gF",val(/참가비\s*[:：]?\s*(.+)/).slice(0,60),"참가비");
+ set("gM",val(/(?:식\s*사|식\s*대|석\s*식|조\s*식|중\s*식|만\s*찬)\s*[:：]\s*(.+)/).slice(0,80),"식사",true);
+ set("gP",val(/시상(?:\s*내용)?\s*[:：]\s*(.+)/).slice(0,120),"시상",true);
+ const ord=[];for(const l of L){const m=/^[■□▪●○·•\-\s]*(\d{1,2}\s*[:시]\s*\d{0,2}\s*분?(?:\s*[~\-]\s*\d{1,2}(?:\s*[:시]\s*\d{0,2})?\s*분?)?)\s+(.+)$/.exec(l);if(m&&!/[:：]\s*$/.test(m[2]))ord.push(m[1].replace(/\s+/g,"")+" "+m[2].trim())}
+ if(ord.length){set("gO",ord.join("\n").slice(0,600),"행사 순서",true)}
+ /* 신청 마감 */
+ let dlv=val(/(?:신청|접수)?\s*마감\s*(?:일|기한)?\s*[:：]?\s*(.+)/),dm=dlv?dparse(dlv,dd&&dd.v):null;if(!dm){const m=/(\d{1,2}\s*월\s*\d{1,2}\s*일)\s*(?:\(.\))?\s*까지/.exec(raw);if(m)dm=dparse(m[1],dd&&dd.v)}
+ if(dm){$("gD").value=dm.v;got.push("신청 마감일")}
+ /* 제목: 첫 줄 */
+ let t0=L[0].replace(/^\s*\d{1,2}\s*[.)]\s*/,"").replace(/\(안\)|\[.*?\]/g,"").replace(/^[■□▪●○·•\-*]+\s*/,"").trim();if(t0&&!/[:：]/.test(t0)&&t0.length<=40){$("tt").value=t0;got.push("제목")}
+ mode();
+ if(more.length)$("more").open=true;
+ $("kkR").style.color=got.length?"#1c6b48":"#a33";$("kkR").textContent=got.length?"읽은 칸: "+got.join(", ")+". 아래에서 확인하고 고쳐 주세요."+(more.length?" (더 적기 안에도 채웠어요)":""):"읽을 수 있는 내용을 찾지 못했어요. 아래 칸에 직접 적어 주세요."}
+$("kkGo").addEventListener("click",kkParse);
+try{const sn=localStorage.getItem("p38n"),sc=localStorage.getItem("p38c");if(sn)$("nm").value=sn;if(sc){$("cd").value=sc;$("rmc").checked=true}}catch(x){}
+mode();
 $("f").addEventListener("submit",async e=>{e.preventDefault();$("rs").hidden=true;
- const miss=[];if(!$("nm").value.trim())miss.push("올리는 분 이름");if(!$("dt").value)miss.push("행사 날짜");if(!$("tt").value.trim())miss.push("한 줄 제목");if(!$("cd").value.trim())miss.push("올리기 코드");if(isN()&&!$("ct").value.trim())miss.push("문의 연락처");if(isN()&&!isF()&&!$("sm").value.trim())miss.push("안내 내용");
+ const miss=[];if(!$("nm").value.trim())miss.push("올리는 분 이름");if(!$("dt").value)miss.push("행사 날짜");if(!$("cd").value.trim())miss.push("올리기 코드");
  if(miss.length){$("er").textContent="먼저 채워 주세요: "+miss.join(", ");return}
  if(!document.querySelector('input[name=where]:checked')&&document.querySelector('input[name=where]').closest("label").style.display!=="none"){$("er").textContent="어디에 실을지 하나 이상 골라 주세요(둘 다 골라도 돼요).";return}
- if(!$("ag").checked||!$("ag2").checked){$("er").textContent="동의 두 가지를 모두 체크해 주세요.";return}
+ if((files.length&&!$("ag").checked)||!$("ag2").checked){$("er").textContent=files.length?"동의 두 가지를 모두 체크해 주세요.":"동의를 체크해 주세요.";return}
+ if(!$("tt").value.trim())$("tt").value=sugT();
 
  if(APPS_URL){const btn=document.querySelector("#f .go");btn.disabled=true;$("er").textContent="올리는 중이에요… 잠시만 기다려 주세요.";
   const k=isN()?"notice":"review";
-  const pl={kind:k,where:[...document.querySelectorAll('input[name=where]:checked')].map(i=>i.value).join(", "),name:$("nm").value.trim(),group:(()=>{let g="38회";if(rrV()!=="제주")g+=" · 재경";if(rgV()!=="모임")g+=" · "+rgV();return g})(),date:$("dt").value,place:($("pl").value.trim()&&$("ad").value.trim())?$("pl").value.trim()+" / "+$("ad").value.trim():$("pl").value.trim(),title:$("tt").value.trim(),summary:$("sm").value.trim(),record:$("rc").value.trim(),video:$("yt").value.trim(),online:$("on").value.trim(),contact:$("ct").value.trim(),code:$("cd").value.trim(),agree1:$("ag").checked,agree2:$("ag2").checked,photos:ordered().map(o=>o.data),extra:xtra()};
+  const pl={kind:k,where:[...document.querySelectorAll('input[name=where]:checked')].map(i=>i.value).join(", "),name:$("nm").value.trim(),group:(()=>{let g="38회";if(rrV()!=="제주")g+=" · 재경";if(rgV()!=="모임")g+=" · "+rgV();return g})(),date:$("dt").value,place:($("pl").value.trim()&&$("ad").value.trim())?$("pl").value.trim()+" / "+$("ad").value.trim():$("pl").value.trim(),title:$("tt").value.trim(),summary:$("sm").value.trim()||(isN()&&$("gAp").checked&&!$("apBox").hidden?"참가신청을 받습니다.":""),record:$("rc").value.trim(),video:$("yt").value.trim(),online:$("on").value.trim(),contact:$("ct").value.trim(),code:$("cd").value.trim(),agree1:$("ag").checked,agree2:$("ag2").checked,photos:ordered().map(o=>o.data),extra:xtra()};
   let ok=false,why="";try{const r=await fetch(APPS_URL,{method:"POST",body:JSON.stringify(pl),redirect:"follow"});const j=await r.json();ok=!!j.ok;why=j.error||""}catch(x){why="net"}
-  btn.disabled=false;window.__ok=ok;$("rst").textContent="✅ 접수됐어요";$("rsn").textContent="(사무국이 확인한 뒤 38회방에 올라가요)";
+  btn.disabled=false;window.__ok=ok;if(ok){try{localStorage.setItem("p38n",$("nm").value.trim());if($("rmc").checked)localStorage.setItem("p38c",$("cd").value.trim());else localStorage.removeItem("p38c")}catch(x){}}$("rst").textContent="✅ 접수됐어요";$("rsn").textContent="(사무국이 확인한 뒤 38회방에 올라가요)";
   if(!ok){$("er").textContent=why==="code"?"올리기 코드가 맞지 않아요. 사무국에 코드를 다시 확인해 주세요.":why==="where"?"어디에 실을지 하나 이상 골라 주세요.":"저장이 안 됐어요. 잠시 뒤 다시 눌러 주세요. 계속 안 되면 사무국으로 사진과 글을 보내 주세요.";return}
  }
  $("er").textContent="";$("sum").textContent=isF()?`[경사] ${$("grp").value} · ${$("dt").value} · ${$("tt").value}`+($("on").value?" · 온라인 주소 있음":""):(isN()?"[알림] ":"[소식] ")+`${$("grp").value} · ${$("dt").value} · ${$("tt").value} · 사진 ${files.length}장`+($("yt").value?" · 영상 링크 있음":"")+($("rc").value.trim()?" · 기록 있음":"");$("rl").innerHTML=isF()?"<li>경사는 <b>사무국이 확인</b>한 뒤 알림소식에 올라갑니다.</li><li>이름·날짜·장소와 <b>온라인 주소</b>만 나오고, 계좌·전화번호는 나오지 않아요.</li><li>날짜가 지나면 소식지에서 저절로 내려갑니다.</li>":isN()?"<li>알림은 <b>바로 게시되지 않고</b> 사무국에 요청으로 들어갑니다.</li><li>사무국이 확인한 뒤 <b>38회방</b>에 올립니다.</li><li>필요하면 사무국이 연락처로 확인 전화를 드립니다.</li>":"<li>사진은 사무국 드라이브의 비공개 폴더에 모입니다.</li><li>사무국이 확인하고 <b>승인</b>하면 소식지에 올라갑니다.</li><li>승인 전에는 다른 사람에게 보이지 않습니다.</li>";$("rs").hidden=false;if(window.__ok){$("rl").insertAdjacentHTML("afterend",'<p style="margin:14px 0 0"><a class="go" href="../" style="display:inline-block;text-decoration:none;text-align:center">38회방으로 돌아가기</a></p>');setTimeout(()=>{location.href="../"},6000)}$("rs").scrollIntoView({behavior:"smooth",block:"center"});
