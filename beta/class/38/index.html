@@ -464,7 +464,7 @@ fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(docume
 <footer><div class="wrap"><span>발행 38회 동기회 · 제주제일고등학교 총동문회 · 시안</span></div></footer>
 <dialog id="dlg"><div class="dh"><b>자세히 보기</b><button type="button" id="dx">닫기 ✕</button></div><div class="db" id="dbody"></div></dialog>
 <script>window.ROOT="../../";</script>
-<script src="class.js?v=5"></script>
+<script src="class.js?v=6"></script>
 <script>(function(){try{var d=JSON.parse(sessionStorage.getItem("cd"+"38")||"null");if(Array.isArray(d)&&d.length)window.NEWS=window.NEWS.concat(d)}catch(e){}})()</script>
 <script src="../../2027/sim.js?v=7"></script>
 <script>
@@ -537,24 +537,36 @@ const golfBox=n=>{const g=n.golf,r=[];
  if(g.fee)r.push(["참가비",esc(g.fee)]);if(g.green)r.push(["그린피·카트비",esc(g.green)]);if(g.meal)r.push(["식사",esc(g.meal)]);
  if(g.prize&&g.prize.length)r.push(["시상",g.prize.map(x=>`<span class="pz">${esc(x)}</span>`).join("")]);
  return `<div class="gfb">${r.length?`<dl>${r.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl>`:""}${g.order&&g.order.length?`<h5>행사 순서</h5><table class="gor"><tbody>${g.order.map(x=>`<tr><th>${esc(x[0])}</th><td>${esc(x[1])}${x[2]?`<small>${esc(x[2])}</small>`:""}</td></tr>`).join("")}</tbody></table>`:""}${g.flyer?`<a class="fly" href="${ROOT}${g.flyer}" target="_blank" rel="noopener"><img loading="lazy" src="${ROOT}${g.flyer}" alt="종이 안내문 사진"><span>안내문 사진 크게 보기 ›</span></a>`:""}</div>`};
-const applyBox=n=>{const a=n.apply,L=a.list||[],lg=a.log||[],c=L.length,k=N.indexOf(n);
+const applyBox=(n,msg)=>{const a=n.apply,L=a.list||[],lg=a.log||[],c=L.length,k=N.indexOf(n);
  return `<div class="apb" data-k="${k}"><h4>⛳ 참가신청${a.deadline?` <small>마감 ${fmt(a.deadline)}</small>`:""}</h4>
  <div class="apn"><span><b>참석 ${c}명</b></span></div>
- <div class="apl">${c?`<ol>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:"<p>아직 신청한 분이 없어요.</p>"}${a.ex?'<span class="ex">예시</span>':""}
+ <div class="apl">${c?`<ol>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:"<p>아직 신청한 분이 없어요.</p>"}${a.ex&&!a.synced?'<span class="ex">예시</span>':""}
  ${lg.length?`<p class="apg">${lg.map(x=>`${esc(x[0])} 불참 (${esc(x[1])})`).join("<br>")}</p>`:""}
  <p class="apx">이름은 골프회장과 임원만 볼 수 있어요</p></div>
  <form class="apf" onsubmit="return false"><label>이름 *<input class="apin" type="text" maxlength="20" autocomplete="off" placeholder="예) 홍길동"></label>
- <div class="apbt"><button type="button" class="apgo" data-ap="yes">신청</button><button type="button" class="apgo ghost" data-ap="no">불참</button></div><p class="apm" role="status"></p></form></div>`};
+ <div class="apbt"><button type="button" class="apgo" data-ap="yes"${a.closed?" disabled":""}>신청</button><button type="button" class="apgo ghost" data-ap="no">불참</button></div><p class="apm" role="status">${a.closed?"신청 마감일이 지났어요. 불참은 계속 누를 수 있어요.":""}${msg?esc(msg):""}</p></form></div>`};
+const apSet=(n,j)=>{const a=n.apply;a.list=j.list||[];a.log=j.log||[];a.closed=!!j.closed;if(j.deadline)a.deadline=j.deadline;a.synced=1};
+const apShow=(n,msg)=>{const bx=document.querySelector('.apb[data-k="'+N.indexOf(n)+'"]');if(bx&&window.__cur===n){const nm=bx.querySelector(".apin").value;bx.outerHTML=applyBox(n,msg);if(msg&&/^(신청됐|불참|이미)/.test(msg)){}else{const ni=document.querySelector(".apb .apin");if(ni)ni.value=nm}}};
+const apErr={pw:"비밀번호를 다시 확인해 주세요. 소식지를 닫았다가 다시 열어 주세요.",locked:"잠시 막혔어요. 10분 뒤에 다시 해 주세요.",busy:"요청이 너무 많아요. 잠시 뒤에 다시 해 주세요.",closed:"신청 마감일이 지났어요.",name:"이름을 다시 적어 주세요.",full:"신청 인원이 가득 찼어요.",code:"참가신청 저장 기능을 준비 중이에요. 곧 열려요.",event:"이 행사는 아직 신청을 받지 않아요."};
+const apSync=n=>{const a=n.apply;if(!a||!a.save||!window.__post)return;const pw=sessionStorage.getItem("cp"+window.__G);if(!pw)return;
+ window.__post({action:"applyList",cls:window.__G,pw:pw,date:n.date,title:n.t,deadline:a.deadline}).then(j=>{if(j&&j.ok){apSet(n,j);apShow(n)}}).catch(()=>{})};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ap]");if(!b)return;const bx=b.closest(".apb"),n=N[+bx.dataset.k],a=n.apply,f=bx.querySelector(".apf"),nm=f.querySelector(".apin").value.trim(),m=f.querySelector(".apm");
  if(!nm){m.textContent="이름을 적어 주세요.";return}
- a.list=a.list||[];a.log=a.log||[];const d=new Date(),ts=(d.getMonth()+1)+". "+d.getDate()+". "+d.getHours()+":"+String(d.getMinutes()).padStart(2,"0");
- if(b.dataset.ap==="yes"){if(a.list.indexOf(nm)<0)a.list.push(nm)}else{a.list=a.list.filter(x=>x!==nm);a.log.push([nm,ts])}
- bx.outerHTML=applyBox(n);const nb=document.querySelector(".apb .apm");if(nb)nb.textContent="시안이라 저장은 안 돼요. 화면을 닫으면 처음으로 돌아가요."});
+ const yes=b.dataset.ap==="yes";
+ if(!a.save){a.list=a.list||[];a.log=a.log||[];const d=new Date(),ts=(d.getMonth()+1)+". "+d.getDate()+". "+d.getHours()+":"+String(d.getMinutes()).padStart(2,"0");
+  if(yes){if(a.list.indexOf(nm)<0)a.list.push(nm)}else{a.list=a.list.filter(x=>x!==nm);a.log.push([nm,ts])}
+  bx.outerHTML=applyBox(n,"시안이라 저장은 안 돼요. 화면을 닫으면 처음으로 돌아가요.");return}
+ const pw=sessionStorage.getItem("cp"+window.__G);if(!pw||!window.__post){m.textContent=apErr.pw;return}
+ bx.querySelectorAll("button").forEach(x=>x.disabled=true);m.textContent="저장하는 중이에요…";
+ window.__post({action:"apply",cls:window.__G,pw:pw,date:n.date,title:n.t,deadline:a.deadline,name:nm,kind:yes?"yes":"no"}).then(j=>{
+  if(j&&j.ok){apSet(n,j);bx.outerHTML=applyBox(n,yes?(j.dup?"이미 신청되어 있어요.":"신청됐어요. 감사합니다!"):"불참으로 처리했어요. 명단에서 빠졌어요.");return}
+  if(j&&j.error==="closed"){a.closed=true}
+  bx.outerHTML=applyBox(n,(j&&j.error==="closed")?"":((j&&apErr[j.error])||"저장이 안 됐어요. 잠시 뒤 다시 눌러 주세요."))}).catch(()=>{bx.outerHTML=applyBox(n,"저장이 안 됐어요. 인터넷을 확인하고 다시 눌러 주세요.")})});
 const dlg=document.getElementById("dlg");
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".card[data-id],.nextb[data-id]")){e.preventDefault();e.target.click();}});
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-id]");
- if(b){const n=N[+b.dataset.id];window.__cur=n;document.getElementById("dbody").innerHTML=`${KKBAR()}${rg(n)}${ex(n)}<h3>${esc(n.t)}</h3><div class="sum"><b>${fmt(n.date)}</b>${n.place?" · "+esc(n.place):""}<br>${esc(n.sum)}</div><p>${esc(n.body)}</p>${n.golf?golfBox(n):""}${n.apply?applyBox(n):""}${n.rec?`<div class="recb"><b>🏆 기록</b>${n.rec.map(r=>`<span><i>${esc(r[0])}</i> ${esc(r[1])}</span>`).join("")}</div>`:""}${(n.youtube||n.drive)?`<p><a href="${n.youtube||n.drive}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none">${n.youtube?"▶ 유튜브로 영상 보기":"🎬 영상 보기 (구글드라이브)"} ›</a></p>`:""}${n.online?`<p><a href="${n.online}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none">💐 온라인 경조 보기 ›</a></p>`:""}${n.album?`<p><a href="${n.album}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none">📷 사진 더 보기 (구글드라이브 기수 폴더) ›</a></p>`:""}${n.video?`<video controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin:10px 0" poster="${SRC(n.img)}" src="${ROOT}${n.video}"></video>`:""}${n.photos?`<div class="pcar"><div class="tr">${n.photos.slice(0,12).map(p=>`<img loading="lazy" src="${SRC(p)}" alt="">`).join("")}</div>${n.photos.length>1?`<button type="button" class="nv l" aria-label="이전 사진">‹</button><button type="button" class="nv r" aria-label="다음 사진">›</button><span class="ct">1 / ${Math.min(n.photos.length,12)}</span><p class="hint">옆으로 밀어서 다음 사진을 보세요</p>`:""}</div>`:""}`;dlg.showModal();const tr=document.querySelector(".pcar .tr");if(tr){tr.addEventListener("scroll",()=>{const ct=document.querySelector(".pcar .ct");if(ct)ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tr.children.length});}if(n.fromSheet&&n._r&&n._n>1)morePhotos(n);}
+ if(b){const n=N[+b.dataset.id];window.__cur=n;setTimeout(()=>apSync(n),0);document.getElementById("dbody").innerHTML=`${KKBAR()}${rg(n)}${ex(n)}<h3>${esc(n.t)}</h3><div class="sum"><b>${fmt(n.date)}</b>${n.place?" · "+esc(n.place):""}<br>${esc(n.sum)}</div><p>${esc(n.body)}</p>${n.golf?golfBox(n):""}${n.apply?applyBox(n):""}${n.rec?`<div class="recb"><b>🏆 기록</b>${n.rec.map(r=>`<span><i>${esc(r[0])}</i> ${esc(r[1])}</span>`).join("")}</div>`:""}${(n.youtube||n.drive)?`<p><a href="${n.youtube||n.drive}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none">${n.youtube?"▶ 유튜브로 영상 보기":"🎬 영상 보기 (구글드라이브)"} ›</a></p>`:""}${n.online?`<p><a href="${n.online}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none">💐 온라인 경조 보기 ›</a></p>`:""}${n.album?`<p><a href="${n.album}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none">📷 사진 더 보기 (구글드라이브 기수 폴더) ›</a></p>`:""}${n.video?`<video controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin:10px 0" poster="${SRC(n.img)}" src="${ROOT}${n.video}"></video>`:""}${n.photos?`<div class="pcar"><div class="tr">${n.photos.slice(0,12).map(p=>`<img loading="lazy" src="${SRC(p)}" alt="">`).join("")}</div>${n.photos.length>1?`<button type="button" class="nv l" aria-label="이전 사진">‹</button><button type="button" class="nv r" aria-label="다음 사진">›</button><span class="ct">1 / ${Math.min(n.photos.length,12)}</span><p class="hint">옆으로 밀어서 다음 사진을 보세요</p>`:""}</div>`:""}`;dlg.showModal();const tr=document.querySelector(".pcar .tr");if(tr){tr.addEventListener("scroll",()=>{const ct=document.querySelector(".pcar .ct");if(ct)ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tr.children.length});}if(n.fromSheet&&n._r&&n._n>1)morePhotos(n);}
  const nv=e.target.closest(".pcar .nv");if(nv){const t=nv.parentNode.querySelector(".tr");t.scrollBy({left:(nv.classList.contains("r")?1:-1)*t.clientWidth,behavior:"smooth"});return}
  const m=e.target.closest("[data-more]");
  if(m){document.getElementById(m.dataset.more+"-more").classList.remove("hide");m.remove();}
