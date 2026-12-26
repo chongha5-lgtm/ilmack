@@ -686,7 +686,7 @@ function snUp(g){const w=g.parentNode,l=w.querySelector(".sn.l"),r=w.querySelect
 document.addEventListener("scroll",e=>{if(e.target.classList&&e.target.classList.contains("slide"))snUp(e.target)},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-sl]");if(!b)return;const g=b.parentNode.querySelector(".slide");g.scrollBy({left:+b.dataset.sl*(g.clientWidth+10),behavior:"smooth"})});
 setTimeout(()=>document.querySelectorAll(".slide").forEach(snUp),400);
-window.__openQ=function(){if(window.__qo||document.body.classList.contains("locked"))return;var q=location.search,m=/[?&]n=(\d+)/.exec(q),r=/[?&]r=([0-9a-z]+)/.exec(q),k=-1;if(r)for(var i=0;i<N.length;i++)if(rid38(N[i])===r[1]){k=i;break}if(m&&N[+m[1]])k=+m[1];if(k<0)return;window.__qo=1;var sp=document.createElement("span");sp.dataset.id=k;document.body.appendChild(sp);sp.click();sp.remove()};setTimeout(window.__openQ,350);
+window.__openQ=function(){if(window.__qo||document.body.classList.contains("locked"))return;var q=location.search,m=/[?&]n=(\d+)/.exec(q),r=/[?&]r=([0-9a-z]+)/.exec(q),k=-1;if(r)for(var i=0;i<N.length;i++)if(rid38(N[i])===r[1]){k=i;break}if(m&&N[+m[1]])k=+m[1];if(k<0)return;window.__qo=1;var sp=document.createElement("span");sp.dataset.id=k;document.body.appendChild(sp);sp.click();sp.remove();var bb=/[?&]b=(notice|alumni|etc)(&|$)/.exec(q);if(bb)document.getElementById("dlg").addEventListener("close",function(){location.replace("board/?s="+bb[1])},{once:true})};setTimeout(window.__openQ,350);
 const mapQ=q=>"https://map.kakao.com/link/search/"+encodeURIComponent(q);
 const golfBox=n=>{const g=n.golf,r=[];
  if(g.addr)r.push(["골프장 주소",`${esc(g.addr)} <a class="mp" href="${mapQ(g.addr)}" target="_blank" rel="noopener">지도 보기</a>`]);
