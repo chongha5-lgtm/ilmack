@@ -432,7 +432,7 @@ body.noex .ex{display:none!important}
 .grid.slide{scrollbar-width:none}.grid.slide::-webkit-scrollbar{display:none}.slw{position:relative}#secs .grid.slide{align-items:stretch}.slw .sn{display:none}
 @media(min-width:801px){.slw .sn{display:flex;align-items:center;justify-content:center;position:absolute;top:42%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(40,28,16,.75);color:#fff;font-size:28px;cursor:pointer;z-index:3;padding:0 0 4px}.slw .sn.l{left:-24px}.slw .sn.r{right:-24px}.slw .sn[hidden]{display:none}}
 /* 한 줄에 보이는 카드 수: 컴퓨터 4칸, 태블릿 3칸·2칸, 폰은 다음 카드가 살짝 보이게 */
-#secs .grid.slide>*{flex:0 0 44%}#secs #notice .grid.slide>*{flex:0 0 min(300px,80%)}
+#secs .grid.slide>*{flex:0 0 62%}#secs #notice .grid.slide>*{flex:0 0 min(300px,80%)}
 @media(min-width:601px){#secs .grid.slide>*,#secs #notice .grid.slide>*{flex:0 0 calc((100% - 14px)/2)}}@media(min-width:801px){#secs .grid.slide>*,#secs #notice .grid.slide>*{flex:0 0 calc((100% - 28px)/3)}}@media(min-width:1100px){#secs .grid.slide>*,#secs #notice .grid.slide>*{flex:0 0 calc((100% - 42px)/4)}}
 .bbtn{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
 .bl{margin:6px 0 0;text-align:right}.bl a{font-weight:800;color:var(--blue);font-size:17px}
@@ -556,8 +556,8 @@ document.getElementById("lf").addEventListener("submit",async function(e){e.prev
 function fit(){var dh=d?d.offsetHeight:0;h.style.marginTop=-(m.offsetHeight+n.offsetHeight)+"px";h.style.minHeight=(innerHeight-dh)+"px";h.style.paddingTop=(m.offsetHeight+n.offsetHeight)+"px"}
 function sc(){b.classList.toggle("sc",scrollY>h.offsetHeight-n.offsetHeight-60)}
 fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);if(window.ResizeObserver){var ro=new ResizeObserver(fit);ro.observe(m);ro.observe(n);if(d)ro.observe(d)}addEventListener("scroll",sc,{passive:true})})()</script>
-<section class="band" id="greet"><div class="wrap lead"><div><h2>38회 동기 여러분께 <span class="ex">예시</span></h2><p>38회 동기 여러분, 새해에도 건강하게 만나 뵙기를 바랍니다. 이곳에는 동기 모임 안내와 행사 사진, 영상이 차곡차곡 쌓입니다.</p><p class="sign">38회 동기회</p></div></div></section>
-<section class="band" id="top"><div class="wrap"><div id="next"></div><h2 class="th">무엇을 볼까요? <small>누르면 그 소식으로 갑니다</small></h2><div class="tiles" id="tiles"></div><p class="plan" style="margin-top:20px"><b>보는 순서</b> 앞으로 있을 일은 <b>알림소식</b>에서 보고, 행사가 끝나면 사진과 후기가 나머지 칸에 기록으로 남습니다.</p></div></section>
+<section class="band" id="greet" hidden><div class="wrap lead"><div><h2>38회 동기 여러분께</h2><p id="greetP"></p><p class="sign">38회 동기회</p></div></div></section>
+<section class="band" id="top"><div class="wrap"><div id="next"></div><h2 class="th">무엇을 볼까요? <small>누르면 그 소식으로 갑니다</small></h2><div class="tiles" id="tiles"></div></div></section>
 <main id="secs"></main>
 <section class="band" id="hof" style="background:var(--card)"><div class="wrap"><div class="sec-h"><h2><span class="n38">38회</span> 골프 기록실</h2><p style="font-size:1.15em;font-weight:700;color:var(--ink)">최근 골프 대회 기록 <small id="hofSub" style="font-weight:400;color:var(--soft)">· 최근 3개 대회</small></p></div><div style="overflow-x:auto"><table class="hof"><tr><th>월</th><th>신페리오 1위</th><th>최저타·메달</th><th>그 밖의 기록</th></tr><tr><td><span class="tag t-제주">제주</span> 11월 크라운</td><td>정영성 76</td><td>이경은·현대훈 85타</td><td>김영훈 롱기상 · 고건 니어상</td></tr><tr><td><span class="tag t-제주">제주</span> 10월 부영</td><td>고행선 72.2</td><td>고행선 77타</td><td>38회 기준 · 전체 119명 대회 · 김영훈 니어리스트 3위 2m · 이경은 롱기스트 5위 255m</td></tr><tr><td><span class="tag t-제주">제주</span> 9월 한라산</td><td>현대훈 70.6</td><td>현대훈 79타</td><td>-</td></tr><tr class="hm" hidden><td><span class="tag t-제주">제주</span> 8월 오라</td><td>정영성 72.4</td><td>현대훈 82타</td><td>강재호 롱기 275m · 강재호 니어 4m</td></tr><tr class="hm" hidden><td><span class="tag t-제주">제주</span> 7월 더 시에나</td><td>현대훈 70.4</td><td>한재현 85타</td><td>-</td></tr><tr class="hm" hidden><td><span class="tag t-제주">제주</span> 6월 크라운</td><td>김영훈 72</td><td>이경은 84타</td><td>이경은 롱기상</td></tr><tr class="hm" hidden><td><span class="tag t-제주">제주</span> 5월 한라산</td><td>한재현 70.8</td><td>한재현 84타</td><td>김민호 샷이글</td></tr><tr class="hm" hidden><td><span class="tag t-제주">제주</span> 4월 라헨느</td><td>안수환 74.6</td><td>안수환 83타</td><td>이경은 롱기스트 245m · 김영석 니어리스트 5m</td></tr></table></div><p style="margin:16px 0 0"><button type="button" id="hofMore" class="golfb" style="border:0;cursor:pointer;font:inherit;font-weight:700;padding:14px 26px;border-radius:12px">전체 기록 보기 ▾</button></p><div id="golfrec" style="margin:20px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden"><iframe src="https://chongha5-lgtm.github.io/golf38/records.html" title="38회 골프 기록실" loading="lazy" style="display:block;width:100%;height:78vh;min-height:520px;border:0"></iframe></div></div></section>
 <script>(function(){var b=document.getElementById("hofMore");if(!b)return;var open=false;b.addEventListener("click",function(){open=!open;document.querySelectorAll("tr.hm").forEach(function(r){r.hidden=!open});b.textContent=open?"접기 ▴":"전체 기록 보기 ▾";var q=document.getElementById("hofSub");if(q)q.textContent=open?"· 최근 대회 (최대 10개)":"· 최근 3개 대회"})})();</script>
@@ -622,7 +622,7 @@ function cntSync(){const pw=sessionStorage.getItem("cp"+window.__G);if(!pw||!win
 function draw(){
 const SECS=[
  {id:"notice",t:"알림소식",d:"앞으로 있을 행사와 공지 · 옆으로 넘겨 보세요",items:NOTICE_REVERSE?up().reverse():up(),notice:1},
- {id:"alumni",t:"기수소식",d:"동기 모임과 행사 이야기 · 사진은 카드마다 4장까지, 많으면 구글드라이브 동문회 2027년 기수 폴더에 올려 주세요.",items:rec("alumni")},
+ {id:"alumni",t:"기수소식",d:"동기 모임과 행사 이야기",items:rec("alumni")},
  {id:"etc",t:"동기 영상",d:"동기들이 담은 영상",items:rec("etc")}
 ];
 let html="",menu="";
@@ -630,16 +630,16 @@ const selH=s=>{const mk=(k,all,tx)=>{const has=all.filter(l=>s.all.some(n=>(k===
 const chipsH=selH;
 for(const s of SECS){s.all=s.items;s.items=s.all.filter(n=>(!RFS[s.id].r||n.reg===RFS[s.id].r)&&(!RFS[s.id].c||n.cat===RFS[s.id].c))}
 for(const s of SECS){
-  if(!s.all.length) continue;               // 소식이 없는 메뉴는 숨김
+  if(!s.all.length&&!s.notice) continue;               // 소식이 없는 메뉴는 숨김 (알림소식만 빈 칸 안내를 보여 줌)
   menu+=`<a href="#${s.id}">${s.t}</a>`;
   const shown=s.notice?s.items:s.items.slice(0,4),more=s.items.length-4,bl=`board/?s=${s.id}`;
-  html+=`<section class="band" id="${s.id}"${s.id==="alumni"||s.id==="etc"?' style="background:var(--card)"':''}><div class="wrap"><div class="sec-h"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><h2><span class="n38">38회</span> ${s.t}</h2><a class="bbtn" href="${bl}">${s.notice?"공지 게시판":"게시판"} ›</a></div><p>${s.d}</p></div>${chipsH(s)}${s.items.length?"":`<p class="emp">이 구분의 소식이 아직 없어요.</p>`}<div class="slw"><div class="grid slide">${shown.map(s.notice?cardN:card).join("")}${s.items.length?`<a class="allc" href="${bl}"><b>전체 보기</b><span>게시판 ›</span></a>`:""}</div><button type="button" class="sn l" data-sl="-1" aria-label="이전 카드" hidden>‹</button><button type="button" class="sn r" data-sl="1" aria-label="다음 카드">›</button></div></div></section>`;
+  html+=`<section class="band" id="${s.id}"${s.id==="alumni"||s.id==="etc"?' style="background:var(--card)"':''}><div class="wrap"><div class="sec-h"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><h2><span class="n38">38회</span> ${s.t}</h2>${s.all.length?`<a class="bbtn" href="${bl}">${s.notice?"공지 게시판":"게시판"} ›</a>`:""}</div><p>${s.d}</p></div>${chipsH(s)}${s.items.length?"":`<p class="emp">${s.all.length?"이 구분의 소식이 아직 없어요.":"새 소식이 곧 올라옵니다."}</p>`}${s.all.length?`<div class="slw"><div class="grid slide">${shown.map(s.notice?cardN:card).join("")}${s.items.length?`<a class="allc" href="${bl}"><b>전체 보기</b><span>게시판 ›</span></a>`:""}</div><button type="button" class="sn l" data-sl="-1" aria-label="이전 카드" hidden>‹</button><button type="button" class="sn r" data-sl="1" aria-label="다음 카드">›</button></div>`:""}</div></section>`;
 }
 menu+='<a href="#hof">⛳ 골프 기록실</a>';
 document.getElementById("secs").innerHTML=html;
 document.getElementById("menuw").innerHTML=menu;
 const T={notice:["📢","앞으로 있을 모임과 공지"],alumni:["👥","동기 모임과 행사 이야기"],etc:["🎬","동기들이 담은 영상"]};
-let tl="";for(const s of SECS){if(!s.all.length)continue;const t=T[s.id];tl+=`<a class="tile${s.id==="notice"?" big":""}" href="#${s.id}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${s.t}</b><span class="ds">${t[1]}</span><span class="nn">${s.all.length}건 ›</span></a>`;}
+let tl="";for(const s of SECS){if(!s.all.length&&!s.notice)continue;const t=T[s.id];tl+=`<a class="tile${s.id==="notice"?" big":""}" href="#${s.id}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${s.t}</b><span class="ds">${t[1]}</span><span class="nn">${s.all.length?s.all.length+"건 ›":"곧 올라와요 ›"}</span></a>`;}
 tl+='<a class="tile" href="https://chongha5-lgtm.github.io/ilmack/2027/"><span class="ic" aria-hidden="true">🏛️</span><b>총동문회 소식지로</b><span class="ds">총동문회 전체 소식</span><span class="nn">가기 ›</span></a>';
 document.getElementById("tiles").innerHTML=tl;setTimeout(()=>document.querySelectorAll(".slide").forEach(snUp),80);
 document.getElementById("next").innerHTML="";const upn=up().filter(n=>n.cat!=="경조사");if(upn[0]){document.getElementById("next").innerHTML='<div class="nextw">'+upn.slice(0,3).map(n=>{const d=Math.round((new Date(n.date)-new Date(today))/864e5);return `<div class="nextb" role="button" tabindex="0" data-id="${N.indexOf(n)}" aria-label="${esc(n.t)} 열기"><span class="l">${esc(n.sn||n.t)}${rg(n)}</span><span class="dday">${d===0?"오늘":"D-"+d}</span><span class="l">${fmt(n.date)}</span></div>`}).join("")+'</div>';}
@@ -647,6 +647,7 @@ document.getElementById("next").innerHTML="";const upn=up().filter(n=>n.cat!=="�
 document.addEventListener("change",e=>{const b=e.target.closest("[data-rs]");if(b){const q=b.dataset.rs.split("|");RFS[q[0]][q[1]]=b.value;const y=scrollY;draw();scrollTo(0,y)}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rf]");if(b){const q=b.dataset.rf.split("|");RFS[q[0]][q[1]]=q[2];const y=scrollY;draw();scrollTo(0,y)}});
 draw();setTimeout(cntSync,300);
+(function(){var g=window.GREETING,s=document.getElementById("greet");if(g&&s){document.getElementById("greetP").textContent=g;s.hidden=false}})();
 function snUp(g){const w=g.parentNode,l=w.querySelector(".sn.l"),r=w.querySelector(".sn.r");if(!l||!r)return;l.hidden=g.scrollLeft<8;r.hidden=g.scrollLeft+g.clientWidth>=g.scrollWidth-8}
 document.addEventListener("scroll",e=>{if(e.target.classList&&e.target.classList.contains("slide"))snUp(e.target)},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-sl]");if(!b)return;const g=b.parentNode.querySelector(".slide");g.scrollBy({left:+b.dataset.sl*(g.clientWidth+10),behavior:"smooth"})});
