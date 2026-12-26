@@ -568,12 +568,13 @@ function feed(){var pw=sessionStorage.getItem("cp"+G);if(!pw)return;var last=+se
    var s=JSON.stringify(items),old=sessionStorage.getItem("cd"+G)||"[]";if(s===old)return;
    try{sessionStorage.setItem("cd"+G,s)}catch(e){items.forEach(function(n){delete n.photos;delete n.img});try{sessionStorage.setItem("cd"+G,JSON.stringify(items))}catch(e2){return}}
    location.reload()})}).catch(function(){})}
+function evfeed(){var pw=sessionStorage.getItem("cp"+G);if(!pw)return;post({action:"eventPhotos",cls:G,pw:pw}).then(function(j){if(!j||!j.ok||!Array.isArray(j.events))return;var e=j.events.filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&Array.isArray(x.ids)}).map(function(x){return{d:x.d,ids:x.ids.filter(function(i){return /^[\w-]{20,60}$/.test(i)}).slice(0,12)}}),s=JSON.stringify(e);if(s===(sessionStorage.getItem("ev38")||"[]"))return;sessionStorage.setItem("ev38",s);if(e.length)location.reload()}).catch(function(){})}
 async function sha(t){var x=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[].map.call(new Uint8Array(x),function(c){return c.toString(16).padStart(2,"0")}).join("")}
 function op(){b.classList.remove("locked");document.getElementById("lk").style.display="none";window.scrollTo(0,0);dispatchEvent(new Event("resize"));var v=document.getElementById("hv");if(v&&v.play)v.play().catch(function(){});if(window.__openQ)setTimeout(window.__openQ,60)}
 /* 비밀번호가 바뀌면(H가 바뀌면) 기억해 둔 값이 맞지 않아 저절로 지워지고 다시 물어봅니다. 게시판(board/index.html)에도 같은 H가 있습니다. */
 (async function(){if(sessionStorage.getItem(K)!=="1"){var sp=null;try{sp=localStorage.getItem("c38r")}catch(e){}
  if(sp&&await sha(sp)===H){sessionStorage.setItem(K,"1");sessionStorage.setItem("cp"+G,sp)}else if(sp){try{localStorage.removeItem("c38r")}catch(e){}}}
- if(sessionStorage.getItem(K)==="1"){op();feed()}else b.classList.add("locked")})();
+ if(sessionStorage.getItem(K)==="1"){op();feed();evfeed()}else b.classList.add("locked")})();
 document.getElementById("lf").addEventListener("submit",async function(e){e.preventDefault();var pv=document.getElementById("pw").value.trim();if(await sha(pv)===H){sessionStorage.setItem(K,"1");sessionStorage.setItem("cp"+G,pv);sessionStorage.removeItem("ct"+G);try{if(document.getElementById("rm").checked)localStorage.setItem("c38r",pv);else localStorage.removeItem("c38r")}catch(e){}op();feed()}else document.getElementById("er").textContent="비밀번호가 맞지 않아요."})})()</script>
 
 <header class="mast"><div class="wrap"><b class="bigno"><i>38</i> NEWS</b><span>제주제일고등학교 38회 동기 소식지</span></div></header>
@@ -594,6 +595,9 @@ fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(docume
 <script>window.ROOT="../../";</script>
 <script src="class.js?v=9"></script>
 <script>(function(){try{var d=JSON.parse(sessionStorage.getItem("cd"+"38")||"null");if(Array.isArray(d)&&d.length)window.NEWS=window.NEWS.concat(d)}catch(e){}})()</script>
+<script>/* 행사 폴더 사진(드라이브 줄인 그림): 저장해 둔 목록을 사진 없는 같은 날짜 행사에 붙입니다. 그림이 안 뜨면 '사진 준비 중'으로 바꿉니다. */
+(function(){try{var m=JSON.parse(sessionStorage.getItem("ev38")||"[]");m.forEach(function(e){window.NEWS.forEach(function(n){if(n.sec==="alumni"&&n.date===e.d&&!(n.photos&&n.photos.length))n.photos=e.ids.map(function(i){return"https://drive.google.com/thumbnail?id="+i+"&sz=w1600"})})})}catch(x){}
+document.addEventListener("error",function(ev){var im=ev.target;if(!im||im.tagName!=="IMG"||!/drive\.google\.com\/thumbnail/.test(im.src))return;var w=im.closest(".ph27");if(w){w.className="ph27 pend";w.innerHTML="<span>사진 준비 중</span>";return}var s=im.parentNode;im.remove();var c=document.querySelector(".pcar");if(c&&!c.querySelector("img")){c.innerHTML='<p class="hint">사진 준비 중입니다</p>'}},true)})()</script>
 <script src="../../2027/sim.js?v=7"></script>
 <script>
 
@@ -632,7 +636,7 @@ async function morePhotos(n){if(n.__mp)return;n.__mp=1;var G=window.__G,post=win
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const today=window.TODAY;
 const N=window.NEWS;N.forEach(function(n){if(n.cat!=="골프"&&n.cat!=="경조사")n.cat="모임";n.reg=n.reg==="재경"?"재경":"제주";if(n.ex&&n.kind==="notice"&&n.cat==="모임"&&!n.apply)n.apply={ex:1,save:1,list:["김○○","이○○","박○○"]}});
-const SRC=p=>/^data:image\/jpeg;base64,/.test(p)?p:ROOT+p;
+const SRC=p=>/^data:image\/(jpeg|png);base64,/.test(p)||/^https:\/\/drive\.google\.com\/thumbnail\?id=[\w-]+&sz=w\d+$/.test(p)?p:ROOT+p;
 const SL={notice:["모임","골프","경조사"],alumni:["모임","골프"],etc:["모임","골프"]},SR=["제주","재경"],RFS={notice:{r:"",c:""},alumni:{r:"",c:""},etc:{r:"",c:""}};const up=()=>N.filter(n=>n.kind==="notice"&&n.date>=today).sort((a,b)=>a.date<b.date?-1:1);
 const rec=sec=>N.filter(n=>n.kind==="record"&&n.sec===sec&&(!window.SIM||n.date<=today)).sort((a,b)=>(b.pin||0)-(a.pin||0)||(a.date<b.date?1:-1));
 const lab=n=>n.cat;const rg=n=>`<span class="tag t-${n.reg}">${esc(n.reg)}</span><span class="tag t-${n.cat}">${esc(n.cat)}</span>`;const ex=n=>n.ex?'<span class="ex">예시</span>':"";
