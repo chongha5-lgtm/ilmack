@@ -544,7 +544,7 @@ dialog#dlg{background:var(--t-bg)}#dlg .dh{background:var(--t-bg);border-bottom:
 .card dl.mini{grid-template-columns:2.8em 1fr!important;gap:6px 10px!important}.card dl.mini dt{width:2.8em}.card dl.mini dd:first-of-type{white-space:nowrap}
 .apb h4 small{font-weight:500;color:var(--t-sub);font-size:.72em}
 </style>
-<style id="theme3">.tag.t-동문회,.tag.t-기타{background:#fff!important;padding:4px 11px!important;font-size:16px!important;border:2px solid;border-radius:8px}.tag.t-동문회{color:#17356e!important;border-color:#17356e}.tag.t-기타{color:#8a5a14!important;border-color:#8a5a14}.ph27.port{aspect-ratio:3/4}.card .noph.cat-동문회{color:#17356e!important}.card .noph.cat-기타{color:#8a5a14!important}</style>
+<style id="theme3">.tag.t-동문회,.tag.t-기타{background:#fff!important;padding:4px 11px!important;font-size:16px!important;border:2px solid;border-radius:8px}.tag.t-동문회{color:#17356e!important;border-color:#17356e}.tag.t-기타{color:#8a5a14!important;border-color:#8a5a14}.card .noph.cat-동문회{color:#17356e!important}.card .noph.cat-기타{color:#8a5a14!important}</style>
 
 
 </head>
@@ -595,7 +595,7 @@ fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(docume
 <footer><div class="wrap"><span>발행 38회 동기회 · 제주제일고등학교 총동문회</span></div></footer>
 <dialog id="dlg"><div class="dh"><b>자세히 보기</b><button type="button" id="dx">닫기 ✕</button></div><div class="db" id="dbody"></div></dialog>
 <script>window.ROOT="../../";</script>
-<script src="class.js?v=22"></script>
+<script src="class.js?v=23"></script>
 <script>(function(){try{var d=JSON.parse(sessionStorage.getItem("cd"+"38")||"null");if(Array.isArray(d)&&d.length)window.NEWS=window.NEWS.concat(d)}catch(e){}})()</script>
 <script>/* 행사 폴더 사진(드라이브 줄인 그림): 저장해 둔 목록을 사진 없는 같은 날짜 행사에 붙입니다. 그림이 안 뜨면 '사진 준비 중'으로 바꿉니다. */
 (function(){try{var m=JSON.parse(sessionStorage.getItem("ev38")||"[]");m.forEach(function(e){window.NEWS.forEach(function(n){if(n.sec==="alumni"&&n.date===e.d&&(n.fb||!(n.photos&&n.photos.length)))n.photos=e.ids.map(function(i){return"https://drive.google.com/thumbnail?id="+i+"&sz=w1600"})})})}catch(x){}
@@ -645,7 +645,7 @@ const lab=n=>n.cat;const catL=c=>c==="기타"?"나눔":c;const rg=n=>`<span clas
 const dayL=d=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(d);return m?`${m[1]}년 ${+m[2]}월 ${+m[3]}일 (${"일월화수목금토"[new Date(d+"T00:00:00").getDay()]})`:d};
 const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.`);
 const cov=n=>n.img||(n.photos&&n.photos.length?n.photos[0]:"");
-const nImg=n=>n.cn?`<div class="ph27 sq"><img loading="lazy" src="${ROOT}${n.cn}" alt=""></div>`:cov(n)?`<div class="ph27${n.port?" port":""}"><img loading="lazy" src="${SRC(cov(n))}" alt="">${(n._n||(n.photos&&n.photos.length)||0)>1?`<span class="cnt">사진 ${Math.min(n._n||n.photos.length,12)}장</span>`:""}</div>`:n.sec==="alumni"?`<div class="ph27 pend" aria-hidden="true"><span>사진 준비 중</span></div>`:`<div class="noph n3 cat-${lab(n)}" aria-hidden="true"><u>제주제일고 38회</u>${ICO[lab(n)]}</div>`;
+const nImg=n=>n.cn?`<div class="ph27 sq"><img loading="lazy" src="${ROOT}${n.cn}" alt=""></div>`:cov(n)?`<div class="ph27${n.port?" port":""}"><img loading="lazy" src="${SRC(cov(n))}" alt=""${n.port?` style="object-position:50% ${n.pos||35}%"`:""}>${(n._n||(n.photos&&n.photos.length)||0)>1?`<span class="cnt">사진 ${Math.min(n._n||n.photos.length,12)}장</span>`:""}</div>`:n.sec==="alumni"?`<div class="ph27 pend" aria-hidden="true"><span>사진 준비 중</span></div>`:`<div class="noph n3 cat-${lab(n)}" aria-hidden="true"><u>제주제일고 38회</u>${ICO[lab(n)]}</div>`;
 const meta=n=>`<div class="bd"><span class="tgl">${rg(n)}${ex(n)}</span><h3>${esc(n.t)}</h3><dl class="mini"><dt>일시</dt><dd>${fmt(n.date)}${n.time?" "+esc(n.time):""}</dd>${n.place?`<dt>장소</dt><dd>${esc(String(n.place).replace(/\s*\(예시\)/,""))}</dd>`:""}</dl>${n.rec?`<p class="recl">🏆 ${n.rec.map(r=>esc(r[0])+" "+esc(r[1])).join(" · ")}</p>`:""}${n.sec==="alumni"?(n.photos&&n.photos.length?`<span class="lk">사진 보기 →</span>`:""):`<span class="lk">${(n.youtube||n.drive)?"영상 보기":"소식 보기"} →</span>`}</div>`;
 const card=n=>false?`<a class="card" href="notice/view/?id=${N.indexOf(n)}" target="_blank" rel="noopener" aria-label="${esc(n.t)} (새 창에서 열림)">${nImg(n)}${meta(n)}</a>`:`<article class="card" tabindex="0" role="button" data-id="${N.indexOf(n)}" aria-label="${esc(n.t)} 사진 보기">${nImg(n)}${meta(n)}</article>`;
 const NOTICE_REVERSE=true;/* 알림소식 순서: true면 가장 늦은 날짜가 맨 왼쪽, false면 가까운 날짜가 맨 왼쪽 */
