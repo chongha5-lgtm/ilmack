@@ -416,17 +416,18 @@ dialog .db{padding:18px 20px 26px}dialog .db h3{font-size:24px;margin:8px 0}dial
 <label class="l" for="ad">장소 주소 <small>(선택 · 적으면 소식지에 지도 보기 단추가 나와요. 안 적으면 단추가 안 나와요)</small></label><input id="ad" type="text" maxlength="55" placeholder="예) 제주시 ○○로 12">
 <label class="l" for="tt">한 줄 제목 *</label><input id="tt" type="text" placeholder="예) 신년 하례 및 정기 모임">
 <label class="l" for="sm" id="sml">한 줄 소감 <small>(1~2문장)</small></label><textarea id="sm" placeholder="예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다."></textarea>
+<div id="ntBox" hidden><label class="l" for="gT">시간 <small>(선택)</small></label><input id="gT" type="text" maxlength="20" placeholder="예) 저녁 6시 30분"></div>
 <div id="golfBox" hidden><h2>골프 공지 칸 <small style="font-weight:400;color:var(--soft)">(아는 것만 적어요)</small></h2>
 <label class="l" for="gA">골프장 주소</label><input id="gA" type="text" maxlength="80" placeholder="예) 제주특별자치도 서귀포시 남원읍 남조로 960">
-<label class="l" for="gT">티오프 시간</label><input id="gT" type="text" maxlength="20" placeholder="예) 08:00">
 <label class="l" for="gF">참가비</label><input id="gF" type="text" maxlength="60" placeholder="예) 30,000원">
 <label class="l" for="gG">그린피·카트비</label><input id="gG" type="text" maxlength="80" placeholder="예) 그린피 ○○원 · 카트비 ○○원">
 <label class="l" for="gM">식사</label><input id="gM" type="text" maxlength="80" placeholder="예) 조식 제공 · 라운드 후 석식">
 <label class="l" for="gP">시상 <small>(쉼표로 나눠 적어요)</small></label><input id="gP" type="text" maxlength="120" placeholder="예) 메달리스트, 신페리오 1~3위, 니어, 롱기">
 <label class="l" for="gO">행사 순서 <small>(한 줄에 하나: 시간 내용 / 장소)</small></label><textarea id="gO" maxlength="600" placeholder="07:30 집결 / 클럽하우스&#10;08:00 티오프&#10;13:00 시상식 / 식당"></textarea>
-<label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px"><input type="checkbox" id="gAp" checked style="width:26px;height:26px;flex:none;margin-top:2px"><span><b>참가신청 받기</b> (38회방에서 이름으로 신청·불참을 눌러요)</span></label>
-<label class="l" for="gD">신청 마감일 <small>(없으면 비워 두세요)</small></label><input id="gD" type="date">
 <p style="color:var(--soft);margin:8px 0 0">안내문 그림이 있으면 아래 <b>그림 칸</b>에 올려 주세요 (최대 2장).</p></div>
+<div id="apBox" hidden><h2>참가신청</h2><label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px"><input type="checkbox" id="gAp" checked style="width:26px;height:26px;flex:none;margin-top:2px"><span><b>참가신청 받기</b> (38회방에서 이름으로 신청·불참을 눌러요)</span></label>
+<label class="l" for="gD">신청 마감일 <small>(없으면 비워 두세요)</small></label><input id="gD" type="date">
+</div>
 <div id="rcBox"><label class="l" for="rc">기록 <small>(선택 · 대회라면 우승·메달리스트·니어·롱기 등)</small></label><textarea id="rc" placeholder="예) 우승 ○○○, 메달리스트 ○○○, 니어 ○○○, 롱기 ○○○"></textarea></div>
 <div id="photoBox"><h2 id="h3">3. 사진 (최대 12장)</h2>
 <label class="drop" id="drop"><b id="dz">여기를 눌러 사진 고르기</b><span>폰은 앨범이나 카메라, PC는 끌어다 놓기도 됩니다</span><span style="color:var(--soft);font-size:14px">가로로 찍은 원본이 가장 좋아요 · 글씨나 날짜가 없는 사진 권장 · 자동으로 크기를 줄여 올려요</span><input id="ph" type="file" accept="image/*" multiple></label>
@@ -480,11 +481,11 @@ function mode(){const n=isN();
  $("sm").placeholder=n?"예) 1월 15일(금) 저녁 6시 30분, 전 기수 동문 및 가족, 신청은 1월 10일까지":"예) 반가운 얼굴들과 새해 첫 만남을 가졌습니다.";
  document.querySelectorAll('input[name=where]').forEach(i=>{i.closest("label").style.display=n?"none":""});}
 const REGIONS=["제주","재경"],TYPES=["모임","골프","경조사"];$("rgOpts").innerHTML=REGIONS.map((r,k)=>`<label><input type="radio" name="rg" value="${r}"${k?"":" checked"}>${r}${r==="재경"?" (서울·수도권)":""}</label>`).join("");$("tyOpts").innerHTML=TYPES.map((r,k)=>`<label><input type="radio" name="ty" value="${r}"${k?"":" checked"}>${r}${r==="골프"?" (골프 대회)":r==="경조사"?" (결혼·부고 등)":" (일반 모임)"}</label>`).join("");
-const rgOn=()=>true;const rgV=()=>(document.querySelector("input[name=ty]:checked")||{}).value||"모임";const rrV=()=>(document.querySelector("input[name=rg]:checked")||{}).value||"제주";function rgShow(){$("golfBox").hidden=!(isN()&&rgV()==="골프")}
+const rgOn=()=>true;const rgV=()=>(document.querySelector("input[name=ty]:checked")||{}).value||"모임";const rrV=()=>(document.querySelector("input[name=rg]:checked")||{}).value||"제주";function rgShow(){$("golfBox").hidden=!(isN()&&rgV()==="골프");$("ntBox").hidden=!isN();$("apBox").hidden=!(isN()&&rgV()!=="경조사")}
 document.querySelectorAll('input[name=ty]').forEach(i=>i.addEventListener("change",rgShow));
 document.querySelectorAll('input[name=kind]').forEach(i=>i.addEventListener("change",mode));
 document.querySelectorAll('input[name=kind]').forEach(i=>i.addEventListener("change",rgShow));rgShow();
-function xtra(){if(!(isN()&&rgV()==="골프"))return undefined;const v=i=>$(i).value.trim(),x={golf:{addr:v("gA"),fee:v("gF"),green:v("gG"),meal:v("gM"),prize:v("gP").split(/[,，、]/).map(s=>s.trim()).filter(Boolean),order:v("gO").split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split("/"),m=/^(\S+)\s+(.*)$/.exec(p[0].trim());return m?[m[1],m[2],(p[1]||"").trim()]:["",p[0].trim(),(p[1]||"").trim()]})}};if(v("gT"))x.time=v("gT");if($("gAp").checked&&$("gD").value)x.apply={deadline:$("gD").value};else if($("gAp").checked)x.apply={deadline:""};return x}
+function xtra(){if(!isN())return undefined;const v=i=>$(i).value.trim(),x={};if(rgV()==="골프")x.golf={addr:v("gA"),fee:v("gF"),green:v("gG"),meal:v("gM"),prize:v("gP").split(/[,，、]/).map(s=>s.trim()).filter(Boolean),order:v("gO").split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split("/"),m=/^(\S+)\s+(.*)$/.exec(p[0].trim());return m?[m[1],m[2],(p[1]||"").trim()]:["",p[0].trim(),(p[1]||"").trim()]})};if(v("gT"))x.time=v("gT");if(rgV()!=="경조사"&&$("gAp").checked)x.apply={deadline:$("gD").value||""};return Object.keys(x).length?x:undefined}
 $("f").addEventListener("submit",async e=>{e.preventDefault();$("rs").hidden=true;
  const miss=[];if(!$("nm").value.trim())miss.push("올리는 분 이름");if(!$("dt").value)miss.push("행사 날짜");if(!$("tt").value.trim())miss.push("한 줄 제목");if(!$("cd").value.trim())miss.push("올리기 코드");if(isN()&&!$("ct").value.trim())miss.push("문의 연락처");if(isN()&&!isF()&&!$("sm").value.trim())miss.push("안내 내용");
  if(miss.length){$("er").textContent="먼저 채워 주세요: "+miss.join(", ");return}
