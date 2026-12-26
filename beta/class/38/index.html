@@ -734,4 +734,6 @@ function spy(){tick=0;ls=[].slice.call(document.querySelectorAll("#menu a[href^=
 ls.forEach(function(a,i){a.setAttribute("aria-current",i===cur?"true":"false")});
 if(cur>=0){var on=ls[cur];on.parentNode.scrollTo({left:on.offsetLeft-16,behavior:"smooth"})}}
 addEventListener("scroll",function(){if(!tick){tick=1;requestAnimationFrame(spy)}},{passive:true});addEventListener("resize",spy);spy()})()</script>
+<script>/* 졸업앨범 입구: 4칸 아래에 한 칸 더 */(function(){var t=document.getElementById("tiles");if(!t)return;t.insertAdjacentHTML("beforeend",'<a class="tile" href="album/"><span class="ic" aria-hidden="true">📖</span><b>졸업앨범</b><span class="ds">이름으로 찾아보기</span><span class="nn">보기 ›</span></a>');})();</script>
+<style>@media(min-width:1000px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))!important}}</style>
 </body></html>
