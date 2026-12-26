@@ -1,0 +1,2 @@
+// 39회 기수 소식지 자료. 카드 한 줄씩 추가합니다.
+window.NEWS=[{"kind": "record", "sec": "alumni", "cat": "기수", "date": "2026-11-21", "t": "39회 졸업 30주년 기념식", "img": "img/nov21.jpg", "photos": ["img/nov21.jpg"], "place": "화목원", "sum": "화목원에서 39회 졸업 30주년 기념식이 열렸습니다.", "body": "서로의 시간을 축하하며 반가운 얼굴들이 함께한 자리입니다."}, {"kind": "record", "sec": "etc", "cat": "기수", "date": "2026-11-21", "t": "39회 졸업 30주년 기념식 영상 (1분 25초)", "img": "class/39/yt.jpg", "place": "화목원", "sum": "기념식의 모습을 담은 영상입니다.", "body": "영상은 유튜브에서 열립니다.", "youtube": "https://youtu.be/6fahqx3jiso"}];
