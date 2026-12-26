@@ -431,6 +431,9 @@ body.noex .ex{display:none!important}
 @media(min-width:801px){.sel select{flex:0 0 200px}}
 .grid.slide{scrollbar-width:none}.grid.slide::-webkit-scrollbar{display:none}.slw{position:relative}#secs .grid.slide{align-items:stretch}.slw .sn{display:none}
 @media(min-width:801px){.slw .sn{display:flex;align-items:center;justify-content:center;position:absolute;top:42%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(40,28,16,.75);color:#fff;font-size:28px;cursor:pointer;z-index:3;padding:0 0 4px}.slw .sn.l{left:-24px}.slw .sn.r{right:-24px}.slw .sn[hidden]{display:none}}
+/* 한 줄에 보이는 카드 수: 컴퓨터 4칸, 태블릿 3칸·2칸, 폰은 다음 카드가 살짝 보이게 */
+#secs .grid.slide>*{flex:0 0 44%}#secs #notice .grid.slide>*{flex:0 0 min(300px,80%)}
+@media(min-width:601px){#secs .grid.slide>*,#secs #notice .grid.slide>*{flex:0 0 calc((100% - 14px)/2)}}@media(min-width:801px){#secs .grid.slide>*,#secs #notice .grid.slide>*{flex:0 0 calc((100% - 28px)/3)}}@media(min-width:1100px){#secs .grid.slide>*,#secs #notice .grid.slide>*{flex:0 0 calc((100% - 42px)/4)}}
 .bbtn{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
 .bl{margin:6px 0 0;text-align:right}.bl a{font-weight:800;color:var(--blue);font-size:17px}
 .card .noph.n2{font-size:22px!important;line-height:1.25!important;text-align:center;white-space:normal!important;flex-direction:column}
@@ -578,7 +581,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-rf]");if(b
 draw();setTimeout(cntSync,300);
 function snUp(g){const w=g.parentNode,l=w.querySelector(".sn.l"),r=w.querySelector(".sn.r");if(!l||!r)return;l.hidden=g.scrollLeft<8;r.hidden=g.scrollLeft+g.clientWidth>=g.scrollWidth-8}
 document.addEventListener("scroll",e=>{if(e.target.classList&&e.target.classList.contains("slide"))snUp(e.target)},true);
-document.addEventListener("click",e=>{const b=e.target.closest("[data-sl]");if(!b)return;const g=b.parentNode.querySelector(".slide");g.scrollBy({left:+b.dataset.sl*g.clientWidth*.8,behavior:"smooth"})});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sl]");if(!b)return;const g=b.parentNode.querySelector(".slide");g.scrollBy({left:+b.dataset.sl*(g.clientWidth+10),behavior:"smooth"})});
 setTimeout(()=>document.querySelectorAll(".slide").forEach(snUp),400);
 window.__openQ=function(){if(window.__qo||document.body.classList.contains("locked"))return;var q=location.search,m=/[?&]n=(\d+)/.exec(q),r=/[?&]r=([0-9a-z]+)/.exec(q),k=-1;if(r)for(var i=0;i<N.length;i++)if(rid38(N[i])===r[1]){k=i;break}if(m&&N[+m[1]])k=+m[1];if(k<0)return;window.__qo=1;var sp=document.createElement("span");sp.dataset.id=k;document.body.appendChild(sp);sp.click();sp.remove()};setTimeout(window.__openQ,350);
 const mapQ=q=>"https://map.kakao.com/link/search/"+encodeURIComponent(q);
