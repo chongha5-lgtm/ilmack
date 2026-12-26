@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><!--BETA--><meta name="robots" content="noindex,nofollow"><!--/BETA-->
+<head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>제주일고 38회 기수 소식지 (시안)</title>
+<title>제주일고 38회 기수 소식지</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -449,10 +449,10 @@ function op(){b.classList.remove("locked");document.getElementById("lk").style.d
 if(sessionStorage.getItem(K)==="1"){op();feed()}else b.classList.add("locked");
 document.getElementById("lf").addEventListener("submit",async function(e){e.preventDefault();var pv=document.getElementById("pw").value.trim();if(await sha(pv)===H){sessionStorage.setItem(K,"1");sessionStorage.setItem("cp"+G,pv);sessionStorage.removeItem("ct"+G);op();feed()}else document.getElementById("er").textContent="비밀번호가 맞지 않아요."})})()</script>
 
-<header class="mast"><div class="wrap"><b class="bigno"><i>38</i> NEWS</b><span>제주제일고등학교 38회 동기 소식지 (시안)</span></div></header>
+<header class="mast"><div class="wrap"><b class="bigno"><i>38</i> NEWS</b><span>제주제일고등학교 38회 동기 소식지</span></div></header>
 <nav id="menu" aria-label="장 바로가기"><div class="wrap" id="menuw"></div></nav>
 <section class="hero27" aria-label="2027 一脈 소식 첫 화면"><img class="hbg" src="cover.jpg" alt="38회 대표 사진">
-<div class="wrap"><div><h1>38회 동기들의<br><em>하나로 잇는 一脈</em></h1><p>38회 동기 소식과 모임 안내를 이곳에서 가장 먼저 만나 보세요.</p><p class="lk"><a class="golfb" href="#hof">⛳ 골프</a></p></div></div></section>
+<div class="wrap"><div><h1>38회 동기들의<br><em>하나로 잇는 一脈</em></h1><p>38회 동기 소식과 모임 안내를 이곳에서 가장 먼저 만나 보세요.</p><p class="lk"><a class="golfb" href="https://chongha5-lgtm.github.io/ilmack/2027/">🏛️ 총동문회 소식지로</a></p></div></div></section>
 <script>(function(){var m=document.querySelector(".mast"),n=document.getElementById("menu"),h=document.querySelector(".hero27"),d=document.querySelector(".demo"),b=document.body;
 function fit(){var dh=d?d.offsetHeight:0;h.style.marginTop=-(m.offsetHeight+n.offsetHeight)+"px";h.style.minHeight=(innerHeight-dh)+"px";h.style.paddingTop=(m.offsetHeight+n.offsetHeight)+"px"}
 function sc(){b.classList.toggle("sc",scrollY>h.offsetHeight-n.offsetHeight-60)}
@@ -461,7 +461,7 @@ fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(docume
 <section class="band" id="top"><div class="wrap"><div id="next"></div><h2 class="th">무엇을 볼까요? <small>누르면 그 소식으로 갑니다</small></h2><div class="tiles" id="tiles"></div><p class="plan" style="margin-top:20px"><b>보는 순서</b> 앞으로 있을 일은 <b>알림소식</b>에서 보고, 행사가 끝나면 사진과 후기가 나머지 칸에 기록으로 남습니다.</p></div></section>
 <main id="secs"></main>
 <section class="band" id="hof" style="background:var(--card)"><div class="wrap"><div class="sec-h"><h2>최근 골프 대회 기록</h2><p>최근 3개 대회</p></div><div style="overflow-x:auto"><table class="hof"><tr><th>월</th><th>신페리오 1위</th><th>최저타·메달</th><th>그 밖의 기록</th></tr><tr><td>11월 송년</td><td>정영성 76</td><td>이경은 85타</td><td>니어 고건</td></tr><tr><td>10월 정기대회</td><td>고행선 72.2</td><td>고행선 77타</td><td>38회 기준 · 전체 119명 대회</td></tr><tr><td>9월</td><td>현대훈 70.6</td><td>현대훈 79타</td><td>다파 현대훈 11개</td></tr></table></div><p style="margin:14px 0 0"><a href="#golfrec" style="font-weight:700">전체 기록은 골프 기록실에서 ›</a></p><div id="golfrec" style="margin:20px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden"><iframe src="https://chongha5-lgtm.github.io/golf38/records.html" title="38회 골프 기록실" loading="lazy" style="display:block;width:100%;height:78vh;min-height:520px;border:0"></iframe></div></div></section>
-<footer><div class="wrap"><span>발행 38회 동기회 · 제주제일고등학교 총동문회 · 시안</span></div></footer>
+<footer><div class="wrap"><span>발행 38회 동기회 · 제주제일고등학교 총동문회</span></div></footer>
 <dialog id="dlg"><div class="dh"><b>자세히 보기</b><button type="button" id="dx">닫기 ✕</button></div><div class="db" id="dbody"></div></dialog>
 <script>window.ROOT="../../";</script>
 <script src="class.js?v=6"></script>
@@ -518,14 +518,14 @@ for(const s of SECS){
   if(!s.all.length) continue;               // 소식이 없는 메뉴는 숨김
   menu+=`<a href="#${s.id}">${s.t}</a>`;
   const shown=s.items.slice(0,s.notice?4:4),rest=s.items.slice(4);
-  html+=`<section class="band" id="${s.id}"${s.id==="alumni"||s.id==="etc"?' style="background:var(--card)"':''}><div class="wrap"><div class="sec-h"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><h2>${s.t}</h2></div><p>${s.d}</p></div>${chipsH(s)}${s.items.length?"":`<p class="emp">이 구분의 소식이 아직 없어요.</p>`}<div class="grid">${shown.map(card).join("")}${s.notice?'<a class="allc" href="notice/" target="_blank" rel="noopener"><b>전체 보기</b><span>공지 게시판 ›</span></a>':(rest.length?`<button type="button" class="allc" data-more="${s.id}"><b>전체 보기</b><span>${rest.length}건 더 ›</span></button>`:"")}</div>${rest.length?`<div class="grid hide" id="${s.id}-more" style="margin-top:22px">${rest.map(card).join("")}</div><div class="more"><button type="button" data-more="${s.id}">더 보기 (${rest.length})</button></div>`:""}</div></section>`;
+  html+=`<section class="band" id="${s.id}"${s.id==="alumni"||s.id==="etc"?' style="background:var(--card)"':''}><div class="wrap"><div class="sec-h"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><h2>${s.t}</h2></div><p>${s.d}</p></div>${chipsH(s)}${s.items.length?"":`<p class="emp">이 구분의 소식이 아직 없어요.</p>`}<div class="grid">${shown.map(card).join("")}${rest.length?`<button type="button" class="allc" data-more="${s.id}"><b>전체 보기</b><span>${rest.length}건 더 ›</span></button>`:""}</div>${rest.length?`<div class="grid hide" id="${s.id}-more" style="margin-top:22px">${rest.map(card).join("")}</div><div class="more"><button type="button" data-more="${s.id}">더 보기 (${rest.length})</button></div>`:""}</div></section>`;
 }
-if(menu)menu+='<a href="../../2027/">총동문회 소식지로 ›</a>';
+menu+='<a href="#hof">⛳ 골프 기록실</a>';
 document.getElementById("secs").innerHTML=html;
 document.getElementById("menuw").innerHTML=menu;
 const T={notice:["📢","앞으로 있을 모임과 공지"],alumni:["👥","동기 모임과 행사 이야기"],etc:["🎬","동기들이 담은 영상"]};
 let tl="";for(const s of SECS){if(!s.all.length)continue;const t=T[s.id];tl+=`<a class="tile${s.id==="notice"?" big":""}" href="#${s.id}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${s.t}</b><span class="ds">${t[1]}</span><span class="nn">${s.all.length}건 ›</span></a>`;}
-tl+='<a class="tile" href="../../2027/"><span class="ic" aria-hidden="true">🏛️</span><b>총동문회 소식지로</b><span class="ds">총동문회 전체 소식</span><span class="nn">가기 ›</span></a>';
+tl+='<a class="tile" href="https://chongha5-lgtm.github.io/ilmack/2027/"><span class="ic" aria-hidden="true">🏛️</span><b>총동문회 소식지로</b><span class="ds">총동문회 전체 소식</span><span class="nn">가기 ›</span></a>';
 document.getElementById("tiles").innerHTML=tl;
 document.getElementById("next").innerHTML="";const upn=up().filter(n=>n.cat!=="경조사");if(upn[0]){document.getElementById("next").innerHTML='<div class="nextw">'+upn.slice(0,3).map(n=>{const d=Math.round((new Date(n.date)-new Date(today))/864e5);return `<div class="nextb" role="button" tabindex="0" data-id="${N.indexOf(n)}" aria-label="${esc(n.t)} 열기"><span class="l">${esc(n.sn||n.t)}${rg(n)}</span><span class="dday">${d===0?"오늘":"D-"+d}</span><span class="l">${fmt(n.date)}</span></div>`}).join("")+'</div>';}
 }
@@ -573,7 +573,7 @@ document.addEventListener("click",e=>{
  if(e.target.id==="dx"||e.target===dlg)dlg.close();
 });
 </script>
-<!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px}</style><span id="beta-badge">연습판<small>검토용</small></span><!--/BETA-->
+
 <script>(function(){var ls=[].slice.call(document.querySelectorAll("#menu a[href^='#']")),tick=0;if(!ls.length)return;
 var secs=ls.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});
 function spy(){tick=0;ls=[].slice.call(document.querySelectorAll("#menu a[href^='#']"));secs=ls.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});var y=innerHeight*.35,cur=-1;secs.forEach(function(sc,i){if(sc&&sc.getBoundingClientRect().top<=y)cur=i});
