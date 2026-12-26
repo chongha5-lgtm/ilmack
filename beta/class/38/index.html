@@ -595,7 +595,7 @@ fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(docume
 <footer><div class="wrap"><span>발행 38회 동기회 · 제주제일고등학교 총동문회</span></div></footer>
 <dialog id="dlg"><div class="dh"><b>자세히 보기</b><button type="button" id="dx">닫기 ✕</button></div><div class="db" id="dbody"></div></dialog>
 <script>window.ROOT="../../";</script>
-<script src="class.js?v=20"></script>
+<script src="class.js?v=21"></script>
 <script>(function(){try{var d=JSON.parse(sessionStorage.getItem("cd"+"38")||"null");if(Array.isArray(d)&&d.length)window.NEWS=window.NEWS.concat(d)}catch(e){}})()</script>
 <script>/* 행사 폴더 사진(드라이브 줄인 그림): 저장해 둔 목록을 사진 없는 같은 날짜 행사에 붙입니다. 그림이 안 뜨면 '사진 준비 중'으로 바꿉니다. */
 (function(){try{var m=JSON.parse(sessionStorage.getItem("ev38")||"[]");m.forEach(function(e){window.NEWS.forEach(function(n){if(n.sec==="alumni"&&n.date===e.d&&(n.fb||!(n.photos&&n.photos.length)))n.photos=e.ids.map(function(i){return"https://drive.google.com/thumbnail?id="+i+"&sz=w1600"})})})}catch(x){}
@@ -639,7 +639,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const today=window.TODAY;
 const N=window.NEWS;N.forEach(function(n){if(!/^(골프|경조사|동문회|기타)$/.test(n.cat))n.cat="모임";n.reg=n.reg==="재경"?"재경":"제주";if(n.ex&&n.kind==="notice"&&n.cat==="모임"&&!n.apply)n.apply={ex:1,save:1,list:["김○○","이○○","박○○"]}});
 const SRC=p=>/^data:image\/(jpeg|png);base64,/.test(p)||/^https:\/\/drive\.google\.com\/thumbnail\?id=[\w-]+&sz=w\d+$/.test(p)?p:ROOT+p;
-const SL={notice:["모임","골프","경조사"],alumni:["모임","골프","동문회","기타"],etc:["모임","골프","동문회","기타"]},SR=["제주","재경"],RFS={notice:{r:"",c:""},alumni:{r:"",c:""},etc:{r:"",c:""}};const up=()=>N.filter(n=>n.kind==="notice"&&n.date>=today).sort((a,b)=>a.date<b.date?-1:1);
+const SL={notice:["모임","골프","경조사"],alumni:["모임","골프","동문회","기타"],etc:["모임","골프","동문회","기타"]},SR=["제주","재경"],RFS={mem:{r:"",c:""},notice:{r:"",c:""},alumni:{r:"",c:""},etc:{r:"",c:""}};const up=()=>N.filter(n=>n.kind==="notice"&&n.date>=today).sort((a,b)=>a.date<b.date?-1:1);
 const rec=sec=>N.filter(n=>n.kind==="record"&&n.sec===sec&&(!window.SIM||n.date<=today)).sort((a,b)=>(b.pin||0)-(a.pin||0)||(a.date<b.date?1:-1));
 const lab=n=>n.cat;const catL=c=>c==="기타"?"나눔":c;const rg=n=>`<span class="tag t-${n.reg}">${esc(n.reg)}</span><span class="tag t-${n.cat}">${esc(catL(n.cat))}</span>`;const ex=n=>n.ex?'<span class="ex">예시</span>':"";
 const dayL=d=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(d);return m?`${m[1]}년 ${+m[2]}월 ${+m[3]}일 (${"일월화수목금토"[new Date(d+"T00:00:00").getDay()]})`:d};
@@ -659,22 +659,23 @@ function draw(){
 const SECS=[
  {id:"notice",t:"알림소식",d:"앞으로 있을 행사와 공지 · 옆으로 넘겨 보세요",items:NOTICE_REVERSE?up().reverse():up(),notice:1},
  {id:"alumni",t:"기수소식",d:"동기 모임부터 동문 행사, 모교 나눔까지",items:rec("alumni")},
- {id:"etc",t:"동기 영상",d:"동기들이 담은 영상",items:rec("etc")}
+ {id:"etc",t:"동기 영상",d:"동기들이 담은 영상",items:rec("etc")},
+ {id:"mem",t:"추억의 영상",d:"졸업 30주년, 20주년, 골프 연간영상 · 옆으로 넘겨 보세요",items:rec("mem").filter(n=>n.youtube||n.drive).sort((a,b)=>(a.ord||9)-(b.ord||9)),mem:1}
 ];
 let html="",menu="";
-const selH=s=>{const mk=(k,all,tx)=>{const has=all;return !s.all.length?"":`<select data-rs="${s.id}|${k}" aria-label="${s.t} ${tx} 고르기"><option value="">${tx} 전체</option>${has.map(l=>`<option${RFS[s.id][k]===l?" selected":""}>${l}</option>`).join("")}</select>`};const h=mk("r",SR,"지역")+mk("c",SL[s.id],"종류");return h?`<div class="sel">${h}</div>`:""};
+const selH=s=>{if(s.mem)return"";const mk=(k,all,tx)=>{const has=all;return !s.all.length?"":`<select data-rs="${s.id}|${k}" aria-label="${s.t} ${tx} 고르기"><option value="">${tx} 전체</option>${has.map(l=>`<option${RFS[s.id][k]===l?" selected":""}>${l}</option>`).join("")}</select>`};const h=mk("r",SR,"지역")+mk("c",SL[s.id],"종류");return h?`<div class="sel">${h}</div>`:""};
 const chipsH=selH;
 for(const s of SECS){s.all=s.items;s.items=s.all.filter(n=>(!RFS[s.id].r||n.reg===RFS[s.id].r)&&(!RFS[s.id].c||n.cat===RFS[s.id].c))}
 for(const s of SECS){
   if(!s.all.length&&!s.notice) continue;               // 소식이 없는 메뉴는 숨김 (알림소식만 빈 칸 안내를 보여 줌)
   menu+=`<a href="#${s.id}">${s.t}</a>`;
-  const shown=s.notice?s.items:s.items.slice(0,4),more=s.items.length-4,bl=`board/?s=${s.id}`;
-  html+=`<section class="band" id="${s.id}"${s.id==="alumni"||s.id==="etc"?' style="background:var(--card)"':''}><div class="wrap"><div class="sec-h"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><h2><span class="n38">38회</span> ${s.t}</h2>${s.all.length?`<a class="bbtn" href="${bl}">${s.notice?"공지 게시판":"게시판"} ›</a>`:""}</div><p>${s.d}</p></div>${chipsH(s)}${s.items.length?"":`<p class="emp">${s.all.length?"이 구분의 소식이 아직 없어요.":"새 소식이 곧 올라옵니다."}</p>`}${s.all.length?`<div class="slw"><div class="grid slide">${shown.map(s.notice?cardN:card).join("")}${s.items.length?`<a class="allc" href="${bl}"><b>전체 보기</b><span>게시판 ›</span></a>`:""}</div><button type="button" class="sn l" data-sl="-1" aria-label="이전 카드" hidden>‹</button><button type="button" class="sn r" data-sl="1" aria-label="다음 카드">›</button></div>`:""}</div></section>`;
+  const shown=s.notice||s.mem?s.items:s.items.slice(0,4),more=s.items.length-4,bl=`board/?s=${s.id}`;
+  html+=`<section class="band" id="${s.id}"${s.id==="alumni"||s.id==="etc"||s.id==="mem"?' style="background:var(--card)"':''}><div class="wrap"><div class="sec-h"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><h2><span class="n38">38회</span> ${s.t}</h2>${s.all.length&&!s.mem?`<a class="bbtn" href="${bl}">${s.notice?"공지 게시판":"게시판"} ›</a>`:""}</div><p>${s.d}</p></div>${chipsH(s)}${s.items.length?"":`<p class="emp">${s.all.length?"이 구분의 소식이 아직 없어요.":"새 소식이 곧 올라옵니다."}</p>`}${s.all.length?`<div class="slw"><div class="grid slide">${shown.map(s.notice?cardN:card).join("")}${s.items.length&&!s.mem?`<a class="allc" href="${bl}"><b>전체 보기</b><span>게시판 ›</span></a>`:""}</div><button type="button" class="sn l" data-sl="-1" aria-label="이전 카드" hidden>‹</button><button type="button" class="sn r" data-sl="1" aria-label="다음 카드">›</button></div>`:""}</div></section>`;
 }
 menu+='<a href="#hof">⛳ 골프 기록실</a>';
 document.getElementById("secs").innerHTML=html;
 document.getElementById("menuw").innerHTML=menu;
-const T={notice:["📢","앞으로 있을 모임과 공지"],alumni:["👥","동기 모임부터 동문 행사, 모교 나눔까지"],etc:["🎬","동기들이 담은 영상"]};
+const T={notice:["📢","앞으로 있을 모임과 공지"],alumni:["👥","동기 모임부터 동문 행사, 모교 나눔까지"],etc:["🎬","동기들이 담은 영상"],mem:["🎞️","졸업 30주년·20주년·골프 연간영상"]};
 let tl="";for(const s of SECS){if(!s.all.length&&!s.notice)continue;const t=T[s.id];tl+=`<a class="tile${s.id==="notice"?" big":""}" href="#${s.id}"><span class="ic" aria-hidden="true">${t[0]}</span><b>${s.t}</b><span class="ds">${t[1]}</span><span class="nn">${s.all.length?s.all.length+"건 ›":"곧 올라와요 ›"}</span></a>`;}
 tl+='<a class="tile" href="#hof"><span class="ic" aria-hidden="true">⛳</span><b>골프 기록실</b><span class="ds">최근 골프 대회 기록</span><span class="nn">보기 ›</span></a>';
 document.getElementById("tiles").innerHTML=tl;setTimeout(()=>document.querySelectorAll(".slide").forEach(snUp),80);
