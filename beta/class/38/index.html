@@ -444,8 +444,8 @@ body.noex .ex{display:none!important}
 </style>
 </head>
 <body class="fs locked">
-<style>body.locked>*:not(#lk):not(script):not(style){display:none!important}#lk{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#f3eee7;text-align:center;color:#2a2622;font-family:"Noto Sans KR",system-ui,sans-serif}#lk small{letter-spacing:.2em;color:#8a7d6b;font-size:14px}#lk h1{margin:0;font-size:30px}#lk p{margin:0}#lk form{display:flex;gap:10px;width:min(420px,100%);margin-top:10px}#lk input{flex:1;font-size:19px;padding:14px;border-radius:12px;border:1.5px solid #d8cfc0;background:#fff}#lk button{font-size:19px;font-weight:700;padding:0 22px;border-radius:12px;border:0;background:#1d3a63;color:#fff;cursor:pointer}#lk .err{color:#c42a2f;min-height:24px;font-size:15px}#lk .ask{margin-top:30px;color:#8a7d6b;font-size:16px}#lk .ask a{color:#b5683f}</style>
-<div id="lk"><small>PRIVATE · 38회 동기 소식지</small><h1>38 NEWS</h1><p>안내받은 비밀번호를 넣으면 소식지가 열립니다.</p><form id="lf"><input id="pw" type="password" placeholder="비밀번호" autocomplete="off"><button>열기</button></form><div class="err" id="er"></div><div class="ask">비밀번호가 필요하시면 <a href="tel:010-6708-7941">사무국으로 문의</a>해 주세요.</div></div>
+<style>body.locked>*:not(#lk):not(script):not(style){display:none!important}#lk{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#f3eee7;text-align:center;color:#2a2622;font-family:"Noto Sans KR",system-ui,sans-serif}#lk small{letter-spacing:.2em;color:#8a7d6b;font-size:14px}#lk h1{margin:0;font-size:30px}#lk p{margin:0}#lk form{display:flex;gap:10px;width:min(420px,100%);margin-top:10px}#lk input{flex:1;font-size:19px;padding:14px;border-radius:12px;border:1.5px solid #d8cfc0;background:#fff}#lk button{font-size:19px;font-weight:700;padding:0 22px;border-radius:12px;border:0;background:#1d3a63;color:#fff;cursor:pointer}#lk .rm{display:flex;align-items:center;gap:10px;font-size:17px;color:#5b5143}#lk .rm input{width:24px;height:24px;flex:none}#lk .err{color:#c42a2f;min-height:24px;font-size:15px}#lk .ask{margin-top:30px;color:#8a7d6b;font-size:16px}#lk .ask a{color:#b5683f}</style>
+<div id="lk"><small>PRIVATE · 38회 동기 소식지</small><h1>38 NEWS</h1><p>안내받은 비밀번호를 넣으면 소식지가 열립니다.</p><form id="lf"><input id="pw" type="password" placeholder="비밀번호" autocomplete="off"><button>열기</button></form><label class="rm"><input type="checkbox" id="rm"> 이 폰에서는 기억하기</label><div class="err" id="er"></div><div class="ask">비밀번호가 필요하시면 <a href="tel:010-6708-7941">사무국으로 문의</a>해 주세요.</div></div>
 <script>(function(){var H="df61f9f8bfae765c9b2c7dbeea597d4bb486a936575c4e50e012f79c4e0aedac",K="c38",b=document.body;
 
 var G=K.slice(1),APPS="https://script.google.com/macros/s/AKfycbwEbonOBjYDCrJOlLtxQR6lD5R-SRTrVRepuuJMvWjmx4VoKoMebHCT6JdzCA59oVwP/exec";window.__G=G;
@@ -466,9 +466,12 @@ function feed(){var pw=sessionStorage.getItem("cp"+G);if(!pw)return;var last=+se
    try{sessionStorage.setItem("cd"+G,s)}catch(e){items.forEach(function(n){delete n.photos;delete n.img});try{sessionStorage.setItem("cd"+G,JSON.stringify(items))}catch(e2){return}}
    location.reload()})}).catch(function(){})}
 async function sha(t){var x=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[].map.call(new Uint8Array(x),function(c){return c.toString(16).padStart(2,"0")}).join("")}
-function op(){b.classList.remove("locked");document.getElementById("lk").style.display="none";window.scrollTo(0,0);dispatchEvent(new Event("resize"));var v=document.getElementById("hv");if(v&&v.play)v.play().catch(function(){})}
-if(sessionStorage.getItem(K)==="1"){op();feed()}else b.classList.add("locked");
-document.getElementById("lf").addEventListener("submit",async function(e){e.preventDefault();var pv=document.getElementById("pw").value.trim();if(await sha(pv)===H){sessionStorage.setItem(K,"1");sessionStorage.setItem("cp"+G,pv);sessionStorage.removeItem("ct"+G);op();feed()}else document.getElementById("er").textContent="비밀번호가 맞지 않아요."})})()</script>
+function op(){b.classList.remove("locked");document.getElementById("lk").style.display="none";window.scrollTo(0,0);dispatchEvent(new Event("resize"));var v=document.getElementById("hv");if(v&&v.play)v.play().catch(function(){});if(window.__openQ)setTimeout(window.__openQ,60)}
+/* 비밀번호가 바뀌면(H가 바뀌면) 기억해 둔 값이 맞지 않아 저절로 지워지고 다시 물어봅니다. 게시판(board/index.html)에도 같은 H가 있습니다. */
+(async function(){if(sessionStorage.getItem(K)!=="1"){var sp=null;try{sp=localStorage.getItem("c38r")}catch(e){}
+ if(sp&&await sha(sp)===H){sessionStorage.setItem(K,"1");sessionStorage.setItem("cp"+G,sp)}else if(sp){try{localStorage.removeItem("c38r")}catch(e){}}}
+ if(sessionStorage.getItem(K)==="1"){op();feed()}else b.classList.add("locked")})();
+document.getElementById("lf").addEventListener("submit",async function(e){e.preventDefault();var pv=document.getElementById("pw").value.trim();if(await sha(pv)===H){sessionStorage.setItem(K,"1");sessionStorage.setItem("cp"+G,pv);sessionStorage.removeItem("ct"+G);try{if(document.getElementById("rm").checked)localStorage.setItem("c38r",pv);else localStorage.removeItem("c38r")}catch(e){}op();feed()}else document.getElementById("er").textContent="비밀번호가 맞지 않아요."})})()</script>
 
 <header class="mast"><div class="wrap"><b class="bigno"><i>38</i> NEWS</b><span>제주제일고등학교 38회 동기 소식지</span></div></header>
 <nav id="menu" aria-label="장 바로가기"><div class="wrap" id="menuw"></div></nav>
@@ -494,6 +497,7 @@ fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(docume
 
 (function(){var GI="38";
 var st=document.createElement("style");st.textContent=".kkbar{margin:0 0 10px}.kkm{min-height:0;margin:0 0 12px;font-weight:700;color:var(--blue)}.kk{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px inherit;font-family:inherit;border:0;background:#fee500;color:#191600;cursor:pointer}";document.head.appendChild(st);
+window.rid38=function(n){var s=n.date+"|"+n.t,h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)};
 window.KKBAR=function(){return '<div class="kkbar"><button type="button" class="kk" data-kk38="1">💬 카톡방에 붙일 글 복사</button></div><p class="kkm" role="status"></p>'};
 /* 글 순서: 제목 → 안건 → 내용 → 일시 → 장소 (빈 줄·없는 칸은 빼기). 비밀번호는 넣지 않고, 주소는 이 소식지 주소(입구에서 비밀번호를 물음)만 넣는다. */
 function kkText(n){var wd="일월화수목금토"[new Date(n.date).getDay()],f=n.date.replace(/^(\d+)-(\d+)-(\d+)$/,function(m,y,mo,da){return y+". "+(+mo)+". "+(+da)+"."}),when="일시 : "+f+" ("+wd+")"+(n.time?" "+n.time:""),c=n.kc||n.sum,L;
@@ -502,13 +506,18 @@ function kkText(n){var wd="일월화수목금토"[new Date(n.date).getDay()],f=n
   L=["[제주제일고 "+GI+"회동창회]","","제목 : "+n.t,"일시 : "+(ty==="부고"?"발인 ":"")+dt];if(n.place)L.push("장소 : "+n.place);var on=n.online&&n.online!=="#";if(ty==="부고"||on)L.push("");if(ty==="부고")L.push("삼가 고인의 명복을 빕니다.");if(on)L.push((ty==="결혼"?"온라인 청첩장 : ":"온라인 경조 : ")+n.online);return L.join("\n")}
  else{L=["[제주제일고 "+GI+"회동창회]","","제목 : "+n.t];if(n.agenda)L.push("안건 : "+n.agenda);if(c)L.push("내용 : "+c);L.push(when);if(n.place)L.push("장소 : "+n.place);
   var g=n.golf;if(g){if(g.addr)L.push("주소 : "+g.addr);if(g.fee)L.push("참가비 : "+g.fee);if(g.green)L.push("그린피·카트비 : "+g.green);if(g.meal)L.push("식사 : "+g.meal);if(g.prize&&g.prize.length)L.push("시상 : "+g.prize.join(", "));if(g.order&&g.order.length){L.push("","[행사 순서]");g.order.forEach(function(x){L.push(x[0]+" "+x[1]+(x[2]?" ("+x[2]+")":""))})}}
-  if(n.apply){var ap=n.apply.list||[];L.push("","[참석 "+ap.length+"명]");ap.forEach(function(x,i){L.push((i+1)+". "+x)})}}
- L.push("","👉 자세히 보기",location.origin+location.pathname);return L.join("\n")}
+  if(n.apply){var ap=n.apply.list||[];if(!ap.length)L.push("","참가신청 받습니다! 아래 주소에서 이름만 넣어 주세요.");else{L.push("","[참석 "+ap.length+"명]");for(var i=0;i<ap.length;i+=4)L.push(ap.slice(i,i+4).join(", "))}}}
+ L.push("",n.apply&&n.cat!=="경조사"?"👉 신청·자세히 보기":"👉 자세히 보기",location.origin+location.pathname+"?r="+rid38(n));return L.join("\n")}
 document.addEventListener("click",function(e){var kb=e.target.closest("[data-kk38]");if(!kb)return;var n=window.__cur;if(!n)return;var t=kkText(n),m=kb.parentNode.nextElementSibling;
- var box=document.getElementById("kkbox");if(!box){box=document.createElement("textarea");box.id="kkbox";box.readOnly=true;box.rows=8;box.setAttribute("aria-label","카톡방에 붙일 글");box.style.cssText="display:none;width:100%;box-sizing:border-box;margin:12px 0 0;padding:12px;border:2px solid var(--line);border-radius:12px;font:16px/1.6 inherit;font-family:inherit;background:#fff;color:#111";m.parentNode.insertBefore(box,m)}
- box.value=t;var ok=false;try{box.style.display="block";box.focus();box.select();box.setSelectionRange(0,t.length);ok=document.execCommand("copy")}catch(_){}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){ok=true;m.textContent="복사됐어요. 카톡방이나 문자에 붙여 넣으세요.";box.style.display="none"}).catch(function(){})}
- m.textContent=ok?"복사됐어요. 카톡방이나 문자에 붙여 넣으세요.":"복사가 안 되면 위 글을 길게 눌러 ‘복사’를 눌러 주세요.";if(ok)box.style.display="none"});
+ var box=document.getElementById("kkbox");if(!box){box=document.createElement("textarea");box.id="kkbox";box.readOnly=true;box.rows=8;box.setAttribute("aria-label","카톡방에 붙일 글");m.parentNode.insertBefore(box,m)}
+ var OK="복사됐어요. 카톡방이나 문자에 붙여 넣으세요.";
+ function hide(){box.style.cssText="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0"}
+ function show(){box.style.cssText="display:block;width:100%;box-sizing:border-box;margin:12px 0 0;padding:12px;border:2px solid var(--line);border-radius:12px;font:16px/1.6 inherit;font-family:inherit;background:#fff;color:#111"}
+ function fallback(){box.value=t;hide();var ok=false;try{box.focus();box.select();box.setSelectionRange(0,t.length);ok=document.execCommand("copy")}catch(_){}
+  if(ok){m.textContent=OK;return}show();box.focus();box.select();m.textContent="복사가 안 되면 위 글을 길게 눌러 ‘복사’를 눌러 주세요."}
+ /* 한 번 누르면 한 번만 복사: 먼저 클립보드 기능, 안 되는 폰에서만 선택 복사, 그것도 안 되면 글 상자를 보여 줌 */
+ box.value=t;hide();m.textContent="";
+ if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext)navigator.clipboard.writeText(t).then(function(){m.textContent=OK}).catch(fallback);else fallback()});
 })();
 async function morePhotos(n){if(n.__mp)return;n.__mp=1;var G=window.__G,post=window.__post,pw=sessionStorage.getItem("cp"+G);if(!pw||!n.photos||!n.photos.length)return;
  for(var k=n.photos.length+1;k<=Math.min(12,n._n);k++){var r=null;try{r=await post({action:"cphoto",cls:G,pw:pw,row:n._r,i:k})}catch(e){break}
@@ -562,7 +571,7 @@ document.getElementById("next").innerHTML="";const upn=up().filter(n=>n.cat!=="�
 document.addEventListener("change",e=>{const b=e.target.closest("[data-rs]");if(b){const q=b.dataset.rs.split("|");RFS[q[0]][q[1]]=b.value;const y=scrollY;draw();scrollTo(0,y)}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rf]");if(b){const q=b.dataset.rf.split("|");RFS[q[0]][q[1]]=q[2];const y=scrollY;draw();scrollTo(0,y)}});
 draw();setTimeout(cntSync,300);
-(function(){var m=/[?&]n=(\d+)/.exec(location.search);if(m&&N[+m[1]]){setTimeout(function(){var sp=document.createElement("span");sp.dataset.id=m[1];document.body.appendChild(sp);sp.click();sp.remove()},50)}})();
+window.__openQ=function(){if(window.__qo||document.body.classList.contains("locked"))return;var q=location.search,m=/[?&]n=(\d+)/.exec(q),r=/[?&]r=([0-9a-z]+)/.exec(q),k=-1;if(r)for(var i=0;i<N.length;i++)if(rid38(N[i])===r[1]){k=i;break}if(m&&N[+m[1]])k=+m[1];if(k<0)return;window.__qo=1;var sp=document.createElement("span");sp.dataset.id=k;document.body.appendChild(sp);sp.click();sp.remove()};setTimeout(window.__openQ,350);
 const mapQ=q=>"https://map.kakao.com/link/search/"+encodeURIComponent(q);
 const golfBox=n=>{const g=n.golf,r=[];
  if(g.addr)r.push(["골프장 주소",`${esc(g.addr)} <a class="mp" href="${mapQ(g.addr)}" target="_blank" rel="noopener">지도 보기</a>`]);

@@ -25,6 +25,10 @@
 <script>
 (function(){
 var app=document.getElementById("app");
+var H="df61f9f8bfae765c9b2c7dbeea597d4bb486a936575c4e50e012f79c4e0aedac";/* 38회방(../index.html)의 H와 같아야 합니다 */
+async function sha(s){var x=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[].map.call(new Uint8Array(x),function(c){return c.toString(16).padStart(2,"0")}).join("")}
+(async function(){var sp=null;try{sp=localStorage.getItem("c38r")}catch(e){}if(sessionStorage.getItem("c38")!=="1"&&sp&&await sha(sp)===H){sessionStorage.setItem("c38","1");sessionStorage.setItem("cp38",sp)}start()})();
+function start(){
 if(sessionStorage.getItem("c38")!=="1"){app.innerHTML='<div id="lk"><p>38회방에서 비밀번호를 먼저 넣어 주세요.</p><p><a href="../">38회방으로 가기 ›</a></p></div>';return}
 var N=window.NEWS||[];try{var d=JSON.parse(sessionStorage.getItem("cd38")||"null");if(Array.isArray(d)&&d.length)N=N.concat(d)}catch(e){}
 N.forEach(function(n){if(n.cat!=="골프"&&n.cat!=="경조사")n.cat="모임";n.reg=n.reg==="재경"?"재경":"제주"});
@@ -46,6 +50,7 @@ function render(){
 app.addEventListener("change",function(e){var s=e.target.closest("select[data-k]");if(!s)return;if(s.dataset.k==="r")R=s.value;else C=s.value;P=1;render()});
 app.addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(!b)return;P=+b.dataset.p;render();scrollTo(0,0)});
 render();
+}
 })();
 </script>
 </body></html>
