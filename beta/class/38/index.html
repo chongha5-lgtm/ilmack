@@ -449,6 +449,66 @@ body.noex .ex{display:none!important}
 .cn .g{margin-top:auto;text-align:center;border-radius:99px;font-size:18px;font-weight:700;padding:10px;background:#17356e;color:#fff}.cn .g.o{background:#fff;color:#17356e;border:2px solid #17356e;padding:8px}
 @media(min-width:900px){#golfrec{height:78vh;min-height:520px}#golfrec iframe{width:111.12%!important;height:111.12%!important;min-height:0!important;transform:scale(.9);transform-origin:0 0}}/* 컴퓨터 화면에서만 기록 칸 안의 글씨를 90%로 (75~90% 비교 후 선택: 작은 글씨가 10px 아래로 내려가지 않게) */
 </style>
+<style id="theme">
+/* ===== 38회방 색·모양은 여기 한곳에서 바꿉니다 (다른 기수도 이 틀을 쓸 때 위 변수만 바꾸면 됩니다) ===== */
+:root{color-scheme:light!important;
+--t-bg:#faf5ea;--t-card:#fff;--t-line:#d9bf82;--t-hair:#efe5cc;--t-navy:#17356e;--t-ink:#1a2540;--t-sub:#5d5a52;
+--t-gold:#8a6414;--t-gold-big:#b08a2e;--t-gold-fill:#ecd592;
+--blue:var(--t-navy);--deep:var(--t-navy);--card:var(--t-card);--line:var(--t-line);--gold:var(--t-gold-big);--red:var(--t-gold);--bg:var(--t-bg);--ink:var(--t-ink);--soft:var(--t-sub)}
+body,.band,#secs .band,#secs .band[style]{background:var(--t-bg)!important;color:var(--t-ink)}
+.band+.band{border-top:0}
+/* 위쪽 띠·메뉴·첫 화면 */
+.mast{background:var(--t-navy)!important}.mast b.bigno i{color:#f3dc9b!important;-webkit-text-fill-color:#f3dc9b!important}.mast span{color:#e8e1cf}
+nav#menu{background:var(--t-bg)!important;border-bottom:1px solid var(--t-line)}nav#menu a{background:#fff!important;color:var(--t-navy)!important;border:1.5px solid var(--t-line)!important}nav#menu a[aria-current=true]{background:var(--t-navy)!important;color:#fff!important;border-color:var(--t-navy)!important}
+.hero27:after{background:linear-gradient(180deg,rgba(10,20,45,.15),rgba(10,20,45,.55) 40%,rgba(10,20,45,.9) 70%,rgba(10,20,45,.96))!important}
+.hero27 h1 em{-webkit-text-fill-color:#f3dc9b!important;color:#f3dc9b!important}
+.golfb,.hero27 a.golfb{background:#fff!important;color:var(--t-navy)!important;border:2px solid var(--t-line)!important}
+/* 제목 */
+.sec-h{border-bottom:0!important;padding-bottom:0!important;margin-bottom:20px!important}.sec-h>div:first-child{flex:1 1 100%;justify-content:space-between}.sec-h>p{flex:1 1 100%}
+.sec-h h2{color:var(--t-gold-big)!important}.sec-h h2 .n38{color:var(--t-navy)}.sec-h h2::before{background:var(--t-gold-big)!important}
+.bbtn{background:none!important;color:var(--t-navy)!important;font-weight:800;padding:0!important;min-height:44px}
+.th,h2.th{color:var(--t-navy)}
+/* 거르기 칸 */
+.sel select,.chips button{border:1.5px solid var(--t-line)!important;background:#fff!important;color:var(--t-navy)!important}
+/* D-day */
+.nextw .nextb{background:#fff!important;color:var(--t-navy)!important;border:1px solid var(--t-line)!important;box-shadow:none}.nextw .dday{color:var(--t-gold)!important}.nextw .nextb .l{color:var(--t-navy)!important}
+/* 무엇을 볼까요 타일 */
+.tile,.tile.big{background:#fff!important;color:var(--t-navy)!important;border:1px solid var(--t-line)!important;border-radius:18px}.tile b{font-family:inherit;color:var(--t-navy)}.tile .ds{color:var(--t-sub)}.tile .nn{color:var(--t-gold)}
+.plan{background:#fff!important;border:1px solid var(--t-line)!important;color:var(--t-ink)}
+/* 카드 공통 */
+.card,.cn{background:#fff!important;border:1px solid var(--t-line)!important;border-radius:22px!important;box-shadow:none!important;overflow:hidden}
+/* 지역은 색 네모(제주 남색·재경 진한 금색), 종류는 색 글씨와 같은 색 그림 — 색은 이 표시에만 씁니다 */
+:root{--c-jeju:#0e8290;--c-jaekyung:#9a6f12;--c-meeting:#2459b3;--c-golf:#1c6b48;--c-event:#59606e}
+.tgl{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.tag{font-size:16px;font-weight:800;line-height:1;border-radius:7px}
+.tag.t-제주,.tag.t-재경{color:#fff!important;padding:6px 12px!important}.tag.t-제주{background:var(--c-jeju)!important}.tag.t-재경{background:var(--c-jaekyung)!important}
+.tag.t-모임,.tag.t-골프,.tag.t-경조사{background:none!important;padding:0!important;font-size:18px}.tag.t-모임{color:var(--c-meeting)!important}.tag.t-골프{color:var(--c-golf)!important}.tag.t-경조사{color:var(--c-event)!important}
+.cn .tp.cat-모임,.card .noph.cat-모임{color:var(--c-meeting)!important}.cn .tp.cat-골프,.card .noph.cat-골프{color:var(--c-golf)!important}.cn .tp.cat-경조사,.card .noph.cat-경조사{color:var(--c-event)!important}
+.nextw .nextb .l:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.nextw .tag.t-제주,.nextw .tag.t-재경{padding:4px 8px!important;font-size:14px}.nextw .tag.t-모임,.nextw .tag.t-골프,.nextw .tag.t-경조사{font-size:15px}
+.ex{margin-left:8px}
+.card .bd,.cn .bd2{padding:20px 24px 22px}.card h3,.cn h3{color:var(--t-navy);font-family:inherit;font-weight:800;letter-spacing:-.5px}
+.card .date{color:var(--t-sub);font-size:17px;font-weight:500}.card .lk{display:block;margin-top:10px;color:var(--t-navy);font-weight:800;font-size:18px}
+.card .noph.n3,.card .noph.n3:hover{background:#fff!important;border-bottom:1px solid var(--t-hair);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:inherit!important;font-size:inherit!important;aspect-ratio:16/9!important;position:relative}
+.cn .tp svg{position:static!important;width:84px;height:84px;color:inherit}.card .noph.n3 svg{color:inherit}.card .noph.n3 svg{width:60px;height:60px;position:static!important}
+.card .noph.n3 u{position:static!important;font-size:14px;text-decoration:none;font-weight:800;color:var(--t-gold)}.cn .tp u{position:absolute;left:22px;top:16px;text-decoration:none;font-weight:800;font-size:16px;color:var(--t-gold)}
+.cn .tp{height:168px;background:#fff!important;display:flex;align-items:center;justify-content:center;padding:0!important;border-bottom:1px solid var(--t-hair)!important}
+.cn .tp.ph{border-bottom:1px solid var(--t-line)!important}.cn .tp.ph u{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.cn .dy{background:var(--t-gold-fill)!important;color:var(--t-navy)!important;font-size:22px}.cn dl{color:var(--t-ink)}.cn dt{color:var(--t-sub)}
+.cn .g,.cn .g.o{background:none!important;border:0!important;border-radius:0;padding:0!important;text-align:left;color:var(--t-navy)!important;font-size:19px;font-weight:800;margin-top:auto}
+.cn .g .cc{font-weight:800}
+.allc{background:#fff!important;color:var(--t-navy)!important;border:1px solid var(--t-line)!important;border-radius:22px!important}
+.slw .sn{background:var(--t-navy)!important}
+/* 골프 기록실·표 */
+.hof th{color:var(--t-gold);border-bottom:1px solid var(--t-line)}.hof td{border-bottom:1px solid var(--t-hair)}
+#hofMore{background:#fff!important;color:var(--t-navy)!important;border:1.5px solid var(--t-line)!important}
+#golfrec{border-color:var(--t-line)!important}
+footer{background:var(--t-bg)!important;color:var(--t-sub)!important;border-top:1px solid var(--t-line)}
+/* 입구 */
+#lk{background:var(--t-bg)!important}#lk button{background:var(--t-navy)!important}#lk .ask a{color:var(--t-navy)}
+/* 자세히 보기 창 */
+dialog#dlg{background:var(--t-bg)}#dlg .dh{background:var(--t-bg);border-bottom:1px solid var(--t-line);color:var(--t-navy)}#dlg .db{background:var(--t-bg)}
+.apb,.gfb{background:#fff!important;border:1px solid var(--t-line)!important}
+</style>
 </head>
 <body class="fs locked">
 <style>body.locked>*:not(#lk):not(script):not(style){display:none!important}#lk{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#f3eee7;text-align:center;color:#2a2622;font-family:"Noto Sans KR",system-ui,sans-serif}#lk small{letter-spacing:.2em;color:#8a7d6b;font-size:14px}#lk h1{margin:0;font-size:30px}#lk p{margin:0}#lk form{display:flex;gap:10px;width:min(420px,100%);margin-top:10px}#lk input{flex:1;font-size:19px;padding:14px;border-radius:12px;border:1.5px solid #d8cfc0;background:#fff}#lk button{font-size:19px;font-weight:700;padding:0 22px;border-radius:12px;border:0;background:#1d3a63;color:#fff;cursor:pointer}#lk .rm{display:flex;align-items:center;gap:10px;font-size:17px;color:#5b5143}#lk .rm input{width:24px;height:24px;flex:none}#lk .err{color:#c42a2f;min-height:24px;font-size:15px}#lk .ask{margin-top:30px;color:#8a7d6b;font-size:16px}#lk .ask a{color:#b5683f}</style>
@@ -539,18 +599,18 @@ const N=window.NEWS;N.forEach(function(n){if(n.cat!=="골프"&&n.cat!=="경조�
 const SRC=p=>/^data:image\/jpeg;base64,/.test(p)?p:ROOT+p;
 const SL={notice:["모임","골프","경조사"],alumni:["모임","골프"],etc:["모임","골프"]},SR=["제주","재경"],RFS={notice:{r:"",c:""},alumni:{r:"",c:""},etc:{r:"",c:""}};const up=()=>N.filter(n=>n.kind==="notice"&&n.date>=today).sort((a,b)=>a.date<b.date?-1:1);
 const rec=sec=>N.filter(n=>n.kind==="record"&&n.sec===sec&&(!window.SIM||n.date<=today)).sort((a,b)=>(b.pin||0)-(a.pin||0)||(a.date<b.date?1:-1));
-const lab=n=>n.cat;const rg=n=>`<span class="tag t-${n.reg}">${esc(n.reg)}</span> <span class="tag t-${n.cat}">${esc(n.cat)}</span>`;const ex=n=>n.ex?'<span class="ex">예시</span>':"";
+const lab=n=>n.cat;const rg=n=>`<span class="tag t-${n.reg}">${esc(n.reg)}</span><span class="tag t-${n.cat}">${esc(n.cat)}</span>`;const ex=n=>n.ex?'<span class="ex">예시</span>':"";
 const fmt=d=>d.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,da)=>`${y}. ${+mo}. ${+da}.`);
-const nImg=n=>n.cn?`<div class="ph27 sq"><img loading="lazy" src="${ROOT}${n.cn}" alt=""></div>`:n.img?`<div class="ph27"><img loading="lazy" src="${SRC(n.img)}" alt="">${(n._n||(n.photos&&n.photos.length)||0)>1?`<span class="cnt">사진 ${Math.min(n._n||n.photos.length,12)}장</span>`:""}</div>`:`<div class="noph n2 nl-${lab(n)}" aria-hidden="true">제주제일고<br>38회</div>`;
-const meta=n=>`<div class="bd"><span class="date">${fmt(n.date)} ${rg(n)}${ex(n)}</span><h3>${esc(n.t)}</h3>${n.rec?`<p class="recl">🏆 ${n.rec.map(r=>esc(r[0])+" "+esc(r[1])).join(" · ")}</p>`:""}</div>`;
+const nImg=n=>n.cn?`<div class="ph27 sq"><img loading="lazy" src="${ROOT}${n.cn}" alt=""></div>`:n.img?`<div class="ph27"><img loading="lazy" src="${SRC(n.img)}" alt="">${(n._n||(n.photos&&n.photos.length)||0)>1?`<span class="cnt">사진 ${Math.min(n._n||n.photos.length,12)}장</span>`:""}</div>`:`<div class="noph n3 cat-${lab(n)}" aria-hidden="true"><u>제주제일고 38회</u>${ICO[lab(n)]}</div>`;
+const meta=n=>`<div class="bd"><span class="tgl">${rg(n)}${ex(n)}</span><h3>${esc(n.t)}</h3><span class="date">${fmt(n.date)}</span>${n.rec?`<p class="recl">🏆 ${n.rec.map(r=>esc(r[0])+" "+esc(r[1])).join(" · ")}</p>`:""}<span class="lk">${(n.youtube||n.drive)?"영상 보기":"소식 보기"} →</span></div>`;
 const card=n=>false?`<a class="card" href="notice/view/?id=${N.indexOf(n)}" target="_blank" rel="noopener" aria-label="${esc(n.t)} (새 창에서 열림)">${nImg(n)}${meta(n)}</a>`:`<article class="card" tabindex="0" role="button" data-id="${N.indexOf(n)}" aria-label="${esc(n.t)} 사진 보기">${nImg(n)}${meta(n)}</article>`;
 const NOTICE_REVERSE=true;/* 알림소식 순서: true면 가장 늦은 날짜가 맨 왼쪽, false면 가까운 날짜가 맨 왼쪽 */
-const ICO={모임:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><circle cx="50" cy="34" r="13"/><circle cx="20" cy="42" r="9"/><circle cx="80" cy="42" r="9"/><path d="M26 86c0-18 10-28 24-28s24 10 24 28M5 80c0-12 6-19 15-19M95 80c0-12-6-19-15-19"/></svg>',골프:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M42 84V12l36 15-36 15"/><path d="M14 86c10-7 52-7 62 0"/><circle cx="82" cy="72" r="7" fill="#fff"/></svg>',경조사:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="26" width="76" height="52" rx="6"/><path d="M12 32l38 28 38-28"/></svg>'},CBG={모임:"#17356e",골프:"#1c6b48",경조사:"#59606e"};
+const ICO={모임:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="50" cy="34" r="13"/><circle cx="20" cy="42" r="9"/><circle cx="80" cy="42" r="9"/><path d="M26 86c0-18 10-28 24-28s24 10 24 28M5 80c0-12 6-19 15-19M95 80c0-12-6-19-15-19"/></svg>',골프:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M42 84V12l36 15-36 15"/><path d="M14 86c10-7 52-7 62 0"/><circle cx="82" cy="72" r="7" fill="currentColor"/></svg>',경조사:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="26" width="76" height="52" rx="6"/><path d="M12 32l38 28 38-28"/></svg>'},CBG={모임:"#17356e",골프:"#1c6b48",경조사:"#59606e"};
 const dayS=d=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(d);return m?`${+m[2]}월 ${+m[3]}일 (${"일월화수목금토"[new Date(d+"T00:00:00").getDay()]})`:d};
 const cntTxt=n=>{const a=n.apply;if(!a||n.cat==="경조사")return"";if(a.dead)return"—";return(a.synced||a.ex)?"현재 "+(a.list||[]).length+"명":"확인 중"};
-const cardN=n=>{const im=n.cn?ROOT+n.cn:n.img?SRC(n.img):"",c=n.cat,pl=String(n.place||"").replace(/\s*\(예시\)/,""),ct=cntTxt(n),k=N.indexOf(n);
- return `<article class="cn" tabindex="0" role="button" data-id="${k}" aria-label="${esc(n.t)} 자세히 보기"><div class="tp${im?" ph":""}" style="background:${CBG[c]}">${im?`<img loading="lazy" src="${im}" alt="">`:""}<u>제주제일고 38회</u><em>${esc(n.reg)}</em>${im?"":`<b>${c}</b>${ICO[c]}`}</div><div class="bd2"><h3>${esc(n.t)}</h3><div class="dy">${dayS(n.date)}</div><dl>${n.time?`<dt>시간</dt><dd>${esc(n.time)}</dd>`:""}${pl?`<dt>장소</dt><dd>${esc(pl)}</dd>`:""}${ct?`<dt>참가</dt><dd class="cc" data-k="${k}">${ct}</dd>`:""}</dl><div class="g${n.apply&&c!=="경조사"?"":" o"}">${n.apply&&c!=="경조사"?"참가신청":"자세히 보기"}</div></div></article>`};
-function cntSync(){const pw=sessionStorage.getItem("cp"+window.__G);if(!pw||!window.__post)return;N.filter(n=>n.kind==="notice"&&n.apply&&n.apply.save&&n.cat!=="경조사"&&!n.apply.synced&&!n.__cs&&n.date>=today).slice(0,10).forEach(n=>{n.__cs=1;const a=n.apply;window.__post({action:"applyList",cls:window.__G,pw:pw,date:n.date,title:n.t,deadline:a.deadline}).then(j=>{if(j&&j.ok)apSet(n,j);else a.dead=1}).catch(()=>{a.dead=1}).then(()=>{const e=document.querySelector('.cc[data-k="'+N.indexOf(n)+'"]');if(e)e.textContent=cntTxt(n)})})}
+const cardN=n=>{const im=n.cn?ROOT+n.cn:n.img?SRC(n.img):"",c=n.cat,pl=String(n.place||"").replace(/\s*\(예시\)/,""),ct=cntTxt(n),k=N.indexOf(n),ap=n.apply&&c!=="경조사";
+ return `<article class="cn" tabindex="0" role="button" data-id="${k}" aria-label="${esc(n.t)} 자세히 보기"><div class="tp cat-${c}${im?" ph":""}">${im?`<img loading="lazy" src="${im}" alt="">`:ICO[c]}<u>제주제일고 38회</u></div><div class="bd2"><span class="tgl">${rg(n)}${ex(n)}</span><h3>${esc(n.t)}</h3><div class="dy">${dayS(n.date)}</div><dl>${n.time?`<dt>시간</dt><dd>${esc(n.time)}</dd>`:""}${pl?`<dt>장소</dt><dd>${esc(pl)}</dd>`:""}</dl><div class="g">${ap?`참가신청 <span class="cc" data-k="${k}">${ct&&ct!=="—"?"· "+ct:""}</span>`:"자세히 보기"} →</div></div></article>`};
+function cntSync(){const pw=sessionStorage.getItem("cp"+window.__G);if(!pw||!window.__post)return;N.filter(n=>n.kind==="notice"&&n.apply&&n.apply.save&&n.cat!=="경조사"&&!n.apply.synced&&!n.__cs&&n.date>=today).slice(0,10).forEach(n=>{n.__cs=1;const a=n.apply;window.__post({action:"applyList",cls:window.__G,pw:pw,date:n.date,title:n.t,deadline:a.deadline}).then(j=>{if(j&&j.ok)apSet(n,j);else a.dead=1}).catch(()=>{a.dead=1}).then(()=>{const e=document.querySelector('.cc[data-k="'+N.indexOf(n)+'"]');if(e){const x=cntTxt(n);e.textContent=x&&x!=="—"?"· "+x:""}})})}
 function draw(){
 const SECS=[
  {id:"notice",t:"알림소식",d:"앞으로 있을 행사와 공지 · 옆으로 넘겨 보세요",items:NOTICE_REVERSE?up().reverse():up(),notice:1},
@@ -565,7 +625,7 @@ for(const s of SECS){
   if(!s.all.length) continue;               // 소식이 없는 메뉴는 숨김
   menu+=`<a href="#${s.id}">${s.t}</a>`;
   const shown=s.notice?s.items:s.items.slice(0,4),more=s.items.length-4,bl=`board/?s=${s.id}`;
-  html+=`<section class="band" id="${s.id}"${s.id==="alumni"||s.id==="etc"?' style="background:var(--card)"':''}><div class="wrap"><div class="sec-h"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><h2>${s.t}</h2><a class="bbtn" href="${bl}">${s.notice?"공지 게시판":"게시판"} ›</a></div><p>${s.d}</p></div>${chipsH(s)}${s.items.length?"":`<p class="emp">이 구분의 소식이 아직 없어요.</p>`}<div class="slw"><div class="grid slide">${shown.map(s.notice?cardN:card).join("")}${s.items.length?`<a class="allc" href="${bl}"><b>전체 보기</b><span>게시판 ›</span></a>`:""}</div><button type="button" class="sn l" data-sl="-1" aria-label="이전 카드" hidden>‹</button><button type="button" class="sn r" data-sl="1" aria-label="다음 카드">›</button></div></div></section>`;
+  html+=`<section class="band" id="${s.id}"${s.id==="alumni"||s.id==="etc"?' style="background:var(--card)"':''}><div class="wrap"><div class="sec-h"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><h2><span class="n38">38회</span> ${s.t}</h2><a class="bbtn" href="${bl}">${s.notice?"공지 게시판":"게시판"} ›</a></div><p>${s.d}</p></div>${chipsH(s)}${s.items.length?"":`<p class="emp">이 구분의 소식이 아직 없어요.</p>`}<div class="slw"><div class="grid slide">${shown.map(s.notice?cardN:card).join("")}${s.items.length?`<a class="allc" href="${bl}"><b>전체 보기</b><span>게시판 ›</span></a>`:""}</div><button type="button" class="sn l" data-sl="-1" aria-label="이전 카드" hidden>‹</button><button type="button" class="sn r" data-sl="1" aria-label="다음 카드">›</button></div></div></section>`;
 }
 menu+='<a href="#hof">⛳ 골프 기록실</a>';
 document.getElementById("secs").innerHTML=html;
