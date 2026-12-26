@@ -262,11 +262,10 @@ meet = "".join("<span><i>%s</i>%s</span>" % (a, b) for a, b in MEET)
 archive_href = "../archive/" if HONPAN else "../archive/2025/"
 pride_href = "../pride/"
 back_href = "../"
-y27 = "" if HONPAN else '<!--Y27--><a href="../2027/">2027</a><!--/Y27-->'  # 2027 본판이 열리기 전엔 본판에 나오지 않음(본판 반영 때 이 표시 구간이 빠짐)
 
 body = f"""<body>
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제31대 · 2025년</span><div class="mmg">
-<div class="yrs" role="navigation" aria-label="연도 고르기">{y27}<a href="{back_href}">2026</a><a href="./" aria-current="page">2025</a></div>
+<div class="yrs" role="navigation" aria-label="연도 고르기"><a href="{back_href}">2026</a><a href="./" aria-current="page">2025</a></div>
 <a class="mm" href="{pride_href}" target="_blank" rel="noopener">자랑스런 일고인 ›</a><a class="mm" href="{archive_href}" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></header>
 <nav id="menu" aria-label="장 바로가기"><div class="wrap"><a href="#greet">소개</a><a href="#year">한 해 달력</a><a href="#meet">회장단회의</a>{menu}<a href="{archive_href}">총동문회 자료실</a></div></nav>
 
@@ -350,7 +349,9 @@ OUT.mkdir(parents=True, exist_ok=True)
 if OUT.resolve() != SRC_IMG.parent.resolve():
     for f in SRC_IMG.glob("*.jpg"):
         (OUT / "img" / f.name).write_bytes(f.read_bytes())
-(OUT / "index.html").write_text(head + body, encoding="utf-8")
+sys.path.insert(0, str(R / "tools"))
+import yearmenu
+(OUT / "index.html").write_text(yearmenu.apply(head + body, 2025), encoding="utf-8")
 if not HONPAN:
     subprocess.run([sys.executable, "-I", str(R / "tools/beta-mark.py"), "add", str(OUT / "index.html")], check=True)
 print("만듦:", OUT / "index.html", len(ev), "건")

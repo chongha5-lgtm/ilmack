@@ -408,10 +408,21 @@ footer{border-top:0}
 .card.in-modal .albn span{position:absolute;z-index:3;top:calc(var(--pf) - 40px);left:50%;transform:translateX(-50%);background:rgba(0,0,0,.68);color:#fff;padding:4px 14px;border-radius:999px;font-size:16px;font-weight:700}
 </style>
 
+<style id="yearmenu">
+.mast .wrap{position:relative}.mast .yrs{position:relative;opacity:1;font-size:inherit;display:block;order:-1;align-self:center}
+.mast .yrs .yb{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:800 15px/1 inherit;font-family:inherit;cursor:pointer}
+body.fs .mast .yrs .yb{background:#fff;color:#0d2a5c;border-color:#fff}
+.mast .yrs .ym{position:absolute;left:0;top:100%;margin-top:6px;z-index:60;min-width:130px;padding:6px;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:1}
+.mast .yrs .ym[hidden]{display:none}
+.mast .yrs .ym a,body.fs .yrs .ym a{display:flex;justify-content:space-between;gap:14px;min-height:44px;align-items:center;padding:0 16px;border:0;border-radius:10px;background:none;color:#0d2a5c!important;font-weight:800;font-size:16px;text-decoration:none}
+.mast .yrs .ym a[aria-current=page]::after{content:"✓"}
+.mast .yrs .ym a:hover{background:#eef2fb}
+@media(max-width:700px){.mast .mmg{overflow:visible;flex-wrap:wrap;width:100%}}
+</style>
 </head>
 <body>
 <header class="mast"><div class="wrap"><b>一脈 소식</b><span>제주제일고등학교 총동문회 · 제31대 · 2025년</span><div class="mmg">
-<div class="yrs" role="navigation" aria-label="연도 고르기"><!--Y27--><a href="../2027/">2027</a><!--/Y27--><a href="../">2026</a><a href="./" aria-current="page">2025</a></div>
+<span class="yrs" role="navigation" aria-label="연도 고르기"><button type="button" class="yb" aria-haspopup="true" aria-expanded="false" id="yb">2025 <i aria-hidden="true">▾</i></button><span class="ym" id="ym" hidden><a href="../2027/">2027</a><a href="../">2026</a><a href="./" aria-current="page">2025</a></span></span>
 <a class="mm" href="../pride/" target="_blank" rel="noopener">자랑스런 일고인 ›</a><a class="mm" href="../archive/2025/" target="_blank" rel="noopener">총동문회 자료실 ›</a></div></div></header>
 <nav id="menu" aria-label="장 바로가기"><div class="wrap"><a href="#greet">소개</a><a href="#year">한 해 달력</a><a href="#meet">회장단회의</a><a href="#org">총동문회</a><a href="#dept">부서별 활동</a><a href="#festival">축제</a><a href="#school">모교와 함께</a><a href="#give">장학과 나눔</a><a href="#grad">졸업기념</a><a href="#people">기타</a><a href="../archive/2025/">총동문회 자료실</a></div></nav>
 
@@ -552,5 +563,6 @@ document.getElementById("nEv").textContent=E.filter(e=>e.s!=="dept").length;
 
   })();
 </script>
+<script id="yearmenu-js">(function(){var b=document.getElementById("yb"),m=document.getElementById("ym");if(!b||!m)return;function c(){m.hidden=true;b.setAttribute("aria-expanded","false");b.lastElementChild.textContent="▾"}b.addEventListener("click",function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",String(o));b.lastElementChild.textContent=o?"▴":"▾"});document.addEventListener("click",function(e){if(!m.contains(e.target))c()});document.addEventListener("keydown",function(e){if(e.key==="Escape")c()})})();</script>
 <!--BETA--><style>#beta-badge{position:fixed;bottom:12px;left:12px;z-index:99999;background:#d62828;color:#fff;font:700 12px/1 'Noto Sans KR',sans-serif;padding:6px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92;pointer-events:auto;cursor:default}#beta-badge small{font-weight:500;opacity:.85;margin-left:4px}@media print{#beta-badge{display:none}}</style>
 <span id="beta-badge" title="연습판입니다. 확인 후 본판 반영하면 본판 주소에 올라갑니다.">연습판<small>검토용</small></span><a id="gc-admin" href="https://ilmack38.goatcounter.com/" target="_blank" rel="noopener" title="본판 방문 통계 (로그인 필요, 연습판에서만 보임)" style="position:fixed;left:12px;bottom:46px;z-index:99999;background:#1d3557;color:#fff;font:700 13px/1 'Noto Sans KR',sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3);text-decoration:none">📊 방문 통계</a><!--/BETA--></body></html>
