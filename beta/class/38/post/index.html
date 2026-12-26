@@ -480,8 +480,8 @@ function mode(){const n=isN();
  document.querySelectorAll('input[name=where]').forEach(i=>{i.closest("label").style.display=n?"none":""});rgShow();sug();draw();}
 const REGIONS=["제주","재경"],TYPES=["모임","골프","경조사"];$("rgOpts").innerHTML=REGIONS.map((r,k)=>`<label><input type="radio" name="rg" value="${r}"${k?"":" checked"}>${r}${r==="재경"?" (서울·수도권)":""}</label>`).join("");$("tyOpts").innerHTML=TYPES.map((r,k)=>`<label><input type="radio" name="ty" value="${r}"${k?"":" checked"}>${r}${r==="골프"?" (골프 대회)":r==="경조사"?" (결혼·부고 등)":" (일반 모임)"}</label>`).join("");
 const rgOn=()=>true;const rgV=()=>(document.querySelector("input[name=ty]:checked")||{}).value||"모임";const rrV=()=>(document.querySelector("input[name=rg]:checked")||{}).value||"제주";function rgShow(){const n=isN(),g=n&&rgV()==="골프",gf=rgV()==="골프";$("gcs").hidden=!gf;$("gcm").hidden=!gf;$("adBox").hidden=gf;$("golfBox").hidden=!g;$("golfMain").hidden=!g;$("ntBox").hidden=!n;$("apBox").hidden=!(n&&rgV()!=="경조사");$("famBox").hidden=!(n&&rgV()==="경조사");sug()}
-const GC=["크라운CC","부영CC","한라산CC","오라CC","더 시에나CC"];$("gcs").innerHTML=GC.map(x=>`<button type="button">${x}</button>`).join("");
-const GJ=["제주CC","나인브릿지CC","제주힐CC","플라자CC","라온GC","엘리시안제주CC","타미우스CC","블랙스톤리조트CC","그린필드CC","에버리스CC","라헨느","아난티클럽제주","에코랜드","아덴힐GC"],GS=["중문GC","캐슬렉스제주","SK핀크스GC","해비치CC","레이크힐스CC","롯데스카이힐제주CC","샤인빌파크CC","사이프러스골프","테디밸리","우리들CC","더클래식CC","스프링데일"];
+const GC=["크라운CC","부영CC","한라산CC","오라CC","더 시에나 제주CC"];$("gcs").innerHTML=GC.map(x=>`<button type="button">${x}</button>`).join("");
+const GJ=["나인브릿지CC","제주힐CC","플라자CC","라온GC","엘리시안제주CC","타미우스CC","블랙스톤리조트CC","그린필드CC","에버리스CC","라헨느","아난티클럽제주","에코랜드","아덴힐GC"],GS=["중문GC","캐슬렉스제주","SK핀크스GC","해비치CC","레이크힐스CC","롯데스카이힐제주CC","샤인빌파크CC","사이프러스골프","테디밸리","우리들CC","더클래식CC","스프링데일"];
 const GR={J:GJ,S:GS};let gopen="";
 $("grg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.g;gopen=gopen===k?"":k;gcOn()});
 $("grl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("pl").value=b.textContent;gcOn();sug()});
