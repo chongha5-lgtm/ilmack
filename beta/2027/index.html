@@ -545,6 +545,7 @@ let tl="";for(const s of SECS){if(!s.items.length)continue;const t=T[s.id];tl+=`
 tl+='<a class="tile" href="../archive/2027/?v=3" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂️</span><b>총동문회 자료실</b><span class="ds">졸업생 수·역대 회장·회비·장학금 (새 창)</span><span class="nn">열기 ›</span></a>';
 tl+='<a class="tile" href="video/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎬</span><b>일맥 영상실</b><span class="ds">일맥역사관 · 우리들의 一脈 · 연도별 영상 (새 창)</span><span class="nn">열기 ›</span></a>';
 tl+='<a class="tile" href="post/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📷</span><b>알림·소식 올리기</b><span class="ds">기수 임원용 · 사진과 글 올리기 (새 창)</span><span class="nn">올리기 ›</span></a>';
+tl+='<a class="tile" href="../class/39/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🔐</span><b>기수 전용 소식지</b><span class="ds">비밀번호로 여는 우리 기수 소식지 · 39회 먼저 (새 창)</span><span class="nn">열기 ›</span></a>';
 document.getElementById("tiles").innerHTML=tl;
 if(up[0]){document.getElementById("next").innerHTML='<div class="nextw">'+up.slice(0,3).map(n=>{const d=Math.round((new Date(n.date)-new Date(today))/864e5);const T=n.noopen?"div":"a";return `<${T} class="nextb"${n.noopen?' style="text-decoration:none;cursor:default"':` href="notice/view/?id=${encodeURIComponent(n.id||N.indexOf(n))}" target="_blank" rel="noopener" style="text-decoration:none"`}><span class="l">${esc(n.sn||n.t)}</span><span class="dday">${d===0?"오늘":"D-"+d}</span><span class="l">${fmt(n.date)}</span></${T}>`}).join("")+'</div>';}
 }
