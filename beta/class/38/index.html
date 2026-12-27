@@ -557,6 +557,7 @@ var G=K.slice(1),APPS="https://script.google.com/macros/s/AKfycbwEbonOBjYDCrJOlL
 window.REGIONS=["제주","재경"];function regOf(g){g=String(g||"");for(var k=1;k<window.REGIONS.length;k++)if(g.indexOf(window.REGIONS[k])>=0)return window.REGIONS[k];return ""}
 function post(o){window.__post=post;var c=new AbortController(),t=setTimeout(function(){c.abort()},9000);return fetch(APPS,{method:"POST",body:JSON.stringify(o),redirect:"follow",signal:c.signal}).then(function(r){clearTimeout(t);return r.json()})}
 window.__post=post;
+var __rl=0,__lt=0;["touchstart","pointerdown","keydown"].forEach(function(t){document.addEventListener(t,function(){__lt=Date.now()},{passive:true,capture:true})});function safeReload(){if(__rl)return;var dg=document.getElementById("dlg");if(dg&&dg.open){dg.addEventListener("close",function(){setTimeout(safeReload,600)},{once:true});return}if(Date.now()-__lt<4000){setTimeout(safeReload,1500);return}__rl=1;location.reload()}
 function feed(){var pw=sessionStorage.getItem("cp"+G);if(!pw)return;var last=+sessionStorage.getItem("ct"+G)||0;if(Date.now()-last<180000)return;sessionStorage.setItem("ct"+G,String(Date.now()));
  post({action:"class",cls:G,pw:pw}).then(function(j){if(!j||!j.ok||!Array.isArray(j.items))return;
   var L=j.items.filter(function(i){return i&&/^\d{4}-\d{2}-\d{2}$/.test(String(i.date))&&String(i.title||"").trim()}).slice(-12);
@@ -569,8 +570,8 @@ function feed(){var pw=sessionStorage.getItem("cp"+G);if(!pw)return;var last=+se
   return Promise.all(jobs).then(function(){var size=0;want.forEach(function(n){if(n.photos&&size+n.photos[0].length<3200000){size+=n.photos[0].length}else{delete n.photos;delete n.img}});
    var s=JSON.stringify(items),old=sessionStorage.getItem("cd"+G)||"[]";if(s===old)return;
    try{sessionStorage.setItem("cd"+G,s)}catch(e){items.forEach(function(n){delete n.photos;delete n.img});try{sessionStorage.setItem("cd"+G,JSON.stringify(items))}catch(e2){return}}
-   location.reload()})}).catch(function(){})}
-function evfeed(){var pw=sessionStorage.getItem("cp"+G);if(!pw)return;post({action:"eventPhotos",cls:G,pw:pw}).then(function(j){if(!j||!j.ok||!Array.isArray(j.events))return;var e=j.events.filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&Array.isArray(x.ids)}).map(function(x){return{d:x.d,ids:x.ids.filter(function(i){return /^[\w-]{20,60}$/.test(i)}).slice(0,12)}}),s=JSON.stringify(e);if(s===(sessionStorage.getItem("ev38")||"[]"))return;sessionStorage.setItem("ev38",s);if(e.length)location.reload()}).catch(function(){})}
+   safeReload()})}).catch(function(){})}
+function evfeed(){var pw=sessionStorage.getItem("cp"+G);if(!pw)return;post({action:"eventPhotos",cls:G,pw:pw}).then(function(j){if(!j||!j.ok||!Array.isArray(j.events))return;var e=j.events.filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&Array.isArray(x.ids)}).map(function(x){return{d:x.d,ids:x.ids.filter(function(i){return /^[\w-]{20,60}$/.test(i)}).slice(0,12)}}),s=JSON.stringify(e);if(s===(sessionStorage.getItem("ev38")||"[]"))return;sessionStorage.setItem("ev38",s);if(e.length)safeReload()}).catch(function(){})}
 async function sha(t){var x=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[].map.call(new Uint8Array(x),function(c){return c.toString(16).padStart(2,"0")}).join("")}
 function op(){b.classList.remove("locked");document.getElementById("lk").style.display="none";window.scrollTo(0,0);dispatchEvent(new Event("resize"));var v=document.getElementById("hv");if(v&&v.play)v.play().catch(function(){});if(window.__openQ)setTimeout(window.__openQ,60)}
 /* 비밀번호가 바뀌면(H가 바뀌면) 기억해 둔 값이 맞지 않아 저절로 지워지고 다시 물어봅니다. 게시판(board/index.html)에도 같은 H가 있습니다. */
@@ -595,7 +596,7 @@ fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(docume
 <footer><div class="wrap"><span>발행 38회 동기회 · 제주제일고등학교 총동문회</span></div></footer>
 <dialog id="dlg"><div class="dh"><b>자세히 보기</b><button type="button" id="dx">닫기 ✕</button></div><div class="db" id="dbody"></div></dialog>
 <script>window.ROOT="../../";</script>
-<script src="class.js?v=37"></script>
+<script src="class.js?v=38"></script>
 <script>(function(){try{var d=JSON.parse(sessionStorage.getItem("cd"+"38")||"null");if(Array.isArray(d)&&d.length)window.NEWS=window.NEWS.concat(d)}catch(e){}})()</script>
 <script>/* 행사 폴더 사진(드라이브 줄인 그림): 저장해 둔 목록을 사진 없는 같은 날짜 행사에 붙입니다. 그림이 안 뜨면 '사진 준비 중'으로 바꿉니다. */
 (function(){try{var m=JSON.parse(sessionStorage.getItem("ev38")||"[]");m.forEach(function(e){window.NEWS.forEach(function(n){if(n.sec==="alumni"&&n.date===e.d&&(n.fb||!(n.photos&&n.photos.length)))n.photos=e.ids.map(function(i){return"https://drive.google.com/thumbnail?id="+i+"&sz=w1600"})})})}catch(x){}
