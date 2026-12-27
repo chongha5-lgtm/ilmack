@@ -26,7 +26,7 @@
 <script>
 (function(){
 var app=document.getElementById("app");
-var H="df61f9f8bfae765c9b2c7dbeea597d4bb486a936575c4e50e012f79c4e0aedac";/* 38회방(../index.html)의 H와 같아야 합니다 */
+var H="db80d8f86852c764415993e978b9f654f1dc74887c082d95bb5170106770c94d";/* 38회방(../index.html)의 H와 같아야 합니다 */
 async function sha(s){var x=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[].map.call(new Uint8Array(x),function(c){return c.toString(16).padStart(2,"0")}).join("")}
 (async function(){var sp=null;try{sp=localStorage.getItem("c38r")}catch(e){}if(sessionStorage.getItem("c38")!=="1"&&sp&&await sha(sp)===H){sessionStorage.setItem("c38","1");sessionStorage.setItem("cp38",sp)}start()})();
 function start(){
