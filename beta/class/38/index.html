@@ -595,7 +595,7 @@ fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(docume
 <footer><div class="wrap"><span>발행 38회 동기회 · 제주제일고등학교 총동문회</span></div></footer>
 <dialog id="dlg"><div class="dh"><b>자세히 보기</b><button type="button" id="dx">닫기 ✕</button></div><div class="db" id="dbody"></div></dialog>
 <script>window.ROOT="../../";</script>
-<script src="class.js?v=32"></script>
+<script src="class.js?v=33"></script>
 <script>(function(){try{var d=JSON.parse(sessionStorage.getItem("cd"+"38")||"null");if(Array.isArray(d)&&d.length)window.NEWS=window.NEWS.concat(d)}catch(e){}})()</script>
 <script>/* 행사 폴더 사진(드라이브 줄인 그림): 저장해 둔 목록을 사진 없는 같은 날짜 행사에 붙입니다. 그림이 안 뜨면 '사진 준비 중'으로 바꿉니다. */
 (function(){try{var m=JSON.parse(sessionStorage.getItem("ev38")||"[]");m.forEach(function(e){window.NEWS.forEach(function(n){if(n.sec==="alumni"&&n.date===e.d&&(n.fb||!(n.photos&&n.photos.length)))n.photos=e.ids.map(function(i){return"https://drive.google.com/thumbnail?id="+i+"&sz=w1600"})})})}catch(x){}
@@ -669,7 +669,7 @@ for(const s of SECS){s.all=s.items;s.items=s.all.filter(n=>(!RFS[s.id].r||n.reg=
 for(const s of SECS){
   if(!s.all.length&&!s.notice) continue;               // 소식이 없는 메뉴는 숨김 (알림소식만 빈 칸 안내를 보여 줌)
   menu+=`<a href="#${s.id}">${s.t}</a>`;
-  const cap=s.id==="etc"||s.mem,shown=s.notice?s.items:cap?s.items.slice(0,BOARD_AFTER):s.items.slice(0,4),more=s.items.length-4,bl=`board/?s=${s.id}`;
+  const cap=!s.notice,shown=s.notice?s.items:cap?s.items.slice(0,BOARD_AFTER):s.items.slice(0,4),more=s.items.length-4,bl=`board/?s=${s.id}`;
   html+=`<section class="band" id="${s.id}"${s.id==="alumni"||s.id==="etc"||s.id==="mem"?' style="background:var(--card)"':''}><div class="wrap"><div class="sec-h"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><h2><span class="n38">38회</span> ${s.t}</h2>${(cap?s.all.length>BOARD_AFTER:s.all.length)?`<a class="bbtn" href="${bl}">${s.notice?"공지 게시판":"게시판"} ›</a>`:""}</div><p>${s.d}</p>${s.mem?`<p class="smn">과거 영상부터 보입니다.</p>`:""}</div>${chipsH(s)}${s.items.length?"":`<p class="emp">${s.all.length?"이 구분의 소식이 아직 없어요.":"새 소식이 곧 올라옵니다."}</p>`}${s.all.length?`<div class="slw"><div class="grid slide">${shown.map(s.notice?cardN:card).join("")}${(cap?s.items.length>BOARD_AFTER:s.items.length)?`<a class="allc" href="${bl}"><b>전체 보기</b><span>게시판 ›</span></a>`:""}</div><button type="button" class="sn l" data-sl="-1" aria-label="이전 카드" hidden>‹</button><button type="button" class="sn r" data-sl="1" aria-label="다음 카드">›</button></div>`:""}</div></section>`;
 }
 menu+='<a href="#hof">⛳ 골프 기록실</a>';
