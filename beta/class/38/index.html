@@ -595,7 +595,7 @@ fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(docume
 <footer><div class="wrap"><span>발행 38회 동기회 · 제주제일고등학교 총동문회</span></div></footer>
 <dialog id="dlg"><div class="dh"><b>자세히 보기</b><button type="button" id="dx">닫기 ✕</button></div><div class="db" id="dbody"></div></dialog>
 <script>window.ROOT="../../";</script>
-<script src="class.js?v=33"></script>
+<script src="class.js?v=34"></script>
 <script>(function(){try{var d=JSON.parse(sessionStorage.getItem("cd"+"38")||"null");if(Array.isArray(d)&&d.length)window.NEWS=window.NEWS.concat(d)}catch(e){}})()</script>
 <script>/* 행사 폴더 사진(드라이브 줄인 그림): 저장해 둔 목록을 사진 없는 같은 날짜 행사에 붙입니다. 그림이 안 뜨면 '사진 준비 중'으로 바꿉니다. */
 (function(){try{var m=JSON.parse(sessionStorage.getItem("ev38")||"[]");m.forEach(function(e){window.NEWS.forEach(function(n){if(n.sec==="alumni"&&n.date===e.d&&(n.fb||!(n.photos&&n.photos.length)))n.photos=e.ids.map(function(i){return"https://drive.google.com/thumbnail?id="+i+"&sz=w1600"})})})}catch(x){}
@@ -608,12 +608,12 @@ document.addEventListener("error",function(ev){var im=ev.target;if(!im||im.tagNa
 var st=document.createElement("style");st.textContent=".kkbar{margin:0 0 10px}.kkm{min-height:0;margin:0 0 12px;font-weight:700;color:var(--blue)}.kk{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px inherit;font-family:inherit;border:0;background:#fee500;color:#191600;cursor:pointer}";document.head.appendChild(st);
 window.rid38=function(n){var s=n.date+"|"+n.t,h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)};
 window.KKBAR=function(){return '<div class="kkbar"><button type="button" class="kk" data-kk38="1">💬 카톡방에 붙일 글 복사</button></div><p class="kkm" role="status"></p>'};
-/* 글 순서: 제목 → 안건 → 내용 → 일시 → 장소 (빈 줄·없는 칸은 빼기). 비밀번호는 넣지 않고, 주소는 이 소식지 주소(입구에서 비밀번호를 물음)만 넣는다. */
+/* 글 순서: 제목 → 일시 → 장소 → 안건 → 내용 (빈 줄·없는 칸은 빼기). 비밀번호는 넣지 않고, 주소는 이 소식지 주소(입구에서 비밀번호를 물음)만 넣는다. */
 function kkText(n){var wd="일월화수목금토"[new Date(n.date).getDay()],f=n.date.replace(/^(\d+)-(\d+)-(\d+)$/,function(m,y,mo,da){return y+". "+(+mo)+". "+(+da)+"."}),when="일시 : "+f+" ("+wd+")"+(n.time?" "+n.time:""),c=n.kc||n.sum,L;
  if(n.cat==="경조사"){var ty=n.type||(/부고|별세|상중|조문|장례|발인|[부모]친상|조[부모]상|빙[부모]상|배우자상|본인상|[부모]상|상$/.test(n.t)?"부고":(/결혼|혼례|웨딩/.test(n.t)?"결혼":"경조사"));
   var tm=(n.time||"").replace(/^발인\s*/,""),dt=f+" ("+wd+")"+(tm?" "+tm:"");
   L=["[제주제일고 "+GI+"회동창회]","","제목 : "+n.t,"일시 : "+(ty==="부고"?"발인 ":"")+dt];if(n.place)L.push("장소 : "+n.place);var on=n.online&&n.online!=="#";if(ty==="부고"||on)L.push("");if(ty==="부고")L.push("삼가 고인의 명복을 빕니다.");if(on)L.push((ty==="결혼"?"온라인 청첩장 : ":"온라인 경조 : ")+n.online);return L.join("\n")}
- else{L=["[제주제일고 "+GI+"회동창회]","","제목 : "+n.t];if(n.agenda)L.push("안건 : "+n.agenda);if(c)L.push("내용 : "+c);L.push(when);if(n.place)L.push("장소 : "+n.place);
+ else{L=["[제주제일고 "+GI+"회동창회]","","제목 : "+n.t,when];if(n.place)L.push("장소 : "+n.place);if(n.agenda)L.push("안건 : "+n.agenda);if(c)L.push("내용 : "+c);
   var g=n.golf;if(g){if(g.addr)L.push("주소 : "+g.addr);if(g.fee)L.push("참가비 : "+g.fee);if(g.green)L.push("그린피·카트비 : "+g.green);if(g.meal)L.push("식사 : "+g.meal);if(g.prize&&g.prize.length)L.push("시상 : "+g.prize.join(", "));if(g.order&&g.order.length){L.push("","[행사 순서]");g.order.forEach(function(x){L.push(x[0]+" "+x[1]+(x[2]?" ("+x[2]+")":""))})}}
   if(n.apply){var ap=n.apply.list||[];if(!ap.length)L.push("","참가신청 받습니다! 아래 주소에서 이름만 넣어 주세요.");else{L.push("","[참석 "+ap.length+"명]");for(var i=0;i<ap.length;i+=4)L.push(ap.slice(i,i+4).join(", "))}}}
  L.push("",n.apply&&n.cat!=="경조사"?"👉 신청·자세히 보기":"👉 자세히 보기",location.origin+location.pathname+"?r="+rid38(n));return L.join("\n")}
