@@ -22,7 +22,7 @@
 <body>
 <header class="mast"><div class="w"><b>38 NEWS 게시판</b><a href="../">← 38회방으로</a></div></header>
 <div class="w2" id="app"></div>
-<script src="../class.js?v=31"></script>
+<script src="../class.js?v=32"></script>
 <script>
 (function(){
 var app=document.getElementById("app");
@@ -33,7 +33,7 @@ function start(){
 if(sessionStorage.getItem("c38")!=="1"){app.innerHTML='<div id="lk"><p>38회방에서 비밀번호를 먼저 넣어 주세요.</p><p><a href="../">38회방으로 가기 ›</a></p></div>';return}
 var N=window.NEWS||[];try{var d=JSON.parse(sessionStorage.getItem("cd38")||"null");if(Array.isArray(d)&&d.length)N=N.concat(d)}catch(e){}
 N.forEach(function(n){if(!/^(골프|경조사|동문회|기타)$/.test(n.cat))n.cat="모임";n.reg=n.reg==="재경"?"재경":"제주"});
-var TABS=[["notice","알림소식"],["alumni","기수소식"],["etc","동기 영상"],["mem","추억의 영상"]],SL={notice:["모임","골프","경조사"],alumni:["모임","골프","동문회","기타"],etc:["모임","골프","동문회","기타"],mem:[]},SR=["제주","재경"];
+var TABS=[["notice","알림소식"],["alumni","기수소식"],["etc","동기 영상"],["mem","추억의 영상"]],SL={notice:["모임","골프","동문회","경조사"],alumni:["모임","골프","동문회","기타"],etc:["모임","골프","동문회","기타"],mem:[]},SR=["제주","재경"];
 var m=/[?&]s=(notice|alumni|etc|mem)/.exec(location.search),S=m?m[1]:"notice",R="",C="",P=1,PER=10;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(d){return String(d).replace(/^(\d+)-(\d+)-(\d+)$/,function(a,y,mo,da){return y+". "+(+mo)+". "+(+da)+"."})}

@@ -8,17 +8,26 @@
 :root{color-scheme:light;--bg:#faf5ea;--ink:#1a2540;--soft:#5d5a52;--line:#d9bf82;--card:#fff;--blue:#17356e;--gold:#8a6414}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 "Noto Sans KR",system-ui,sans-serif}
 .mast{background:var(--blue);color:#fff}.mast .w{max-width:900px;margin:0 auto;padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.mast b{font-size:26px;font-weight:800;color:#f3dc9b}.mast a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid #fff;color:#fff;text-decoration:none;font-weight:700;font-size:16px}
-.w2{max-width:900px;margin:0 auto;padding:22px 18px 60px}h1{margin:0 0 6px;font-size:clamp(26px,5vw,34px);color:var(--blue)}.sub{margin:0 0 18px;color:var(--soft)}
+.w2{max-width:1000px;margin:0 auto;padding:22px 18px 60px}h1{margin:0 0 6px;font-size:clamp(26px,5vw,34px);color:var(--blue)}.sub{margin:0 0 18px;color:var(--soft)}
 .demo{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:8px 14px;margin:0 0 16px;font-size:15px;color:var(--soft)}
 .sr{display:flex;gap:8px;flex-wrap:wrap}.sr input{flex:1 1 180px;min-height:52px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
 .btn{min-height:52px;padding:0 22px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:800 18px "Noto Sans KR",system-ui,sans-serif;cursor:pointer}.btn.o{background:#fff;color:var(--blue);border:2px solid var(--blue)}
 .res{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.res button{min-height:46px;padding:0 16px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);font:700 17px "Noto Sans KR",system-ui,sans-serif;cursor:pointer}.res button small{font-weight:500;color:var(--soft)}
 #msg{margin:10px 0 0;color:var(--soft);min-height:1.6em}
-.vw{margin:20px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
-.pg{position:relative;background:#efe7d3;border-radius:10px;overflow:hidden;min-height:260px;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
-.pg img{display:block;width:100%;height:auto}.pg .ld{color:var(--soft)}
-.pg .nv{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:12px;background:rgba(23,53,110,.85);color:#fff;font-size:30px;cursor:pointer}.pg .nv.l{left:8px}.pg .nv.r{right:8px}.pg .nv[disabled]{opacity:.3}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 2px 2px}.bar b{font-size:19px}.bar .jmp{display:flex;gap:8px;align-items:center}.bar input{width:84px;min-height:46px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit;text-align:center}
+.vwrap{margin:20px 0 0;display:flex;flex-direction:row-reverse;gap:16px;align-items:flex-start}
+.vw{flex:1 1 0;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+.pg{--arn:.75;position:relative;background:#efe7d3;border-radius:10px;overflow:hidden;aspect-ratio:var(--arn);width:min(100%,calc((100vh - 230px)*var(--arn)));min-width:240px;margin:0 auto;touch-action:pan-y}
+.pg img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}.pg img[hidden]{display:none}
+.pg .ld{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:var(--soft);background:rgba(239,231,211,.94)}.pg .ld[hidden]{display:none}
+.pg .ldb{position:absolute;top:8px;right:8px;z-index:3;background:rgba(23,53,110,.85);color:#fff;font-size:14px;line-height:1;padding:7px 11px;border-radius:99px}.pg .ldb[hidden]{display:none}
+.pg .nv{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:12px;background:rgba(23,53,110,.85);color:#fff;font-size:30px;cursor:pointer}.pg .nv.l{left:8px}.pg .nv.r{right:8px}.pg .nv[disabled]{opacity:.3}
+.bar{display:flex;justify-content:center;margin:12px 2px 2px}.pgf{display:flex;gap:8px;align-items:center;font-size:19px;font-weight:700}.pgf input{width:84px;min-height:46px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit;text-align:center}
+.qj{flex:0 0 132px;display:flex;flex-direction:column;gap:8px;position:sticky;top:12px}.qj[hidden]{display:none}
+.qj button{min-height:46px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--blue);font:700 17px "Noto Sans KR",system-ui,sans-serif;cursor:pointer;text-align:center;white-space:nowrap}
+.qj button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(max-width:700px){.vwrap{flex-direction:column;align-items:stretch;gap:10px}.qj{position:static;flex:none;width:100%;flex-direction:row;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}.qj button{flex:0 0 auto}}
+[hidden]{display:none!important}
+.note{margin:14px 0 0;font-size:15px;color:var(--soft)}
 .hl{outline:4px solid #e0b04a}
 #lk p{margin:0 0 10px}
 </style></head>
@@ -29,6 +38,10 @@
 /* 38회 졸업앨범: 사진과 이름 목록은 공개 저장소에 두지 않고, 비공개 구글드라이브에서 비밀번호를 넣은 뒤에만 불러옵니다.
    DEMO가 true인 동안은 ○○○ 이름과 색 네모로 만든 보기용 자료가 나옵니다. 실제 앨범은 구글 프로그램(Code_v5)에서 받아 옵니다. */
 var DEMO=false;
+/* 이름 찾기: 동기 이름 명단을 넣을 준비가 되면 true로 (지금은 숨김) */
+var SEARCH=false;
+/* 바로가기 메뉴: 쪽 번호를 p에 적으면 켜지고, 비워 두면(null) 안 보입니다. 번호는 한 곳(여기)에서만 고칩니다. */
+var QJ=[{t:"교직원",p:1},{t:"1반",p:5},{t:"2반",p:7},{t:"3반",p:10},{t:"4반",p:12},{t:"5반",p:15},{t:"6반",p:17},{t:"7반",p:20},{t:"8반",p:22},{t:"9반",p:24},{t:"기타모음",p:26}];
 var APPS="https://script.google.com/macros/s/AKfycbwEbonOBjYDCrJOlLtxQR6lD5R-SRTrVRepuuJMvWjmx4VoKoMebHCT6JdzCA59oVwP/exec";
 var app=document.getElementById("app");
 function $(i){return document.getElementById(i)}
@@ -37,9 +50,9 @@ if(sessionStorage.getItem("c38")!=="1"){app.innerHTML='<div id="lk"><p>38회방�
 else start();
 function start(){
  var pw=sessionStorage.getItem("cp38")||"",NAMES=[],PAGES=0,cur=1,cache={},pend={},preT=null,lastHit=null;
- app.innerHTML='<h1>38회 졸업앨범</h1><p class="sub">이름을 넣으면 그 쪽으로 가요. 옆으로 넘겨서 앨범을 볼 수도 있어요.</p>'+(DEMO?'<p class="demo">지금은 <b>보기용 자료</b>(○○○ 이름과 색 네모)예요. 진짜 앨범은 아직 들어오지 않았어요.</p>':'')+
-  '<form class="sr" id="sf"><input id="q" type="text" maxlength="20" placeholder="이름을 넣으세요 (예: 홍길동)" autocomplete="off"><button class="btn" type="submit">찾기</button></form><div class="res" id="res"></div><p id="msg" role="status"></p>'+
-  '<div class="vw"><div class="pg" id="pg"><span class="ld">앨범을 불러오는 중…</span></div><div class="bar"><b id="pn"></b><div class="jmp"><label for="jn">쪽</label><input id="jn" type="number" min="1" inputmode="numeric"><button type="button" class="btn o" id="jg">가기</button></div></div></div>';
+ app.innerHTML='<h1>38회 졸업앨범</h1><p class="sub">'+(SEARCH?'이름을 넣으면 그 쪽으로 가요. ':'')+'옆으로 넘기거나 쪽 번호·바로가기로 앨범을 볼 수 있어요.</p>'+(DEMO?'<p class="demo">지금은 <b>보기용 자료</b>(○○○ 이름과 색 네모)예요. 진짜 앨범은 아직 들어오지 않았어요.</p>':'')+
+  '<form class="sr" id="sf"'+(SEARCH?'':' hidden')+'><input id="q" type="text" maxlength="20" placeholder="이름을 넣으세요 (예: 홍길동)" autocomplete="off"><button class="btn" type="submit">찾기</button></form><div class="res" id="res"></div><p id="msg" role="status"'+(SEARCH?'':' hidden')+'></p>'+
+  '<p class="note">처음 열 때는 사진을 불러오느라 시간이 조금 걸릴 수 있습니다.</p>'+'<div class="vwrap"><nav class="qj" id="qj" aria-label="바로가기" hidden></nav><div class="vw"><div class="pg" id="pg"><img id="pim" alt="" hidden><button type="button" class="nv l" aria-label="이전 쪽" disabled>‹</button><button type="button" class="nv r" aria-label="다음 쪽" disabled>›</button><span class="ldb" id="ldb" hidden>불러오는 중…</span><span class="ld" id="pld">앨범을 불러오는 중…</span></div><div class="bar"><label class="pgf" for="jn">쪽 <input id="jn" type="number" min="1" inputmode="numeric"> / <span id="pt">-</span></label></div></div></div>';
  function post(o){return fetch(APPS,{method:"POST",body:JSON.stringify(o),redirect:"follow"}).then(function(r){if(!r.ok)throw {why:"서버 응답 "+r.status};return r.json().catch(function(){throw {why:"답이 올바르지 않아요(프로그램 배포 확인)"}})},function(){throw {why:"서버에 연결하지 못했어요(인터넷 확인)"}})}
  function why(r){if(!r)return"알 수 없음";if(r.why)return r.why;if(r.error==="pw")return"비밀번호가 맞지 않아요";if(r.error==="locked")return"비밀번호를 여러 번 틀려 잠시 막혔어요(10분 뒤)";return"서버가 앨범을 내주지 않았어요(폴더·설정 확인)"}
  function demoData(){var f=["김","이","박","최","정","강","조","윤","장","임","한","오"],NM=[];for(var i=0;i<36;i++)NM.push({n:f[i%12]+"○○",p:Math.floor(i/3)+1});NM.push({n:"홍○○",p:5},{n:"홍○○",p:9});return{pages:12,names:NM}}
@@ -49,18 +62,31 @@ function start(){
  var PRE_AHEAD=3,PRE_BACK=1;
  function pre(p){clearTimeout(preT);preT=setTimeout(function(){var q=[],i;for(i=1;i<=PRE_AHEAD;i++)q.push(p+i);for(i=1;i<=PRE_BACK;i++)q.push(p-i);q=q.filter(function(n){return n>=1&&n<=PAGES&&!cache[n]&&!pend[n]});(function next(){if(cur!==p||!q.length)return;getPage(q.shift()).then(next,next)})()},400)}
  function trim(){var k=Object.keys(cache);if(k.length<=10)return;k.sort(function(a,b){return Math.abs(a-cur)-Math.abs(b-cur)});k.slice(10).forEach(function(n){delete cache[n]})}
- function show(p,hit){p=Math.max(1,Math.min(PAGES,p));cur=p;lastHit=hit||null;$("pn").textContent=p+" / "+PAGES+"쪽";$("jn").value=p;var pg=$("pg");pg.innerHTML='<span class="ld">불러오는 중…</span>';
-  getPage(p).then(function(d){if(cur!==p)return;pg.innerHTML='<img alt="38회 졸업앨범 '+p+'쪽" src="'+d+'"><button type="button" class="nv l" aria-label="이전 쪽"'+(p<=1?" disabled":"")+'>‹</button><button type="button" class="nv r" aria-label="다음 쪽"'+(p>=PAGES?" disabled":"")+'>›</button>';pre(p)}).catch(function(e){if(cur===p)pg.innerHTML='<span class="ld">'+p+'쪽을 불러오지 못했어요.<br><small>원인: '+esc(e&&e.why?e.why:"알 수 없음")+'<br>화면을 찍어 미르에게 보내 주세요.</small></span>'})}
+ var arSet=0,QI=[];
+ function qjMark(){var on=-1;QI.forEach(function(x,i){if(x.p<=cur)on=i});[].forEach.call($("qj").children,function(b,i){b.classList.toggle("on",i===on);if(i===on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")})}
+ function setImg(p,d){var im=$("pim");im.alt="38회 졸업앨범 "+p+"쪽";im.src=d;im.hidden=false;$("pld").hidden=true;$("ldb").hidden=true}
+ function show(p,hit){p=Math.max(1,Math.min(PAGES,p));cur=p;lastHit=hit||null;$("jn").value=p;var nv=$("pg").querySelectorAll(".nv");nv[0].disabled=p<=1;nv[1].disabled=p>=PAGES;qjMark();
+  if(cache[p]){setImg(p,cache[p]);pre(p);return}
+  $("ldb").hidden=false;$("pld").hidden=!!$("pim").src&&!$("pim").hidden;
+  getPage(p).then(function(d){if(cur!==p)return;setImg(p,d);pre(p)}).catch(function(e){if(cur!==p)return;$("ldb").hidden=true;var l=$("pld");l.hidden=false;l.innerHTML=p+'쪽을 불러오지 못했어요.<br><small>원인: '+esc(e&&e.why?e.why:"알 수 없음")+'<br>화면을 찍어 미르에게 보내 주세요.</small>'})}
+ $("pim").addEventListener("load",function(){var im=this;if(!arSet&&im.naturalWidth&&im.naturalHeight){arSet=1;$("pg").style.setProperty("--arn",(im.naturalWidth/im.naturalHeight).toFixed(4))}});
  $("pg").addEventListener("click",function(e){var b=e.target.closest(".nv");if(!b||b.disabled)return;show(cur+(b.classList.contains("r")?1:-1))});
+ $("qj").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;show(+b.dataset.p)});
+ document.addEventListener("keydown",function(e){if(!PAGES||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||"")))return;if(e.key==="ArrowRight")show(cur+1);else if(e.key==="ArrowLeft")show(cur-1)});
  var sx=null;$("pg").addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});$("pg").addEventListener("touchend",function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1))});
- $("jg").addEventListener("click",function(){var v=parseInt($("jn").value,10);if(v)show(v)});$("jn").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("jg").click()}});
+ var jt=null;function goField(){clearTimeout(jt);var v=parseInt($("jn").value,10);if(v>=1&&v<=PAGES){if(v!==cur)show(v)}else $("jn").value=cur}
+ $("jn").addEventListener("input",function(){clearTimeout(jt);jt=setTimeout(goField,600)});$("jn").addEventListener("change",goField);$("jn").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();goField()}});
  $("sf").addEventListener("submit",function(e){e.preventDefault();var q=$("q").value.replace(/\s+/g,""),res=$("res");res.innerHTML="";$("msg").textContent="";if(!q){$("msg").textContent="이름을 넣어 주세요.";return}
   var hit=NAMES.filter(function(a){return a.n.replace(/\s+/g,"").indexOf(q)>=0});
   if(!hit.length){$("msg").textContent="앨범에서 그 이름을 찾지 못했어요. 글자를 확인하거나 앞쪽 글자만 넣어 보세요.";return}
   if(hit.length===1){show(hit[0].p,hit[0]);$("msg").textContent=hit[0].n+" 님은 "+hit[0].p+"쪽에 있어요.";return}
   $("msg").textContent=hit.length+"명을 찾았어요. 골라 주세요.";res.innerHTML=hit.slice(0,30).map(function(a,i){return'<button type="button" data-i="'+i+'">'+esc(a.n)+' <small>'+a.p+'쪽</small></button>'}).join("");res._h=hit});
  $("res").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=this._h[+b.dataset.i];show(a.p,a);$("msg").textContent=a.n+" 님은 "+a.p+"쪽에 있어요."});
- (DEMO?Promise.resolve(demoData()):post({action:"albumInfo",cls:"38",pw:pw}).then(function(r){if(!r||!r.ok)throw r;return r})).then(function(r){NAMES=r.names||[];PAGES=r.pages||0;if(!PAGES){$("pg").innerHTML='<span class="ld">앨범 그림이 아직 안 보여요.<br><small>원인: 앨범 폴더에 그림이 없거나 폴더 주소(시트 앨범설정 탭)가 맞지 않아요.<br>화면을 찍어 미르에게 보내 주세요.</small></span>';return}if(!NAMES.length){$("msg").textContent="이름 찾기는 준비 중이에요. 지금은 옆으로 넘기거나 쪽 번호로 가서 볼 수 있어요.";$("q").disabled=true;$("q").placeholder="이름 찾기 준비 중";$("sf").querySelector("button").disabled=true}show(1)}).catch(function(r){$("pg").innerHTML='<span class="ld">앨범을 불러오지 못했어요.<br><small>원인: '+esc(why(r))+'<br>화면을 찍어 미르에게 보내 주세요.</small></span>'})
+ (DEMO?Promise.resolve(demoData()):post({action:"albumInfo",cls:"38",pw:pw}).then(function(r){if(!r||!r.ok)throw r;return r})).then(function(r){NAMES=r.names||[];PAGES=r.pages||0;if(!PAGES){$("pld").innerHTML='앨범 그림이 아직 안 보여요.<br><small>원인: 앨범 폴더에 그림이 없거나 폴더 주소(시트 앨범설정 탭)가 맞지 않아요.<br>화면을 찍어 미르에게 보내 주세요.</small>';return}
+  $("pt").textContent=PAGES;$("jn").max=PAGES;
+  QI=QJ.filter(function(x){return Number.isInteger(x.p)&&x.p>=1&&x.p<=PAGES}).sort(function(a,b){return a.p-b.p});
+  if(QI.length){$("qj").hidden=false;$("qj").innerHTML=QI.map(function(x){return'<button type="button" data-p="'+x.p+'">'+esc(x.t)+'</button>'}).join("")}
+  if(!NAMES.length){$("msg").textContent="이름 찾기는 준비 중이에요. 지금은 옆으로 넘기거나 쪽 번호로 가서 볼 수 있어요.";$("q").disabled=true;$("q").placeholder="이름 찾기 준비 중";$("sf").querySelector("button").disabled=true}show(1)}).catch(function(r){$("pld").innerHTML='앨범을 불러오지 못했어요.<br><small>원인: '+esc(why(r))+'<br>화면을 찍어 미르에게 보내 주세요.</small>'})
 }
 </script>
 </body></html>
