@@ -169,7 +169,7 @@ const Y=[
 {m:"../vid/y2024.mp4",img:"vid/y2024.jpg",t:"2024 一脈 영상집",d:"2024년 1월~12월 · 약 5분 15초 · 제작 30회 송시경"}];
 fill("r3",Y);
 const dg=document.getElementById("dg"),yb=document.getElementById("yb");
-document.addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(!b||b.tagName!=="BUTTON"||b.parentNode===yt)return;yb.innerHTML='<iframe src="https://www.youtube.com/embed/'+b.dataset.y+'?autoplay=1&playsinline=1&rel=0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>';dg.showModal()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(!b||b.tagName!=="BUTTON")return;yb.innerHTML='<iframe src="https://www.youtube.com/embed/'+b.dataset.y+'?autoplay=1&playsinline=1&rel=0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>';dg.showModal()});
 const cl=()=>{yb.innerHTML="";dg.close()};document.getElementById("cl").onclick=cl;dg.addEventListener("close",()=>yb.innerHTML="");
 
 
