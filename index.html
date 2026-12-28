@@ -882,7 +882,7 @@ document.getElementById("nVid").textContent=new Set([...document.querySelectorAl
     var el = e.target.closest && e.target.closest("a,button");
     if (!el) return;
     var t = (el.textContent || "").replace(/\s+/g, " ");
-    for (var i = 0; i < kinds.length; i++) if (kinds[i][0].test(t)) { ev(kinds[i][1], kinds[i][2]); return; }
+    for (var i = 0; i < kinds.length; i++) if (kinds[i][0].test(t)) { ev(kinds[i][1], kinds[i][2]); if (i < 2) { var n2 = "버튼[2026]: " + kinds[i][1].replace("버튼: ", ""); ev(n2, n2); } return; }
     if (/\/pride\//.test(el.getAttribute("href") || "")) ev(kinds[4][1], kinds[4][2]);
   }, true);
   // 많이 본 구역 (한 번 방문에 구역마다 1번만)

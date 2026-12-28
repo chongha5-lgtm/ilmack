@@ -33,13 +33,23 @@
     ["href",/(^|\/)class\/39\/?(\?|#|$)/,"버튼: 기수 소식지"],
     ["href",/(^|\/)notice\/?(\?|#|$)/,"버튼: 알림소식"]
   ];
+  // 어느 소식지에서 눌렀는지 (기존 이름은 그대로 두고, 같은 클릭에 구역 이름을 하나 더 보냄 - 두 이름은 합산 금지)
+  var area=(function(p){
+    if(/\/class\/38(\/|$)/.test(p))return "38회방";
+    if(/\/class\/39(\/|$)/.test(p))return "39회방";
+    if(/\/2025(\/|$)/.test(p))return "2025";
+    if(/\/archive(\/|$)/.test(p))return "자료실";
+    if(/\/2027(\/|$)/.test(p))return "2027";
+    return "";
+  })(location.pathname);
+  var both={"버튼: 영상 보기":1,"버튼: 기사 보기":1};
   document.addEventListener("click",function(e){
     var el=e.target.closest&&e.target.closest("a,button");
     if(!el)return;
     var h=el.getAttribute("href")||"",t=(el.textContent||"").replace(/\s+/g," ");
     for(var i=0;i<kinds.length;i++){
       var k=kinds[i];
-      if(k[1].test(k[0]==="href"?h:t)){ev(k[2],k[2]);return;}
+      if(k[1].test(k[0]==="href"?h:t)){ev(k[2],k[2]);if(area&&both[k[2]]){var n="버튼["+area+"]: "+k[2].replace("버튼: ","");ev(n,n);}return;}
     }
   },true);
 })();
