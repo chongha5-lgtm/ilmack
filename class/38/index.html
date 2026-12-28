@@ -560,7 +560,7 @@ window.__post=post;
 var __rl=0,__lt=0;["touchstart","pointerdown","keydown"].forEach(function(t){document.addEventListener(t,function(){__lt=Date.now()},{passive:true,capture:true})});function safeReload(){if(__rl)return;var dg=document.getElementById("dlg");if(dg&&dg.open){dg.addEventListener("close",function(){setTimeout(safeReload,600)},{once:true});return}if(Date.now()-__lt<4000){setTimeout(safeReload,1500);return}__rl=1;location.reload()}
 function applyEv(){try{var m=JSON.parse(sessionStorage.getItem("ev38")||"[]");m.forEach(function(e){window.NEWS.forEach(function(n){if(n.sec==="alumni"&&n.date===e.d&&(n.fb||!(n.photos&&n.photos.length)))n.photos=e.ids.map(function(i){return"https://drive.google.com/thumbnail?id="+i+"&sz=w1600"})})})}catch(x){}}
 function __redraw(t){t=t||0;if(typeof draw!=="function"||typeof N==="undefined"){if(t<20)setTimeout(function(){__redraw(t+1)},500);return}if(Date.now()-__lt<1500&&t<8){setTimeout(function(){__redraw(t+1)},1000);return}var y=scrollY;try{draw()}catch(e){}scrollTo(0,y);try{setTimeout(cntSync,300)}catch(e){}}
-function liveFeed(items){try{var A=window.NEWS;for(var i=A.length-1;i>=0;i--)if(A[i].__f)A.splice(i,1);items.forEach(function(n){if(!/^(골프|경조사|동문회|기타)$/.test(n.cat))n.cat="모임";n.reg=n.reg==="재경"?"재경":"제주";n.__f=1;A.push(n)});applyEv();__redraw()}catch(e){}}
+function liveFeed(items){try{var A=window.NEWS,old={};for(var i=A.length-1;i>=0;i--)if(A[i].__f){old[A[i].date+"|"+A[i].t]=A[i];A.splice(i,1)}items.forEach(function(n){var o=old[n.date+"|"+n.t];if(o){var ap=o.apply;for(var k in n)if(k!=="apply")o[k]=n[k];if(n.apply){if(ap){if(n.apply.deadline)ap.deadline=n.apply.deadline;o.apply=ap}else o.apply=n.apply}n=o}if(!/^(골프|경조사|동문회|기타)$/.test(n.cat))n.cat="모임";n.reg=n.reg==="재경"?"재경":"제주";n.__f=1;A.push(n)});applyEv();__redraw();if(!window.__qo&&window.__openQ)setTimeout(window.__openQ,300)}catch(e){}}
 function feed(){var pw=sessionStorage.getItem("cp"+G);if(!pw)return;var last=+sessionStorage.getItem("ct"+G)||0;if(Date.now()-last<180000||window.__fi)return;window.__fi=1;
  post({action:"class",cls:G,pw:pw}).then(function(j){if(!j||!j.ok||!Array.isArray(j.items)){window.__fi=0;if(j&&j.error==="pw"&&!sessionStorage.getItem("pwr")){sessionStorage.setItem("pwr","1");sessionStorage.removeItem("c38");sessionStorage.removeItem("cp"+G);try{localStorage.removeItem("c38r")}catch(e){}location.reload();return}if(!window.__fr){window.__fr=1;setTimeout(feed,15000)}return}sessionStorage.removeItem("pwr");
   var L=j.items.filter(function(i){return i&&/^\d{4}-\d{2}-\d{2}$/.test(String(i.date))&&String(i.title||"").trim()}).slice(-12);
@@ -599,7 +599,7 @@ fit();sc();addEventListener("resize",fit);addEventListener("load",fit);if(docume
 <footer><div class="wrap"><span>발행 38회 동기회 · 제주제일고등학교 총동문회</span></div></footer>
 <dialog id="dlg"><div class="dh"><b>자세히 보기</b><button type="button" id="dx">닫기 ✕</button></div><div class="db" id="dbody"></div></dialog>
 <script>window.ROOT="../../";</script>
-<script src="class.js?v=40"></script>
+<script src="class.js?v=42"></script>
 <script>(function(){try{var d=JSON.parse(sessionStorage.getItem("cd"+"38")||"null");if(Array.isArray(d)&&d.length){d.forEach(function(x){x.__f=1});window.NEWS=window.NEWS.concat(d)}}catch(e){}})()</script>
 <script>/* 행사 폴더 사진(드라이브 줄인 그림): 저장해 둔 목록을 사진 없는 같은 날짜 행사에 붙입니다. 그림이 안 뜨면 '사진 준비 중'으로 바꿉니다. */
 (function(){try{var m=JSON.parse(sessionStorage.getItem("ev38")||"[]");m.forEach(function(e){window.NEWS.forEach(function(n){if(n.sec==="alumni"&&n.date===e.d&&(n.fb||!(n.photos&&n.photos.length)))n.photos=e.ids.map(function(i){return"https://drive.google.com/thumbnail?id="+i+"&sz=w1600"})})})}catch(x){}
@@ -711,7 +711,7 @@ const applyBox=(n,msg)=>{const a=n.apply,L=a.list||[],lg=a.log||[],c=L.length,k=
  <form class="apf" onsubmit="return false"><label>이름 *<input class="apin" type="text" maxlength="20" autocomplete="off" placeholder="예) 홍길동"></label>
  <div class="apbt"><button type="button" class="apgo" data-ap="yes"${a.closed?" disabled":""}>신청</button><button type="button" class="apgo ghost" data-ap="no">불참</button></div><p class="apm" role="status">${a.closed?"신청 마감일이 지났어요. 불참은 계속 누를 수 있어요.":""}${msg?esc(msg):""}</p></form></div>`};
 const apSet=(n,j)=>{const a=n.apply;a.list=j.list||[];a.log=j.log||[];a.closed=!!j.closed;if(j.deadline)a.deadline=j.deadline;a.synced=1};
-const apShow=(n,msg)=>{const bx=document.querySelector('.apb[data-k="'+N.indexOf(n)+'"]');if(bx&&window.__cur===n){const nm=bx.querySelector(".apin").value;bx.outerHTML=applyBox(n,msg);if(msg&&/^(신청됐|불참|이미)/.test(msg)){}else{const ni=document.querySelector(".apb .apin");if(ni)ni.value=nm}}};
+const apShow=(n,msg)=>{if(n.__busy)return;const bx=document.querySelector('.apb[data-k="'+N.indexOf(n)+'"]');if(bx&&window.__cur===n){const nm=bx.querySelector(".apin").value;bx.outerHTML=applyBox(n,msg);if(msg&&/^(신청됐|불참|이미)/.test(msg)){}else{const ni=document.querySelector(".apb .apin");if(ni)ni.value=nm}}};
 const apErr={pw:"비밀번호를 다시 확인해 주세요. 소식지를 닫았다가 다시 열어 주세요.",locked:"잠시 막혔어요. 10분 뒤에 다시 해 주세요.",busy:"요청이 너무 많아요. 잠시 뒤에 다시 해 주세요.",closed:"신청 마감일이 지났어요.",name:"이름을 다시 적어 주세요.",full:"신청 인원이 가득 찼어요.",code:"참가신청 저장 기능을 준비 중이에요. 곧 열려요.",event:"이 행사는 아직 신청을 받지 않아요."};
 const apSync=n=>{const a=n.apply;if(!a||!a.save||!window.__post)return;const pw=sessionStorage.getItem("cp"+window.__G);if(!pw)return;
  window.__post({action:"applyList",cls:window.__G,pw:pw,date:n.date,title:n.t,deadline:a.deadline}).then(j=>{if(j&&j.ok){apSet(n,j);apShow(n)}}).catch(()=>{})};
@@ -723,10 +723,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ap]");if(!
   bx.outerHTML=applyBox(n,"시안이라 저장은 안 돼요. 화면을 닫으면 처음으로 돌아가요.");return}
  const pw=sessionStorage.getItem("cp"+window.__G);if(!pw||!window.__post){m.textContent=apErr.pw;return}
  bx.querySelectorAll("button").forEach(x=>x.disabled=true);m.textContent="저장하는 중이에요…";
- window.__post({action:"apply",cls:window.__G,pw:pw,date:n.date,title:n.t,deadline:a.deadline,name:nm,kind:yes?"yes":"no"}).then(j=>{
-  if(j&&j.ok){apSet(n,j);bx.outerHTML=applyBox(n,yes?(j.dup?"이미 신청되어 있어요.":"신청됐어요. 감사합니다!"):"불참으로 처리했어요. 명단에서 빠졌어요.");return}
+ n.__busy=1;const BX=()=>document.querySelector('.apb[data-k="'+bx.dataset.k+'"]')||bx;window.__post({action:"apply",cls:window.__G,pw:pw,date:n.date,title:n.t,deadline:a.deadline,name:nm,kind:yes?"yes":"no"}).then(j=>{n.__busy=0;
+  if(j&&j.ok){apSet(n,j);BX().outerHTML=applyBox(n,yes?(j.dup?"이미 신청되어 있어요.":"신청됐어요. 감사합니다!"):"불참으로 처리했어요. 명단에서 빠졌어요.");return}
   if(j&&j.error==="closed"){a.closed=true}
-  bx.outerHTML=applyBox(n,(j&&j.error==="closed")?"":((j&&apErr[j.error])||"저장이 안 됐어요. 잠시 뒤 다시 눌러 주세요."))}).catch(()=>{bx.outerHTML=applyBox(n,"저장이 안 됐어요. 인터넷을 확인하고 다시 눌러 주세요.")})});
+  BX().outerHTML=applyBox(n,(j&&j.error==="closed")?"":((j&&apErr[j.error])||"저장이 안 됐어요. 잠시 뒤 다시 눌러 주세요."))}).catch(()=>{n.__busy=0;BX().outerHTML=applyBox(n,"저장이 안 됐어요. 인터넷을 확인하고 다시 눌러 주세요.")})});
 const dlg=document.getElementById("dlg");
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".card[data-id],.nextb[data-id]")){e.preventDefault();e.target.click();}});
 document.addEventListener("click",e=>{
