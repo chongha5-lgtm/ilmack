@@ -190,12 +190,12 @@ window.NEWS=[
 "photos": [
 "2027/img/imsi/p1.jpg",
 "2027/img/imsi/p2.jpg",
-"2027/img/imsi/p3.jpg",
 "2027/img/imsi/p4.jpg",
-"2027/img/imsi/p5.jpg",
+"2027/img/imsi/d1.jpg",
 "2027/img/imsi/p6.jpg",
-"2027/img/imsi/p7.jpg",
-"2027/img/imsi/p8.jpg"
+"2027/img/imsi/p8.jpg",
+"2027/img/imsi/d2.jpg",
+"2027/img/imsi/d3.jpg"
 ],
 "save": 1,
 "t": "임시총회, 총동문회관 마련 3건 원안 가결",
