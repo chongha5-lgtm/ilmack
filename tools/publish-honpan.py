@@ -3,7 +3,8 @@
 # 이전 본판 내용은 git 기록에 남아 있다.
 import re, pathlib, shutil
 R = pathlib.Path(__file__).resolve().parent.parent
-old = (R / "index.html").read_text(encoding="utf-8")   # 지금 본판에서 방문 통계 블록을 가져옴
+_o = R / "2026" / "index.html"   # 2027 전환 뒤에는 2026 소식지가 2026/ 에 있음
+old = (_o if _o.exists() else R / "index.html").read_text(encoding="utf-8")   # 지금 본판에서 방문 통계 블록을 가져옴
 m = re.search(r"<!--STATS-->.*?<!--/STATS-->", old, re.S)
 assert m, "방문 통계 블록을 찾지 못함"
 stats = m.group(0)
@@ -44,10 +45,11 @@ shutil.copy(R / "beta/img/footstep1.jpg", R / "img/footstep1.jpg")
 shutil.copy(R / "beta/img/footstep2.jpg", R / "img/footstep2.jpg")
 shutil.copy(R / "beta/img/footstep4.jpg", R / "img/footstep4.jpg")
 shutil.copy(R / "beta/img/footstep3.jpg", R / "img/footstep3.jpg")
-(R / "index.html").write_text(idx, encoding="utf-8")
+(R / "index.html").write_text(idx, encoding="utf-8")   # 바로 아래 switch2026.py 가 2026/ 로 옮기고 첫 주소는 2027 안내로 바꿈
 (R / "archive").mkdir(exist_ok=True)
 (R / "archive/index.html").write_text(arc, encoding="utf-8")
 shutil.copytree(R / "beta/hist", R / "hist", dirs_exist_ok=True)
 import subprocess, sys
 subprocess.run([sys.executable, "-I", str(R / "tools/build-2025.py"), "--honpan"], check=True)   # 2025판도 본판에 함께
 print("index.html", len(idx), "archive/index.html", len(arc))
+subprocess.run([sys.executable, "-I", str(R / "tools/switch2026.py"), str(R)], check=True)   # 첫 주소를 2027로 보내고 2026 링크 정리
