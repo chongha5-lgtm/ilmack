@@ -137,6 +137,9 @@ import importlib.util as _iu
 _sp = _iu.spec_from_file_location("add_lifetime", R / "tools/add-lifetime.py")
 _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m)
 _lifetime = _m.add_lifetime
+_sp2 = _iu.spec_from_file_location("add_fund", R / "tools/add-fund.py")
+_m2 = _iu.module_from_spec(_sp2); _sp2.loader.exec_module(_m2)
+_fund = _m2.add_fund
 for sub in ("", "archive", "manman", "pride"):
     d = B / sub
     d.mkdir(parents=True, exist_ok=True)
@@ -148,6 +151,7 @@ for sub in ("", "archive", "manman", "pride"):
             t25 = archive_2025(t).replace('src="../img/', 'src="../../img/')
             t = archive_2026(t)
             t = _lifetime(t)  # 평생회비 칸은 2026 자료실에만
+            t = _fund(t)      # 건립기금 현황 칸(연습판 먼저)
             o25 = d / "2025" / "index.html"
             o25.parent.mkdir(exist_ok=True)
             o25.write_text(t25, encoding="utf-8")
