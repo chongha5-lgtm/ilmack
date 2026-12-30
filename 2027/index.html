@@ -163,6 +163,19 @@ nav#menu a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .vb[hidden]{display:none!important}
 .vb.inline{position:static;display:inline-flex;margin-top:8px;box-shadow:none}
 .pfh .vb{bottom:0}
+/* ===== 새 소식 안내 팝업 (1월 5일까지) ===== */
+#npop .npt{margin:0;padding:14px 18px 4px;font:800 19px/1.35 "Noto Sans KR",sans-serif;color:var(--blue)}
+#npop .npd{margin:0;padding:0 18px 10px;font-size:15px;color:var(--ink)}
+#npop .npb{display:block;width:calc(100% - 36px);margin:0 18px;padding:0;border:0;background:var(--card);border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink)}
+#npop .npb img{display:block;width:100%;height:190px;object-fit:cover;object-position:center 35%}
+#npop .npb b{display:block;padding:10px 14px 12px;font-size:18px;line-height:1.35}
+#npop .npb i{font-style:normal;font-size:13px;color:#fff;background:#d62828;border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:2px}
+#npop .nps{display:flex;gap:10px;margin:10px 18px 14px}
+#npop .nps button{flex:1;min-width:0;padding:0;border:0;background:var(--card);border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink)}
+#npop .nps img{display:block;width:100%;height:84px;object-fit:cover;object-position:center 30%}
+#npop .nps b{display:block;padding:7px 9px 9px;font-size:14px;line-height:1.35}
+#npop .foot{display:flex;gap:10px}#npop .foot button{flex:1;min-height:50px}
+#npop .nx1{background:var(--card);color:var(--ink)}
 /* ===== 팝업 (폰은 아래에서 올라오는 창) ===== */
 #pop{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,14,32,.72)}
 #pop[hidden]{display:none}
@@ -599,7 +612,27 @@ if(navigator.share&&!document.getElementById("kks")){const x=document.createElem
 window.__r=new URLSearchParams(location.search).get("r");
 function openR(){const r=window.__r;if(!r)return false;const i=N.findIndex(x=>x.id===r);const el=i>=0&&document.querySelector('[data-id="'+i+'"]');if(el){el.click();window.__r=null;try{history.replaceState(null,"",location.pathname+location.hash)}catch(_){}return true}return false}
 if(!openR()&&!/^sh-/.test(window.__r||"")){window.__r=null;try{history.replaceState(null,"",location.pathname+location.hash)}catch(_){}}
-</script>
+
+/* 새 소식 안내 팝업: 한국 시간 1월 5일까지. 공유 주소로 온 분에게는 안 띄움 */
+(function(){const kst=new Date(Date.now()+9*36e5).toISOString().slice(0,10),q=new URLSearchParams(location.search);
+const force=q.has("npop");if(!force&&kst>"2027-01-05")return;
+if(!force&&(q.has("open")||q.has("r")||q.has("today")))return;
+try{if(!force&&localStorage.getItem("npop-hide")===kst)return}catch(_){}
+const g=id=>N.find(x=>x.id===id);const L=[g("hall-1230"),g("imsi-1229"),g("wind-rec")];if(L.some(x=>!x))return;
+const ic=n=>`<img src="${SRC(n.img)}" alt="">`;
+const pop=document.createElement("div");pop.id="pop";pop.hidden=true;
+pop.innerHTML=`<div class="sheet" id="npop" role="dialog" aria-modal="true" aria-label="새 소식"><div class="body"><p class="npt">새 소식이 올라왔어요</p><p class="npd">누르면 바로 볼 수 있어요.</p>
+<button type="button" class="npb" data-o="hall-1230">${ic(L[0])}<b><i>NEW</i>${esc(L[0].t)}</b></button>
+<div class="nps"><button type="button" data-o="imsi-1229">${ic(L[1])}<b>${esc(L[1].t)}</b></button><button type="button" data-o="wind-rec">${ic(L[2])}<b>${esc(L[2].t)}</b></button></div></div>
+<div class="foot"><button type="button" class="nx1">오늘 하루 안 보기</button><button type="button" class="xx">닫기</button></div></div>`;
+document.body.appendChild(pop);
+const hide=()=>{pop.hidden=true;document.body.style.overflow=""};
+setTimeout(()=>{if(dlg.open)return;pop.hidden=false;document.body.style.overflow="hidden"},400);
+pop.addEventListener("click",e=>{const o=e.target.closest("[data-o]");
+if(o){hide();openItem(g(o.dataset.o));return}
+if(e.target.closest(".nx1")){try{localStorage.setItem("npop-hide",kst)}catch(_){}hide();return}
+if(e.target.closest(".xx")||e.target===pop)hide()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden)hide()});})();</script>
 
 <script>(function(){var ls=[],secs=[],tick=0;
 function spy(){tick=0;ls=[].slice.call(document.querySelectorAll("#menu a[href^='#']"));if(!ls.length)return;secs=ls.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});var y=innerHeight*.35,cur=-1;secs.forEach(function(sc,i){if(sc&&sc.getBoundingClientRect().top<=y)cur=i});
