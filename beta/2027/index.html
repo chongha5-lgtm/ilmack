@@ -174,6 +174,7 @@ nav#menu a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #npop .nps{display:flex;gap:10px;margin:10px 18px 14px}
 #npop .nps button{flex:1;min-width:0;padding:0;border:0;background:var(--card);border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink)}
 #npop .nps img{display:block;width:100%;height:84px;object-fit:cover;object-position:center 30%}
+#npop .npn{display:flex;align-items:center;justify-content:center;width:100%;height:84px;background:var(--blue);color:#fff;font:800 22px/1 "Noto Sans KR",sans-serif}
 #npop .nps b{display:block;padding:7px 9px 9px;font-size:14px;line-height:1.35}
 #npop .foot{display:flex;gap:10px}#npop .foot button{flex:1;min-height:50px}
 #npop .nx1{background:var(--card);color:var(--ink)}
@@ -620,12 +621,15 @@ if(!openR()&&!/^sh-/.test(window.__r||"")){window.__r=null;try{history.replaceSt
 const force=q.has("npop");if(!force&&kst>"2027-01-05")return;
 if(!force&&(q.has("open")||q.has("r")||q.has("today")))return;
 try{if(!force&&localStorage.getItem("npop-hide")===kst)return}catch(_){}
-const g=id=>N.find(x=>x.id===id);const L=[g("hall-1230"),g("imsi-1229"),g("wind-rec")];if(L.some(x=>!x))return;
-const ic=n=>`<img src="${SRC(n.img)}" alt="">`;
+const g=id=>N.find(x=>x.id===id);const big=g("hall-1230");if(!big)return;
+/* 밑의 두 칸: 총동문회관 말고, 날짜가 가장 최근인 소식 2개 (예정 공지·예시·구글시트 글 제외, 같은 날짜면 임시총회 먼저) */
+const sm=N.map((n,i)=>[n,i]).filter(([n])=>n.kind==="record"&&n.id&&n!==big&&!n.ex&&!n.fromSheet&&!n.noopen&&n.date<=kst&&n.t).sort((a,b)=>a[0].date<b[0].date?1:a[0].date>b[0].date?-1:((a[0].id==="imsi-1229"?0:1)-(b[0].id==="imsi-1229"?0:1))||a[1]-b[1]).slice(0,2).map(x=>x[0]);
+const L=[big,...(sm.length===2?sm:[])];
+const ic=n=>n.img?`<img src="${SRC(n.img)}" alt="">`:`<span class="npn" aria-hidden="true">一脈</span>`;
 const pop=document.createElement("div");pop.id="pop";pop.hidden=true;
 pop.innerHTML=`<div class="sheet" id="npop" role="dialog" aria-modal="true" aria-label="새 소식"><div class="body"><p class="npt">새 소식이 올라왔어요</p><p class="npd">누르면 바로 볼 수 있어요.</p>
 <button type="button" class="npb" data-o="hall-1230">${ic(L[0])}<b><i>NEW</i>${esc(L[0].t)}</b></button>
-<div class="nps"><button type="button" data-o="imsi-1229">${ic(L[1])}<b>${esc(L[1].t)}</b></button><button type="button" data-o="wind-rec">${ic(L[2])}<b>${esc(L[2].t)}</b></button></div></div>
+${L.length>2?`<div class="nps">${L.slice(1).map(n=>`<button type="button" data-o="${esc(n.id)}">${ic(n)}<b>${esc(n.t)}</b></button>`).join("")}</div>`:`<div style="height:14px"></div>`}</div>
 <div class="foot"><button type="button" class="nx1">오늘 하루 안 보기</button><button type="button" class="xx">닫기</button></div></div>`;
 document.body.appendChild(pop);
 const hide=()=>{pop.hidden=true;document.body.style.overflow=""};
