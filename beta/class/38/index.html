@@ -610,7 +610,7 @@ document.addEventListener("error",function(ev){var im=ev.target;if(!im||im.tagNa
 
 (function(){var GI="38";
 var st=document.createElement("style");st.textContent=".kkbar{margin:0 0 10px}.kkm{min-height:0;margin:0 0 12px;font-weight:700;color:var(--blue)}.kk{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px inherit;font-family:inherit;border:0;background:#fee500;color:#191600;cursor:pointer}";document.head.appendChild(st);
-window.rid38=function(n){var s=n.date+"|"+n.t,h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)};
+window.SH38={"1f86yb0":1};/* 글마다 따로 미리보기 사진이 있는 글 (s/<번호>/ 페이지가 있을 때만 적기) */window.rid38=function(n){var s=n.date+"|"+n.t,h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)};
 window.KKBAR=function(){return '<div class="kkbar"><button type="button" class="kk" data-kk38="1">💬 카톡방에 붙일 글 복사</button></div><p class="kkm" role="status"></p>'};
 /* 글 순서: 제목 → 일시 → 장소 → 안건 → 내용 (빈 줄·없는 칸은 빼기). 비밀번호는 넣지 않고, 주소는 이 소식지 주소(입구에서 비밀번호를 물음)만 넣는다. */
 function kkText(n){var wd="일월화수목금토"[new Date(n.date).getDay()],f=n.date.replace(/^(\d+)-(\d+)-(\d+)$/,function(m,y,mo,da){return y+". "+(+mo)+". "+(+da)+"."}),when="일시 : "+f+" ("+wd+")"+(n.time?" "+n.time:""),c=n.kc||n.sum,L;
@@ -620,7 +620,7 @@ function kkText(n){var wd="일월화수목금토"[new Date(n.date).getDay()],f=n
  else{L=["[제주제일고 "+GI+"회동창회]","","제목 : "+n.t,when];if(n.place)L.push("장소 : "+n.place);if(n.agenda)L.push("안건 : "+n.agenda);if(c)L.push("내용 : "+c);
   var g=n.golf;if(g){if(g.addr)L.push("주소 : "+g.addr);if(g.fee)L.push("참가비 : "+g.fee);if(g.green)L.push("그린피·카트비 : "+g.green);if(g.meal)L.push("식사 : "+g.meal);if(g.prize&&g.prize.length)L.push("시상 : "+g.prize.join(", "));if(g.order&&g.order.length){L.push("","[행사 순서]");g.order.forEach(function(x){L.push(x[0]+" "+x[1]+(x[2]?" ("+x[2]+")":""))})}}
   if(n.apply){var ap=n.apply.list||[];if(!ap.length)L.push("","참가신청 받습니다! 아래 주소에서 이름만 넣어 주세요.");else{L.push("","[참석 "+ap.length+"명]");for(var i=0;i<ap.length;i+=4)L.push(ap.slice(i,i+4).join(", "))}}}
- L.push("",n.apply&&n.cat!=="경조사"?"👉 신청·자세히 보기":"👉 자세히 보기",location.origin+location.pathname+"?r="+rid38(n));return L.join("\n")}
+ L.push("",n.apply&&n.cat!=="경조사"?"👉 신청·자세히 보기":"👉 자세히 보기",location.origin+location.pathname+(window.SH38&&SH38[rid38(n)]?"s/"+rid38(n)+"/":"?r="+rid38(n)));return L.join("\n")}
 document.addEventListener("click",function(e){var kb=e.target.closest("[data-kk38]");if(!kb)return;var n=window.__cur;if(!n)return;var t=kkText(n),m=kb.parentNode.nextElementSibling;
  var box=document.getElementById("kkbox");if(!box){box=document.createElement("textarea");box.id="kkbox";box.readOnly=true;box.rows=8;box.setAttribute("aria-label","카톡방에 붙일 글");m.parentNode.insertBefore(box,m)}
  var OK="복사됐어요. 카톡방이나 문자에 붙여 넣으세요.";
